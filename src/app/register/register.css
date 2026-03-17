@@ -1,0 +1,372 @@
+/* ===========================
+   Register Page
+   =========================== */
+
+/* Hero */
+.rp-hero {
+  padding: calc(var(--header-height) + 60px) 0 60px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rp-hero__inner {
+  padding: 0 48px;
+}
+
+.rp-hero__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 24px;
+}
+
+.rp-hero__title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(3rem, 8vw, 6rem);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--color-black);
+}
+
+/* Main — split layout */
+.rp-main {
+  padding: 60px 0;
+}
+
+.rp-main__inner {
+  padding: 0 48px;
+}
+
+.rp-main__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--color-border);
+}
+
+/* Left */
+.rp-main__left {
+  padding: 40px;
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.rp-main__pricing,
+.rp-main__includes,
+.rp-main__note {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rp-main__note {
+  border-bottom: none;
+}
+
+.rp-main__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+}
+
+.rp-main__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.rp-main__price {
+  font-family: var(--font-mono);
+  font-size: 2.5rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+
+.rp-main__per {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+}
+
+.rp-main__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rp-main__list li {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  padding-left: 16px;
+  position: relative;
+}
+
+.rp-main__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  background: var(--color-primary);
+}
+
+.rp-main__note-text {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--color-text-light);
+}
+
+.rp-main__note-text a {
+  color: var(--color-primary);
+  transition: color var(--transition);
+}
+
+.rp-main__note-text a:hover {
+  color: var(--color-black);
+}
+
+/* Right — form */
+.rp-main__right {
+  padding: 40px;
+}
+
+.rp-main__form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.rp-main__form-title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--color-black);
+}
+
+/* Form */
+.rp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.rp-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.rp-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rp-form__label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+}
+
+.rp-form__input {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-black);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  padding: 12px 0;
+  outline: none;
+  transition: border-color var(--transition);
+  appearance: none;
+}
+
+.rp-form__input:focus {
+  border-color: var(--color-primary);
+}
+
+/* Custom Dropdown */
+.rp-dropdown {
+  position: relative;
+}
+
+.rp-dropdown__trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  padding: 12px 0;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+  text-align: left;
+}
+
+.rp-dropdown__trigger--selected {
+  color: var(--color-black);
+}
+
+.rp-dropdown__trigger:hover {
+  border-color: var(--color-primary);
+}
+
+.rp-dropdown__chevron {
+  color: var(--color-primary);
+  transition: transform var(--transition);
+  flex-shrink: 0;
+}
+
+.rp-dropdown__chevron--open {
+  transform: rotate(180deg);
+}
+
+.rp-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  animation: dropdownIn 0.15s ease;
+}
+
+@keyframes dropdownIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rp-dropdown__option {
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  padding: 14px 16px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.rp-dropdown__option:last-child {
+  border-bottom: none;
+}
+
+.rp-dropdown__option:hover {
+  background: var(--color-bg-soft);
+  color: var(--color-black);
+}
+
+.rp-dropdown__option--active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Total */
+.rp-form__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rp-form__total-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.rp-form__total-price {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+/* Submit */
+.rp-form__submit {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  background: var(--color-black);
+  padding: 18px 36px;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  width: 100%;
+}
+
+.rp-form__submit:hover {
+  background: var(--color-primary);
+}
+
+.rp-form__fine {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-light);
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .rp-hero__inner,
+  .rp-main__inner {
+    padding: 0 20px;
+  }
+
+  .rp-main__content {
+    grid-template-columns: 1fr;
+  }
+
+  .rp-main__left {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    padding: 24px 20px;
+  }
+
+  .rp-main__right {
+    padding: 24px 20px;
+  }
+
+  .rp-form__row {
+    grid-template-columns: 1fr;
+  }
+}

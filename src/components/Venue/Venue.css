@@ -1,0 +1,196 @@
+/* ===========================
+   Venue
+   =========================== */
+
+.venue {
+  padding: 80px 0;
+  background: var(--color-bg);
+}
+
+.venue__inner {
+  width: 100%;
+  padding: 0 48px;
+}
+
+.venue__header {
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.venue__title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(3rem, 8vw, 7rem);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--color-black);
+}
+
+/* Content — two column */
+.venue__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-top: 0;
+}
+
+/* Left — info */
+.venue__info {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--color-border);
+  padding-right: 48px;
+}
+
+.venue__location,
+.venue__accommodation,
+.venue__why,
+.venue__spaces {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.venue__spaces {
+  border-bottom: none;
+}
+
+.venue__detail {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  margin-top: 12px;
+}
+
+.venue__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+}
+
+.venue__name {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--color-black);
+  margin-bottom: 8px;
+}
+
+.venue__address {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  letter-spacing: 0.02em;
+}
+
+/* Reasons */
+.venue__reasons {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.venue__reasons li {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  padding-left: 16px;
+  position: relative;
+}
+
+.venue__reasons li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  background: var(--color-primary);
+}
+
+/* Features */
+.venue__features {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.venue__feature {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.venue__feature:last-child {
+  border-bottom: none;
+}
+
+.venue__feature-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-black);
+}
+
+.venue__feature-detail {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+  letter-spacing: 0.02em;
+}
+
+/* Right — image */
+.venue__visual {
+  padding-left: 0;
+  display: flex;
+  align-items: center;
+}
+
+.venue__image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(100%);
+  transition: filter var(--transition);
+}
+
+.venue__visual:hover .venue__image {
+  filter: grayscale(0%);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .venue__inner {
+    padding: 0 20px;
+  }
+
+  .venue__content {
+    grid-template-columns: 1fr;
+  }
+
+  .venue__info {
+    border-right: none;
+    padding-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .venue__name {
+    font-size: 1.5rem;
+  }
+
+  .venue__spaces {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .venue__image {
+    min-height: 300px;
+  }
+}

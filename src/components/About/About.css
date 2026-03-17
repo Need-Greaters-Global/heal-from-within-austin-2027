@@ -1,0 +1,161 @@
+/* ===========================
+   About / Why Attend
+   =========================== */
+
+.about {
+  padding: 80px 0;
+  background: var(--color-bg);
+}
+
+.about__inner {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 48px;
+}
+
+/* Header */
+.about__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 32px;
+}
+
+.about__headline {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--color-black);
+  max-width: 1100px;
+  margin-bottom: 24px;
+}
+
+.about__headline em {
+  font-style: italic;
+  color: var(--color-primary);
+}
+
+.about__context {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  padding: 16px 0 16px 20px;
+  border-left: 2px solid var(--color-primary);
+}
+
+/* Pillars */
+.about__pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 80px;
+  border-top: 1px solid var(--color-border);
+}
+
+.about__pillar {
+  padding: 40px 32px 40px 0;
+  border-right: 1px solid var(--color-border);
+}
+
+.about__pillar:last-child {
+  border-right: none;
+}
+
+.about__pillar:not(:first-child) {
+  padding-left: 32px;
+}
+
+.about__pillar-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.about__pillar-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--color-text-light);
+  letter-spacing: 0.05em;
+}
+
+.about__pillar-title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  color: var(--color-black);
+}
+
+.about__pillar-text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .about__pillars {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about__pillar {
+    padding: 32px 24px 32px 0;
+  }
+
+  .about__pillar:nth-child(2) {
+    border-right: none;
+  }
+
+  .about__pillar:nth-child(3),
+  .about__pillar:nth-child(4) {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .about__pillar:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .about__pillar:not(:first-child):not(:nth-child(3)) {
+    padding-left: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about {
+    padding: 80px 0;
+  }
+
+  .about__inner {
+    padding: 0 20px;
+  }
+
+  .about__pillars {
+    grid-template-columns: 1fr;
+    margin-top: 48px;
+  }
+
+  .about__pillar {
+    padding: 32px 0;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .about__pillar:last-child {
+    border-bottom: none;
+  }
+
+  .about__pillar:not(:first-child) {
+    padding-left: 0;
+  }
+}

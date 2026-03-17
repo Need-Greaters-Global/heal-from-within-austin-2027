@@ -1,0 +1,73 @@
+'use client'
+
+import './Venue.css'
+
+const VENUE_FEATURES = [
+  { label: 'Plenary Hall', detail: '300 seats, theater-style' },
+  { label: 'Breakout Rooms', detail: '3 rooms, 50–75 each' },
+  { label: 'Exhibit Hall', detail: '2,000–4,000 sq ft' },
+  { label: 'VIP Green Room', detail: 'Speaker prep & lounge' },
+]
+
+export default function Venue() {
+  return (
+    <section className="venue" id="venue">
+      <div className="venue__inner">
+
+        <div className="venue__header">
+          <h2 className="venue__title">VENUE</h2>
+        </div>
+
+        <div className="venue__content">
+          <div className="venue__info">
+            <div className="venue__location">
+              <span className="venue__label">Location</span>
+              <h3 className="venue__name">Marriott Marquis</h3>
+              <p className="venue__address">901 Massachusetts Ave NW, Washington, DC 20001</p>
+              <p className="venue__detail">Purpose-built conference hotel with 49 meeting rooms and 1,175 guest rooms. Steps from the Walter E. Washington Convention Center.</p>
+            </div>
+
+            <div className="venue__accommodation">
+              <span className="venue__label">Accommodation</span>
+              <div className="venue__features">
+                <div className="venue__feature">
+                  <span className="venue__feature-label">Room Block</span>
+                  <span className="venue__feature-detail">50–100 rooms reserved</span>
+                </div>
+                <div className="venue__feature">
+                  <span className="venue__feature-label">Group Rate</span>
+                  <span className="venue__feature-detail">TBA — Summer 2026</span>
+                </div>
+                <div className="venue__feature">
+                  <span className="venue__feature-label">Metro Access</span>
+                  <span className="venue__feature-detail">Mt Vernon Sq / 7th St</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="venue__spaces">
+              <span className="venue__label">Conference Spaces</span>
+              <div className="venue__features">
+                {VENUE_FEATURES.map(({ label, detail }, i) => (
+                  <div key={i} className="venue__feature">
+                    <span className="venue__feature-label">{label}</span>
+                    <span className="venue__feature-detail">{detail}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="venue__visual">
+            <img
+              src="/home/venue.png"
+              alt="Washington DC conference venue"
+              className="venue__image"
+            />
+          </div>
+        </div>
+
+      </div>
+    </section>
+  )
+}

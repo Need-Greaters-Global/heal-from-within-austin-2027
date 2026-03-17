@@ -1,0 +1,16 @@
+/* ===========================
+   Image Break — Full Width
+   =========================== */
+
+.image-break {
+  width: 100%;
+  height: 50vh;
+  overflow: hidden;
+}
+
+.image-break__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}

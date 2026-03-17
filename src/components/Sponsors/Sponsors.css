@@ -1,0 +1,115 @@
+/* ===========================
+   Sponsors — Landing Teaser
+   =========================== */
+
+.sponsors {
+  padding: 80px 0;
+  background: var(--color-bg);
+}
+
+.sponsors__inner {
+  width: 100%;
+  padding: 0 48px;
+}
+
+.sponsors__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sponsors__left {
+  display: flex;
+  align-items: flex-start;
+  padding: 40px 48px 40px 0;
+  border-right: 1px solid var(--color-border);
+}
+
+.sponsors__title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(3rem, 8vw, 7rem);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--color-black);
+}
+
+.sponsors__right {
+  padding: 40px 0 40px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  justify-content: center;
+}
+
+.sponsors__text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  max-width: 440px;
+}
+
+.sponsors__tiers-preview {
+  display: flex;
+  gap: 12px;
+}
+
+.sponsors__tier-chip {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.sponsors__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-black);
+  padding: 14px 28px;
+  border: 1px solid var(--color-black);
+  transition: all var(--transition);
+  align-self: flex-start;
+}
+
+.sponsors__cta:hover {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .sponsors__inner {
+    padding: 0 20px;
+  }
+
+  .sponsors__content {
+    grid-template-columns: 1fr;
+  }
+
+  .sponsors__left {
+    border-right: none;
+    padding: 40px 0 24px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .sponsors__right {
+    padding: 32px 0;
+  }
+
+  .sponsors__tiers-preview {
+    flex-wrap: wrap;
+  }
+}
