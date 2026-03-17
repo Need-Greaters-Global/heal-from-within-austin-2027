@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import './Program.css'
 
 const DAYS = [
@@ -112,6 +113,7 @@ export default function Program() {
   }
 
   return (
+    <>
     <section className="program" id="program">
       <div className="program__inner">
 
@@ -162,7 +164,9 @@ export default function Program() {
 
       </div>
 
-      {modal && (
+    </section>
+
+      {modal && createPortal(
         <div className="program__overlay" onClick={() => setModal(null)}>
           <div className="program__modal" onClick={(e) => e.stopPropagation()}>
             <button className="program__modal-close" onClick={() => setModal(null)}>
@@ -192,8 +196,9 @@ export default function Program() {
               </div>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
-    </section>
+    </>
   )
 }

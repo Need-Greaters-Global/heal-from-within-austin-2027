@@ -1,5 +1,6 @@
 import Navbar from '@/components/Navbar/Navbar'
 import Hero from '@/components/Hero/Hero'
+import ScrollReveal from '@/components/ScrollReveal/ScrollReveal'
 import About from '@/components/About/About'
 import ImageBreak from '@/components/ImageBreak/ImageBreak'
 import Speakers from '@/components/Speakers/Speakers'
@@ -14,13 +15,25 @@ export default function Home() {
     <>
       <Navbar />
       <Hero />
-      <About />
+      <ScrollReveal>
+        <About />
+      </ScrollReveal>
       <ImageBreak src="/home/DC_panorama.png" alt="Washington DC Capitol Building at sunset" />
-      <Speakers />
-      <Program />
-      <Venue />
-      <Sponsors />
-      <Registration />
+      <ScrollReveal>
+        <Speakers />
+      </ScrollReveal>
+      <ScrollReveal>
+        <Program />
+      </ScrollReveal>
+      <ScrollReveal>
+        <Venue />
+      </ScrollReveal>
+      <ScrollReveal>
+        <Sponsors />
+      </ScrollReveal>
+      <ScrollReveal>
+        <Registration />
+      </ScrollReveal>
       <Footer />
     </>
   )
