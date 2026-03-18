@@ -6,7 +6,7 @@ const PILLARS = [
   {
     number: '01',
     title: 'Science',
-    text: '20+ sessions bridging bench research to bedside practice. 13 CME credits from leading peptide clinicians and researchers.',
+    text: '20+ sessions bridging bench research to bedside practice from leading peptide clinicians and researchers.',
   },
   {
     number: '02',

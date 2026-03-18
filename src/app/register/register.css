@@ -337,12 +337,106 @@
   background: var(--color-primary);
 }
 
+.rp-form__error {
+  font-size: 0.8rem;
+  color: #e63946;
+  padding: 12px 0;
+  border-bottom: 1px solid #e63946;
+}
+
 .rp-form__fine {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--color-text-light);
   letter-spacing: 0.02em;
   line-height: 1.5;
+}
+
+/* Loading skeleton */
+.rp-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.rp-skeleton__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.rp-skeleton__line {
+  height: 40px;
+  background: linear-gradient(90deg, var(--color-bg-muted) 25%, var(--color-bg-soft) 50%, var(--color-bg-muted) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.rp-skeleton__line--title {
+  width: 60%;
+  height: 28px;
+  margin-bottom: 8px;
+}
+
+.rp-skeleton__line--btn {
+  height: 52px;
+  margin-top: 8px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Payment section within form */
+.rp-form__payment {
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Success */
+.rp-success {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(var(--header-height) + 40px) 48px 80px;
+  gap: 20px;
+}
+
+.rp-success__title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+
+.rp-success__text {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  max-width: 460px;
+  line-height: 1.7;
+}
+
+.rp-success__date {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+  letter-spacing: 0.05em;
+}
+
+.rp-success__link {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-top: 8px;
 }
 
 /* Responsive */

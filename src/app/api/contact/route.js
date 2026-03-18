@@ -1,0 +1,48 @@
+import { NextResponse } from 'next/server'
+import { prisma } from '@/lib/prisma'
+import { resend } from '@/lib/resend'
+
+export async function POST(request) {
+  try {
+    const body = await request.json()
+    const { name, email, organization, message } = body
+
+    if (!name || !email) {
+      return NextResponse.json(
+        { error: 'Name and email are required' },
+        { status: 400 }
+      )
+    }
+
+    await prisma.contactMessage.create({
+      data: {
+        name,
+        email,
+        organization: organization || null,
+        message: message || null,
+      },
+    })
+
+    await resend.emails.send({
+      from: 'AAPM Congress <onboarding@resend.dev>',
+      to: 'alifiratcobanoglu@gmail.com',
+      subject: `New Contact: ${name}`,
+      html: `
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; padding: 20px;">
+          <h2 style="font-size: 18px; margin-bottom: 16px;">New Contact Form Submission</h2>
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          ${organization ? `<p><strong>Organization:</strong> ${organization}</p>` : ''}
+          ${message ? `<p><strong>Message:</strong><br/>${message}</p>` : '<p><em>No message provided.</em></p>'}
+        </div>
+      `,
+    })
+
+    return NextResponse.json({ success: true })
+  } catch (error) {
+    return NextResponse.json(
+      { error: 'Something went wrong. Please try again.' },
+      { status: 500 }
+    )
+  }
+}

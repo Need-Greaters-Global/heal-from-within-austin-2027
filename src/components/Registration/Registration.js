@@ -19,7 +19,7 @@ export default function Registration() {
                 <span className="reg__price-note">per attendee</span>
               </div>
               <p className="reg__text">
-                Full 2-day access, all sessions and workshops, up to 13 CME credits,
+                Full 2-day access, all sessions and workshops,
                 meals included. Limited to 300 attendees.
               </p>
               <a href="/register" className="reg__cta">

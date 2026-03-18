@@ -7,11 +7,11 @@ export const metadata = {
     template: '%s | AAPM Congress 2026',
   },
   description: 'First Annual Congress of the American Academy of Peptide Medicine — Advancing the Science, Policy, and Practice of Peptide Therapeutics. September 18–19, 2026, Washington, DC.',
-  keywords: ['peptide medicine', 'AAPM', 'medical conference', 'Washington DC', 'CME credits', 'peptide therapeutics', 'congress 2026'],
+  keywords: ['peptide medicine', 'AAPM', 'medical conference', 'Washington DC', 'peptide therapeutics', 'congress 2026'],
   authors: [{ name: 'American Academy of Peptide Medicine' }],
   openGraph: {
     title: 'AAPM Congress 2026 | Washington, DC',
-    description: 'First Annual Congress of the American Academy of Peptide Medicine. 2 days, 20+ sessions, 13 CME credits. September 18–19, 2026.',
+    description: 'First Annual Congress of the American Academy of Peptide Medicine. 2 days, 20+ sessions. September 18–19, 2026.',
     type: 'website',
     locale: 'en_US',
     siteName: 'AAPM Congress 2026',

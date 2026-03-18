@@ -31,7 +31,7 @@ export default function PrivacyPage() {
               <ul>
                 <li>Process your event registration and payment</li>
                 <li>Communicate event details, updates, and logistics</li>
-                <li>Issue CME certificates and credits</li>
+                <li>Issue certificates of attendance</li>
                 <li>Improve our website and event experience</li>
                 <li>Send relevant communications about AAPM activities (with your consent)</li>
               </ul>
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
               <p>We do not sell your personal information. We may share your information with:</p>
               <ul>
                 <li>Payment processors to complete transactions</li>
-                <li>CME accreditation partners for credit issuance</li>
+                <li>Accreditation partners for certificate issuance</li>
                 <li>Event venue and service providers as necessary for event operations</li>
                 <li>Law enforcement when required by law</li>
               </ul>
@@ -74,7 +74,7 @@ export default function PrivacyPage() {
 
             <section className="legal__section">
               <h2>7. Data Retention</h2>
-              <p>We retain your personal information for as long as necessary to fulfill the purposes outlined in this policy, comply with legal obligations, and resolve disputes. Registration data is retained for up to 3 years following the event for CME record-keeping purposes.</p>
+              <p>We retain your personal information for as long as necessary to fulfill the purposes outlined in this policy, comply with legal obligations, and resolve disputes. Registration data is retained for up to 3 years following the event for record-keeping purposes.</p>
             </section>
 
             <section className="legal__section">

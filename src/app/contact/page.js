@@ -35,10 +35,27 @@ export default function ContactPage() {
     }
 
     setIsSubmitting(true)
-    setTimeout(() => {
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      })
+
+      if (!res.ok) {
+        const data = await res.json()
+        setError(data.error || 'Something went wrong.')
+        setIsSubmitting(false)
+        return
+      }
+
       setIsSubmitting(false)
       setIsSubmitted(true)
-    }, 1200)
+    } catch (err) {
+      setError('Something went wrong. Please try again.')
+      setIsSubmitting(false)
+    }
   }
 
   if (isSubmitted) {

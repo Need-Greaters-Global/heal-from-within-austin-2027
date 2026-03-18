@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Registration {
+  id              String   @id @default(cuid())
+  firstName       String
+  lastName        String
+  email           String   @unique
+  organization    String?
+  role            String
+  ticketType      String   @default("general")
+  amount          Int      @default(49900)
+  currency        String   @default("usd")
+  stripeSessionId String?  @unique
+  paymentStatus   String   @default("pending")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model SponsorInquiry {
+  id          String   @id @default(cuid())
+  companyName String
+  contactName String
+  email       String
+  phone       String?
+  tier        String
+  message     String?
+  status      String   @default("new")
+  createdAt   DateTime @default(now())
+}
+
+model ContactMessage {
+  id           String   @id @default(cuid())
+  name         String
+  email        String
+  organization String?
+  message      String?
+  createdAt    DateTime @default(now())
+}
