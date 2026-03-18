@@ -1,8 +1,15 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { resend } from '@/lib/resend'
+import { contactLimiter } from '@/lib/rate-limit'
 
 export async function POST(request) {
+  const ip = request.headers.get('x-forwarded-for') || 'unknown'
+  const { success } = contactLimiter(ip)
+  if (!success) {
+    return NextResponse.json({ error: 'Too many requests. Please try again in a few minutes.' }, { status: 429 })
+  }
+
   try {
     const body = await request.json()
     const { name, email, organization, message } = body

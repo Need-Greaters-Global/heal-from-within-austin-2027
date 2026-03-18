@@ -1,0 +1,659 @@
+'use client'
+
+import { useState, useEffect } from 'react'
+import './admin.css'
+
+const ROLE_LABELS = {
+  physician: 'Physician',
+  pharmacist: 'Pharmacist',
+  researcher: 'Researcher',
+  manufacturer: 'Manufacturer',
+  policy: 'Policy / Legislative',
+  student: 'Student / Resident',
+  other: 'Other',
+}
+
+export default function AdminDashboard() {
+  const [authed, setAuthed] = useState(false)
+  const [secret, setSecret] = useState('')
+  const [data, setData] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [activeTab, setActiveTab] = useState('overview')
+
+  async function handleLogin(e) {
+    e.preventDefault()
+    setError('')
+    setLoading(true)
+
+    const res = await fetch('/api/admin', {
+      headers: { Authorization: `Bearer ${secret}` },
+    })
+
+    if (!res.ok) {
+      setError('Invalid credentials')
+      setLoading(false)
+      return
+    }
+
+    const json = await res.json()
+    setData(json)
+    setAuthed(true)
+    setLoading(false)
+    localStorage.setItem('aapm-admin-secret', secret)
+  }
+
+  useEffect(() => {
+    const saved = localStorage.getItem('aapm-admin-secret')
+    if (saved) {
+      setSecret(saved)
+      fetch('/api/admin', { headers: { Authorization: `Bearer ${saved}` } })
+        .then((r) => r.ok ? r.json() : Promise.reject())
+        .then((json) => { setData(json); setAuthed(true) })
+        .catch(() => localStorage.removeItem('aapm-admin-secret'))
+    }
+  }, [])
+
+  async function refreshData() {
+    const res = await fetch('/api/admin', { headers: { Authorization: `Bearer ${secret}` } })
+    if (res.ok) {
+      const json = await res.json()
+      setData(json)
+    }
+  }
+
+  async function handleExport() {
+    const res = await fetch('/api/admin/export', {
+      headers: { Authorization: `Bearer ${secret}` },
+    })
+    const blob = await res.blob()
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'aapm-registrations.csv'
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
+  function handleLogout() {
+    localStorage.removeItem('aapm-admin-secret')
+    setAuthed(false)
+    setData(null)
+    setSecret('')
+  }
+
+  if (!authed) {
+    return (
+      <div className="admin-login">
+        <form className="admin-login__form" onSubmit={handleLogin}>
+          <h1 className="admin-login__title">ADMIN</h1>
+          <input
+            type="password"
+            className="admin-login__input"
+            placeholder="Enter admin secret"
+            value={secret}
+            onChange={(e) => setSecret(e.target.value)}
+          />
+          {error && <span className="admin-login__error">{error}</span>}
+          <button type="submit" className="admin-login__btn" disabled={loading}>
+            {loading ? 'Verifying...' : 'Access Dashboard'}
+          </button>
+        </form>
+      </div>
+    )
+  }
+
+  const { stats, roleCounts, dailyRegistrations, registrations, contacts, sponsors } = data
+
+  const maxDaily = Math.max(...dailyRegistrations.map((d) => d.count), 1)
+
+  return (
+    <div className="admin">
+      <header className="admin__header">
+        <div className="admin__header-left">
+          <h1 className="admin__title">AAPM ADMIN</h1>
+          <span className="admin__subtitle">Congress 2026 Dashboard</span>
+        </div>
+        <button className="admin__logout" onClick={handleLogout}>Logout</button>
+      </header>
+
+      <nav className="admin__tabs">
+        {['overview', 'registrations', 'revenue', 'contacts', 'sponsors'].map((tab) => (
+          <button
+            key={tab}
+            className={`admin__tab ${activeTab === tab ? 'admin__tab--active' : ''}`}
+            onClick={() => setActiveTab(tab)}
+          >
+            {tab}
+          </button>
+        ))}
+      </nav>
+
+      <div className="admin__content">
+
+        {activeTab === 'overview' && (
+          <>
+            <div className="admin__grid">
+              <div className="admin__card">
+                <h3 className="admin__card-title">Registration by Role</h3>
+                {roleCounts.length === 0 ? (
+                  <p className="admin__empty">No paid registrations yet</p>
+                ) : (
+                  <div className="admin__bars">
+                    {roleCounts.map(({ role, count }) => (
+                      <div key={role} className="admin__bar-row">
+                        <span className="admin__bar-label">{ROLE_LABELS[role] || role}</span>
+                        <div className="admin__bar-track">
+                          <div
+                            className="admin__bar-fill"
+                            style={{ width: `${(count / stats.paidRegistrations) * 100}%` }}
+                          />
+                        </div>
+                        <span className="admin__bar-count">{count}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="admin__card">
+                <h3 className="admin__card-title">Daily Registrations</h3>
+                {dailyRegistrations.length === 0 ? (
+                  <p className="admin__empty">No data yet</p>
+                ) : (
+                  <div className="admin__chart">
+                    {dailyRegistrations.map(({ date, count }) => (
+                      <div key={date} className="admin__chart-col">
+                        <div
+                          className="admin__chart-bar"
+                          style={{ height: `${(count / maxDaily) * 100}%` }}
+                        />
+                        <span className="admin__chart-label">{date.slice(5)}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="admin__card">
+              <div className="admin__card-header">
+                <h3 className="admin__card-title">Recent Registrations</h3>
+                <button className="admin__export" onClick={handleExport}>Export CSV</button>
+              </div>
+              <div className="admin__table-wrap">
+                <table className="admin__table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {registrations.slice(0, 10).map((r) => (
+                      <tr key={r.id}>
+                        <td>{r.firstName} {r.lastName}</td>
+                        <td>{r.email}</td>
+                        <td>{ROLE_LABELS[r.role] || r.role}</td>
+                        <td><span className={`admin__status admin__status--${r.paymentStatus}`}>{r.paymentStatus}</span></td>
+                        <td>{new Date(r.createdAt).toLocaleDateString()}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </>
+        )}
+
+        {activeTab === 'registrations' && (
+          <div className="admin__card">
+            <div className="admin__card-header">
+              <h3 className="admin__card-title">All Registrations ({registrations.length})</h3>
+              <button className="admin__export" onClick={handleExport}>Export CSV</button>
+            </div>
+            <div className="admin__table-wrap">
+              <table className="admin__table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Organization</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {registrations.map((r) => (
+                    <tr key={r.id}>
+                      <td>{r.firstName} {r.lastName}</td>
+                      <td>{r.email}</td>
+                      <td>{r.organization || '—'}</td>
+                      <td>{ROLE_LABELS[r.role] || r.role}</td>
+                      <td><span className={`admin__status admin__status--${r.paymentStatus}`}>{r.paymentStatus}</span></td>
+                      <td>{new Date(r.createdAt).toLocaleDateString()}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'revenue' && (
+          <>
+            <div className="admin__grid">
+              <div className="admin__card">
+                <h3 className="admin__card-title">Total Revenue</h3>
+                <div className="admin__revenue-total">
+                  <span className="admin__revenue-amount">${(stats.totalRevenue / 100).toLocaleString()}</span>
+                  <span className="admin__revenue-label">Combined</span>
+                </div>
+                <div className="admin__revenue-breakdown" style={{ marginTop: '24px' }}>
+                  <div className="admin__revenue-row">
+                    <span>Registration Revenue</span>
+                    <span>${(stats.registrationRevenue / 100).toLocaleString()}</span>
+                  </div>
+                  <div className="admin__revenue-row">
+                    <span>Sponsorship Revenue</span>
+                    <span>${(stats.sponsorRevenue / 100).toLocaleString()}</span>
+                  </div>
+                  <div className="admin__revenue-row">
+                    <span>Paid Registrations</span>
+                    <span>{stats.paidRegistrations}</span>
+                  </div>
+                  <div className="admin__revenue-row">
+                    <span>Paid Sponsors</span>
+                    <span>{stats.paidSponsors}</span>
+                  </div>
+                  <div className="admin__revenue-row admin__revenue-row--total">
+                    <span>Target</span>
+                    <span>$329,000</span>
+                  </div>
+                  <div className="admin__revenue-row">
+                    <span>Progress</span>
+                    <span>{((stats.totalRevenue / 32900000) * 100).toFixed(1)}%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="admin__card">
+                <h3 className="admin__card-title">Revenue Split</h3>
+                {stats.totalRevenue === 0 ? (
+                  <p className="admin__empty">No revenue yet</p>
+                ) : (
+                  <div className="admin__pie-wrap">
+                    <svg viewBox="0 0 200 200" className="admin__pie">
+                      {(() => {
+                        const regPct = stats.totalRevenue > 0 ? stats.registrationRevenue / stats.totalRevenue : 0
+                        const regAngle = regPct * 360
+                        const regRad = (regAngle - 90) * Math.PI / 180
+                        const largeReg = regAngle > 180 ? 1 : 0
+                        const regX = 100 + 80 * Math.cos(regRad)
+                        const regY = 100 + 80 * Math.sin(regRad)
+
+                        if (regPct === 1) {
+                          return <circle cx="100" cy="100" r="80" fill="var(--color-primary)" />
+                        }
+                        if (regPct === 0) {
+                          return <circle cx="100" cy="100" r="80" fill="var(--color-accent)" />
+                        }
+
+                        return (
+                          <>
+                            <path d={`M100,100 L100,20 A80,80 0 ${largeReg},1 ${regX},${regY} Z`} fill="var(--color-primary)" />
+                            <path d={`M100,100 L${regX},${regY} A80,80 0 ${1-largeReg},1 100,20 Z`} fill="var(--color-accent)" />
+                          </>
+                        )
+                      })()}
+                    </svg>
+                    <div className="admin__pie-legend">
+                      <div className="admin__pie-legend-item">
+                        <span className="admin__pie-dot" style={{ background: 'var(--color-primary)' }} />
+                        <span>Registrations — ${(stats.registrationRevenue / 100).toLocaleString()}</span>
+                      </div>
+                      <div className="admin__pie-legend-item">
+                        <span className="admin__pie-dot" style={{ background: 'var(--color-accent)' }} />
+                        <span>Sponsorships — ${(stats.sponsorRevenue / 100).toLocaleString()}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {dailyRegistrations.length > 0 && (
+              <div className="admin__card">
+                <h3 className="admin__card-title">Daily Registrations</h3>
+                <div className="admin__chart">
+                  {dailyRegistrations.map(({ date, count }) => (
+                    <div key={date} className="admin__chart-col">
+                      <div
+                        className="admin__chart-bar"
+                        style={{ height: `${(count / maxDaily) * 100}%` }}
+                      />
+                      <span className="admin__chart-label">{date.slice(5)}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </>
+        )}
+
+        {activeTab === 'contacts' && (
+          <ContactManager contacts={contacts} secret={secret} onUpdate={refreshData} />
+        )}
+
+        {activeTab === 'sponsors' && (
+          <SponsorManager sponsors={sponsors} secret={secret} onUpdate={refreshData} />
+        )}
+
+      </div>
+    </div>
+  )
+}
+
+const TIER_PRICES = { Platinum: '$25,000', Gold: '$15,000', Silver: '$7,500' }
+const STATUS_FLOW = ['new', 'contacted', 'invoiced', 'paid']
+
+function SponsorManager({ sponsors, secret, onUpdate }) {
+  const [selected, setSelected] = useState(null)
+  const [actionLoading, setActionLoading] = useState('')
+  const [emailNote, setEmailNote] = useState('')
+
+  async function handleAction(id, action, note) {
+    setActionLoading(action)
+    await fetch('/api/admin/sponsors', {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${secret}`,
+      },
+      body: JSON.stringify({ id, action, note }),
+    })
+    setActionLoading('')
+    await onUpdate()
+    if (action !== 'send-email') {
+      setSelected((prev) => prev ? { ...prev, status: action === 'send-payment-link' ? 'invoiced' : note } : null)
+    }
+  }
+
+  return (
+    <div className="admin__sponsor-layout">
+      <div className="admin__card">
+        <h3 className="admin__card-title">Sponsor Inquiries ({sponsors.length})</h3>
+        {sponsors.length === 0 ? (
+          <p className="admin__empty">No sponsor inquiries yet</p>
+        ) : (
+          <div className="admin__sponsor-list">
+            {sponsors.map((s) => (
+              <div
+                key={s.id}
+                className={`admin__sponsor-row ${selected?.id === s.id ? 'admin__sponsor-row--active' : ''}`}
+                onClick={() => setSelected(s)}
+              >
+                <div className="admin__sponsor-row-main">
+                  <strong>{s.companyName}</strong>
+                  <span>{s.contactName}</span>
+                </div>
+                <div className="admin__sponsor-row-meta">
+                  <span className={`admin__status admin__status--${s.status}`}>{s.status}</span>
+                  <span className="admin__sponsor-tier">{s.tier}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {selected && (
+        <div className="admin__card admin__sponsor-detail">
+          <div className="admin__sponsor-detail-header">
+            <h3 className="admin__card-title">{selected.companyName}</h3>
+            <button className="admin__sponsor-close" onClick={() => setSelected(null)}>×</button>
+          </div>
+
+          <div className="admin__sponsor-info">
+            <div className="admin__sponsor-info-row">
+              <span className="admin__sponsor-info-label">Contact</span>
+              <span>{selected.contactName}</span>
+            </div>
+            <div className="admin__sponsor-info-row">
+              <span className="admin__sponsor-info-label">Email</span>
+              <a href={`mailto:${selected.email}`}>{selected.email}</a>
+            </div>
+            {selected.phone && (
+              <div className="admin__sponsor-info-row">
+                <span className="admin__sponsor-info-label">Phone</span>
+                <span>{selected.phone}</span>
+              </div>
+            )}
+            <div className="admin__sponsor-info-row">
+              <span className="admin__sponsor-info-label">Tier</span>
+              <span>{selected.tier} — {TIER_PRICES[selected.tier] || 'Custom'}</span>
+            </div>
+            <div className="admin__sponsor-info-row">
+              <span className="admin__sponsor-info-label">Status</span>
+              <span className={`admin__status admin__status--${selected.status}`}>{selected.status}</span>
+            </div>
+            <div className="admin__sponsor-info-row">
+              <span className="admin__sponsor-info-label">Date</span>
+              <span>{new Date(selected.createdAt).toLocaleDateString()}</span>
+            </div>
+            {selected.message && (
+              <div className="admin__sponsor-info-row admin__sponsor-info-row--full">
+                <span className="admin__sponsor-info-label">Message</span>
+                <p>{selected.message}</p>
+              </div>
+            )}
+          </div>
+
+          <div className="admin__sponsor-pipeline">
+            <span className="admin__sponsor-info-label">Pipeline</span>
+            <div className="admin__pipeline">
+              {STATUS_FLOW.map((s, i) => (
+                <div key={s} className={`admin__pipeline-step ${STATUS_FLOW.indexOf(selected.status) >= i ? 'admin__pipeline-step--done' : ''}`}>
+                  <div className="admin__pipeline-dot" />
+                  <span>{s}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="admin__sponsor-actions">
+            <span className="admin__sponsor-info-label">Actions</span>
+
+            <div className="admin__email-compose">
+              <span className="admin__sponsor-info-label">Send Email</span>
+              <textarea
+                className="admin__email-textarea"
+                rows={4}
+                placeholder="Write your message here..."
+                value={emailNote}
+                onChange={(e) => setEmailNote(e.target.value)}
+              />
+              {emailNote.trim() && (
+                <div className="admin__email-preview">
+                  <span className="admin__sponsor-info-label">Preview</span>
+                  <div className="admin__email-preview-box">
+                    <p className="admin__email-preview-meta">To: {selected.email}</p>
+                    <p className="admin__email-preview-meta">Subject: AAPM Congress 2026 — Sponsorship Follow-up</p>
+                    <hr className="admin__email-preview-hr" />
+                    <p className="admin__email-preview-greeting">Dear {selected.contactName},</p>
+                    <p className="admin__email-preview-body">{emailNote}</p>
+                    <p className="admin__email-preview-sign">Best regards,<br />AAPM Congress Team<br />sponsors@pepmed.org</p>
+                  </div>
+                </div>
+              )}
+              <button
+                className="admin__action-btn"
+                onClick={() => { handleAction(selected.id, 'send-email', emailNote); setEmailNote('') }}
+                disabled={actionLoading === 'send-email' || !emailNote.trim()}
+              >
+                {actionLoading === 'send-email' ? 'Sending...' : 'Send Email'}
+              </button>
+            </div>
+
+            {(selected.status === 'contacted' || selected.status === 'new') && (
+              <button
+                className="admin__action-btn admin__action-btn--primary"
+                onClick={() => handleAction(selected.id, 'send-payment-link')}
+                disabled={actionLoading === 'send-payment-link'}
+              >
+                {actionLoading === 'send-payment-link' ? 'Sending...' : `Send Payment Link (${TIER_PRICES[selected.tier] || selected.tier})`}
+              </button>
+            )}
+
+            {selected.status !== 'paid' && (
+              <div className="admin__status-update">
+                <span className="admin__sponsor-info-label">Update Status</span>
+                <div className="admin__status-btns">
+                  {STATUS_FLOW.map((s) => (
+                    <button
+                      key={s}
+                      className={`admin__status-btn ${selected.status === s ? 'admin__status-btn--current' : ''}`}
+                      onClick={() => handleAction(selected.id, 'update-status', s)}
+                      disabled={selected.status === s}
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function ContactManager({ contacts, secret, onUpdate }) {
+  const [selected, setSelected] = useState(null)
+  const [replyText, setReplyText] = useState('')
+  const [actionLoading, setActionLoading] = useState('')
+
+  async function handleAction(id, action, message) {
+    setActionLoading(action)
+    await fetch('/api/admin/contacts', {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${secret}`,
+      },
+      body: JSON.stringify({ id, action, message }),
+    })
+    setActionLoading('')
+    if (action === 'delete') setSelected(null)
+    if (action === 'reply') setReplyText('')
+    await onUpdate()
+  }
+
+  return (
+    <div className="admin__sponsor-layout">
+      <div className="admin__card">
+        <h3 className="admin__card-title">Messages ({contacts.length})</h3>
+        {contacts.length === 0 ? (
+          <p className="admin__empty">No messages yet</p>
+        ) : (
+          <div className="admin__sponsor-list">
+            {contacts.map((c) => (
+              <div
+                key={c.id}
+                className={`admin__sponsor-row ${selected?.id === c.id ? 'admin__sponsor-row--active' : ''}`}
+                onClick={() => setSelected(c)}
+              >
+                <div className="admin__sponsor-row-main">
+                  <strong>{c.name}</strong>
+                  <span>{c.message ? (c.message.length > 50 ? c.message.slice(0, 50) + '...' : c.message) : 'No message'}</span>
+                </div>
+                <div className="admin__sponsor-row-meta">
+                  <span className={`admin__status admin__status--${c.status || 'new'}`}>{c.status || 'new'}</span>
+                  <span className="admin__sponsor-tier">{new Date(c.createdAt).toLocaleDateString()}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {selected && (
+        <div className="admin__card admin__sponsor-detail">
+          <div className="admin__sponsor-detail-header">
+            <h3 className="admin__card-title">{selected.name}</h3>
+            <button className="admin__sponsor-close" onClick={() => setSelected(null)}>×</button>
+          </div>
+
+          <div className="admin__sponsor-info">
+            <div className="admin__sponsor-info-row">
+              <span className="admin__sponsor-info-label">Email</span>
+              <a href={`mailto:${selected.email}`}>{selected.email}</a>
+            </div>
+            {selected.organization && (
+              <div className="admin__sponsor-info-row">
+                <span className="admin__sponsor-info-label">Organization</span>
+                <span>{selected.organization}</span>
+              </div>
+            )}
+            <div className="admin__sponsor-info-row">
+              <span className="admin__sponsor-info-label">Date</span>
+              <span>{new Date(selected.createdAt).toLocaleDateString()}</span>
+            </div>
+            {selected.message && (
+              <div className="admin__sponsor-info-row admin__sponsor-info-row--full">
+                <span className="admin__sponsor-info-label">Message</span>
+                <p>{selected.message}</p>
+              </div>
+            )}
+          </div>
+
+          <div className="admin__sponsor-actions">
+            <div className="admin__email-compose">
+              <span className="admin__sponsor-info-label">Reply</span>
+              <textarea
+                className="admin__email-textarea"
+                rows={4}
+                placeholder="Write your reply..."
+                value={replyText}
+                onChange={(e) => setReplyText(e.target.value)}
+              />
+              {replyText.trim() && (
+                <div className="admin__email-preview">
+                  <span className="admin__sponsor-info-label">Preview</span>
+                  <div className="admin__email-preview-box">
+                    <p className="admin__email-preview-meta">To: {selected.email}</p>
+                    <p className="admin__email-preview-meta">Subject: Re: Your Inquiry — AAPM Congress 2026</p>
+                    <hr className="admin__email-preview-hr" />
+                    <p className="admin__email-preview-greeting">Dear {selected.name},</p>
+                    <p className="admin__email-preview-body">{replyText}</p>
+                    <p className="admin__email-preview-sign">Best regards,<br />AAPM Congress Team<br />conference@pepmed.org</p>
+                  </div>
+                </div>
+              )}
+              <button
+                className="admin__action-btn admin__action-btn--primary"
+                onClick={() => handleAction(selected.id, 'reply', replyText)}
+                disabled={actionLoading === 'reply' || !replyText.trim()}
+              >
+                {actionLoading === 'reply' ? 'Sending...' : 'Send Reply'}
+              </button>
+            </div>
+
+            <button
+              className="admin__action-btn admin__action-btn--danger"
+              onClick={() => handleAction(selected.id, 'delete')}
+              disabled={actionLoading === 'delete'}
+            >
+              {actionLoading === 'delete' ? 'Deleting...' : 'Delete Message'}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

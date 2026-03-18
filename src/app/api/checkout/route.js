@@ -1,8 +1,15 @@
 import { NextResponse } from 'next/server'
 import { stripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
+import { apiLimiter } from '@/lib/rate-limit'
 
 export async function POST(request) {
+  const ip = request.headers.get('x-forwarded-for') || 'unknown'
+  const { success } = apiLimiter(ip)
+  if (!success) {
+    return NextResponse.json({ error: 'Too many requests. Please try again later.' }, { status: 429 })
+  }
+
   try {
     const { firstName, lastName, email, organization, role, paymentIntentId } = await request.json()
 

@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import Footer from '@/components/Footer/Footer'
 import Navbar from '@/components/Navbar/Navbar'
 import './sponsors.css'
@@ -62,6 +63,51 @@ const AUDIENCE = [
 ]
 
 export default function SponsorsPage() {
+  const [selectedTier, setSelectedTier] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState('')
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    setError('')
+
+    const form = e.target
+    const companyName = form.companyName.value.trim()
+    const contactName = form.contactName.value.trim()
+    const email = form.email.value.trim()
+    const phone = form.phone.value.trim()
+    const message = form.message.value.trim()
+
+    if (!companyName || !contactName || !email || !selectedTier) {
+      setError('Please fill in all required fields and select a tier.')
+      return
+    }
+
+    setSubmitting(true)
+
+    try {
+      const res = await fetch('/api/sponsors', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ companyName, contactName, email, phone, tier: selectedTier, message }),
+      })
+
+      if (!res.ok) {
+        const data = await res.json()
+        setError(data.error || 'Something went wrong.')
+        setSubmitting(false)
+        return
+      }
+
+      setSubmitted(true)
+      setSubmitting(false)
+    } catch (err) {
+      setError('Something went wrong. Please try again.')
+      setSubmitting(false)
+    }
+  }
+
   return (
     <>
       <Navbar dark={false} />
@@ -89,9 +135,15 @@ export default function SponsorsPage() {
                     <li key={j}>{b}</li>
                   ))}
                 </ul>
-                <a href="mailto:sponsors@pepmed.org" className="sp-tier__cta">
-                  Inquire
-                </a>
+                <button
+                  className={`sp-tier__cta ${selectedTier === name ? 'sp-tier__cta--selected' : ''}`}
+                  onClick={() => {
+                    setSelectedTier(name)
+                    document.getElementById('sponsor-form')?.scrollIntoView({ behavior: 'smooth' })
+                  }}
+                >
+                  {selectedTier === name ? 'Selected' : 'Select'}
+                </button>
               </div>
             ))}
           </div>
@@ -116,15 +168,89 @@ export default function SponsorsPage() {
         </div>
       </section>
 
-      <section className="sp-contact">
-        <div className="sp-contact__inner">
-          <h2 className="sp-contact__title">READY TO PARTNER?</h2>
-          <p className="sp-contact__text">
-            Custom packages available. Let's build something that works for your brand.
-          </p>
-          <a href="mailto:sponsors@pepmed.org" className="sp-contact__cta">
-            sponsors@pepmed.org
-          </a>
+      <section className="sp-apply" id="sponsor-form">
+        <div className="sp-apply__inner">
+          <div className="sp-apply__content">
+            <div className="sp-apply__left">
+              <h2 className="sp-apply__title">APPLY</h2>
+              <p className="sp-apply__text">
+                Custom packages also available. Tell us about your brand and goals —
+                we'll build something that works.
+              </p>
+              {selectedTier && (
+                <div className="sp-apply__selected">
+                  <span className="sp-apply__selected-label">Selected Package</span>
+                  <span className="sp-apply__selected-tier">{selectedTier}</span>
+                </div>
+              )}
+            </div>
+
+            <div className="sp-apply__right">
+              {submitted ? (
+                <div className="sp-apply__success">
+                  <svg viewBox="0 0 50 50" width="48" height="48">
+                    <circle cx="25" cy="25" r="22" fill="none" stroke="var(--color-primary)" strokeWidth="2" />
+                    <path d="M15 26l7 7 13-14" fill="none" stroke="var(--color-primary)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <h3 className="sp-apply__success-title">INQUIRY RECEIVED</h3>
+                  <p className="sp-apply__success-text">
+                    Thank you for your interest. We'll be in touch within 2 business days.
+                  </p>
+                </div>
+              ) : (
+                <form className="sp-form" onSubmit={handleSubmit}>
+                  <div className="sp-form__row">
+                    <div className="sp-form__field">
+                      <label className="sp-form__label">Company Name *</label>
+                      <input type="text" name="companyName" className="sp-form__input" />
+                    </div>
+                    <div className="sp-form__field">
+                      <label className="sp-form__label">Contact Name *</label>
+                      <input type="text" name="contactName" className="sp-form__input" />
+                    </div>
+                  </div>
+
+                  <div className="sp-form__row">
+                    <div className="sp-form__field">
+                      <label className="sp-form__label">Email *</label>
+                      <input type="email" name="email" className="sp-form__input" />
+                    </div>
+                    <div className="sp-form__field">
+                      <label className="sp-form__label">Phone</label>
+                      <input type="tel" name="phone" className="sp-form__input" />
+                    </div>
+                  </div>
+
+                  <div className="sp-form__field">
+                    <label className="sp-form__label">Preferred Tier *</label>
+                    <div className="sp-form__tiers">
+                      {['Platinum', 'Gold', 'Silver'].map((t) => (
+                        <button
+                          key={t}
+                          type="button"
+                          className={`sp-form__tier-btn ${selectedTier === t ? 'sp-form__tier-btn--active' : ''}`}
+                          onClick={() => setSelectedTier(t)}
+                        >
+                          {t}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="sp-form__field">
+                    <label className="sp-form__label">Message</label>
+                    <textarea name="message" className="sp-form__textarea" rows={3} />
+                  </div>
+
+                  {error && <div className="sp-form__error">{error}</div>}
+
+                  <button type="submit" className="sp-form__submit" disabled={submitting}>
+                    {submitting ? 'Submitting...' : 'Submit Inquiry'}
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
         </div>
       </section>
 

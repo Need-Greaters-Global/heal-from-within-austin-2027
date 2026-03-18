@@ -41,5 +41,6 @@ model ContactMessage {
   email        String
   organization String?
   message      String?
+  status       String   @default("new")
   createdAt    DateTime @default(now())
 }
