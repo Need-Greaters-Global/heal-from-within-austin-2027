@@ -63,6 +63,7 @@ export default function Venue() {
               src="/home/venue.png"
               alt="Washington DC conference venue"
               className="venue__image"
+              loading="lazy"
             />
           </div>
         </div>

@@ -82,7 +82,7 @@ export default function Speakers() {
           {SPEAKERS.map(({ name, role, org, tag, img }, i) => (
             <div key={i} className="speakers__card">
               <div className="speakers__card-img">
-                <img src={img} alt={name} className="speakers__card-photo" />
+                <img src={img} alt={name} className="speakers__card-photo" loading="lazy" />
               </div>
               <div className="speakers__card-info">
                 <span className="speakers__card-tag">{tag}</span>
