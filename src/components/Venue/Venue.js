@@ -60,8 +60,8 @@ export default function Venue() {
 
           <div className="venue__visual">
             <img
-              src="/home/venue.png"
-              alt="Washington DC conference venue"
+              src="/images/Ballroom.jpg"
+              alt="Four Seasons Hotel ballroom, Washington DC"
               className="venue__image"
               loading="lazy"
             />
