@@ -22,10 +22,6 @@
   box-shadow: 0 1px 0 var(--color-border);
 }
 
-.nav--scrolled .nav__logo {
-  filter: brightness(0);
-}
-
 .nav--scrolled .nav__brand-detail {
   color: var(--color-text-light);
   border-color: var(--color-border);
@@ -222,10 +218,6 @@
 .nav--light {
   background: var(--color-white);
   box-shadow: 0 1px 0 var(--color-border);
-}
-
-.nav--light .nav__logo {
-  filter: brightness(0);
 }
 
 .nav--light .nav__brand-detail {
