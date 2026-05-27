@@ -75,7 +75,7 @@ export default function Footer() {
             <a href="/privacy" className="footer__legal-link">Privacy Policy</a>
           </div>
           <span className="footer__date">
-            September 18–19, 2026 &middot; Washington, DC
+            September 17–18, 2026 &middot; Washington, DC
           </span>
         </div>
 

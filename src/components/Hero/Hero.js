@@ -29,7 +29,7 @@ export default function Hero() {
             <div className="hero__meta-row">
               <span className="hero__meta-item">PEPTIDE MEDICINE</span>
               <span className="hero__meta-item">WASHINGTON, DC</span>
-              <span className="hero__meta-item">SEPT 18–19</span>
+              <span className="hero__meta-item">SEPT 17–18</span>
               <span className="hero__meta-item">2026</span>
             </div>
 

@@ -22,9 +22,9 @@ export default function Venue() {
           <div className="venue__info">
             <div className="venue__location">
               <span className="venue__label">Location</span>
-              <h3 className="venue__name">Marriott Marquis</h3>
-              <p className="venue__address">901 Massachusetts Ave NW, Washington, DC 20001</p>
-              <p className="venue__detail">Purpose-built conference hotel with 49 meeting rooms and 1,175 guest rooms. Steps from the Walter E. Washington Convention Center.</p>
+              <h3 className="venue__name">Four Seasons Hotel</h3>
+              <p className="venue__address">2800 Pennsylvania Ave NW, Washington, DC 20007</p>
+              <p className="venue__detail">Five-star hotel in Georgetown, at the edge of Rock Creek Park and steps from the Georgetown waterfront — a short distance from the Kennedy Center and the National Mall.</p>
             </div>
 
             <div className="venue__accommodation">
@@ -39,8 +39,8 @@ export default function Venue() {
                   <span className="venue__feature-detail">TBA — Summer 2026</span>
                 </div>
                 <div className="venue__feature">
-                  <span className="venue__feature-label">Metro Access</span>
-                  <span className="venue__feature-detail">Mt Vernon Sq / 7th St</span>
+                  <span className="venue__feature-label">Neighborhood</span>
+                  <span className="venue__feature-detail">Georgetown · Foggy Bottom Metro nearby</span>
                 </div>
               </div>
             </div>

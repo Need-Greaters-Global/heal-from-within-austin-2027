@@ -62,7 +62,7 @@ function SuccessContent() {
         color: 'var(--color-text-light)',
         letterSpacing: '0.05em',
       }}>
-        September 18–19, 2026 · Washington, DC
+        September 17–18, 2026 · Washington, DC
       </p>
 
       <a href="/" style={{

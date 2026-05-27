@@ -5,50 +5,76 @@ import Footer from '@/components/Footer/Footer'
 import Navbar from '@/components/Navbar/Navbar'
 import './sponsors.css'
 
+// Sponsorship tiers — source: DRAFT -- AAPM_2026_Conference_v7.xlsx. Investment levels are estimates.
 const TIERS = [
   {
-    name: 'Gold',
-    price: '$15,000',
-    highlight: false,
+    name: 'Title Sponsor',
+    price: '$25,000+',
+    highlight: true,
     benefits: [
-      'Panel or session sponsorship',
-      'Standard exhibit booth (8×8)',
-      'Half-page program advertisement',
-      '6 complimentary registrations',
-      'Logo on website and event signage',
-      'VIP reception access for 2 guests',
-      'Social media feature (1 post)',
-      'Logo on conference lanyard or badge',
+      'Exclusive naming on one keynote + branded session',
+      'Premium 10×20 ft corner booth (Day 1 + Day 2)',
+      'Logo on all materials, signage, badges & web',
+      '8 complimentary registrations',
+      'Co-branded press release',
+      'Dedicated pre- and post-event email to attendees',
+      'Full attendee list',
     ],
   },
   {
     name: 'Platinum',
-    price: '$25,000',
-    highlight: true,
+    price: '$15,000–$24,999',
+    highlight: false,
     benefits: [
-      'Keynote introduction (Day 1 or Day 2)',
-      'Premium exhibit booth (10×10)',
-      'Full-page program advertisement',
-      '10 complimentary registrations',
-      'Logo on all printed and digital materials',
-      'VIP reception access for 4 guests',
-      'Dedicated email blast to all registrants',
-      'Social media feature (3 posts)',
-      'Priority logo placement on website',
-      'On-stage acknowledgment at opening and closing',
+      'Fireside or panel co-branding',
+      'Premium 10×10 ft booth (Day 1 + Day 2)',
+      'Logo on all materials, signage & web',
+      '6 complimentary registrations',
+      '5-minute speaking slot in a sponsored session',
+      'Full attendee list',
+    ],
+  },
+  {
+    name: 'Gold',
+    price: '$8,000–$14,999',
+    highlight: false,
+    benefits: [
+      'Sponsored meal acknowledgment',
+      '8×8 ft booth (Day 1 + Day 2)',
+      'Logo in print, web & signage',
+      '4 complimentary registrations',
+      'Attendee list (name + title)',
     ],
   },
   {
     name: 'Silver',
-    price: '$7,500',
+    price: '$4,000–$7,999',
     highlight: false,
     benefits: [
-      'Session sponsorship',
-      'Tabletop exhibit display',
-      'Quarter-page program advertisement',
-      '3 complimentary registrations',
-      'Logo on website',
-      'Logo on event signage',
+      'Opening / closing acknowledgment',
+      '6×6 ft booth (Day 1 or Day 2)',
+      'Logo in print & web',
+      '2 complimentary registrations',
+    ],
+  },
+  {
+    name: 'Bronze / Exhibitor',
+    price: '$1,500–$3,999',
+    highlight: false,
+    benefits: [
+      '6×6 ft exhibitor booth (Day 1 or Day 2)',
+      'Listing in print program',
+      '1 complimentary registration',
+    ],
+  },
+  {
+    name: 'In-Kind / Media',
+    price: 'Custom',
+    highlight: false,
+    benefits: [
+      'For media partners, technology & in-kind contributors',
+      'Listing in conference program',
+      'Benefits negotiated individually',
     ],
   },
 ]
@@ -224,14 +250,14 @@ export default function SponsorsPage() {
                   <div className="sp-form__field">
                     <label className="sp-form__label">Preferred Tier *</label>
                     <div className="sp-form__tiers">
-                      {['Platinum', 'Gold', 'Silver'].map((t) => (
+                      {TIERS.map(({ name }) => (
                         <button
-                          key={t}
+                          key={name}
                           type="button"
-                          className={`sp-form__tier-btn ${selectedTier === t ? 'sp-form__tier-btn--active' : ''}`}
-                          onClick={() => setSelectedTier(t)}
+                          className={`sp-form__tier-btn ${selectedTier === name ? 'sp-form__tier-btn--active' : ''}`}
+                          onClick={() => setSelectedTier(name)}
                         >
-                          {t}
+                          {name}
                         </button>
                       ))}
                     </div>

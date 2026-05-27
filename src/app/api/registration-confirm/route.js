@@ -40,7 +40,7 @@ export async function POST(request) {
           </p>
           <div style="background: #F6F8FA; padding: 24px; margin-bottom: 24px;">
             <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #7A8B9C; margin: 0 0 12px;">Event Details</p>
-            <p style="font-size: 15px; color: #1A2B3C; margin: 0 0 4px;"><strong>Date:</strong> September 18–19, 2026</p>
+            <p style="font-size: 15px; color: #1A2B3C; margin: 0 0 4px;"><strong>Date:</strong> September 17–18, 2026</p>
             <p style="font-size: 15px; color: #1A2B3C; margin: 0 0 4px;"><strong>Location:</strong> Washington, DC</p>
             <p style="font-size: 15px; color: #1A2B3C; margin: 0 0 4px;"><strong>Ticket:</strong> General Admission</p>
           </div>

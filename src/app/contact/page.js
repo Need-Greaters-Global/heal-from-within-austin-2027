@@ -108,7 +108,7 @@ export default function ContactPage() {
               </div>
               <div className="ct-main__info-item">
                 <span className="ct-main__info-label">Event</span>
-                <span className="ct-main__info-value">September 18–19, 2026</span>
+                <span className="ct-main__info-value">September 17–18, 2026</span>
               </div>
               <div className="ct-main__info-item">
                 <span className="ct-main__info-label">Location</span>

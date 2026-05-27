@@ -2,91 +2,8 @@
 
 import { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
+import { DAYS, TYPE_LABELS } from './program-data'
 import './Program.css'
-
-const DAYS = [
-  {
-    id: 'day1',
-    label: 'Day 1',
-    date: 'Friday, September 18',
-    theme: 'Policy, Advocacy & the Peptide Landscape',
-    sessions: [
-      { time: '8:00 AM', title: 'Registration & Coffee', type: 'break' },
-      { time: '9:00 AM', title: 'Opening Keynote', type: 'keynote', speaker: 'Dr. Pradeep Albert',
-        description: 'Setting the vision for the future of peptide medicine — where we\'ve been, where we\'re going, and why this moment matters.',
-        bio: 'Co-Founder & Chief Medical Officer of AAPM. Leading authority in peptide therapeutics with decades of clinical experience.' },
-      { time: '10:00 AM', title: 'Regulatory Keynote', type: 'keynote', speaker: 'Speaker TBA',
-        description: 'A deep dive into the current FDA regulatory landscape for peptide therapies, including recent reclassification updates and what they mean for practitioners.',
-        bio: 'To be announced.' },
-      { time: '11:00 AM', title: 'Category 1 Reclassification: Implementation & Impact', type: 'panel', speaker: 'Panel',
-        description: 'HHS is moving ~14 of 19 restricted peptides back to Category 1. This panel examines how reclassification will be implemented, monitored, and what gaps remain.',
-        bio: 'Panel of regulatory experts, pharmacy leaders, and clinical practitioners.' },
-      { time: '12:00 PM', title: 'Lunch & Networking', type: 'break' },
-      { time: '1:00 PM', title: 'Legislative Panel: Peptide Access & Policy', type: 'panel', speaker: 'Panel',
-        description: 'Congressional staff and policy advocates discuss the legislative path forward for expanding patient access to peptide therapies.',
-        bio: 'Congressional representatives and healthcare policy advisors.' },
-      { time: '2:00 PM', title: 'Patient Access: Bridging Gaps in Peptide Therapy', type: 'session', speaker: 'Speaker TBA',
-        description: 'Identifying and addressing the barriers patients face in accessing peptide treatments — insurance, availability, education, and provider awareness.',
-        bio: 'To be announced.' },
-      { time: '3:00 PM', title: 'Industry Panel: Manufacturing & Supply Chain', type: 'panel', speaker: 'Panel',
-        description: 'Peptide manufacturers and compounding facilities discuss quality standards, supply chain resilience, and scaling production to meet growing demand.',
-        bio: 'Leaders from peptide manufacturing and compounding pharmacy sectors.' },
-      { time: '3:45 PM', title: 'Break', type: 'break' },
-      { time: '4:00 PM', title: 'Pharmacy Track: Compounding & Compliance', type: 'session', speaker: 'Speaker TBA',
-        description: 'Best practices in peptide compounding, regulatory compliance under 503A and 503B frameworks, and quality assurance protocols.',
-        bio: 'To be announced.' },
-      { time: '5:00 PM', title: 'Certification & Education: AAPM Pathways', type: 'session', speaker: 'Speaker TBA',
-        description: 'Overview of AAPM\'s certification program, continuing education modules, and how to become a certified peptide medicine practitioner.',
-        bio: 'To be announced.' },
-      { time: '6:30 PM', title: 'VIP Reception', type: 'special',
-        description: 'Exclusive networking event for speakers, sponsors, and VIP attendees.' },
-    ],
-  },
-  {
-    id: 'day2',
-    label: 'Day 2',
-    date: 'Saturday, September 19',
-    theme: 'The Science & Practice of Peptide Medicine',
-    sessions: [
-      { time: '8:00 AM', title: 'Registration & Coffee', type: 'break' },
-      { time: '9:00 AM', title: 'Clinical/Research Keynote', type: 'keynote', speaker: 'Speaker TBA',
-        description: 'Cutting-edge clinical research in peptide therapeutics — from molecular mechanisms to patient outcomes.',
-        bio: 'To be announced.' },
-      { time: '10:00 AM', title: 'Evidence-Based Peptide Therapeutics', type: 'session', speaker: 'Speaker TBA',
-        description: 'Reviewing the clinical evidence supporting peptide therapies across endocrinology, regenerative medicine, anti-aging, and sports medicine.',
-        bio: 'To be announced.' },
-      { time: '11:00 AM', title: 'Emerging Research in Peptide Science', type: 'session', speaker: 'Speaker TBA',
-        description: 'New frontiers in peptide research — novel compounds, delivery systems, and therapeutic applications currently in development.',
-        bio: 'To be announced.' },
-      { time: '12:00 PM', title: 'Lunch & Poster Session', type: 'break' },
-      { time: '1:00 PM', title: 'Clinical Workshops (3 parallel tracks)', type: 'workshop', speaker: 'Multiple',
-        description: 'Hands-on clinical workshops covering peptide dosing protocols, patient monitoring, and case-based learning across three specialty tracks.',
-        bio: 'Led by experienced clinicians and researchers.' },
-      { time: '2:30 PM', title: 'Advanced Workshops (3 parallel tracks)', type: 'workshop', speaker: 'Multiple',
-        description: 'Advanced-level workshops for experienced practitioners — complex cases, combination therapies, and emerging treatment paradigms.',
-        bio: 'Led by senior faculty and clinical experts.' },
-      { time: '3:45 PM', title: 'Break', type: 'break' },
-      { time: '4:00 PM', title: 'Global Perspectives on Peptide Medicine', type: 'panel', speaker: 'Panel',
-        description: 'International experts share how peptide medicine is evolving globally — regulatory differences, adoption rates, and cross-border research collaborations.',
-        bio: 'International panel of researchers and practitioners.' },
-      { time: '5:00 PM', title: 'Business Meeting & Awards', type: 'special',
-        description: 'AAPM annual business meeting and recognition of outstanding contributions to peptide medicine.' },
-      { time: '5:45 PM', title: 'Closing Keynote', type: 'keynote', speaker: 'Speaker TBA',
-        description: 'Synthesizing the congress takeaways and charting the course for the year ahead in peptide medicine.',
-        bio: 'To be announced.' },
-      { time: '6:30 PM', title: 'Conference Close', type: 'break' },
-    ],
-  },
-]
-
-const TYPE_LABELS = {
-  keynote: 'Keynote',
-  panel: 'Panel',
-  session: 'Session',
-  workshop: 'Workshop',
-  special: 'Event',
-  break: null,
-}
 
 export default function Program() {
   const [activeDay, setActiveDay] = useState('day1')
@@ -162,6 +79,10 @@ export default function Program() {
           ))}
         </div>
 
+        <p className="program__disclaimer">
+          Draft agenda — sessions, speakers, and timing subject to change. CE credit pending accreditation.
+        </p>
+
       </div>
 
     </section>
@@ -190,9 +111,32 @@ export default function Program() {
 
             {modal.speaker && (
               <div className="program__modal-speaker">
-                <span className="program__modal-label">Speaker</span>
+                <span className="program__modal-label">Speaker(s)</span>
                 <span className="program__modal-speaker-name">{modal.speaker}</span>
-                {modal.bio && <p className="program__modal-bio">{modal.bio}</p>}
+                {modal.institution && <p className="program__modal-bio">{modal.institution}</p>}
+              </div>
+            )}
+
+            {(modal.ceTrack || modal.moderator) && (
+              <div className="program__modal-meta">
+                {modal.ceTrack && (
+                  <div className="program__modal-meta-item">
+                    <span className="program__modal-meta-label">CE Track</span>
+                    <span className="program__modal-meta-value">{modal.ceTrack}</span>
+                  </div>
+                )}
+                {modal.ceHrs && (
+                  <div className="program__modal-meta-item">
+                    <span className="program__modal-meta-label">CE Hours</span>
+                    <span className="program__modal-meta-value">{modal.ceHrs}</span>
+                  </div>
+                )}
+                {modal.moderator && (
+                  <div className="program__modal-meta-item">
+                    <span className="program__modal-meta-label">Moderator</span>
+                    <span className="program__modal-meta-value">{modal.moderator}</span>
+                  </div>
+                )}
               </div>
             )}
           </div>

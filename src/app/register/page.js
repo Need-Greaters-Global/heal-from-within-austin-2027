@@ -20,7 +20,7 @@ const ROLES = [
 ]
 
 const INCLUDES = [
-  'Full 2-day conference access (September 18–19)',
+  'Full 2-day conference access (September 17–18)',
   'All keynotes, panels, and sessions',
   'Workshop participation (6 workshops across 2 days)',
   'Lunch and refreshments both days',
@@ -145,7 +145,7 @@ function RegisterForm({ paymentIntentId }) {
           Thank you for registering for the American Academy of Peptide Medicine Congress 2026.
           A confirmation email has been sent to your inbox.
         </p>
-        <p className="rp-success__date">September 18–19, 2026 · Washington, DC</p>
+        <p className="rp-success__date">September 17–18, 2026 · Washington, DC</p>
         <a href="/" className="rp-success__link">Back to Home</a>
       </div>
     )
@@ -244,7 +244,7 @@ export default function RegisterPage() {
       <Navbar dark={false} />
       <div className="rp-hero">
         <div className="rp-hero__inner">
-          <span className="rp-hero__label">September 18–19, 2026 &middot; Washington, DC</span>
+          <span className="rp-hero__label">September 17–18, 2026 &middot; Washington, DC</span>
           <h1 className="rp-hero__title">REGISTER</h1>
         </div>
       </div>
