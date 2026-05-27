@@ -85,7 +85,6 @@ const AUDIENCE = [
   { segment: 'Manufacturers', percentage: '10–15%', detail: 'Peptide manufacturers, compounding facilities' },
   { segment: 'Researchers', percentage: '10–15%', detail: 'University researchers, clinical trial investigators' },
   { segment: 'Legislators / Policy', percentage: '5–10%', detail: 'Congressional staff, FDA, regulatory affairs' },
-  { segment: 'Industry / Other', percentage: '10–15%', detail: 'Biotech, medical devices, consultants' },
 ]
 
 export default function SponsorsPage() {
