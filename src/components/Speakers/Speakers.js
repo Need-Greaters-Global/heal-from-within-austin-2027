@@ -10,6 +10,7 @@ const SPEAKERS = [
     org: 'AAPM',
     tag: 'Keynote',
     initials: 'PA',
+    img: '/images/speakers/pradeep-albert.jpg',
   },
   {
     name: 'Lee Rosebush',
@@ -17,6 +18,7 @@ const SPEAKERS = [
     org: 'AAPM',
     tag: 'Policy',
     initials: 'LR',
+    img: '/images/speakers/lee-rosebush.jpg',
   },
   {
     name: 'Dr. Ricardo Rosselló, Ph.D.',
@@ -24,6 +26,7 @@ const SPEAKERS = [
     org: 'RMI Health',
     tag: 'Policy & Science',
     initials: 'RR',
+    img: '/images/speakers/ricardo-rosello.jpg',
   },
   {
     name: 'Governor Phil Bryant',
@@ -31,6 +34,15 @@ const SPEAKERS = [
     org: 'America First Policy Institute',
     tag: 'Policy',
     initials: 'PB',
+    img: '/images/speakers/phil-bryant.jpg',
+  },
+  {
+    name: 'Governor John Bel Edwards',
+    role: 'Fmr. Governor of Louisiana', // TODO: confirm role/org
+    org: '',
+    tag: 'Policy',
+    initials: 'JE',
+    img: '/images/speakers/john-bel-edwards.jpg',
   },
   {
     name: 'Chuck Meeker, Ph.D., Esq.',
@@ -45,6 +57,7 @@ const SPEAKERS = [
     org: 'Ways2Well / ReviveRx',
     tag: 'Practice',
     initials: 'BB',
+    img: '/images/speakers/brigham-buhler.jpg',
   },
   {
     name: 'Dr. Mark Hyman, MD',
@@ -87,10 +100,14 @@ export default function Speakers() {
         </div>
 
         <div className="speakers__grid">
-          {SPEAKERS.map(({ name, role, org, tag, initials }, i) => (
+          {SPEAKERS.map(({ name, role, org, tag, initials, img }, i) => (
             <div key={i} className="speakers__card">
               <div className="speakers__card-img">
-                <span className="speakers__card-monogram" aria-hidden="true">{initials}</span>
+                {img ? (
+                  <img className="speakers__card-photo" src={img} alt={name} loading="lazy" />
+                ) : (
+                  <span className="speakers__card-monogram" aria-hidden="true">{initials}</span>
+                )}
               </div>
               <div className="speakers__card-info">
                 <span className="speakers__card-tag">{tag}</span>

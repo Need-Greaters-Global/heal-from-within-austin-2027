@@ -80,6 +80,21 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.speakers__card-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%) contrast(1.02);
+  transition: filter var(--transition), transform var(--transition);
+}
+
+.speakers__card:hover .speakers__card-photo {
+  filter: grayscale(0%) contrast(1.02);
+  transform: scale(1.03);
 }
 
 .speakers__card-monogram {
