@@ -79,8 +79,10 @@
 }
 
 .hero__title-line--accent {
-  font-size: clamp(4rem, 15vw, 14rem);
+  font-size: clamp(2.5rem, 11vw, 9.5rem);
   color: var(--color-primary-light);
+  white-space: nowrap;
+  text-transform: none;
 }
 
 .hero__title-sub {
@@ -180,7 +182,8 @@
   }
 
   .hero__title-line--accent {
-    font-size: clamp(2.8rem, 13vw, 4rem);
+    font-size: clamp(2rem, 12vw, 3.5rem);
+    white-space: nowrap;
   }
 
   .hero__title-sub {
