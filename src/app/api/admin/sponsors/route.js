@@ -49,7 +49,7 @@ export async function PATCH(request) {
           price_data: {
             currency: 'usd',
             product_data: {
-              name: `AAPM Congress 2026 — ${inquiry.tier} Sponsorship`,
+              name: `PepMed 2026 — ${inquiry.tier} Sponsorship`,
               description: `${inquiry.tier} sponsorship package for ${inquiry.companyName}`,
             },
             unit_amount: amount,
@@ -67,9 +67,9 @@ export async function PATCH(request) {
     })
 
     await resend.emails.send({
-      from: 'AAPM Congress <onboarding@resend.dev>',
+      from: 'PepMed 2026 <onboarding@resend.dev>',
       to: inquiry.email,
-      subject: `${inquiry.tier} Sponsorship Payment — AAPM Congress 2026`,
+      subject: `${inquiry.tier} Sponsorship Payment — PepMed 2026`,
       html: `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px;">
           <h1 style="font-size: 24px; font-weight: 800; text-transform: uppercase; margin-bottom: 24px;">
@@ -79,7 +79,7 @@ export async function PATCH(request) {
             Dear ${inquiry.contactName},
           </p>
           <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px;">
-            Thank you for your interest in sponsoring the AAPM Congress 2026. Please use the link below to complete your <strong>${inquiry.tier}</strong> sponsorship payment.
+            Thank you for your interest in sponsoring PepMed 2026. Please use the link below to complete your <strong>${inquiry.tier}</strong> sponsorship payment.
           </p>
           <div style="background: #F6F8FA; padding: 24px; margin-bottom: 24px;">
             <p style="font-size: 15px; color: #1A2B3C; margin: 0 0 4px;"><strong>Package:</strong> ${inquiry.tier} Sponsorship</p>
@@ -94,7 +94,7 @@ export async function PATCH(request) {
           </p>
           <hr style="border: none; border-top: 1px solid #E2E8F0; margin: 32px 0;" />
           <p style="font-size: 11px; color: #7A8B9C;">
-            American Academy of Peptide Medicine · AAPM Congress 2026 · Washington, DC
+            American Academy of Peptide Medicine · PepMed 2026 · Washington, DC
           </p>
         </div>
       `,
@@ -110,9 +110,9 @@ export async function PATCH(request) {
 
   if (action === 'send-email') {
     await resend.emails.send({
-      from: 'AAPM Congress <onboarding@resend.dev>',
+      from: 'PepMed 2026 <onboarding@resend.dev>',
       to: inquiry.email,
-      subject: `AAPM Congress 2026 — Sponsorship Follow-up`,
+      subject: `PepMed 2026 — Sponsorship Follow-up`,
       html: `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px;">
           <h1 style="font-size: 24px; font-weight: 800; text-transform: uppercase; margin-bottom: 24px;">
@@ -122,10 +122,10 @@ export async function PATCH(request) {
             Dear ${inquiry.contactName},
           </p>
           <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px;">
-            ${note || 'Thank you for your interest in sponsoring the AAPM Congress 2026. We would love to discuss how we can create a partnership that aligns with your brand and goals.'}
+            ${note || 'Thank you for your interest in sponsoring PepMed 2026. We would love to discuss how we can create a partnership that aligns with your brand and goals.'}
           </p>
           <p style="font-size: 13px; color: #7A8B9C; line-height: 1.6; margin-top: 24px;">
-            Best regards,<br />AAPM Congress Team<br />
+            Best regards,<br />PepMed 2026 Team<br />
             <a href="mailto:sponsors@pepmed.org" style="color: #5B9EA5;">sponsors@pepmed.org</a>
           </p>
         </div>

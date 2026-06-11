@@ -52,7 +52,7 @@ function SuccessContent() {
         maxWidth: '460px',
         lineHeight: 1.7,
       }}>
-        Thank you for registering for the AAPM Congress 2026. A confirmation email
+        Thank you for registering for PepMed 2026. A confirmation email
         has been sent to your inbox with your ticket details and event information.
       </p>
 

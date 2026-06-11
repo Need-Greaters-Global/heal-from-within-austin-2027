@@ -482,11 +482,11 @@ function SponsorManager({ sponsors, secret, onUpdate }) {
                   <span className="admin__sponsor-info-label">Preview</span>
                   <div className="admin__email-preview-box">
                     <p className="admin__email-preview-meta">To: {selected.email}</p>
-                    <p className="admin__email-preview-meta">Subject: AAPM Congress 2026 — Sponsorship Follow-up</p>
+                    <p className="admin__email-preview-meta">Subject: PepMed 2026 — Sponsorship Follow-up</p>
                     <hr className="admin__email-preview-hr" />
                     <p className="admin__email-preview-greeting">Dear {selected.contactName},</p>
                     <p className="admin__email-preview-body">{emailNote}</p>
-                    <p className="admin__email-preview-sign">Best regards,<br />AAPM Congress Team<br />sponsors@pepmed.org</p>
+                    <p className="admin__email-preview-sign">Best regards,<br />PepMed 2026 Team<br />sponsors@pepmed.org</p>
                   </div>
                 </div>
               )}
@@ -627,11 +627,11 @@ function ContactManager({ contacts, secret, onUpdate }) {
                   <span className="admin__sponsor-info-label">Preview</span>
                   <div className="admin__email-preview-box">
                     <p className="admin__email-preview-meta">To: {selected.email}</p>
-                    <p className="admin__email-preview-meta">Subject: Re: Your Inquiry — AAPM Congress 2026</p>
+                    <p className="admin__email-preview-meta">Subject: Re: Your Inquiry — PepMed 2026</p>
                     <hr className="admin__email-preview-hr" />
                     <p className="admin__email-preview-greeting">Dear {selected.name},</p>
                     <p className="admin__email-preview-body">{replyText}</p>
-                    <p className="admin__email-preview-sign">Best regards,<br />AAPM Congress Team<br />conference@pepmed.org</p>
+                    <p className="admin__email-preview-sign">Best regards,<br />PepMed 2026 Team<br />conference@pepmed.org</p>
                   </div>
                 </div>
               )}

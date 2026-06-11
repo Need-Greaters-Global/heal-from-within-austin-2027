@@ -33,7 +33,8 @@ export default function Hero() {
               <span className="hero__meta-item">2026</span>
             </div>
 
-            <span className="hero__title-line hero__title-line--accent">CONGRESS</span>
+            <span className="hero__title-line hero__title-line--accent">PepMed 2026</span>
+            <span className="hero__title-sub">Regenerative Health World Congress</span>
           </h1>
         </div>
 

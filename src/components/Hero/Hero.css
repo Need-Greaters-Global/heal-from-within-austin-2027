@@ -83,6 +83,17 @@
   color: var(--color-primary-light);
 }
 
+.hero__title-sub {
+  display: block;
+  margin-top: 18px;
+  font-size: clamp(1.1rem, 3vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-transform: none;
+  color: var(--color-white);
+}
+
 /* Meta Row — between title lines */
 .hero__meta-row {
   display: flex;
@@ -170,6 +181,11 @@
 
   .hero__title-line--accent {
     font-size: clamp(2.8rem, 13vw, 4rem);
+  }
+
+  .hero__title-sub {
+    margin-top: 12px;
+    font-size: clamp(0.95rem, 4vw, 1.4rem);
   }
 
   .hero__meta-row {

@@ -32,25 +32,25 @@ export async function PATCH(request) {
 
       try {
         await resend.emails.send({
-          from: 'AAPM Congress <onboarding@resend.dev>',
+          from: 'PepMed 2026 <onboarding@resend.dev>',
           to: contact.email,
-          subject: 'Re: Your Inquiry — AAPM Congress 2026',
+          subject: 'Re: Your Inquiry — PepMed 2026',
           html: `
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px;">
               <h1 style="font-size: 20px; font-weight: 700; margin-bottom: 24px;">
-                AAPM Congress 2026
+                PepMed 2026
               </h1>
               <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px;">
                 Dear ${contact.name},
               </p>
               <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px; white-space: pre-wrap;">${message}</p>
               <p style="font-size: 13px; color: #7A8B9C; line-height: 1.6; margin-top: 24px;">
-                Best regards,<br />AAPM Congress Team<br />
+                Best regards,<br />PepMed 2026 Team<br />
                 <a href="mailto:conference@pepmed.org" style="color: #5B9EA5;">conference@pepmed.org</a>
               </p>
               <hr style="border: none; border-top: 1px solid #E2E8F0; margin: 32px 0;" />
               <p style="font-size: 11px; color: #7A8B9C;">
-                American Academy of Peptide Medicine · AAPM Congress 2026 · Washington, DC
+                American Academy of Peptide Medicine · PepMed 2026 · Washington, DC
               </p>
             </div>
           `,

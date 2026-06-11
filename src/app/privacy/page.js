@@ -15,7 +15,7 @@ export default function PrivacyPage() {
           <div className="legal__content">
             <section className="legal__section">
               <h2>1. Information We Collect</h2>
-              <p>When you register for the AAPM Congress 2026 or use our website, we may collect the following information:</p>
+              <p>When you register for PepMed 2026 or use our website, we may collect the following information:</p>
               <ul>
                 <li>Name, email address, and professional title</li>
                 <li>Organization and role</li>

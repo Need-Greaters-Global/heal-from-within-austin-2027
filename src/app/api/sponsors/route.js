@@ -30,7 +30,7 @@ export async function POST(request) {
     })
 
     await resend.emails.send({
-      from: 'AAPM Congress <onboarding@resend.dev>',
+      from: 'PepMed 2026 <onboarding@resend.dev>',
       to: 'alifiratcobanoglu@gmail.com',
       subject: `New Sponsor Inquiry: ${companyName} (${tier})`,
       html: `

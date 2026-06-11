@@ -62,7 +62,7 @@ function ThankYouContent() {
         color: 'var(--color-text-light)',
         letterSpacing: '0.05em',
       }}>
-        AAPM Congress 2026 · September 17–18 · Washington, DC
+        PepMed 2026 · September 17–18 · Washington, DC
       </p>
 
       <a href="/" style={{

@@ -23,9 +23,9 @@ export async function POST(request) {
     })
 
     await resend.emails.send({
-      from: 'AAPM Congress <onboarding@resend.dev>',
+      from: 'PepMed 2026 <onboarding@resend.dev>',
       to: registration.email,
-      subject: 'Registration Confirmed — AAPM Congress 2026',
+      subject: 'Registration Confirmed — PepMed 2026',
       html: `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px;">
           <h1 style="font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 24px;">
@@ -59,14 +59,14 @@ export async function POST(request) {
           <hr style="border: none; border-top: 1px solid #E2E8F0; margin: 32px 0;" />
           <p style="font-size: 11px; color: #7A8B9C;">
             American Academy of Peptide Medicine<br />
-            AAPM Congress 2026 · Washington, DC
+            PepMed 2026 · Washington, DC
           </p>
         </div>
       `,
     })
 
     await resend.emails.send({
-      from: 'AAPM Congress <onboarding@resend.dev>',
+      from: 'PepMed 2026 <onboarding@resend.dev>',
       to: 'alifiratcobanoglu@gmail.com',
       subject: `New Registration: ${registration.firstName} ${registration.lastName}`,
       html: `
