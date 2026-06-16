@@ -11,7 +11,7 @@ export async function POST(request) {
 
   try {
     const paymentIntent = await stripe.paymentIntents.create({
-      amount: 100, // TEMP: $1 live test — REVERT to 49900 after verifying
+      amount: 49900,
       currency: 'usd',
       payment_method_types: ['card'],
     })
