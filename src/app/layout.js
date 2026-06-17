@@ -56,7 +56,7 @@ export default function RootLayout({ children }) {
         />
         <link
           rel="preload"
-          href="/home/hero_bg_compressed.mp4"
+          href="/home/hero_montage.mp4"
           as="video"
           type="video/mp4"
         />

@@ -12,9 +12,9 @@ export default function Hero() {
           muted
           loop
           playsInline
-          poster=""
+          poster="/home/hero_poster.jpg"
         >
-          <source src="/home/hero_bg_compressed.mp4" type="video/mp4" />
+          <source src="/home/hero_montage.mp4" type="video/mp4" />
         </video>
         <div className="hero__overlay" />
         <div className="hero__fade" />
