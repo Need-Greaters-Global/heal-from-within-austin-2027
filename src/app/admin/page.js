@@ -102,7 +102,7 @@ export default function AdminDashboard() {
           <input
             type="password"
             className="admin-login__input"
-            placeholder="Enter admin secret"
+            placeholder="Enter admin password"
             value={secret}
             onChange={(e) => setSecret(e.target.value)}
           />

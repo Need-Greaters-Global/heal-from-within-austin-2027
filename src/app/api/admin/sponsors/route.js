@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { stripe } from '@/lib/stripe'
 import { resend } from '@/lib/resend'
+import { isAdminAuthorized } from '@/lib/admin-auth'
 
 const TIER_AMOUNTS = {
   Platinum: 2500000,
@@ -10,8 +11,7 @@ const TIER_AMOUNTS = {
 }
 
 export async function PATCH(request) {
-  const auth = request.headers.get('authorization')
-  if (auth !== `Bearer ${process.env.ADMIN_SECRET}`) {
+  if (!isAdminAuthorized(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

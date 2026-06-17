@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { authLimiter } from '@/lib/rate-limit'
+import { isAdminAuthorized } from '@/lib/admin-auth'
 
 const TIER_AMOUNTS = {
   Platinum: 2500000,
@@ -15,8 +16,7 @@ export async function GET(request) {
     return NextResponse.json({ error: 'Too many attempts' }, { status: 429 })
   }
 
-  const auth = request.headers.get('authorization')
-  if (auth !== `Bearer ${process.env.ADMIN_SECRET}`) {
+  if (!isAdminAuthorized(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
