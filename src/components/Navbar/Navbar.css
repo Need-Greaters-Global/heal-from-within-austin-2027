@@ -72,6 +72,11 @@
   transition: filter var(--transition);
 }
 
+/* Compact icon shown when the navbar is solid (scrolled / light pages) */
+.nav__logo--icon {
+  height: 46px;
+}
+
 .nav__brand-detail {
   font-family: var(--font-mono);
   font-size: 0.65rem;

@@ -32,16 +32,18 @@ export default function Navbar({ dark = true }) {
     !dark ? 'nav--light' : '',
   ].filter(Boolean).join(' ')
 
-  // White logo over the dark hero; dark logo on light/scrolled backgrounds
-  const logoSrc = scrolled || !dark
-    ? '/images/Logo/pepmed-horizontal-color.png'
+  // Over the dark hero (top): full white wordmark.
+  // Solid navbar (scrolled, or light pages): compact full-color icon.
+  const compact = scrolled || !dark
+  const logoSrc = compact
+    ? '/images/Logo/pepmed-favicon-color.png'
     : '/images/Logo/pepmed-horizontal-white.png'
 
   return (
     <header className={className}>
       <div className="nav__inner">
         <a href="/" className="nav__brand">
-          <img src={logoSrc} alt="PepMed 2026" className="nav__logo" />
+          <img src={logoSrc} alt="PepMed 2026" className={`nav__logo${compact ? ' nav__logo--icon' : ''}`} />
         </a>
 
         <nav className="nav__links">
