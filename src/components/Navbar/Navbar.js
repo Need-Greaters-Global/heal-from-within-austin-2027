@@ -34,14 +34,14 @@ export default function Navbar({ dark = true }) {
 
   // White logo over the dark hero; dark logo on light/scrolled backgrounds
   const logoSrc = scrolled || !dark
-    ? '/images/Logo/dark-horizontal-aapm.png'
-    : '/images/Logo/white-horizontal-aapm.png'
+    ? '/images/Logo/pepmed-horizontal-color.png'
+    : '/images/Logo/pepmed-horizontal-white.png'
 
   return (
     <header className={className}>
       <div className="nav__inner">
         <a href="/" className="nav__brand">
-          <img src={logoSrc} alt="AAPM" className="nav__logo" />
+          <img src={logoSrc} alt="PepMed 2026" className="nav__logo" />
           <span className="nav__brand-detail">
             Congress 2026<br />
             Washington, DC
