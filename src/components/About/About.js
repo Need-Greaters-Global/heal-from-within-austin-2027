@@ -37,8 +37,11 @@ export default function About() {
             in a single peptide-focused event.
           </h2>
           <p className="about__context">
-            HHS is moving ~14 of 19 restricted peptides back to Category 1.
-            This congress ensures reclassification is implemented, sustained, and expanded.
+            FDA has removed 12 of 19 restricted peptides from Category 2, and the
+            PCAC convenes July 23&ndash;24 to evaluate their inclusion on the 503A
+            Bulks List. This congress meets in the critical window following those
+            hearings &mdash; to ensure the science is heard, the process moves
+            forward, and expanded access becomes a reality.
           </p>
         </div>
 
