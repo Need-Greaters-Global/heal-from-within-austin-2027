@@ -35,7 +35,6 @@ export default function Footer() {
         <div className="footer__top">
           <div className="footer__brand">
             <img src="/images/Logo/pepmed-horizontal-white.png" alt="PepMed 2026" className="footer__logo" loading="lazy" />
-            <span className="footer__brand-sub">Congress 2026</span>
             <p className="footer__brand-full">
               American Academy of Peptide Medicine
             </p>

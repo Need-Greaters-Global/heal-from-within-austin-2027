@@ -42,10 +42,6 @@ export default function Navbar({ dark = true }) {
       <div className="nav__inner">
         <a href="/" className="nav__brand">
           <img src={logoSrc} alt="PepMed 2026" className="nav__logo" />
-          <span className="nav__brand-detail">
-            Congress 2026<br />
-            Washington, DC
-          </span>
         </a>
 
         <nav className="nav__links">

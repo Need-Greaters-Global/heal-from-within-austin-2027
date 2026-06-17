@@ -67,7 +67,7 @@
 }
 
 .nav__logo {
-  height: 36px;
+  height: 60px;
   width: auto;
   transition: filter var(--transition);
 }

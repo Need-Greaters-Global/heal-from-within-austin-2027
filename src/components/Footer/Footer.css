@@ -31,8 +31,8 @@
 
 .footer__logo {
   height: auto;
-  width: 160px;
-  max-height: 40px;
+  width: 280px;
+  max-height: 68px;
   object-fit: contain;
   object-position: left;
 }
