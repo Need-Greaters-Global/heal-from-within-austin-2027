@@ -13,6 +13,18 @@ const ROLE_LABELS = {
   other: 'Other',
 }
 
+function downloadCsv(filename, header, rows) {
+  const esc = (c) => `"${String(c ?? '').replace(/"/g, '""')}"`
+  const csv = [header, ...rows].map((r) => r.map(esc).join(',')).join('\n')
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
 export default function AdminDashboard() {
   const [authed, setAuthed] = useState(false)
   const [secret, setSecret] = useState('')
@@ -103,7 +115,7 @@ export default function AdminDashboard() {
     )
   }
 
-  const { stats, roleCounts, dailyRegistrations, registrations, contacts, sponsors } = data
+  const { stats, roleCounts, dailyRegistrations, registrations, contacts, sponsors, waitlist = [] } = data
 
   const maxDaily = Math.max(...dailyRegistrations.map((d) => d.count), 1)
 
@@ -118,7 +130,7 @@ export default function AdminDashboard() {
       </header>
 
       <nav className="admin__tabs">
-        {['overview', 'registrations', 'revenue', 'contacts', 'sponsors'].map((tab) => (
+        {['overview', 'registrations', 'revenue', 'contacts', 'sponsors', 'waitlist'].map((tab) => (
           <button
             key={tab}
             className={`admin__tab ${activeTab === tab ? 'admin__tab--active' : ''}`}
@@ -351,6 +363,51 @@ export default function AdminDashboard() {
 
         {activeTab === 'sponsors' && (
           <SponsorManager sponsors={sponsors} secret={secret} onUpdate={refreshData} />
+        )}
+
+        {activeTab === 'waitlist' && (
+          <div className="admin__card">
+            <div className="admin__card-header">
+              <h3 className="admin__card-title">Waitlist Subscribers ({waitlist.length})</h3>
+              <button
+                className="admin__export"
+                onClick={() => downloadCsv(
+                  'pepmed-waitlist.csv',
+                  ['Name', 'Email', 'Source', 'Date'],
+                  waitlist.map((w) => [w.name, w.email, w.source, new Date(w.createdAt).toISOString()])
+                )}
+                disabled={waitlist.length === 0}
+              >
+                Export CSV
+              </button>
+            </div>
+            {waitlist.length === 0 ? (
+              <p className="admin__empty">No waitlist signups yet</p>
+            ) : (
+              <div className="admin__table-wrap">
+                <table className="admin__table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Source</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {waitlist.map((w) => (
+                      <tr key={w.id}>
+                        <td>{w.name}</td>
+                        <td>{w.email}</td>
+                        <td>{w.source}</td>
+                        <td>{new Date(w.createdAt).toLocaleDateString()}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
         )}
 
       </div>

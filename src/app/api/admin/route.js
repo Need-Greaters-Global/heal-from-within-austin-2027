@@ -48,6 +48,19 @@ export async function GET(request) {
 
   const totalRevenue = registrationRevenue + sponsorRevenue
 
+  // Waitlist lives in the shared DB (coming-soon site) but is not a Prisma
+  // model, so query it directly. Tolerate the table being absent.
+  let waitlist = []
+  try {
+    waitlist = await prisma.$queryRaw`
+      SELECT id, name, email, source, created_at AS "createdAt"
+      FROM waitlist_subscribers
+      WHERE unsubscribed_at IS NULL
+      ORDER BY created_at DESC`
+  } catch {
+    waitlist = []
+  }
+
   const daily = {}
   for (const reg of registrations.filter((r) => r.paymentStatus === 'paid')) {
     const day = reg.createdAt.toISOString().split('T')[0]
@@ -65,11 +78,13 @@ export async function GET(request) {
       paidSponsors: sponsors.filter((s) => s.status === 'paid').length,
       totalContacts: contacts.length,
       totalSponsors: sponsors.length,
+      totalWaitlist: waitlist.length,
     },
     roleCounts: roleCounts.map((r) => ({ role: r.role, count: r._count.role })),
     dailyRegistrations: Object.entries(daily).map(([date, count]) => ({ date, count })),
     registrations,
     contacts,
     sponsors,
+    waitlist,
   })
 }
