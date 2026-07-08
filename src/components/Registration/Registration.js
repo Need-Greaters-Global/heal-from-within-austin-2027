@@ -15,12 +15,12 @@ export default function Registration() {
           <div className="reg__right">
             <div className="reg__info">
               <div className="reg__price-row">
-                <span className="reg__price">$499</span>
-                <span className="reg__price-note">per attendee</span>
+                <span className="reg__price">$150–$1,000</span>
+                <span className="reg__price-note">by registration type</span>
               </div>
               <p className="reg__text">
-                Full 2-day access, all sessions and workshops,
-                meals included. Limited to 300 attendees.
+                Early Bird through August 1. Full 2-day access, all sessions and
+                workshops, meals included. Limited to 300 attendees.
               </p>
               <a href="/register" className="reg__cta">
                 Register Now

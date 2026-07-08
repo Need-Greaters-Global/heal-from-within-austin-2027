@@ -139,6 +139,94 @@
   color: var(--color-black);
 }
 
+/* Ticket selector */
+.rp-main__tickets {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rp-tickets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rp-ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.rp-ticket:hover {
+  border-color: var(--color-primary);
+}
+
+.rp-ticket--selected {
+  border-color: var(--color-primary);
+  background: rgba(91, 158, 165, 0.06);
+}
+
+.rp-ticket--info {
+  cursor: default;
+  background: var(--color-bg-subtle, #f6f8fa);
+}
+
+.rp-ticket--info:hover {
+  border-color: var(--color-border);
+}
+
+.rp-ticket__main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rp-ticket__name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-black);
+}
+
+.rp-ticket__note {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+}
+
+.rp-ticket__note a {
+  color: var(--color-primary);
+}
+
+.rp-ticket__price {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.rp-ticket__price--muted {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+}
+
+.rp-main__fineprint {
+  margin-top: 12px;
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+  line-height: 1.5;
+}
+
 /* Right — form */
 .rp-main__right {
   padding: 40px;

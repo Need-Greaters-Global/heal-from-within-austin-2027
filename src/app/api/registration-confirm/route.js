@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { stripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
 import { resend } from '@/lib/resend'
+import { getTicket, formatPrice } from '@/lib/tickets'
 
 export async function POST(request) {
   try {
@@ -22,6 +23,9 @@ export async function POST(request) {
       data: { paymentStatus: 'paid' },
     })
 
+    const ticketLabel = getTicket(registration.ticketType)?.label || 'General Admission'
+    const paidAmount = formatPrice(registration.amount, true)
+
     await resend.emails.send({
       from: 'PepMed 2026 <onboarding@resend.dev>',
       to: registration.email,
@@ -36,13 +40,13 @@ export async function POST(request) {
           </p>
           <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px;">
             Thank you for registering for the <strong>First Annual Congress of the American Academy of Peptide Medicine</strong>.
-            Your payment of <strong>$499.00</strong> has been received.
+            Your payment of <strong>${paidAmount}</strong> has been received.
           </p>
           <div style="background: #F6F8FA; padding: 24px; margin-bottom: 24px;">
             <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #7A8B9C; margin: 0 0 12px;">Event Details</p>
             <p style="font-size: 15px; color: #1A2B3C; margin: 0 0 4px;"><strong>Date:</strong> September 17–18, 2026</p>
             <p style="font-size: 15px; color: #1A2B3C; margin: 0 0 4px;"><strong>Location:</strong> Washington, DC</p>
-            <p style="font-size: 15px; color: #1A2B3C; margin: 0 0 4px;"><strong>Ticket:</strong> General Admission</p>
+            <p style="font-size: 15px; color: #1A2B3C; margin: 0 0 4px;"><strong>Ticket:</strong> ${ticketLabel}</p>
           </div>
           <div style="background: #F6F8FA; padding: 24px; margin-bottom: 24px;">
             <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #7A8B9C; margin: 0 0 12px;">Registrant</p>
@@ -76,7 +80,8 @@ export async function POST(request) {
           <p><strong>Email:</strong> ${registration.email}</p>
           ${registration.organization ? `<p><strong>Organization:</strong> ${registration.organization}</p>` : ''}
           <p><strong>Role:</strong> ${registration.role}</p>
-          <p><strong>Amount:</strong> $499.00</p>
+          <p><strong>Ticket:</strong> ${ticketLabel}</p>
+          <p><strong>Amount:</strong> ${paidAmount}</p>
           <p><strong>Status:</strong> Paid</p>
         </div>
       `,

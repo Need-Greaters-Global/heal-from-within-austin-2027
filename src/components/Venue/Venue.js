@@ -32,7 +32,7 @@ export default function Venue() {
               <div className="venue__features">
                 <div className="venue__feature">
                   <span className="venue__feature-label">Room Block</span>
-                  <span className="venue__feature-detail">180 rooms reserved</span>
+                  <span className="venue__feature-detail">90 rooms reserved</span>
                 </div>
                 <div className="venue__feature">
                   <span className="venue__feature-label">Group Rate</span>

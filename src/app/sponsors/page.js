@@ -5,76 +5,89 @@ import Footer from '@/components/Footer/Footer'
 import Navbar from '@/components/Navbar/Navbar'
 import './sponsors.css'
 
-// Sponsorship tiers — source: DRAFT -- AAPM_2026_Conference_v7.xlsx. Investment levels are estimates.
+// Sponsorship tiers — source: 2026 Sponsorship Prospectus (final five-tier
+// structure). Investment levels and availability are confirmed.
 const TIERS = [
   {
-    name: 'Title Sponsor',
-    price: '$25,000+',
+    name: 'Presenting Sponsor',
+    price: '$500,000',
+    availability: '1 available',
     highlight: true,
     benefits: [
-      'Exclusive naming on one keynote + branded session',
-      'Premium 10×20 ft corner booth (Day 1 + Day 2)',
-      'Logo on all materials, signage, badges & web',
-      '8 complimentary registrations',
-      'Co-branded press release',
-      'Dedicated pre- and post-event email to attendees',
-      'Full attendee list',
+      'Exclusive "Presented By" naming rights across all conference branding',
+      'Premier keynote speaking slot (30 minutes) during official programming',
+      'Full-page welcome message or organization profile in the official program',
+      'Premier logo placement across all marketing, printed & digital materials',
+      'Exclusive logo on all conference credential lanyards',
+      '15 VIP passes, including all sessions and exclusive receptions',
+      'Private boardroom reserved exclusively for sponsor use',
+      'Dedicated high-traffic exhibit space for branding & demonstrations',
+      'Dedicated email to the full AAPM member database, pre and post event',
+      'Video ad in the conference app and on venue digital signage',
+      'Named recognition in all press releases and media outreach',
+      'Social media features across AAPM platforms (10+ posts)',
+      'Welcome-bag inclusion for branded collateral & premium gifts',
+      'Post-conference attendee list (name and title)',
     ],
   },
   {
-    name: 'Platinum',
-    price: '$15,000–$24,999',
+    name: 'Platinum Sponsor',
+    price: '$250,000',
+    availability: '2 available',
     highlight: false,
     benefits: [
-      'Fireside or panel co-branding',
-      'Premium 10×10 ft booth (Day 1 + Day 2)',
-      'Logo on all materials, signage & web',
-      '6 complimentary registrations',
-      '5-minute speaking slot in a sponsored session',
-      'Full attendee list',
+      'Featured speaking opportunity (15-minute panel or breakout session)',
+      'Half-page organization profile in the official program',
+      'Prominent logo placement across marketing, print & digital assets',
+      '10 VIP passes, including all sessions and the evening reception',
+      'Dedicated high-traffic exhibit space',
+      'Branded coffee & refreshment station during conference breaks',
+      'Two dedicated posts across AAPM social platforms',
+      'Recognition in all press releases and media outreach',
+      'Welcome-bag inclusion for branded collateral',
+      'Post-conference attendee list (name and title)',
     ],
   },
   {
-    name: 'Gold',
-    price: '$8,000–$14,999',
+    name: 'Gold Sponsor',
+    price: '$100,000',
+    availability: '4 available',
     highlight: false,
     benefits: [
-      'Sponsored meal acknowledgment',
-      '8×8 ft booth (Day 1 + Day 2)',
-      'Logo in print, web & signage',
-      '4 complimentary registrations',
-      'Attendee list (name + title)',
+      'Speaking opportunity in a designated session',
+      'Quarter-page organization profile in the official program',
+      'Logo placement on select marketing, printed & digital materials',
+      '6 attendee passes, including all sessions',
+      'Prominent recognition & signage in key traffic areas',
+      'Recognition in opening and closing remarks',
+      'One social media feature post on AAPM platforms',
+      'Post-conference attendee list (name and title)',
     ],
   },
   {
-    name: 'Silver',
-    price: '$4,000–$7,999',
+    name: 'Silver Sponsor',
+    price: '$50,000',
+    availability: '6 available',
     highlight: false,
     benefits: [
-      'Opening / closing acknowledgment',
-      '6×6 ft booth (Day 1 or Day 2)',
-      'Logo in print & web',
-      '2 complimentary registrations',
+      'Company listing and logo in the official program',
+      '4 attendee passes, including all sessions',
+      'Shared sponsor table in the exhibit area',
+      'Logo on the event website and digital signage',
+      'Recognition from the podium at opening and closing',
+      'One social media mention on AAPM platforms',
     ],
   },
   {
-    name: 'Bronze / Exhibitor',
-    price: '$1,500–$3,999',
+    name: 'Bronze Sponsor',
+    price: '$25,000',
+    availability: 'Unlimited',
     highlight: false,
     benefits: [
-      '6×6 ft exhibitor booth (Day 1 or Day 2)',
-      'Listing in print program',
-      '1 complimentary registration',
-    ],
-  },
-  {
-    name: 'In-Kind / Media',
-    price: 'Custom',
-    highlight: false,
-    benefits: [
-      'For media partners, technology & in-kind contributors',
-      'Listing in conference program',
-      'Benefits negotiated individually',
+      'Company name and logo in the official program',
+      '2 attendee passes',
+      'Logo on the event website',
+      'Recognition from the podium at opening and closing',
     ],
   },
 ]
@@ -149,11 +162,12 @@ export default function SponsorsPage() {
       <section className="sp-tiers">
         <div className="sp-tiers__inner">
           <div className="sp-tiers__grid">
-            {TIERS.map(({ name, price, highlight, benefits }, i) => (
+            {TIERS.map(({ name, price, availability, highlight, benefits }, i) => (
               <div key={i} className={`sp-tier ${highlight ? 'sp-tier--highlight' : ''}`}>
                 <div className="sp-tier__head">
                   <span className="sp-tier__name">{name}</span>
                   <span className="sp-tier__price">{price}</span>
+                  {availability && <span className="sp-tier__availability">{availability}</span>}
                 </div>
                 <ul className="sp-tier__list">
                   {benefits.map((b, j) => (

@@ -19,7 +19,7 @@ export default function Sponsors() {
             </p>
 
             <div className="sponsors__tiers-preview">
-              <div className="sponsors__tier-chip">Title</div>
+              <div className="sponsors__tier-chip">Presenting</div>
               <div className="sponsors__tier-chip">Platinum</div>
               <div className="sponsors__tier-chip">Gold</div>
             </div>
