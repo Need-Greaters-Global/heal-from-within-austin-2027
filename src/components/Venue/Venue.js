@@ -32,17 +32,32 @@ export default function Venue() {
               <div className="venue__features">
                 <div className="venue__feature">
                   <span className="venue__feature-label">Room Block</span>
-                  <span className="venue__feature-detail">50–100 rooms reserved</span>
+                  <span className="venue__feature-detail">180 rooms reserved</span>
                 </div>
                 <div className="venue__feature">
                   <span className="venue__feature-label">Group Rate</span>
-                  <span className="venue__feature-detail">TBA — Summer 2026</span>
+                  <span className="venue__feature-detail">$595 / night</span>
+                </div>
+                <div className="venue__feature">
+                  <span className="venue__feature-label">Booking Cut-off</span>
+                  <span className="venue__feature-detail">August 17, 2026</span>
                 </div>
                 <div className="venue__feature">
                   <span className="venue__feature-label">Neighborhood</span>
                   <span className="venue__feature-detail">Georgetown · Foggy Bottom Metro nearby</span>
                 </div>
               </div>
+              <a
+                href="https://book.passkey.com/event/51282016/owner/49879133/home"
+                className="venue__book"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Book Your Room
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </a>
             </div>
 
             <div className="venue__spaces">

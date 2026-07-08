@@ -159,7 +159,7 @@ export const DAYS = [
         speaker: 'AAPM Leadership',
         institution: 'American Academy of Peptide Medicine',
         description:
-          'Formal close of Day 1. Preview of Day 2 CE programming. Networking reception and exhibitor hall open.',
+          'Formal close of Day 1. Preview of Day 2 programming. Networking reception and exhibitor hall open.',
       },
     ],
   },
@@ -167,16 +167,16 @@ export const DAYS = [
     id: 'day2',
     label: 'Day 2',
     date: 'Friday, September 18',
-    theme: 'Continuing Education Day',
+    theme: 'Clinical Education & Practice',
     sessions: [
       {
         time: '8:00–8:10 AM',
-        title: 'Day 2 Welcome & CE Orientation',
+        title: 'Day 2 Welcome & Orientation',
         type: 'remarks',
-        speaker: 'AAPM Leadership; CE Faculty Lead TBD',
+        speaker: 'AAPM Leadership; Faculty Lead TBD',
         institution: 'American Academy of Peptide Medicine',
         description:
-          'Overview of Day 2 CE programming, credit tracking, and attestation requirements. Introduction of accrediting partners (University of Maryland School of Pharmacy, LECOM). Housekeeping for CME and CPE credit claims.',
+          "Overview of Day 2 programming and the day's structure. Introduction of academic partners (University of Maryland School of Pharmacy, LECOM).",
       },
       {
         time: '8:10–8:40 AM',
@@ -188,7 +188,7 @@ export const DAYS = [
         ceHrs: '0.5',
         moderator: 'TBD',
         description:
-          'Evidence-referenced overview of peptide pharmacology for prescribers seeking CME credit. Receptor mechanisms, half-life and bioavailability, route of administration (injectable, intranasal, oral), and clinical applications. Draws on AAPM\'s white paper.',
+          'Evidence-referenced overview of peptide pharmacology for prescribers. Receptor mechanisms, half-life and bioavailability, route of administration (injectable, intranasal, oral), and clinical applications. Draws on AAPM\'s white paper.',
       },
       {
         time: '8:40–9:10 AM',
@@ -200,7 +200,7 @@ export const DAYS = [
         ceHrs: '0.5',
         moderator: 'TBD',
         description:
-          'CPE-eligible session covering USP <795> and <797> standards as applied to peptide preparations. Documentation, stability and beyond-use dating, quality control, and common compliance gaps in peptide-prescribing practices.',
+          'Session covering USP <795> and <797> standards as applied to peptide preparations. Documentation, stability and beyond-use dating, quality control, and common compliance gaps in peptide-prescribing practices.',
       },
       {
         time: '9:10–9:35 AM',
@@ -289,22 +289,22 @@ export const DAYS = [
       },
       {
         time: '1:20–2:50 PM',
-        title: 'CE Workshop Block: Case-Based Prescribing — Applying Peptide Medicine to Real Patient Scenarios',
+        title: 'Workshop Block: Case-Based Prescribing — Applying Peptide Medicine to Real Patient Scenarios',
         type: 'workshop',
         speaker: 'Dr. Pradeep Albert, MD; Pharmacy Faculty TBD; Compounding Pharmacist TBD',
         institution: 'AAPM / University of Maryland / LECOM / Compounding Pharmacy',
-        ceTrack: 'Clinical Application (Joint CE)',
+        ceTrack: 'Clinical Application (Interdisciplinary)',
         ceHrs: '1.5',
         moderator: 'TBD',
         description:
-          'Extended interactive workshop satisfying both CME (MD/DO) and CPE (pharmacist) credit. Five to six patient scenarios covering peptide selection, dosing, compounding specification, and monitoring decisions — including at least one scenario incorporating a regenerative medicine co-therapy. A compounding pharmacist co-presents alongside academic faculty. Attendees submit case responses for credit attestation.',
+          'Extended interactive workshop for both physicians (MD/DO) and pharmacists. Five to six patient scenarios covering peptide selection, dosing, compounding specification, and monitoring decisions — including at least one scenario incorporating a regenerative medicine co-therapy. A compounding pharmacist co-presents alongside academic faculty. Attendees submit case responses for group discussion.',
       },
       {
         time: '2:50–3:10 PM',
         title: 'Break / Exhibition Hall',
         type: 'break',
         description:
-          'Afternoon break. Exhibitor hall final networking. Attendees complete CE attestation forms before closing.',
+          'Afternoon break. Exhibitor hall final networking.',
       },
       {
         time: '3:10–3:40 PM',
@@ -343,12 +343,12 @@ export const DAYS = [
       },
       {
         time: '4:35–4:55 PM',
-        title: 'CE Attestation, Closing Remarks & Adjourn',
+        title: 'Closing Remarks & Adjourn',
         type: 'remarks',
         speaker: 'AAPM Leadership',
         institution: 'American Academy of Peptide Medicine',
         description:
-          'CE credit attestation and worksheet collection. Official conference close. Preview of the 2027 AAPM Annual Conference. Thank you to sponsors, exhibitors, and faculty.',
+          'Official conference close. Preview of the 2027 AAPM Annual Conference. Thank you to sponsors, exhibitors, and faculty.',
       },
     ],
   },

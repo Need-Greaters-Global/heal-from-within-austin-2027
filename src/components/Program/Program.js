@@ -80,7 +80,7 @@ export default function Program() {
         </div>
 
         <p className="program__disclaimer">
-          Draft agenda — sessions, speakers, and timing subject to change. CE credit pending accreditation.
+          Draft agenda — sessions, speakers, and timing subject to change. Continuing education credit is not yet available and is pending accreditation.
         </p>
 
       </div>
@@ -121,14 +121,8 @@ export default function Program() {
               <div className="program__modal-meta">
                 {modal.ceTrack && (
                   <div className="program__modal-meta-item">
-                    <span className="program__modal-meta-label">CE Track</span>
+                    <span className="program__modal-meta-label">Track</span>
                     <span className="program__modal-meta-value">{modal.ceTrack}</span>
-                  </div>
-                )}
-                {modal.ceHrs && (
-                  <div className="program__modal-meta-item">
-                    <span className="program__modal-meta-label">CE Hours</span>
-                    <span className="program__modal-meta-value">{modal.ceHrs}</span>
                   </div>
                 )}
                 {modal.moderator && (

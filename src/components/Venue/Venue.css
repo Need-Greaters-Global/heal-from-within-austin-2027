@@ -147,6 +147,28 @@
   letter-spacing: 0.02em;
 }
 
+/* Booking CTA */
+.venue__book {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 14px 24px;
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity var(--transition);
+}
+
+.venue__book:hover {
+  opacity: 0.85;
+}
+
 /* Right — image */
 .venue__visual {
   padding-left: 0;
