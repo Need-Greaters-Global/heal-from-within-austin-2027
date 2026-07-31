@@ -29,6 +29,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# temp secrets (do NOT commit — delete when done)
+stripe-keys-TEMP.txt
+
 # original uncompressed video
 public/home/hero_background.mp4
 

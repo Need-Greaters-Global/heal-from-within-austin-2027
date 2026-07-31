@@ -3,6 +3,8 @@ import { stripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
 import { apiLimiter } from '@/lib/rate-limit'
 import { resolveAmount, getTicket } from '@/lib/tickets'
+import { verifyRegistration } from '@/lib/verify-registration'
+import { STATUS } from '@/lib/verification'
 
 export async function POST(request) {
   const ip = request.headers.get('x-forwarded-for') || 'unknown'
@@ -12,7 +14,7 @@ export async function POST(request) {
   }
 
   try {
-    const { firstName, lastName, email, organization, role, ticketId, paymentIntentId } = await request.json()
+    const { firstName, lastName, email, organization, role, ticketId, paymentIntentId, npi } = await request.json()
 
     if (!firstName || !lastName || !email || !role || !paymentIntentId) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
@@ -22,6 +24,20 @@ export async function POST(request) {
     const amount = resolveAmount(ticketId)
     if (amount == null) {
       return NextResponse.json({ error: 'Invalid or unavailable ticket type.' }, { status: 400 })
+    }
+
+    // Eligibility for the discounted tiers is decided here, server-side. The
+    // client runs the same rules for live feedback but its result is ignored.
+    const verification = await verifyRegistration({
+      ticketId,
+      email,
+      firstName,
+      lastName,
+      npi,
+    })
+
+    if (!verification.ok) {
+      return NextResponse.json({ error: verification.error }, { status: 400 })
     }
 
     const registration = await prisma.registration.create({
@@ -34,6 +50,11 @@ export async function POST(request) {
         ticketType: getTicket(ticketId).id,
         amount,
         stripeSessionId: paymentIntentId,
+        verificationStatus: verification.status,
+        verificationType: verification.type,
+        verificationValue: verification.value,
+        verificationNote: verification.note,
+        verifiedAt: verification.status === STATUS.AUTO_APPROVED ? new Date() : null,
       },
     })
 

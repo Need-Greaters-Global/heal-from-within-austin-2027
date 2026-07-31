@@ -13,6 +13,14 @@ const ROLE_LABELS = {
   other: 'Other',
 }
 
+const TICKET_LABELS = {
+  'early-bird': 'Early Bird, General',
+  general: 'General Admission',
+  medical: 'Medical Professional',
+  government: 'Government / Policy',
+  student: 'Student / Trainee',
+}
+
 function downloadCsv(filename, header, rows) {
   const esc = (c) => `"${String(c ?? '').replace(/"/g, '""')}"`
   const csv = [header, ...rows].map((r) => r.map(esc).join(',')).join('\n')
@@ -87,6 +95,18 @@ export default function AdminDashboard() {
     URL.revokeObjectURL(url)
   }
 
+  async function handleReview(id, status) {
+    const res = await fetch('/api/admin/verify', {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${secret}`,
+      },
+      body: JSON.stringify({ id, status }),
+    })
+    if (res.ok) await refreshData()
+  }
+
   function handleLogout() {
     localStorage.removeItem('aapm-admin-secret')
     setAuthed(false)
@@ -119,6 +139,10 @@ export default function AdminDashboard() {
 
   const maxDaily = Math.max(...dailyRegistrations.map((d) => d.count), 1)
 
+  // Discounted tiers the automated checks could not clear on their own.
+  const needsReview = registrations.filter((r) => r.verificationStatus === 'pending')
+  const pendingCount = needsReview.length
+
   return (
     <div className="admin">
       <header className="admin__header">
@@ -130,13 +154,16 @@ export default function AdminDashboard() {
       </header>
 
       <nav className="admin__tabs">
-        {['overview', 'registrations', 'revenue', 'contacts', 'sponsors', 'waitlist'].map((tab) => (
+        {['overview', 'registrations', 'verification', 'revenue', 'contacts', 'sponsors', 'waitlist'].map((tab) => (
           <button
             key={tab}
             className={`admin__tab ${activeTab === tab ? 'admin__tab--active' : ''}`}
             onClick={() => setActiveTab(tab)}
           >
             {tab}
+            {tab === 'verification' && pendingCount > 0 && (
+              <span className="admin__tab-badge">{pendingCount}</span>
+            )}
           </button>
         ))}
       </nav>
@@ -253,6 +280,62 @@ export default function AdminDashboard() {
                 </tbody>
               </table>
             </div>
+          </div>
+        )}
+
+        {activeTab === 'verification' && (
+          <div className="admin__card">
+            <div className="admin__card-header">
+              <h3 className="admin__card-title">Eligibility Review ({pendingCount})</h3>
+              <span className="admin__card-note">
+                Medical is checked against the NPI registry; Government and Student by email
+                domain. Only registrations the automated checks could not clear appear here.
+              </span>
+            </div>
+
+            {pendingCount === 0 ? (
+              <p className="admin__empty">Nothing waiting — every discounted registration cleared automatically.</p>
+            ) : (
+              <div className="admin__table-wrap">
+                <table className="admin__table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Rate</th>
+                      <th>Why it was held</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {needsReview.map((r) => (
+                      <tr key={r.id}>
+                        <td>{r.firstName} {r.lastName}</td>
+                        <td>{r.email}</td>
+                        <td>{TICKET_LABELS[r.ticketType] || r.ticketType}</td>
+                        <td>{r.verificationNote || '—'}</td>
+                        <td>
+                          <div className="admin__actions">
+                            <button
+                              className="admin__action-btn admin__action-btn--primary"
+                              onClick={() => handleReview(r.id, 'auto_approved')}
+                            >
+                              Approve
+                            </button>
+                            <button
+                              className="admin__action-btn admin__action-btn--danger"
+                              onClick={() => handleReview(r.id, 'rejected')}
+                            >
+                              Reject
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         )}
 

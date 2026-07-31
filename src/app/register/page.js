@@ -5,7 +5,8 @@ import { loadStripe } from '@stripe/stripe-js'
 import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js'
 import Navbar from '@/components/Navbar/Navbar'
 import Footer from '@/components/Footer/Footer'
-import { TICKETS, purchasableTickets, getTicket, formatPrice } from '@/lib/tickets'
+import { TICKETS, purchasableTickets, getTicket, currentAmount, formatPrice } from '@/lib/tickets'
+import { verificationFor, emailMatchesDomains, isValidNpiFormat } from '@/lib/verification'
 import './register.css'
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
@@ -64,10 +65,22 @@ function RegisterForm({ ticket, paymentIntentId }) {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
+  const [npi, setNpi] = useState('')
+  const [npiCheck, setNpiCheck] = useState(null)
+  const [emailValue, setEmailValue] = useState('')
+  const [inviteCode, setInviteCode] = useState('')
+  const [inviteApplied, setInviteApplied] = useState(false)
+  const [inviteError, setInviteError] = useState('')
   const dropdownRef = useRef(null)
   const formRef = useRef(null)
 
-  const priceLabel = formatPrice(ticket.amount, true)
+  const priceLabel = inviteApplied ? 'Complimentary' : formatPrice(currentAmount(ticket), true)
+  // An applied invitation code supersedes the selected tier entirely: the
+  // guest is comped, so no tier-eligibility check applies and Stripe is skipped.
+  const rule = inviteApplied ? null : verificationFor(ticket.id)
+  const needsNpi = rule?.kind === 'npi'
+  const needsDomain = rule?.kind === 'email-domain'
+  const domainOk = needsDomain && emailMatchesDomains(emailValue, rule.domains)
 
   useEffect(() => {
     function handleClickOutside(e) {
@@ -79,9 +92,62 @@ function RegisterForm({ ticket, paymentIntentId }) {
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
+  // Live NPI lookup, debounced. Advisory only — the server re-checks on submit.
+  useEffect(() => {
+    if (!needsNpi) return
+    if (!isValidNpiFormat(npi)) {
+      setNpiCheck(null)
+      return
+    }
+
+    let cancelled = false
+    setNpiCheck({ state: 'checking', message: 'Checking the NPI registry…' })
+
+    const timer = setTimeout(async () => {
+      const form = formRef.current
+      try {
+        const res = await fetch('/api/verify-npi', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            npi,
+            firstName: form?.firstName.value.trim() || '',
+            lastName: form?.lastName.value.trim() || '',
+          }),
+        })
+        const data = await res.json()
+        if (!cancelled) setNpiCheck(data)
+      } catch {
+        if (!cancelled) setNpiCheck(null)
+      }
+    }, 500)
+
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
+    }
+  }, [npi, needsNpi])
+
+  async function handleApplyInvite() {
+    setInviteError('')
+    const res = await fetch('/api/verify-invite', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: inviteCode }),
+    })
+    const data = await res.json().catch(() => ({}))
+
+    if (data.valid) {
+      setInviteApplied(true)
+      setError('')
+    } else {
+      setInviteError('That invitation code is not valid.')
+    }
+  }
+
   async function handleSubmit(e) {
     e.preventDefault()
-    if (!stripe || !elements) return
+    if (!inviteApplied && (!stripe || !elements)) return
 
     setError('')
     const form = formRef.current
@@ -98,13 +164,45 @@ function RegisterForm({ ticket, paymentIntentId }) {
       setError('Please enter a valid email address.')
       return
     }
+    if (needsNpi && !isValidNpiFormat(npi)) {
+      setError('Please enter your 10-digit NPI number.')
+      return
+    }
+    if (needsDomain && !rule.allowManualReview && !emailMatchesDomains(email, rule.domains)) {
+      setError(
+        `The ${ticket.label} rate requires a ${rule.domains.join(' or ')} email address. ` +
+        `If you qualify but don't have one, contact conference@pepmed.org.`
+      )
+      return
+    }
 
     setSubmitting(true)
+
+    // Comped guests never touch Stripe — a zero-amount PaymentIntent isn't a
+    // thing, so this path writes the registration and sends the email directly.
+    if (inviteApplied) {
+      const res = await fetch('/api/invite-register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ firstName, lastName, email, organization, role, code: inviteCode }),
+      })
+      const data = await res.json().catch(() => ({}))
+
+      if (!res.ok) {
+        setError(data.error || 'Something went wrong.')
+        setSubmitting(false)
+        return
+      }
+
+      setSuccess(true)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
 
     const regRes = await fetch('/api/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ firstName, lastName, email, organization, role, ticketId: ticket.id, paymentIntentId }),
+      body: JSON.stringify({ firstName, lastName, email, organization, role, ticketId: ticket.id, paymentIntentId, npi }),
     })
     const regData = await regRes.json()
 
@@ -145,7 +243,7 @@ function RegisterForm({ ticket, paymentIntentId }) {
         </svg>
         <h1 className="rp-success__title">REGISTRATION CONFIRMED</h1>
         <p className="rp-success__text">
-          Thank you for registering for the American Academy of Peptide Medicine Congress 2026.
+          Thank you for registering for PepMed 2026 — the Regenerative Health World Congress.
           A confirmation email has been sent to your inbox.
         </p>
         <p className="rp-success__date">September 17–18, 2026 · Washington, DC</p>
@@ -171,9 +269,50 @@ function RegisterForm({ ticket, paymentIntentId }) {
         </div>
 
         <div className="rp-form__field">
-          <label className="rp-form__label">Email *</label>
-          <input type="email" name="email" className="rp-form__input" />
+          <label className="rp-form__label">
+            {needsDomain ? `Email * (${rule.domains.join(' or ')} required)` : 'Email *'}
+          </label>
+          <input
+            type="email"
+            name="email"
+            className="rp-form__input"
+            value={emailValue}
+            onChange={(e) => setEmailValue(e.target.value)}
+          />
+          {needsDomain && (
+            <p className={`rp-form__check ${domainOk ? 'rp-form__check--ok' : ''}`}>
+              {domainOk ? `✓ ${rule.help}` : rule.help}
+            </p>
+          )}
         </div>
+
+        {needsNpi && (
+          <div className="rp-form__field">
+            <label className="rp-form__label">{rule.label}</label>
+            <input
+              type="text"
+              name="npi"
+              inputMode="numeric"
+              maxLength={10}
+              placeholder={rule.placeholder}
+              className="rp-form__input"
+              value={npi}
+              onChange={(e) => setNpi(e.target.value.replace(/\D/g, ''))}
+            />
+            <p
+              className={`rp-form__check ${
+                npiCheck?.state === 'verified' ? 'rp-form__check--ok' : ''
+              } ${
+                npiCheck?.state === 'not-found' || npiCheck?.state === 'invalid'
+                  ? 'rp-form__check--bad'
+                  : ''
+              }`}
+            >
+              {npiCheck?.state === 'verified' && '✓ '}
+              {npiCheck?.message || rule.help}
+            </p>
+          </div>
+        )}
 
         <div className="rp-form__field">
           <label className="rp-form__label">Organization</label>
@@ -210,23 +349,65 @@ function RegisterForm({ ticket, paymentIntentId }) {
           </div>
         </div>
 
+        <div className="rp-form__invite">
+          {inviteApplied ? (
+            <p className="rp-form__check rp-form__check--ok">
+              ✓ Invitation code applied — your registration is complimentary.
+            </p>
+          ) : (
+            <>
+              <label className="rp-form__label">Invitation Code</label>
+              <div className="rp-form__invite-row">
+                <input
+                  type="text"
+                  className="rp-form__input"
+                  placeholder="If you were personally invited"
+                  value={inviteCode}
+                  onChange={(e) => { setInviteCode(e.target.value); setInviteError('') }}
+                />
+                <button
+                  type="button"
+                  className="rp-form__invite-btn"
+                  onClick={handleApplyInvite}
+                  disabled={!inviteCode.trim()}
+                >
+                  Apply
+                </button>
+              </div>
+              {inviteError && <p className="rp-form__check rp-form__check--bad">{inviteError}</p>}
+            </>
+          )}
+        </div>
+
         <div className="rp-form__total">
-          <span className="rp-form__total-label">{ticket.label}</span>
+          <span className="rp-form__total-label">
+            {inviteApplied ? 'Special Invite' : ticket.label}
+          </span>
           <span className="rp-form__total-price">{priceLabel}</span>
         </div>
 
-        {ticket.note && (
+        {!inviteApplied && ticket.note && (
           <p className="rp-form__fine">{ticket.note}. Eligibility verified at registration.</p>
         )}
 
-        <div className="rp-form__payment">
-          <PaymentElement />
-        </div>
+        {!inviteApplied && (
+          <div className="rp-form__payment">
+            <PaymentElement />
+          </div>
+        )}
 
         {error && <div className="rp-form__error">{error}</div>}
 
-        <button type="submit" className="rp-form__submit" disabled={submitting || !stripe}>
-          {submitting ? 'Processing...' : `Pay ${priceLabel}`}
+        <button
+          type="submit"
+          className="rp-form__submit"
+          disabled={submitting || (!inviteApplied && !stripe)}
+        >
+          {submitting
+            ? 'Processing...'
+            : inviteApplied
+              ? 'Complete Registration'
+              : `Pay ${priceLabel}`}
         </button>
       </form>
     </div>
@@ -287,20 +468,6 @@ export default function RegisterPage() {
                     const isAvailable = available.some((a) => a.id === t.id)
                     const isSelected = t.id === selectableId
 
-                    if (!t.purchasable) {
-                      return (
-                        <div key={t.id} className="rp-ticket rp-ticket--info">
-                          <div className="rp-ticket__main">
-                            <span className="rp-ticket__name">{t.label}</span>
-                            <span className="rp-ticket__note">
-                              Included with sponsorship — <a href="/sponsors">view tiers</a>
-                            </span>
-                          </div>
-                          <span className="rp-ticket__price rp-ticket__price--muted">Included</span>
-                        </div>
-                      )
-                    }
-
                     if (!isAvailable) return null
 
                     return (
@@ -316,7 +483,7 @@ export default function RegisterPage() {
                           <span className="rp-ticket__name">{t.label}</span>
                           <span className="rp-ticket__note">{t.note}</span>
                         </div>
-                        <span className="rp-ticket__price">{formatPrice(t.amount)}</span>
+                        <span className="rp-ticket__price">{formatPrice(currentAmount(t))}</span>
                       </button>
                     )
                   })}
@@ -330,17 +497,15 @@ export default function RegisterPage() {
                     <li key={i}>{item}</li>
                   ))}
                 </ul>
-                <p className="rp-main__fineprint">
-                  Exhibit Hall Only passes do not include session access.
-                </p>
               </div>
 
               <div className="rp-main__note">
                 <span className="rp-main__label">Important</span>
                 <p className="rp-main__note-text">
-                  Limited to 300 attendees. Early Bird pricing closes August 1, 2026.
-                  Credentialed, government, and student rates require verification at
-                  registration. Registration is non-refundable but transferable.
+                  Limited to 300 attendees. Early Bird pricing closes August 10, 2026.
+                  Medical registration requires an NPI number, Government requires a
+                  government email address, and Student requires a .edu email address —
+                  all verified at registration. Registration is non-refundable but transferable.
                   Group rates available for 10+ from one organization — contact us at
                   <a href="mailto:conference@pepmed.org"> conference@pepmed.org</a>.
                 </p>

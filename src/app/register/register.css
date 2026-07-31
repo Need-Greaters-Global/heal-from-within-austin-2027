@@ -440,6 +440,24 @@
   line-height: 1.5;
 }
 
+/* Eligibility feedback under the email / NPI fields */
+.rp-form__check {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--color-text-light);
+}
+
+.rp-form__check--ok {
+  color: var(--color-primary);
+}
+
+.rp-form__check--bad {
+  color: #e63946;
+}
+
 /* Loading skeleton */
 .rp-skeleton {
   display: flex;
@@ -551,4 +569,47 @@
   .rp-form__row {
     grid-template-columns: 1fr;
   }
+}
+
+/* Special Invite code */
+.rp-form__invite {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 20px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.rp-form__invite-row {
+  display: flex;
+  gap: 8px;
+}
+
+.rp-form__invite-row .rp-form__input {
+  flex: 1;
+}
+
+.rp-form__invite-btn {
+  flex-shrink: 0;
+  padding: 0 20px;
+  border: 1px solid var(--color-black);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-black);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.rp-form__invite-btn:hover:not(:disabled) {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.rp-form__invite-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }

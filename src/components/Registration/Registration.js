@@ -19,7 +19,7 @@ export default function Registration() {
                 <span className="reg__price-note">by registration type</span>
               </div>
               <p className="reg__text">
-                Early Bird through August 1. Full 2-day access, all sessions and
+                Early Bird through August 10. Full 2-day access, all sessions and
                 workshops, meals included. Limited to 300 attendees.
               </p>
               <a href="/register" className="reg__cta">

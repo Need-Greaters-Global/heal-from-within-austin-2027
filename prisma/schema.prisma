@@ -7,6 +7,14 @@ datasource db {
   provider = "postgresql"
 }
 
+// ⚠️ DATABASE_URL points at the LIVE Neon database, and this file does not
+// describe all of it — CheckIn, Speaker, ConferenceSession, SessionSpeaker,
+// PushToken and waitlist_subscribers exist in the database but are not all
+// modelled here. `prisma migrate dev` therefore sees drift and offers to RESET
+// (drop) the schema, which would destroy live registrations and check-in data.
+// Use `prisma migrate deploy` to apply migrations. Never `migrate dev` or
+// `migrate reset` against this URL.
+
 model Registration {
   id              String   @id @default(cuid())
   firstName       String
@@ -19,6 +27,16 @@ model Registration {
   currency        String   @default("usd")
   stripeSessionId String?  @unique
   paymentStatus   String   @default("pending")
+
+  // Discounted-tier eligibility. Status is one of the STATUS values in
+  // src/lib/verification.js: not_required | auto_approved | pending | rejected.
+  verificationStatus String    @default("not_required")
+  verificationType   String?
+  verificationValue  String?
+  verificationNote   String?
+  verifiedAt         DateTime?
+  reviewedAt         DateTime?
+
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 }
@@ -33,6 +51,19 @@ model SponsorInquiry {
   message     String?
   status      String   @default("new")
   createdAt   DateTime @default(now())
+}
+
+// Written by the coming-soon waitlist site (website/coming_soon) via raw SQL;
+// declared here so Prisma migrations don't treat the table as drift.
+model WaitlistSubscriber {
+  id             String    @id @default(cuid())
+  name           String
+  email          String    @unique
+  source         String    @default("coming-soon")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  unsubscribedAt DateTime? @map("unsubscribed_at")
+
+  @@map("waitlist_subscribers")
 }
 
 model ContactMessage {
