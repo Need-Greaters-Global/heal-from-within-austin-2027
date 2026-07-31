@@ -36,7 +36,7 @@ export default function Venue() {
                 </div>
                 <div className="venue__feature">
                   <span className="venue__feature-label">Group Rate</span>
-                  <span className="venue__feature-detail">$595 / night</span>
+                  <span className="venue__feature-detail">$595 / night + taxes &amp; fees</span>
                 </div>
                 <div className="venue__feature">
                   <span className="venue__feature-label">Booking Cut-off</span>
@@ -48,7 +48,7 @@ export default function Venue() {
                 </div>
               </div>
               <a
-                href="https://book.passkey.com/event/51282016/owner/49879133/home"
+                href="https://book.passkey.com/go/PeptideMedicine"
                 className="venue__book"
                 target="_blank"
                 rel="noopener noreferrer"

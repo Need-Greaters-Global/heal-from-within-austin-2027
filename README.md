@@ -1,7 +1,7 @@
 # AAPM Congress 2026
 
 **First Annual Congress of the American Academy of Peptide Medicine**
-September 18–19, 2026 · Washington, DC
+September 17–18, 2026 · Washington, DC
 
 ## Tech Stack
 

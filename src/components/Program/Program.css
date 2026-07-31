@@ -87,8 +87,29 @@
 
 /* Theme */
 .program__theme {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   padding: 24px 0;
   border-bottom: 1px solid var(--color-border);
+}
+
+.program__theme-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.program__status {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1px solid var(--color-accent-dark);
+  color: var(--color-accent-dark);
 }
 
 .program__theme-text {
@@ -100,34 +121,49 @@
   color: var(--color-primary);
 }
 
-/* Schedule Rows */
+.program__theme-note {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+}
+
+/* Schedule */
 .program__schedule {
   display: flex;
   flex-direction: column;
+}
+
+.program__group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Morning / Afternoon divider */
+.program__period {
+  padding: 32px 0 12px;
+}
+
+.program__period-text {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
 }
 
 .program__row {
   display: flex;
   align-items: stretch;
   border-bottom: 1px solid var(--color-border);
-  transition: background var(--transition);
-}
-
-.program__row--clickable {
-  cursor: pointer;
-}
-
-.program__row--clickable:hover {
-  background: var(--color-bg-soft);
 }
 
 .program__row--break {
   opacity: 0.5;
 }
 
-/* Time */
-.program__time {
-  width: 140px;
+/* Running number */
+.program__num {
+  width: 80px;
   flex-shrink: 0;
   padding: 24px 0;
   border-right: 1px solid var(--color-border);
@@ -135,7 +171,7 @@
   align-items: center;
 }
 
-.program__time-text {
+.program__num-text {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 500;
@@ -172,7 +208,7 @@
   color: var(--color-text-light);
 }
 
-.program__session-speaker {
+.program__session-topic {
   font-size: 0.8rem;
   color: var(--color-text-secondary);
 }
@@ -200,24 +236,9 @@
   border-color: var(--color-accent-dark);
 }
 
-.program__session-type--special {
-  color: var(--color-black);
-  border-color: var(--color-black);
-}
-
-.program__session-type--panel {
-  color: var(--color-text-secondary);
-  border-color: var(--color-border);
-}
-
 .program__session-type--fireside {
   color: var(--color-accent-dark);
   border-color: var(--color-accent-dark);
-}
-
-.program__session-type--presentation {
-  color: var(--color-text-secondary);
-  border-color: var(--color-text-secondary);
 }
 
 .program__session-type--remarks {
@@ -230,156 +251,9 @@
   margin-top: 24px;
   font-family: var(--font-mono);
   font-size: 0.7rem;
+  line-height: 1.7;
   letter-spacing: 0.04em;
   color: var(--color-text-light);
-}
-
-/* ===========================
-   Modal
-   =========================== */
-
-.program__overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  background: rgba(10, 15, 25, 0.6);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  animation: fadeIn 0.2s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.program__modal {
-  width: 100%;
-  max-width: 540px;
-  height: 100vh;
-  background: var(--color-white);
-  padding: 48px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-@keyframes slideIn {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
-}
-
-.program__modal-close {
-  align-self: flex-end;
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--color-border);
-  font-size: 1.2rem;
-  color: var(--color-text-light);
-  transition: all var(--transition);
-}
-
-.program__modal-close:hover {
-  background: var(--color-black);
-  color: var(--color-white);
-  border-color: var(--color-black);
-}
-
-.program__modal-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.program__modal-time {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-text-light);
-  letter-spacing: 0.05em;
-}
-
-.program__modal-title {
-  font-family: var(--font-body);
-  font-weight: 800;
-  font-size: 1.6rem;
-  letter-spacing: -0.02em;
-  color: var(--color-black);
-  text-transform: uppercase;
-  line-height: 1.2;
-}
-
-.program__modal-desc {
-  font-size: 0.95rem;
-  line-height: 1.8;
-  color: var(--color-text-secondary);
-}
-
-.program__modal-speaker {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 24px;
-  border-top: 1px solid var(--color-border);
-}
-
-.program__modal-label {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--color-primary);
-}
-
-.program__modal-speaker-name {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: var(--color-black);
-}
-
-.program__modal-bio {
-  font-size: 0.85rem;
-  line-height: 1.7;
-  color: var(--color-text-light);
-}
-
-/* Modal CE meta */
-.program__modal-meta {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  padding-top: 24px;
-  border-top: 1px solid var(--color-border);
-}
-
-.program__modal-meta-item {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.program__modal-meta-label {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-text-light);
-}
-
-.program__modal-meta-value {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--color-black);
-  line-height: 1.3;
 }
 
 /* Responsive */
@@ -403,20 +277,17 @@
     align-items: center;
   }
 
-  .program__time {
-    width: 80px;
+  .program__num {
+    width: 52px;
     padding: 16px 0;
   }
 
-  .program__time-text {
+  .program__num-text {
     font-size: 0.7rem;
   }
 
   .program__session {
     padding: 16px 0 16px 16px;
-  }
-
-  .program__session-top {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
@@ -424,14 +295,5 @@
 
   .program__session-title {
     font-size: 0.9rem;
-  }
-
-  .program__modal {
-    max-width: 100%;
-    padding: 24px;
-  }
-
-  .program__modal-title {
-    font-size: 1.2rem;
   }
 }

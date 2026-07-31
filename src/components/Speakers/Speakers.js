@@ -2,7 +2,10 @@
 
 import './Speakers.css'
 
-// Draft lineup — source: DRAFT -- AAPM_2026_Conference_v7.xlsx. Subject to confirmation.
+// Confirmed lineup — source: Sara Totri call, Jul 31 2026.
+// Only names Sara explicitly cleared appear here. Removed that day: John Bel
+// Edwards, Dr. Mark Hyman, Gary Brecka, Danese Rexroad. More names expected
+// Mon/Tue — add only on her confirmation.
 const SPEAKERS = [
   {
     name: 'Dr. Pradeep Albert, MD',
@@ -37,12 +40,12 @@ const SPEAKERS = [
     img: '/images/speakers/phil-bryant.jpg',
   },
   {
-    name: 'Governor John Bel Edwards',
-    role: 'Fmr. Governor of Louisiana', // TODO: confirm role/org
-    org: '',
-    tag: 'Policy',
-    initials: 'JE',
-    img: '/images/speakers/john-bel-edwards.jpg',
+    name: 'Dr. Alex Tatem, MD',
+    role: 'Medical Advisory Board',
+    org: 'AAPM',
+    tag: "Men's Health",
+    initials: 'AT',
+    img: '/images/speakers/alex-tatem.jpg',
   },
   {
     name: 'Chuck Meeker, Ph.D., Esq.',
@@ -50,6 +53,7 @@ const SPEAKERS = [
     org: 'Hyagen Medical',
     tag: 'Legal',
     initials: 'CM',
+    img: '/images/speakers/chuck-meeker.jpg',
   },
   {
     name: 'Brigham Buhler',
@@ -60,25 +64,12 @@ const SPEAKERS = [
     img: '/images/speakers/brigham-buhler.jpg',
   },
   {
-    name: 'Dr. Mark Hyman, MD',
-    role: 'Co-Founder & CMO',
-    org: 'Function Health',
-    tag: 'Digital Health',
-    initials: 'MH',
-  },
-  {
-    name: 'Gary Brecka',
-    role: 'Human Biologist · Founder',
-    org: 'The Ultimate Human',
-    tag: 'Wellness',
-    initials: 'GB',
-  },
-  {
-    name: 'Danese Rexroad, NP',
-    role: 'Nurse Practitioner',
-    org: 'Ways2Well',
-    tag: 'Practice',
-    initials: 'DR',
+    name: 'Jimmy St. Louis',
+    role: 'CEO · President, Personalized Health Association',
+    org: 'Agentis Longevity',
+    tag: 'Longevity',
+    initials: 'JS',
+    img: '/images/speakers/jimmy-st-louis.jpg',
   },
 ]
 
