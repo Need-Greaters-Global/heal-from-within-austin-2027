@@ -1,8 +1,12 @@
 'use client'
 
+import { priceRange, formatPrice, isEarlyBirdOpen } from '@/lib/tickets'
 import './Registration.css'
 
 export default function Registration() {
+  // Derived from the ticket catalog so the range follows the Aug 10 step-up.
+  const { min, max } = priceRange()
+
   return (
     <section className="reg" id="register">
       <div className="reg__inner">
@@ -15,12 +19,13 @@ export default function Registration() {
           <div className="reg__right">
             <div className="reg__info">
               <div className="reg__price-row">
-                <span className="reg__price">$150–$1,000</span>
+                <span className="reg__price">{formatPrice(min)}–{formatPrice(max)}</span>
                 <span className="reg__price-note">by registration type</span>
               </div>
               <p className="reg__text">
-                Early Bird through August 10. Full 2-day access, all sessions and
-                workshops, meals included. Limited to 300 attendees.
+                {isEarlyBirdOpen() && 'Early Bird through August 10 — all rates go up after that. '}
+                Full 2-day access, all sessions and workshops, meals included.
+                Limited to 300 attendees.
               </p>
               <a href="/register" className="reg__cta">
                 Register Now

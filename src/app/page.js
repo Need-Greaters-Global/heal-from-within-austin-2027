@@ -10,6 +10,10 @@ import Sponsors from '@/components/Sponsors/Sponsors'
 import Registration from '@/components/Registration/Registration'
 import Footer from '@/components/Footer/Footer'
 
+// The registration block prints live prices, so the prerendered HTML must not
+// outlive the Aug 10 step-up. Hourly ISR fixes it without a manual redeploy.
+export const revalidate = 3600
+
 export default function Home() {
   return (
     <>

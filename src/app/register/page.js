@@ -5,7 +5,7 @@ import { loadStripe } from '@stripe/stripe-js'
 import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js'
 import Navbar from '@/components/Navbar/Navbar'
 import Footer from '@/components/Footer/Footer'
-import { TICKETS, purchasableTickets, getTicket, currentAmount, formatPrice } from '@/lib/tickets'
+import { TICKETS, purchasableTickets, getTicket, currentAmount, formatPrice, ticketNote, isEarlyBirdOpen } from '@/lib/tickets'
 import { verificationFor, emailMatchesDomains, isValidNpiFormat } from '@/lib/verification'
 import './register.css'
 
@@ -386,8 +386,8 @@ function RegisterForm({ ticket, paymentIntentId }) {
           <span className="rp-form__total-price">{priceLabel}</span>
         </div>
 
-        {!inviteApplied && ticket.note && (
-          <p className="rp-form__fine">{ticket.note}. Eligibility verified at registration.</p>
+        {!inviteApplied && ticketNote(ticket) && (
+          <p className="rp-form__fine">{ticketNote(ticket)}. Eligibility verified at registration.</p>
         )}
 
         {!inviteApplied && (
@@ -415,14 +415,12 @@ function RegisterForm({ ticket, paymentIntentId }) {
 }
 
 export default function RegisterPage() {
-  const [ticketId, setTicketId] = useState('early-bird')
+  const [ticketId, setTicketId] = useState('general')
   const [clientSecret, setClientSecret] = useState(null)
   const [piId, setPiId] = useState(null)
   const [initError, setInitError] = useState('')
 
-  // Only the tickets that are actually purchasable right now (Early Bird drops
-  // off after its deadline). Fall back to General if the current selection is
-  // no longer available.
+  // Fall back to General if the current selection is no longer available.
   const available = purchasableTickets()
   const selectableId = available.some((t) => t.id === ticketId) ? ticketId : 'general'
   const selected = getTicket(selectableId)
@@ -481,7 +479,7 @@ export default function RegisterPage() {
                       >
                         <div className="rp-ticket__main">
                           <span className="rp-ticket__name">{t.label}</span>
-                          <span className="rp-ticket__note">{t.note}</span>
+                          <span className="rp-ticket__note">{ticketNote(t)}</span>
                         </div>
                         <span className="rp-ticket__price">{formatPrice(currentAmount(t))}</span>
                       </button>
@@ -502,8 +500,9 @@ export default function RegisterPage() {
               <div className="rp-main__note">
                 <span className="rp-main__label">Important</span>
                 <p className="rp-main__note-text">
-                  Limited to 300 attendees. Early Bird pricing closes August 10, 2026.
-                  Medical registration requires an NPI number, Government requires a
+                  Limited to 300 attendees.
+                  {isEarlyBirdOpen() && ' Early Bird pricing closes August 10, 2026 — every rate goes up after that date.'}
+                  {' '}Medical registration requires an NPI number, Government requires a
                   government email address, and Student requires a .edu email address —
                   all verified at registration. Registration is non-refundable but transferable.
                   Group rates available for 10+ from one organization — contact us at

@@ -5,45 +5,45 @@
 //
 // Source: client registration table, Jul 31 2026 (supersedes the Devon
 // Hinojosa / DH Events punch list of Jul 8 2026 and the 2026 Sponsorship
-// Prospectus registration table, p.08).
+// Prospectus registration table, p.08). Early-rate step-ups for Government
+// and Student added per Sara Totri, Aug 1 2026 (+$100 on every tier).
 
 // Early Bird closes end of Aug 10, 2026 → first invalid instant is Aug 11 00:00.
 // Month is 0-indexed (7 = August).
 export const EARLY_BIRD_DEADLINE = Date.UTC(2026, 7, 11, 0, 0, 0)
 
+// Shown in the per-tier early-rate note.
+export const EARLY_BIRD_LABEL = 'Aug 10'
+
+// Every self-serve tier is on sale all year and simply steps up from
+// `earlyBirdAmount` to `amount` once the Early Bird window closes — no tier
+// disappears from checkout on Aug 11.
 export const TICKETS = [
-  {
-    id: 'early-bird',
-    label: 'Early Bird, General',
-    amount: 75000,
-    eligibility: 'Full conference access, all sessions',
-    note: 'Through Aug 10, 2026',
-    purchasable: true,
-    // Disappears from checkout once the Early Bird window closes.
-    earlyBird: true,
-  },
   {
     id: 'general',
     label: 'General Admission',
     amount: 100000,
+    earlyBirdAmount: 75000,
     eligibility: 'Full conference access, all sessions',
-    note: 'Standard rate',
+    // `note` carries the eligibility requirement only; the price/deadline
+    // sentence is derived by priceNote() so it self-updates after Aug 10.
+    note: null,
     purchasable: true,
   },
   {
     id: 'medical',
     label: 'Medical Professional',
     amount: 75000,
-    // Stays on sale all year; only the price steps up after Aug 10.
     earlyBirdAmount: 65000,
     eligibility: 'Credentialed physicians, NPs, PAs',
-    note: '$650 through Aug 10, then $750 · NPI required',
+    note: 'NPI required',
     purchasable: true,
   },
   {
     id: 'government',
     label: 'Government / Policy',
-    amount: 40000,
+    amount: 50000,
+    earlyBirdAmount: 40000,
     eligibility: 'Government officials and staff',
     note: 'Government email required',
     purchasable: true,
@@ -51,7 +51,8 @@ export const TICKETS = [
   {
     id: 'student',
     label: 'Student / Trainee',
-    amount: 15000,
+    amount: 25000,
+    earlyBirdAmount: 15000,
     eligibility: 'Medical students and residents',
     note: '.edu email required',
     purchasable: true,
@@ -77,8 +78,8 @@ export function isEarlyBirdOpen(now = Date.now()) {
   return now < EARLY_BIRD_DEADLINE
 }
 
-// Price a ticket costs right now. Tiers carrying `earlyBirdAmount` stay on
-// sale year-round and simply step up once the Early Bird window closes.
+// Price a ticket costs right now. Tiers carrying `earlyBirdAmount` step up
+// once the Early Bird window closes.
 export function currentAmount(ticket, now = Date.now()) {
   if (!ticket || ticket.amount == null) return null
   if (ticket.earlyBirdAmount != null && isEarlyBirdOpen(now)) {
@@ -87,21 +88,38 @@ export function currentAmount(ticket, now = Date.now()) {
   return ticket.amount
 }
 
+// "$750 through Aug 10, then $1,000" while the early window is open; null
+// afterwards, when the standard price is simply the price.
+export function priceNote(ticket, now = Date.now()) {
+  if (!ticket || ticket.earlyBirdAmount == null) return null
+  if (!isEarlyBirdOpen(now)) return null
+  return `${formatPrice(ticket.earlyBirdAmount)} through ${EARLY_BIRD_LABEL}, then ${formatPrice(ticket.amount)}`
+}
+
+// The full one-line note under a tier: early-rate sentence + requirement.
+export function ticketNote(ticket, now = Date.now()) {
+  const parts = [priceNote(ticket, now), ticket?.note].filter(Boolean)
+  return parts.length ? parts.join(' · ') : null
+}
+
 // Authoritative price resolution for the server. Returns the amount in cents,
-// or null if the ticket cannot be purchased right now (unknown id, not
-// self-serve, or Early Bird window has closed).
+// or null if the ticket cannot be purchased right now (unknown id, or not
+// self-serve).
 export function resolveAmount(id, now = Date.now()) {
   const ticket = getTicket(id)
   if (!ticket || !ticket.purchasable || ticket.amount == null) return null
-  if (ticket.earlyBird && !isEarlyBirdOpen(now)) return null
   return currentAmount(ticket, now)
 }
 
 // Tickets a visitor can actually select in the checkout right now.
-export function purchasableTickets(now = Date.now()) {
-  return TICKETS.filter(
-    (t) => t.purchasable && !(t.earlyBird && !isEarlyBirdOpen(now))
-  )
+export function purchasableTickets() {
+  return TICKETS.filter((t) => t.purchasable)
+}
+
+// Lowest and highest price on sale right now, for the homepage range.
+export function priceRange(now = Date.now()) {
+  const amounts = purchasableTickets().map((t) => currentAmount(t, now))
+  return { min: Math.min(...amounts), max: Math.max(...amounts) }
 }
 
 // "$1,000" (whole dollars) for tables; withCents → "$1,000.00" for totals.
