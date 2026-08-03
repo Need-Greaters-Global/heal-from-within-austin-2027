@@ -7,7 +7,6 @@ const NAV_LINKS = [
   { label: 'Program', href: '/#program' },
   { label: 'Speakers', href: '/#speakers' },
   { label: 'Venue', href: '/#venue' },
-  { label: 'Sponsors', href: '/sponsors' },
   { label: 'Contact', href: '/contact' },
 ]
 

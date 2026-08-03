@@ -13,7 +13,6 @@ const NAV_COLS = [
     title: 'Attend',
     links: [
       { label: 'Register', href: '/register' },
-      { label: 'Sponsors', href: '/sponsors' },
       { label: 'Contact', href: '/contact' },
     ],
   },
