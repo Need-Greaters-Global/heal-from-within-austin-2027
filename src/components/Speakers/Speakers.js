@@ -73,7 +73,7 @@ const SPEAKERS = [
   },
   {
     name: 'Calley Means',
-    role: 'Co-Founder · Fmr. White House Health Advisor',
+    role: 'Senior Advisor, U.S. Dept. of Health & Human Services · Co-Founder',
     org: 'TrueMed',
     tag: 'Policy',
     initials: 'CM',
