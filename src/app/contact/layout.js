@@ -1,6 +1,6 @@
 export const metadata = {
   title: 'Contact',
-  description: 'Get in touch with the PepMed 2026 team. General inquiries, sponsorship opportunities, and registration support.',
+  description: 'Get in touch with the PepMed 2026 team. General inquiries and registration support.',
   openGraph: {
     title: 'Contact | PepMed 2026',
     description: 'Get in touch with the PepMed 2026 team.',

@@ -103,10 +103,6 @@ export default function ContactPage() {
                 <a href="mailto:conference@pepmed.org" className="ct-main__info-value">conference@pepmed.org</a>
               </div>
               <div className="ct-main__info-item">
-                <span className="ct-main__info-label">Sponsorship</span>
-                <a href="mailto:sponsors@pepmed.org" className="ct-main__info-value">sponsors@pepmed.org</a>
-              </div>
-              <div className="ct-main__info-item">
                 <span className="ct-main__info-label">Event</span>
                 <span className="ct-main__info-value">September 17–18, 2026</span>
               </div>

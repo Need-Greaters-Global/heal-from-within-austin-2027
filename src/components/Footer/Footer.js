@@ -58,7 +58,6 @@ export default function Footer() {
               <span className="footer__col-title">Contact</span>
               <div className="footer__col-links">
                 <a href="mailto:conference@pepmed.org" className="footer__col-link">conference@pepmed.org</a>
-                <a href="mailto:sponsors@pepmed.org" className="footer__col-link">sponsors@pepmed.org</a>
               </div>
             </div>
           </div>
