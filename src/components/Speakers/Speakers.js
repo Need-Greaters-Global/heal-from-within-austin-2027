@@ -71,6 +71,22 @@ const SPEAKERS = [
     initials: 'JS',
     img: '/images/speakers/jimmy-st-louis.jpg',
   },
+  {
+    name: 'Calley Means',
+    role: 'Co-Founder · Fmr. White House Health Advisor',
+    org: 'TrueMed',
+    tag: 'Policy',
+    initials: 'CM',
+    img: '/images/speakers/calley-means.jpg',
+  },
+  {
+    name: 'Chad Robichaux',
+    role: 'Founder & President · Fmr. Force Recon Marine',
+    org: 'Mighty Oaks Foundation',
+    tag: 'Veteran Health',
+    initials: 'CR',
+    img: '/images/speakers/chad-robichaux.jpg',
+  },
 ]
 
 export default function Speakers() {
