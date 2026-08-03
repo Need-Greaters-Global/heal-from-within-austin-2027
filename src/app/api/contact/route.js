@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { resend } from '@/lib/resend'
+import { resend, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
 import { contactLimiter } from '@/lib/rate-limit'
 
 export async function POST(request) {
@@ -31,8 +31,8 @@ export async function POST(request) {
     })
 
     await resend.emails.send({
-      from: 'PepMed 2026 <onboarding@resend.dev>',
-      to: 'alifiratcobanoglu@gmail.com',
+      from: EMAIL_FROM,
+      to: ADMIN_TO,
       subject: `New Contact: ${name}`,
       html: `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; padding: 20px;">

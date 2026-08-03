@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { stripe } from '@/lib/stripe'
-import { resend } from '@/lib/resend'
+import { resend, EMAIL_FROM } from '@/lib/resend'
 import { isAdminAuthorized } from '@/lib/admin-auth'
 
 const TIER_AMOUNTS = {
@@ -67,7 +67,7 @@ export async function PATCH(request) {
     })
 
     await resend.emails.send({
-      from: 'PepMed 2026 <onboarding@resend.dev>',
+      from: EMAIL_FROM,
       to: inquiry.email,
       subject: `${inquiry.tier} Sponsorship Payment — PepMed 2026`,
       html: `
@@ -110,7 +110,7 @@ export async function PATCH(request) {
 
   if (action === 'send-email') {
     await resend.emails.send({
-      from: 'PepMed 2026 <onboarding@resend.dev>',
+      from: EMAIL_FROM,
       to: inquiry.email,
       subject: `PepMed 2026 — Sponsorship Follow-up`,
       html: `

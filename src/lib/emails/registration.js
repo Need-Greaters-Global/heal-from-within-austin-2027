@@ -1,15 +1,8 @@
 // Registration confirmation emails — shared by the paid checkout flow and the
 // complimentary "Special Invite" flow so both stay in sync.
 
-import { resend } from '@/lib/resend'
+import { resend, EMAIL_FROM as FROM, ADMIN_TO } from '@/lib/resend'
 import { getTicket, formatPrice } from '@/lib/tickets'
-
-// TODO: swap for a verified pepmed.org sender before public sales open.
-// `onboarding@resend.dev` is Resend's shared sandbox address and generally
-// only delivers to the account owner, so real attendees would never receive
-// their confirmation.
-const FROM = 'PepMed 2026 <onboarding@resend.dev>'
-const ADMIN_TO = 'alifiratcobanoglu@gmail.com'
 
 export async function sendRegistrationEmails(registration) {
   const ticketLabel = getTicket(registration.ticketType)?.label || 'General Admission'

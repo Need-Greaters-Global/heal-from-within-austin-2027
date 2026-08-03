@@ -48,6 +48,7 @@ export async function POST(request) {
     if (error.code === 'P2002') {
       return NextResponse.json({ error: 'This email is already registered' }, { status: 409 })
     }
+    console.error('invite-register failed:', error)
     return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 })
   }
 }
