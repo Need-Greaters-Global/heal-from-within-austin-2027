@@ -22,9 +22,13 @@ const ROLES = [
 ]
 
 // Workshops and post-event recordings removed per Sara, Aug 4 2026.
-// Sessions ARE recorded — she just does not want to promise distribution, so
-// the Important note below withholds the promise without claiming the
-// sessions go unrecorded. Do not reword it into "sessions are not recorded".
+//
+// Do NOT re-add a recordings line. Sessions ARE recorded, but the client will
+// not promise distribution — so the page neither offers them nor claims they
+// don't exist. Silence is deliberate.
+//
+// The "Limited to 300 attendees" cap was also dropped that day: attendance may
+// exceed 300. Sponsor-facing "300+" copy is a floor, not a cap, and stays.
 const INCLUDES = [
   'Full 2-day conference access (September 17–18)',
   'All keynotes, panels, and sessions',
@@ -502,10 +506,8 @@ export default function RegisterPage() {
               <div className="rp-main__note">
                 <span className="rp-main__label">Important</span>
                 <p className="rp-main__note-text">
-                  Limited to 300 attendees. Registration does not include
-                  post-event access to session recordings.
-                  {isEarlyBirdOpen() && ' Early Bird pricing closes August 10, 2026 — every rate goes up after that date.'}
-                  {' '}Medical registration requires an NPI number, Government requires a
+                  {isEarlyBirdOpen() && 'Early Bird pricing closes August 10, 2026 — every rate goes up after that date. '}
+                  Medical registration requires an NPI number, Government requires a
                   government email address, and Student requires a .edu email address —
                   all verified at registration. Registration is non-refundable but transferable.
                   Group rates available for 10+ from one organization — contact us at

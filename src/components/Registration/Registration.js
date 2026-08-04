@@ -25,7 +25,6 @@ export default function Registration() {
               <p className="reg__text">
                 {isEarlyBirdOpen() && 'Early Bird through August 10 — all rates go up after that. '}
                 Full 2-day access, all sessions, meals included.
-                Limited to 300 attendees.
               </p>
               <a href="/register" className="reg__cta">
                 Register Now
