@@ -48,7 +48,7 @@ export default function Venue() {
                 </div>
               </div>
               <a
-                href="https://book.passkey.com/go/PeptideMedicine"
+                href="https://book.passkey.com/event/51282016/owner/49879133/landing"
                 className="venue__book"
                 target="_blank"
                 rel="noopener noreferrer"
