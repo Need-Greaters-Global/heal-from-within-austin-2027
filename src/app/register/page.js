@@ -21,14 +21,15 @@ const ROLES = [
   { value: 'other', label: 'Other' },
 ]
 
+// Workshops and post-event recordings removed per Sara, Aug 4 2026 — neither
+// is part of the event. The exclusion is stated outright in the Important note
+// below rather than left as a silent omission.
 const INCLUDES = [
   'Full 2-day conference access (September 17–18)',
   'All keynotes, panels, and sessions',
-  'Workshop participation (6 workshops across 2 days)',
   'Lunch and refreshments both days',
   'Conference materials, badge, and program',
   'Full access to exhibit hall',
-  'Post-event session recordings',
   'Networking reception access',
 ]
 
@@ -500,7 +501,8 @@ export default function RegisterPage() {
               <div className="rp-main__note">
                 <span className="rp-main__label">Important</span>
                 <p className="rp-main__note-text">
-                  Limited to 300 attendees.
+                  Limited to 300 attendees. Sessions are not recorded — registration
+                  does not include access to post-event session recordings.
                   {isEarlyBirdOpen() && ' Early Bird pricing closes August 10, 2026 — every rate goes up after that date.'}
                   {' '}Medical registration requires an NPI number, Government requires a
                   government email address, and Student requires a .edu email address —

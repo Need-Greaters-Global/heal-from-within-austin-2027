@@ -16,7 +16,7 @@ const PILLARS = [
   {
     number: '03',
     title: 'Practice',
-    text: 'Hands-on workshops for physicians and pharmacists. Real protocols, real cases, real clinical outcomes.',
+    text: 'Clinical sessions for physicians and pharmacists. Real protocols, real cases, real clinical outcomes.',
   },
   {
     number: '04',
@@ -37,11 +37,12 @@ export default function About() {
             in a single peptide-focused event.
           </h2>
           <p className="about__context">
-            FDA has removed 12 of 19 restricted peptides from Category 2, and the
-            PCAC convenes July 23&ndash;24 to evaluate their inclusion on the 503A
-            Bulks List. This congress meets in the critical window following those
-            hearings &mdash; to ensure the science is heard, the process moves
-            forward, and expanded access becomes a reality.
+            On July 23&ndash;24, the FDA&rsquo;s Pharmacy Compounding Advisory
+            Committee voted to recommend six of seven nominated peptides for the
+            503A Bulks List: BPC-157, KPV, TB-500, MOTS-c, Semax, and Epitalon.
+            Five additional peptides go before the committee by February 2027,
+            and FDA rulemaking remains the deciding step. This congress meets in
+            that window, while the record is still being built.
           </p>
         </div>
 

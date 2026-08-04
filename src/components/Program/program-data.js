@@ -64,7 +64,10 @@ export const DAYS = [
       { period: 'afternoon', title: 'Physician + Pharmacy', type: 'fireside' },
       { period: 'afternoon', title: 'Academic Medicine', type: 'fireside' },
       { period: 'afternoon', title: 'Building a Peptide Practice', type: 'fireside' },
-      { period: 'afternoon', title: 'CE Workshop', type: 'workshop' },
+      // Was 'CE Workshop' / type 'workshop' — retitled Aug 4 2026 because the
+      // client confirmed there are no workshops at the event. Awaiting Sara's
+      // sign-off; revert this line if she wants the session named otherwise.
+      { period: 'afternoon', title: 'CE Session', type: 'session' },
       { period: 'afternoon', title: 'Closing Keynote', type: 'keynote' },
     ],
   },

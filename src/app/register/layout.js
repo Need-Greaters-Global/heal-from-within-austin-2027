@@ -15,7 +15,7 @@ export function generateMetadata() {
     description: `Register for PepMed 2026 — the Regenerative Health World Congress, hosted by the American Academy of Peptide Medicine. September 17–18, 2026, Washington, DC. Registration from ${from}.${earlyBird}`,
     openGraph: {
       title: 'Register | PepMed 2026',
-      description: `Secure your spot. Full 2-day access, workshops, and networking. Registration from ${from}.${earlyBird}`,
+      description: `Secure your spot. Full 2-day access, all sessions, and networking. Registration from ${from}.${earlyBird}`,
     },
   }
 }
