@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { resend, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
+import { notifyAdmins, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
 import { contactLimiter } from '@/lib/rate-limit'
 
 export async function POST(request) {
@@ -30,7 +30,9 @@ export async function POST(request) {
       },
     })
 
-    await resend.emails.send({
+    // The message is already stored and visible in /admin, so a mail outage
+    // must not tell the sender their message failed. Logged loudly instead.
+    await notifyAdmins({
       from: EMAIL_FROM,
       to: ADMIN_TO,
       subject: `New Contact: ${name}`,

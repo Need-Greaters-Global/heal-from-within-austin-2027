@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { resend, EMAIL_FROM } from '@/lib/resend'
+import { sendEmail, EMAIL_FROM } from '@/lib/resend'
 import { isAdminAuthorized } from '@/lib/admin-auth'
 
 export async function PATCH(request) {
@@ -31,7 +31,7 @@ export async function PATCH(request) {
       })
 
       try {
-        await resend.emails.send({
+        await sendEmail({
           from: EMAIL_FROM,
           to: contact.email,
           subject: 'Re: Your Inquiry — PepMed 2026',

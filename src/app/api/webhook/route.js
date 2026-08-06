@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import { stripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
-import { resend, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
+import { sendEmail, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
+import { confirmPaidRegistration } from '@/lib/confirm-registration'
 
 export async function POST(request) {
   const body = await request.text()
@@ -32,7 +33,7 @@ export async function POST(request) {
         data: { status: 'paid' },
       })
 
-      await resend.emails.send({
+      await sendEmail({
         from: EMAIL_FROM,
         to: ADMIN_TO,
         subject: `Sponsor Payment Received: ${session.metadata.companyName} (${session.metadata.tier})`,
@@ -49,10 +50,7 @@ export async function POST(request) {
 
     // Registration payment
     if (session.metadata?.registrationId) {
-      await prisma.registration.update({
-        where: { stripeSessionId: session.id },
-        data: { paymentStatus: 'paid' },
-      })
+      await confirmPaidRegistration(session.id)
     }
   }
 
@@ -60,10 +58,7 @@ export async function POST(request) {
     const pi = event.data.object
 
     if (pi.metadata?.registrationId) {
-      await prisma.registration.update({
-        where: { stripeSessionId: pi.id },
-        data: { paymentStatus: 'paid' },
-      })
+      await confirmPaidRegistration(pi.id)
     }
   }
 

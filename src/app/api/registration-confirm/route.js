@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server'
 import { stripe } from '@/lib/stripe'
-import { prisma } from '@/lib/prisma'
-import { sendRegistrationEmails } from '@/lib/emails/registration'
+import { confirmPaidRegistration } from '@/lib/confirm-registration'
 
 export async function POST(request) {
   try {
@@ -17,18 +16,14 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Payment not completed' }, { status: 400 })
     }
 
-    const registration = await prisma.registration.update({
-      where: { stripeSessionId: paymentIntent.id },
-      data: { paymentStatus: 'paid' },
-    })
-
-    await sendRegistrationEmails(registration)
+    await confirmPaidRegistration(paymentIntent.id)
 
     return NextResponse.json({ success: true })
   } catch (error) {
-    return NextResponse.json(
-      { error: 'Failed to confirm registration' },
-      { status: 500 }
-    )
+    // The money has already moved by the time this runs, so a failure here is
+    // not the registrant's problem — the Stripe webhook re-runs the same
+    // confirmation. Report success to the browser and let the backstop work.
+    console.error('registration-confirm failed:', error)
+    return NextResponse.json({ success: true, deferred: true })
   }
 }

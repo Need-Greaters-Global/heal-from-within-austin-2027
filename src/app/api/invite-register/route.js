@@ -5,6 +5,7 @@ import { isValidInviteCode, INVITE_TICKET_ID } from '@/lib/invite'
 import { sendRegistrationEmails } from '@/lib/emails/registration'
 import { STATUS } from '@/lib/verification'
 import { isSettled } from '@/lib/registration-status'
+import { identityWhere, normalizeEmail, normalizeName } from '@/lib/registrant-identity'
 
 // Complimentary registration for personally invited guests. No Stripe is
 // involved — Stripe cannot create a zero-amount PaymentIntent — so this route
@@ -17,7 +18,12 @@ export async function POST(request) {
   }
 
   try {
-    const { firstName, lastName, email, organization, role, code } = await request.json()
+    const body = await request.json()
+    const { organization, role, code } = body
+
+    const firstName = normalizeName(body.firstName)
+    const lastName = normalizeName(body.lastName)
+    const email = normalizeEmail(body.email)
 
     if (!firstName || !lastName || !email || !role) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
@@ -27,12 +33,13 @@ export async function POST(request) {
       return NextResponse.json({ error: 'That invitation code is not valid.' }, { status: 403 })
     }
 
-    // An unpaid row from an abandoned card attempt is a draft, not a duplicate —
-    // see src/lib/registration-status.js. Comping a guest overwrites it.
-    const existing = await prisma.registration.findUnique({ where: { email } })
+    // Identity is the person, not the mailbox. An unpaid row from an abandoned
+    // card attempt is a draft, not a duplicate — see registration-status.js.
+    const identity = identityWhere({ email, firstName, lastName })
+    const existing = await prisma.registration.findUnique({ where: identity })
 
     if (existing && isSettled(existing.paymentStatus)) {
-      return NextResponse.json({ error: 'This email is already registered' }, { status: 409 })
+      return NextResponse.json({ error: `${firstName} ${lastName} is already registered with this email.` }, { status: 409 })
     }
 
     const data = {
@@ -47,18 +54,30 @@ export async function POST(request) {
       paymentStatus: 'comp',
       verificationStatus: STATUS.NOT_REQUIRED,
       verificationNote: 'Complimentary — registered with an invitation code.',
+      // Stamped up front for the same reason as the paid flow: it marks the
+      // confirmation as claimed so nothing else re-sends it. Cleared if the
+      // send below throws.
+      confirmationSentAt: new Date(),
     }
 
     const registration = existing
-      ? await prisma.registration.update({ where: { email }, data })
+      ? await prisma.registration.update({ where: identity, data })
       : await prisma.registration.create({ data })
 
-    await sendRegistrationEmails(registration)
+    try {
+      await sendRegistrationEmails(registration)
+    } catch (sendError) {
+      await prisma.registration.update({
+        where: { id: registration.id },
+        data: { confirmationSentAt: null },
+      })
+      throw sendError
+    }
 
     return NextResponse.json({ registrationId: registration.id })
   } catch (error) {
     if (error.code === 'P2002') {
-      return NextResponse.json({ error: 'This email is already registered' }, { status: 409 })
+      return NextResponse.json({ error: 'This person is already registered with this email address.' }, { status: 409 })
     }
     console.error('invite-register failed:', error)
     return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 })

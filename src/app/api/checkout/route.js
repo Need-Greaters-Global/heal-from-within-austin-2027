@@ -6,6 +6,7 @@ import { resolveAmount, getTicket } from '@/lib/tickets'
 import { verifyRegistration } from '@/lib/verify-registration'
 import { STATUS } from '@/lib/verification'
 import { isSettled } from '@/lib/registration-status'
+import { identityWhere, normalizeEmail, normalizeName } from '@/lib/registrant-identity'
 
 // One call, made once, at the moment the visitor actually pays: it validates
 // eligibility, creates the PaymentIntent, writes the Registration, and hands
@@ -27,7 +28,12 @@ export async function POST(request) {
   }
 
   try {
-    const { firstName, lastName, email, organization, role, ticketId, npi } = await request.json()
+    const body = await request.json()
+    const { organization, role, ticketId, npi } = body
+
+    const firstName = normalizeName(body.firstName)
+    const lastName = normalizeName(body.lastName)
+    const email = normalizeEmail(body.email)
 
     if (!firstName || !lastName || !email || !role) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
@@ -54,14 +60,16 @@ export async function POST(request) {
       return NextResponse.json({ error: verification.error }, { status: 400 })
     }
 
-    // An unpaid row is a draft left by an attempt that never got paid for, not
-    // a duplicate — see src/lib/registration-status.js. Overwrite it, or this
-    // becomes a permanent lockout on retry.
-    const existing = await prisma.registration.findUnique({ where: { email } })
+    // Identity is the person, not the mailbox — colleagues sharing one address
+    // each get their own row. An unpaid row is a draft left by an attempt that
+    // never got paid for, not a duplicate (see src/lib/registration-status.js):
+    // overwrite it, or this becomes a permanent lockout on retry.
+    const identity = identityWhere({ email, firstName, lastName })
+    const existing = await prisma.registration.findUnique({ where: identity })
 
     if (existing && isSettled(existing.paymentStatus)) {
       return NextResponse.json(
-        { error: 'This email is already registered. Contact conference@pepmed.org if you need to make a change.' },
+        { error: `${firstName} ${lastName} is already registered with this email. Contact conference@pepmed.org if you need to make a change, or register a colleague under their own name.` },
         { status: 409 }
       )
     }
@@ -100,7 +108,7 @@ export async function POST(request) {
     }
 
     const registration = existing
-      ? await prisma.registration.update({ where: { email }, data })
+      ? await prisma.registration.update({ where: identity, data })
       : await prisma.registration.create({ data })
 
     await stripe.paymentIntents.update(paymentIntent.id, {
@@ -121,7 +129,7 @@ export async function POST(request) {
     })
   } catch (error) {
     if (error.code === 'P2002') {
-      return NextResponse.json({ error: 'This email is already registered' }, { status: 409 })
+      return NextResponse.json({ error: 'This person is already registered with this email address.' }, { status: 409 })
     }
     console.error('checkout failed:', error)
     return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 })

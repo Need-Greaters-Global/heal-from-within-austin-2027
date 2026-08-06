@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { resend, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
+import { notifyAdmins, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
 import { contactLimiter } from '@/lib/rate-limit'
 
 export async function POST(request) {
@@ -29,7 +29,7 @@ export async function POST(request) {
       },
     })
 
-    await resend.emails.send({
+    await notifyAdmins({
       from: EMAIL_FROM,
       to: ADMIN_TO,
       subject: `New Sponsor Inquiry: ${companyName} (${tier})`,

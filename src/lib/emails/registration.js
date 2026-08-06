@@ -1,7 +1,7 @@
 // Registration confirmation emails — shared by the paid checkout flow and the
 // complimentary "Special Invite" flow so both stay in sync.
 
-import { resend, EMAIL_FROM as FROM, ADMIN_TO } from '@/lib/resend'
+import { sendEmail, EMAIL_FROM as FROM, ADMIN_TO } from '@/lib/resend'
 import { getTicket, formatPrice } from '@/lib/tickets'
 
 export async function sendRegistrationEmails(registration) {
@@ -13,7 +13,7 @@ export async function sendRegistrationEmails(registration) {
     ? 'Your <strong>complimentary registration</strong> is confirmed.'
     : `Your payment of <strong>${paidAmount}</strong> has been received.`
 
-  await resend.emails.send({
+  await sendEmail({
     from: FROM,
     to: registration.email,
     subject: 'Registration Confirmed — PepMed 2026',
@@ -56,7 +56,7 @@ export async function sendRegistrationEmails(registration) {
     `,
   })
 
-  await resend.emails.send({
+  await sendEmail({
     from: FROM,
     to: ADMIN_TO,
     subject: `New Registration: ${registration.firstName} ${registration.lastName}`,

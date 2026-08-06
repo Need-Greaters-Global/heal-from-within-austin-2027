@@ -19,7 +19,11 @@ model Registration {
   id              String   @id @default(cuid())
   firstName       String
   lastName        String
-  email           String   @unique
+  // NOT unique on its own — a clinic's shared mailbox (info@practice.com) is
+  // one address for several attendees, and a unique email meant only the first
+  // of them could ever register. Identity is the person, not the inbox: see
+  // the composite unique below.
+  email           String
   organization    String?
   role            String
   ticketType      String   @default("general")
@@ -27,6 +31,13 @@ model Registration {
   currency        String   @default("usd")
   stripeSessionId String?  @unique
   paymentStatus   String   @default("pending")
+
+  // Stamped when the confirmation email actually goes out, and claimed
+  // atomically so the client callback and the Stripe webhook can both try
+  // without double-sending. Reset to null if the send throws, so the next
+  // webhook retry picks it up. Without this, a tab closed at the wrong moment
+  // meant a paid attendee who never received anything.
+  confirmationSentAt DateTime?
 
   // Discounted-tier eligibility. Status is one of the STATUS values in
   // src/lib/verification.js: not_required | auto_approved | pending | rejected.
@@ -39,6 +50,10 @@ model Registration {
 
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+
+  // One badge per person, not per inbox. Blocks the same human registering
+  // twice while letting colleagues share an address.
+  @@unique([email, firstName, lastName])
 }
 
 model SponsorInquiry {
