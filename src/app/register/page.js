@@ -63,7 +63,7 @@ const STRIPE_APPEARANCE = {
   },
 }
 
-function RegisterForm({ ticket, paymentIntentId }) {
+function RegisterForm({ ticket }) {
   const stripe = useStripe()
   const elements = useElements()
   const [role, setRole] = useState('')
@@ -205,14 +205,27 @@ function RegisterForm({ ticket, paymentIntentId }) {
       return
     }
 
+    // Card details are validated before anything is written. An incomplete
+    // card field used to happen *after* the registration row was created,
+    // which left an unpaid row behind and locked the retry out on the unique
+    // email. Now a fumbled card costs nothing at all.
+    const { error: submitError } = await elements.submit()
+    if (submitError) {
+      setError(submitError.message)
+      setSubmitting(false)
+      return
+    }
+
+    // Creates the PaymentIntent, verifies eligibility and writes the
+    // registration in one call — the only point where an intent is minted.
     const regRes = await fetch('/api/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ firstName, lastName, email, organization, role, ticketId: ticket.id, paymentIntentId, npi }),
+      body: JSON.stringify({ firstName, lastName, email, organization, role, ticketId: ticket.id, npi }),
     })
-    const regData = await regRes.json()
+    const regData = await regRes.json().catch(() => ({}))
 
-    if (!regRes.ok) {
+    if (!regRes.ok || !regData.clientSecret) {
       setError(regData.error || 'Something went wrong.')
       setSubmitting(false)
       return
@@ -220,6 +233,7 @@ function RegisterForm({ ticket, paymentIntentId }) {
 
     const { error: payError, paymentIntent } = await stripe.confirmPayment({
       elements,
+      clientSecret: regData.clientSecret,
       redirect: 'if_required',
     })
 
@@ -237,7 +251,17 @@ function RegisterForm({ ticket, paymentIntentId }) {
       })
       setSuccess(true)
       window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
     }
+
+    // Anything else (`processing`, `requires_action` that didn't resolve) must
+    // still release the button — leaving it on "Processing..." forever reads
+    // as a frozen page to someone whose money may already be moving.
+    setError(
+      'Your payment is still being processed. Please do not pay again — ' +
+      'watch for a confirmation email, or contact conference@pepmed.org.'
+    )
+    setSubmitting(false)
   }
 
   if (success) {
@@ -422,34 +446,23 @@ function RegisterForm({ ticket, paymentIntentId }) {
 
 export default function RegisterPage() {
   const [ticketId, setTicketId] = useState('general')
-  const [clientSecret, setClientSecret] = useState(null)
-  const [piId, setPiId] = useState(null)
-  const [initError, setInitError] = useState('')
 
   // Fall back to General if the current selection is no longer available.
   const available = purchasableTickets()
   const selectableId = available.some((t) => t.id === ticketId) ? ticketId : 'general'
   const selected = getTicket(selectableId)
 
-  useEffect(() => {
-    setClientSecret(null)
-    setInitError('')
-    fetch('/api/create-payment-intent', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ticketId: selectableId }),
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.clientSecret) {
-          setClientSecret(data.clientSecret)
-          setPiId(data.clientSecret.split('_secret_')[0])
-        } else {
-          setInitError(data.error || 'Unable to start checkout. Please try again.')
-        }
-      })
-      .catch(() => setInitError('Unable to start checkout. Please try again.'))
-  }, [selectableId])
+  // Deferred intent: the form renders straight away from the catalog price and
+  // no PaymentIntent exists until the visitor actually pays. Switching tiers is
+  // now a local state change — it used to fire a server round-trip each time,
+  // which both burned the rate limit and littered Stripe with dead intents.
+  const elementsOptions = {
+    mode: 'payment',
+    amount: currentAmount(selected),
+    currency: 'usd',
+    paymentMethodTypes: ['card'],
+    appearance: STRIPE_APPEARANCE,
+  }
 
   return (
     <>
@@ -517,29 +530,9 @@ export default function RegisterPage() {
             </div>
 
             <div className="rp-main__right">
-              {initError ? (
-                <div className="rp-main__form-card">
-                  <div className="rp-form__error">{initError}</div>
-                </div>
-              ) : clientSecret ? (
-                <Elements key={clientSecret} stripe={stripePromise} options={{ clientSecret, appearance: STRIPE_APPEARANCE }}>
-                  <RegisterForm ticket={selected} paymentIntentId={piId} />
-                </Elements>
-              ) : (
-                <div className="rp-main__form-card">
-                  <div className="rp-skeleton">
-                    <div className="rp-skeleton__line rp-skeleton__line--title" />
-                    <div className="rp-skeleton__row">
-                      <div className="rp-skeleton__line" />
-                      <div className="rp-skeleton__line" />
-                    </div>
-                    <div className="rp-skeleton__line" />
-                    <div className="rp-skeleton__line" />
-                    <div className="rp-skeleton__line" />
-                    <div className="rp-skeleton__line rp-skeleton__line--btn" />
-                  </div>
-                </div>
-              )}
+              <Elements stripe={stripePromise} options={elementsOptions}>
+                <RegisterForm ticket={selected} />
+              </Elements>
             </div>
           </div>
         </div>

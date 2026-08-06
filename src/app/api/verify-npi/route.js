@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { apiLimiter } from '@/lib/rate-limit'
+import { npiLimiter } from '@/lib/rate-limit'
 import { lookupNpi, namesMatch } from '@/lib/npi'
 import { isValidNpiFormat } from '@/lib/verification'
 
@@ -7,9 +7,11 @@ import { isValidNpiFormat } from '@/lib/verification'
 // re-runs the same lookup and is the decision that counts.
 export async function POST(request) {
   const ip = request.headers.get('x-forwarded-for') || 'unknown'
-  const { success } = apiLimiter(ip)
+  // Own bucket: this is type-ahead feedback and must never eat into the
+  // allowance that /api/checkout needs to take someone's money.
+  const { success } = npiLimiter(ip)
   if (!success) {
-    return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
+    return NextResponse.json({ state: 'idle', message: 'Checking again in a moment…' })
   }
 
   const { npi, firstName, lastName } = await request.json().catch(() => ({}))
