@@ -4,6 +4,7 @@ import { apiLimiter } from '@/lib/rate-limit'
 import { isValidInviteCode, INVITE_TICKET_ID } from '@/lib/invite'
 import { sendRegistrationEmails } from '@/lib/emails/registration'
 import { STATUS } from '@/lib/verification'
+import { isSettled } from '@/lib/registration-status'
 
 // Complimentary registration for personally invited guests. No Stripe is
 // involved — Stripe cannot create a zero-amount PaymentIntent — so this route
@@ -26,20 +27,31 @@ export async function POST(request) {
       return NextResponse.json({ error: 'That invitation code is not valid.' }, { status: 403 })
     }
 
-    const registration = await prisma.registration.create({
-      data: {
-        firstName,
-        lastName,
-        email,
-        organization: organization || null,
-        role,
-        ticketType: INVITE_TICKET_ID,
-        amount: 0,
-        paymentStatus: 'comp',
-        verificationStatus: STATUS.NOT_REQUIRED,
-        verificationNote: 'Complimentary — registered with an invitation code.',
-      },
-    })
+    // An unpaid row from an abandoned card attempt is a draft, not a duplicate —
+    // see src/lib/registration-status.js. Comping a guest overwrites it.
+    const existing = await prisma.registration.findUnique({ where: { email } })
+
+    if (existing && isSettled(existing.paymentStatus)) {
+      return NextResponse.json({ error: 'This email is already registered' }, { status: 409 })
+    }
+
+    const data = {
+      firstName,
+      lastName,
+      email,
+      organization: organization || null,
+      role,
+      ticketType: INVITE_TICKET_ID,
+      amount: 0,
+      stripeSessionId: null,
+      paymentStatus: 'comp',
+      verificationStatus: STATUS.NOT_REQUIRED,
+      verificationNote: 'Complimentary — registered with an invitation code.',
+    }
+
+    const registration = existing
+      ? await prisma.registration.update({ where: { email }, data })
+      : await prisma.registration.create({ data })
 
     await sendRegistrationEmails(registration)
 
