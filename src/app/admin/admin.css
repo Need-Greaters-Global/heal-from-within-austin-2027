@@ -965,3 +965,154 @@
   display: flex;
   gap: 8px;
 }
+
+/* Invitation codes */
+.admin__status--available {
+  color: #16a34a;
+  background: #f0fdf4;
+}
+
+.admin__status--used {
+  color: var(--color-muted, #7A8B9C);
+  background: #f1f5f9;
+}
+
+.admin__status--expired,
+.admin__status--revoked {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.admin__muted {
+  color: #7A8B9C;
+}
+
+.admin__invite-warning {
+  border-left: 3px solid #d97706;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.admin__invite-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.admin__invite-input {
+  flex: 1 1 280px;
+  border: 1px solid #E2E8F0;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.admin__invite-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin__invite-field span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7A8B9C;
+}
+
+.admin__invite-field input {
+  width: 90px;
+  border: 1px solid #E2E8F0;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.admin__invite-create {
+  background: var(--color-primary, #5B9EA5);
+  color: #fff;
+  border: none;
+  padding: 11px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.admin__invite-create:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.admin__invite-fresh {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.admin__invite-fresh-title {
+  font-size: 0.8rem;
+  color: #166534;
+  margin-bottom: 10px;
+}
+
+.admin__invite-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #bbf7d0;
+  padding: 8px 12px;
+  margin: 0 8px 8px 0;
+  cursor: pointer;
+}
+
+.admin__invite-chip code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+.admin__invite-chip span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7A8B9C;
+}
+
+.admin__invite-copy {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: inherit;
+}
+
+.admin__invite-toggle {
+  background: none;
+  border: 1px solid #E2E8F0;
+  padding: 5px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: #7A8B9C;
+}
+
+.admin__invite-toggle:hover {
+  border-color: var(--color-primary, #5B9EA5);
+  color: var(--color-primary, #5B9EA5);
+}

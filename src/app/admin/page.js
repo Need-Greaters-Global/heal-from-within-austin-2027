@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import InviteManager from './InviteManager'
 import './admin.css'
 
 const ROLE_LABELS = {
@@ -154,7 +155,7 @@ export default function AdminDashboard() {
       </header>
 
       <nav className="admin__tabs">
-        {['overview', 'registrations', 'verification', 'revenue', 'contacts', 'sponsors', 'waitlist'].map((tab) => (
+        {['overview', 'registrations', 'verification', 'revenue', 'invites', 'contacts', 'sponsors', 'waitlist'].map((tab) => (
           <button
             key={tab}
             className={`admin__tab ${activeTab === tab ? 'admin__tab--active' : ''}`}
@@ -438,6 +439,10 @@ export default function AdminDashboard() {
               </div>
             )}
           </>
+        )}
+
+        {activeTab === 'invites' && (
+          <InviteManager secret={secret} />
         )}
 
         {activeTab === 'contacts' && (

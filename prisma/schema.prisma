@@ -48,12 +48,41 @@ model Registration {
   verifiedAt         DateTime?
   reviewedAt         DateTime?
 
+  // Which invitation was spent on this registration, if any. Null for paid
+  // registrations and for guests comped with the legacy shared code.
+  inviteCodeId String?
+  inviteCode   InviteCode? @relation(fields: [inviteCodeId], references: [id])
+
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
   // One badge per person, not per inbox. Blocks the same human registering
   // twice while letting colleagues share an address.
   @@unique([email, firstName, lastName])
+}
+
+// A named, countable invitation instead of one shared secret.
+//
+// SPECIAL_INVITE_CODE was a single string worth a $750–1,000 ticket, with no
+// use limit, no expiry, and no way to revoke it for one person — once it left
+// the room it was gone for everyone. Each guest now gets their own code that
+// stops working after they use it, and the admin can see exactly who redeemed
+// what.
+model InviteCode {
+  id     String  @id @default(cuid())
+  code   String  @unique
+  // Who it was cut for — "Dr. Jane Smith, keynote guest". Shown in /admin.
+  label  String?
+
+  // Single-use is the default; raise it for a code handed to a small group.
+  maxUses   Int @default(1)
+  usedCount Int @default(0)
+
+  expiresAt  DateTime?
+  disabledAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  redemptions Registration[]
 }
 
 model SponsorInquiry {

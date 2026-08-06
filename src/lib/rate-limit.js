@@ -34,4 +34,11 @@ export const checkoutLimiter = rateLimit({ interval: 60000, limit: 30 })
 export const npiLimiter = rateLimit({ interval: 60000, limit: 30 })
 
 export const authLimiter = rateLimit({ interval: 60000, limit: 5 })
+
+// Invitation codes are 12 characters from a 30-character alphabet — about
+// 5×10^17 combinations, so guessing is not the threat and a tight limit only
+// punishes a guest retyping the code off a printed invitation. Still capped,
+// and still its own bucket so two colleagues behind one office IP don't lock
+// each other out.
+export const inviteLimiter = rateLimit({ interval: 60000, limit: 20 })
 export const contactLimiter = rateLimit({ interval: 300000, limit: 3 })

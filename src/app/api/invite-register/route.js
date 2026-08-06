@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { apiLimiter } from '@/lib/rate-limit'
-import { isValidInviteCode, INVITE_TICKET_ID } from '@/lib/invite'
+import { redeemInviteCode, releaseInviteCode, inviteMessage, INVITE_TICKET_ID } from '@/lib/invite'
 import { sendRegistrationEmails } from '@/lib/emails/registration'
 import { STATUS } from '@/lib/verification'
 import { isSettled } from '@/lib/registration-status'
@@ -29,12 +29,9 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
     }
 
-    if (!isValidInviteCode(code)) {
-      return NextResponse.json({ error: 'That invitation code is not valid.' }, { status: 403 })
-    }
-
     // Identity is the person, not the mailbox. An unpaid row from an abandoned
     // card attempt is a draft, not a duplicate — see registration-status.js.
+    // Checked before the code is spent, so a duplicate attempt doesn't burn it.
     const identity = identityWhere({ email, firstName, lastName })
     const existing = await prisma.registration.findUnique({ where: identity })
 
@@ -42,7 +39,15 @@ export async function POST(request) {
       return NextResponse.json({ error: `${firstName} ${lastName} is already registered with this email.` }, { status: 409 })
     }
 
+    // Spends a use. Everything after this must either succeed or hand it back.
+    const redemption = await redeemInviteCode(code)
+
+    if (!redemption.ok) {
+      return NextResponse.json({ error: inviteMessage(redemption.state) }, { status: 403 })
+    }
+
     const data = {
+      inviteCodeId: redemption.inviteCodeId || null,
       firstName,
       lastName,
       email,
@@ -53,20 +58,32 @@ export async function POST(request) {
       stripeSessionId: null,
       paymentStatus: 'comp',
       verificationStatus: STATUS.NOT_REQUIRED,
-      verificationNote: 'Complimentary — registered with an invitation code.',
+      verificationNote: redemption.legacy
+        ? 'Complimentary — registered with the legacy shared invitation code.'
+        : `Complimentary — invitation code${redemption.label ? ` (${redemption.label})` : ''}.`,
       // Stamped up front for the same reason as the paid flow: it marks the
       // confirmation as claimed so nothing else re-sends it. Cleared if the
       // send below throws.
       confirmationSentAt: new Date(),
     }
 
-    const registration = existing
-      ? await prisma.registration.update({ where: identity, data })
-      : await prisma.registration.create({ data })
+    let registration
+    try {
+      registration = existing
+        ? await prisma.registration.update({ where: identity, data })
+        : await prisma.registration.create({ data })
+    } catch (writeError) {
+      // The use was already claimed; give it back rather than burning the
+      // guest's only invitation on a failed write.
+      await releaseInviteCode(redemption.inviteCodeId)
+      throw writeError
+    }
 
     try {
       await sendRegistrationEmails(registration)
     } catch (sendError) {
+      // The registration itself stands — only the email failed. Keep the code
+      // spent (they ARE registered) and let the confirmation be re-sent.
       await prisma.registration.update({
         where: { id: registration.id },
         data: { confirmationSentAt: null },

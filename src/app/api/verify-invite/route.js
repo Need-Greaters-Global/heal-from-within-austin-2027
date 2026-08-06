@@ -1,17 +1,25 @@
 import { NextResponse } from 'next/server'
-import { authLimiter } from '@/lib/rate-limit'
-import { isValidInviteCode } from '@/lib/invite'
+import { inviteLimiter } from '@/lib/rate-limit'
+import { inspectInviteCode, inviteMessage, INVITE_STATE } from '@/lib/invite'
 
-// Lets the form switch into complimentary mode. Advisory only —
-// /api/invite-register re-checks the code before creating anything.
+// Lets the form switch into complimentary mode. Advisory and non-consuming —
+// /api/invite-register is what actually spends a use, and it re-checks.
+//
+// Rate limited hard: without it this endpoint is a free oracle for guessing
+// codes that are each worth a $750–1,000 ticket.
 export async function POST(request) {
   const ip = request.headers.get('x-forwarded-for') || 'unknown'
-  const { success } = authLimiter(ip)
+  const { success } = inviteLimiter(ip)
   if (!success) {
-    return NextResponse.json({ error: 'Too many attempts' }, { status: 429 })
+    return NextResponse.json({ error: 'Too many attempts. Please wait a minute.' }, { status: 429 })
   }
 
   const { code } = await request.json().catch(() => ({}))
+  const { state, label } = await inspectInviteCode(code)
 
-  return NextResponse.json({ valid: isValidInviteCode(code) })
+  if (state !== INVITE_STATE.VALID) {
+    return NextResponse.json({ valid: false, reason: state, error: inviteMessage(state) })
+  }
+
+  return NextResponse.json({ valid: true, label: label || null })
 }

@@ -148,7 +148,9 @@ function RegisterForm({ ticket }) {
       setInviteApplied(true)
       setError('')
     } else {
-      setInviteError('That invitation code is not valid.')
+      // The server distinguishes not-a-code from already-used and expired.
+      // "Not valid" for a code someone was genuinely sent reads as an accusation.
+      setInviteError(data.error || 'That invitation code is not valid.')
     }
   }
 
@@ -414,12 +416,12 @@ function RegisterForm({ ticket }) {
             </p>
           ) : (
             <>
-              <label className="rp-form__label">Invitation Code</label>
+              <label className="rp-form__label">Invitation Code (optional)</label>
               <div className="rp-form__invite-row">
                 <input
                   type="text"
                   className="rp-form__input"
-                  placeholder="If you were personally invited"
+                  placeholder="Enter your code if you have one"
                   value={inviteCode}
                   onChange={(e) => { setInviteCode(e.target.value); setInviteError('') }}
                 />
