@@ -79,6 +79,7 @@ function RegisterForm({ ticket }) {
   const [inviteError, setInviteError] = useState('')
   const dropdownRef = useRef(null)
   const formRef = useRef(null)
+  const chargeAttempted = useRef(false)
 
   const priceLabel = inviteApplied ? 'Complimentary' : formatPrice(currentAmount(ticket), true)
   // An applied invitation code supersedes the selected tier entirely: the
@@ -184,6 +185,25 @@ function RegisterForm({ ticket }) {
 
     setSubmitting(true)
 
+    // Every await below can reject outright — a dropped connection, a blocked
+    // request, Stripe.js failing to load. Without this the rejection escapes
+    // handleSubmit, `submitting` stays true, and the button sits on
+    // "Processing..." forever with no error and no way back.
+    try {
+      await runSubmission({ firstName, lastName, email, organization })
+    } catch (err) {
+      console.error('registration submit failed:', err)
+      setError(
+        chargeAttempted.current
+          ? 'We lost the connection while finishing your registration. Your card may already have been charged — ' +
+            'please check your email for a confirmation before paying again, or contact conference@pepmed.org.'
+          : 'We couldn\'t reach the server. Please check your connection and try again.'
+      )
+      setSubmitting(false)
+    }
+  }
+
+  async function runSubmission({ firstName, lastName, email, organization }) {
     // Comped guests never touch Stripe — a zero-amount PaymentIntent isn't a
     // thing, so this path writes the registration and sends the email directly.
     if (inviteApplied) {
@@ -231,6 +251,10 @@ function RegisterForm({ ticket }) {
       return
     }
 
+    // From here on the card may actually be charged, which changes what we can
+    // safely tell someone when things go wrong.
+    chargeAttempted.current = true
+
     const { error: payError, paymentIntent } = await stripe.confirmPayment({
       elements,
       clientSecret: regData.clientSecret,
@@ -244,11 +268,15 @@ function RegisterForm({ ticket }) {
     }
 
     if (paymentIntent.status === 'succeeded') {
+      // The payment is done; this call only nudges the confirmation email out
+      // early. If it fails, the Stripe webhook sends it — so it must never
+      // stand between a paid registrant and their success screen.
       await fetch('/api/registration-confirm', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ paymentIntentId: paymentIntent.id }),
-      })
+      }).catch((err) => console.error('confirmation ping failed (webhook will cover it):', err))
+
       setSuccess(true)
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
