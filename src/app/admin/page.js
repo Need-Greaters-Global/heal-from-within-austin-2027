@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react'
 import InviteManager from './InviteManager'
+import { DinnerRsvps, HearingSignups } from './PepmedForms'
+import { downloadCsv } from '@/lib/csv'
 import './admin.css'
 
 const ROLE_LABELS = {
@@ -22,17 +24,11 @@ const TICKET_LABELS = {
   student: 'Student / Trainee',
 }
 
-function downloadCsv(filename, header, rows) {
-  const esc = (c) => `"${String(c ?? '').replace(/"/g, '""')}"`
-  const csv = [header, ...rows].map((r) => r.map(esc).join(',')).join('\n')
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = filename
-  a.click()
-  URL.revokeObjectURL(url)
-}
+// The dinner and hearing lists come from pepmed.org's own database, so they
+// are fetched only when one of those tabs is opened rather than on every
+// dashboard load — a cross-region query has no business delaying the
+// registration numbers.
+const PEPMED_TABS = ['dinner', 'hearing']
 
 export default function AdminDashboard() {
   const [authed, setAuthed] = useState(false)
@@ -41,6 +37,8 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [activeTab, setActiveTab] = useState('overview')
+  const [pepmed, setPepmed] = useState(null)
+  const [pepmedError, setPepmedError] = useState('')
 
   async function handleLogin(e) {
     e.preventDefault()
@@ -74,6 +72,27 @@ export default function AdminDashboard() {
         .catch(() => localStorage.removeItem('aapm-admin-secret'))
     }
   }, [])
+
+  // Loaded once, on first visit to either pepmed.org tab. The route answers
+  // 200 with an `error` string when that database is unreachable, so a failure
+  // there shows a note in the tab instead of looking like a lost session.
+  useEffect(() => {
+    if (!authed || pepmed || !PEPMED_TABS.includes(activeTab)) return
+
+    let cancelled = false
+    fetch('/api/admin/pepmed', { headers: { Authorization: `Bearer ${secret}` } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('Could not load pepmed.org form data.'))))
+      .then((json) => {
+        if (cancelled) return
+        setPepmed(json)
+        setPepmedError(json.error || '')
+      })
+      .catch((err) => {
+        if (!cancelled) setPepmedError(err.message)
+      })
+
+    return () => { cancelled = true }
+  }, [authed, activeTab, pepmed, secret])
 
   async function refreshData() {
     const res = await fetch('/api/admin', { headers: { Authorization: `Bearer ${secret}` } })
@@ -113,6 +132,8 @@ export default function AdminDashboard() {
     setAuthed(false)
     setData(null)
     setSecret('')
+    setPepmed(null)
+    setPepmedError('')
   }
 
   if (!authed) {
@@ -155,7 +176,7 @@ export default function AdminDashboard() {
       </header>
 
       <nav className="admin__tabs">
-        {['overview', 'registrations', 'verification', 'revenue', 'invites', 'contacts', 'sponsors', 'waitlist'].map((tab) => (
+        {['overview', 'registrations', 'verification', 'revenue', 'invites', 'contacts', 'sponsors', 'waitlist', 'dinner', 'hearing'].map((tab) => (
           <button
             key={tab}
             className={`admin__tab ${activeTab === tab ? 'admin__tab--active' : ''}`}
@@ -496,6 +517,22 @@ export default function AdminDashboard() {
               </div>
             )}
           </div>
+        )}
+
+        {activeTab === 'dinner' && (
+          <DinnerRsvps
+            rows={pepmed?.dinnerRsvps}
+            loading={!pepmed && !pepmedError}
+            error={pepmedError}
+          />
+        )}
+
+        {activeTab === 'hearing' && (
+          <HearingSignups
+            rows={pepmed?.hearingSignups}
+            loading={!pepmed && !pepmedError}
+            error={pepmedError}
+          />
         )}
 
       </div>
