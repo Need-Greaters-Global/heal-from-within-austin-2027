@@ -110,6 +110,47 @@ model WaitlistSubscriber {
   @@map("waitlist_subscribers")
 }
 
+// A broadcast written in /admin — announcements, programme updates, the "one
+// month to go" email. Kept as a row rather than sent-and-forgotten so a draft
+// survives a closed tab, and so there is a record of exactly what went out, to
+// which list, and how many copies actually left.
+model EmailCampaign {
+  id        String  @id @default(cuid())
+  name      String
+  subject   String
+  // Inbox preview line. Empty is fine; clients then pull the opening sentence.
+  preheader String?
+  // Author-written HTML, without the wrapper — the shell, footer and
+  // unsubscribe line are added at send time by src/lib/emails/campaign.js.
+  bodyHtml  String
+  // One of the ids in src/lib/campaign-audiences.js.
+  audience  String
+
+  // draft | sending | sent | failed. `sending` is claimed atomically before the
+  // first message leaves, so a double-clicked send button, or a retried
+  // request, cannot mail the list twice.
+  status         String    @default("draft")
+  recipientCount Int       @default(0)
+  sentCount      Int       @default(0)
+  failedCount    Int       @default(0)
+  lastError      String?
+  testSentAt     DateTime?
+  sentAt         DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Anyone who used the unsubscribe link in a campaign. One table for every
+// audience, keyed by address, because the same person can sit on the waitlist
+// and in the registrations table at once — opting out has to mean everywhere.
+model EmailOptOut {
+  email     String   @id
+  // Which campaign the opt-out came from, for context.
+  source    String?
+  createdAt DateTime @default(now())
+}
+
 model ContactMessage {
   id           String   @id @default(cuid())
   name         String
