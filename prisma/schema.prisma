@@ -141,6 +141,24 @@ model EmailCampaign {
   updatedAt DateTime @updatedAt
 }
 
+// What Reoon last said about an address, cached so a list is not re-verified
+// (and re-charged) before every send.
+//
+// Only the verdict is kept, not the full report: the decision this drives is
+// binary — does the campaign go to this address or not — and the raw payload is
+// a snapshot of a mailbox that can change tomorrow anyway.
+model EmailVerification {
+  email String @id
+  // Reoon's power-mode status: safe | invalid | disabled | disposable |
+  // inbox_full | catch_all | role_account | spamtrap | unknown. Which of these
+  // actually stop a send is a policy decision, and lives in
+  // src/lib/email-verification.js so it can change without re-verifying.
+  status     String
+  score      Int?
+  safeToSend Boolean  @default(false)
+  checkedAt  DateTime @default(now())
+}
+
 // Anyone who used the unsubscribe link in a campaign. One table for every
 // audience, keyed by address, because the same person can sit on the waitlist
 // and in the registrations table at once — opting out has to mean everywhere.

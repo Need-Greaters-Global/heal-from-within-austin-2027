@@ -109,7 +109,8 @@ export function renderCampaignHtml({ bodyHtml, preheader = '', recipient, unsubs
         PepMed 2026 Regenerative Health World Congress · September 17–18, 2026 · Washington, DC
       </p>
       <p style="font-size: 11px; color: #7A8B9C; line-height: 1.6; margin: 0;">
-        You are receiving this because you registered, joined the waitlist, or contacted us about PepMed 2026.
+        You are receiving this because you registered, joined the waitlist, RSVPd to an event, signed up for
+        hearing updates, or contacted the American Academy of Peptide Medicine.
         ${unsubUrl ? `<a href="${escapeHtml(unsubUrl)}" style="color: #7A8B9C;">Unsubscribe</a>` : '<span>Unsubscribe link appears on the real send.</span>'}
       </p>
     </div>

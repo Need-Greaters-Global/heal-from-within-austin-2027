@@ -1167,6 +1167,74 @@
   color: #7A8B9C;
 }
 
+/* Audience picker — any combination of lists, so checkboxes rather than a
+   dropdown, with each list's real recipient count beside it. */
+.admin__audience {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #E2E8F0;
+}
+
+.admin__audience-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #F1F5F9;
+  transition: background 0.15s ease;
+}
+
+.admin__audience-row:last-child {
+  border-bottom: none;
+}
+
+.admin__audience-row:hover {
+  background: #F8FAFC;
+}
+
+.admin__audience-row--on {
+  background: #F6F8FA;
+}
+
+.admin__audience-row:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.admin__audience-row input {
+  accent-color: #1A2B3C;
+  width: 15px;
+  height: 15px;
+}
+
+.admin__audience-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.85rem;
+}
+
+.admin__audience-label em {
+  font-style: normal;
+  font-size: 0.72rem;
+  color: #7A8B9C;
+}
+
+.admin__audience-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #1A2B3C;
+}
+
+.admin__audience-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .admin__input {
   font-family: inherit;
   font-size: 0.85rem;
@@ -1319,4 +1387,34 @@
   .admin__campaign-preview {
     position: static;
   }
+}
+
+/* Deliverability check, beside the audience */
+.admin__verify {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid #E2E8F0;
+  background: #F6F8FA;
+}
+
+.admin__verify-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #4A5B6C;
+}
+
+.admin__verify-bad {
+  color: #e63946;
+}
+
+.admin__verify-warn {
+  color: #b45309;
 }

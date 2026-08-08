@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { isAdminAuthorized } from '@/lib/admin-auth'
-import { AUDIENCE_IDS, audienceSummary } from '@/lib/campaign-audiences'
+import { isValidAudience, parseAudience, audienceSummary } from '@/lib/campaign-audiences'
 
 // Campaign drafts.
 //
@@ -18,9 +18,13 @@ function requireFields({ name, subject, bodyHtml, audience }) {
   if (!name?.trim()) return 'Give the campaign a name.'
   if (!subject?.trim()) return 'A subject line is required.'
   if (!bodyHtml?.trim()) return 'The email body is empty.'
-  if (!AUDIENCE_IDS.includes(audience)) return 'Choose a valid audience.'
+  if (!isValidAudience(audience)) return 'Choose at least one list to send to.'
   return null
 }
+
+// Stored in the canonical order and without unknown ids, so what comes back out
+// is what the send will actually use.
+const canonicalAudience = (value) => parseAudience(value).join(',')
 
 export async function GET(request) {
   if (!isAdminAuthorized(request)) {
@@ -50,7 +54,7 @@ export async function POST(request) {
       subject: body.subject.trim(),
       preheader: body.preheader?.trim() || null,
       bodyHtml: body.bodyHtml,
-      audience: body.audience,
+      audience: canonicalAudience(body.audience),
     },
   })
 
@@ -84,7 +88,7 @@ export async function PATCH(request) {
       subject: body.subject.trim(),
       preheader: body.preheader?.trim() || null,
       bodyHtml: body.bodyHtml,
-      audience: body.audience,
+      audience: canonicalAudience(body.audience),
       // A failed send leaves the draft editable again; clear the stale error.
       status: 'draft',
       lastError: null,

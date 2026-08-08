@@ -1,12 +1,17 @@
 import { prisma } from '@/lib/prisma'
 import { SETTLED_STATUSES } from '@/lib/registration-status'
 import { normalizeEmail } from '@/lib/unsubscribe'
+import { pepmedQuery, isPepmedConfigured } from '@/lib/pepmed-db'
+import { blockedEmails } from '@/lib/email-verification'
 
 // Who a campaign can go to.
 //
-// Every list is built from data the site already holds, deduplicated by address
-// (a clinic mailbox can appear as a registrant, a contact, and a sponsor at
-// once — they get one copy) and filtered against the opt-out table.
+// Any combination of the lists below: an audience is stored as a comma-joined
+// set of ids, so "the people at the dinner and everyone on the waitlist" is one
+// send rather than two. Every list is built from data the organisation already
+// holds, deduplicated by address (a clinic mailbox can appear as a registrant,
+// a dinner guest and a sponsor at once — they get one copy) and filtered
+// against the opt-out table.
 
 export const AUDIENCES = [
   {
@@ -34,14 +39,39 @@ export const AUDIENCES = [
     label: 'Sponsor inquiries',
     description: 'Sponsorship contacts, at any pipeline stage.',
   },
+  // The last two are pepmed.org's lists, read across from that site's database.
+  // They are the same rows the Dinner and Hearing tabs show.
   {
-    id: 'everyone',
-    label: 'Everyone',
-    description: 'All of the above, each address once.',
+    id: 'dinner',
+    label: 'Dinner RSVPs',
+    description: 'Guests of the PCAC and VIP dinners, cancellations excluded.',
+    external: true,
+  },
+  {
+    id: 'hearing',
+    label: 'PCAC hearing signups',
+    description: 'People who asked to be kept posted on the FDA hearing.',
+    external: true,
   },
 ]
 
 export const AUDIENCE_IDS = AUDIENCES.map((a) => a.id)
+
+/**
+ * Turns a stored audience value into the list of ids it means. Accepts a single
+ * id, a comma-joined set, or the legacy `everyone`. Unknown ids are dropped and
+ * the result follows the order above, so `dedupe` below keeps the richest
+ * record of anyone who appears on two lists.
+ */
+export function parseAudience(value) {
+  const wanted = new Set(String(value || '').split(',').map((id) => id.trim()).filter(Boolean))
+  if (wanted.has('everyone')) return [...AUDIENCE_IDS]
+  return AUDIENCE_IDS.filter((id) => wanted.has(id))
+}
+
+export function isValidAudience(value) {
+  return parseAudience(value).length > 0
+}
 
 function splitName(name) {
   const parts = String(name || '').trim().split(/\s+/).filter(Boolean)
@@ -110,12 +140,43 @@ async function sponsors() {
   }))
 }
 
+// Both of these live in pepmed.org's database, a separate instance. Errors are
+// deliberately not swallowed the way the waitlist's are: a list that silently
+// comes back empty would quietly mail a fraction of the intended audience.
+async function dinner() {
+  const rows = await pepmedQuery(`
+    SELECT email, "firstName", "lastName", organization
+    FROM "EventRsvp"
+    WHERE status <> 'cancelled'
+    ORDER BY "createdAt" DESC`)
+
+  return rows.map((row) => ({
+    email: row.email,
+    firstName: row.firstName,
+    lastName: row.lastName,
+    organization: row.organization || '',
+  }))
+}
+
+async function hearing() {
+  // `removed` is that list's own opt-out and is honoured here as well.
+  const rows = await pepmedQuery(`
+    SELECT name, email
+    FROM "HearingSignup"
+    WHERE status <> 'removed'
+    ORDER BY "createdAt" DESC`)
+
+  return rows.map((row) => ({ email: row.email, ...splitName(row.name), organization: '' }))
+}
+
 const SOURCES = {
   registrants: () => registrants(true),
   'registrants-incomplete': () => registrants(false),
   waitlist,
   contacts,
   sponsors,
+  dinner,
+  hearing,
 }
 
 function dedupe(people) {
@@ -140,29 +201,49 @@ async function optedOut() {
   return new Set(rows.map((row) => normalizeEmail(row.email)))
 }
 
-export async function getRecipients(audienceId) {
-  if (!AUDIENCE_IDS.includes(audienceId)) {
-    throw new Error(`Unknown audience: ${audienceId}`)
+// `includeUndeliverable` is for reporting and re-checking only, never for
+// sending. Two things need the unfiltered list: the dashboard, to say how many
+// addresses are being skipped (they are invisible once filtered), and the
+// verifier, so an address that failed three months ago is re-checked instead of
+// staying blocked forever because it was filtered out of its own list.
+export async function getRecipients(audience, { includeUndeliverable = false } = {}) {
+  const ids = parseAudience(audience)
+  if (ids.length === 0) {
+    throw new Error(`Unknown audience: ${audience}`)
   }
 
-  const lists = audienceId === 'everyone'
-    ? await Promise.all(Object.values(SOURCES).map((load) => load()))
-    : [await SOURCES[audienceId]()]
+  const lists = await Promise.all(ids.map((id) => SOURCES[id]()))
+  // Both filters are choke points on the way out, so nothing — a preview, a
+  // count, a send — can route around them. Neither is swallowed on failure:
+  // falling back to "mail everyone" is the one outcome worse than an error.
+  const [suppressed, undeliverable] = await Promise.all([
+    optedOut(),
+    includeUndeliverable ? new Set() : blockedEmails(),
+  ])
 
-  const suppressed = await optedOut()
-
-  return dedupe(lists.flat()).filter((person) => !suppressed.has(person.email))
+  return dedupe(lists.flat())
+    .filter((person) => !suppressed.has(person.email))
+    .filter((person) => !undeliverable.has(person.email))
 }
 
-// Counts shown next to each audience in the dashboard — the real, post-dedupe,
+// Counts shown beside each list in the dashboard — the real, post-dedupe,
 // post-opt-out number, so the send button never promises more than it delivers.
+// A list that cannot be read says so rather than showing a confident zero: an
+// unset PEPMED_ORG_DATABASE_URL and a genuinely empty list look identical
+// otherwise, and the difference decides whether a send is safe.
 export async function audienceSummary() {
-  const counts = await Promise.all(
-    AUDIENCES.map(async (audience) => ({
-      ...audience,
-      count: (await getRecipients(audience.id)).length,
-    }))
-  )
+  return Promise.all(
+    AUDIENCES.map(async (audience) => {
+      if (audience.external && !isPepmedConfigured()) {
+        return { ...audience, count: 0, unavailable: 'pepmed.org database is not configured.' }
+      }
 
-  return counts
+      try {
+        return { ...audience, count: (await getRecipients(audience.id)).length }
+      } catch (error) {
+        console.error(`Audience "${audience.id}" could not be counted:`, error)
+        return { ...audience, count: 0, unavailable: 'This list could not be read.' }
+      }
+    })
+  )
 }

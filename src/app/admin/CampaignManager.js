@@ -21,7 +21,9 @@ const EMPTY_DRAFT = {
 const SNIPPETS = [
   { label: 'Heading', html: '<h2 style="font-size: 20px; font-weight: 700; margin: 32px 0 12px;">Heading</h2>' },
   { label: 'Paragraph', html: '<p style="margin: 0 0 16px;">Your text here.</p>' },
-  { label: 'Button', html: '<p style="margin: 24px 0;"><a href="https://pepmed.org/register" style="display: inline-block; background: #1A2B3C; color: #FFFFFF; text-decoration: none; padding: 14px 28px; font-size: 14px; font-weight: 600;">Register now</a></p>' },
+  // %SITE% becomes this dashboard's own origin when inserted — hardcoding a
+  // domain is how the unsubscribe link once pointed at somebody else's site.
+  { label: 'Button', html: '<p style="margin: 24px 0;"><a href="%SITE%/register" style="display: inline-block; background: #1A2B3C; color: #FFFFFF; text-decoration: none; padding: 14px 28px; font-size: 14px; font-weight: 600;">Register now</a></p>' },
   { label: 'Panel', html: '<div style="background: #F6F8FA; padding: 24px; margin: 0 0 24px;"><p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #7A8B9C; margin: 0 0 12px;">Details</p><p style="margin: 0;">Date, venue, anything worth setting apart.</p></div>' },
   { label: 'Bullets', html: '<ul style="margin: 0 0 16px; padding-left: 20px;">\n  <li>First point</li>\n  <li>Second point</li>\n</ul>' },
   { label: 'Divider', html: '<hr style="border: none; border-top: 1px solid #E2E8F0; margin: 32px 0;" />' },
@@ -42,13 +44,45 @@ export default function CampaignManager({ secret }) {
   const [confirming, setConfirming] = useState(false)
   const [busy, setBusy] = useState('')
   const [notice, setNotice] = useState(null)
+  const [verification, setVerification] = useState(null)
   const bodyRef = useRef(null)
 
   const auth = { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json' }
 
   const sent = draft.id && campaigns.find((c) => c.id === draft.id)?.status === 'sent'
-  const audience = audiences.find((a) => a.id === draft.audience)
-  const recipientCount = preview?.recipientCount ?? audience?.count ?? 0
+
+  // The draft stores its audience as a comma-joined set of list ids. Reading it
+  // back through `audiences` keeps the canonical order and quietly drops any id
+  // the server no longer offers.
+  const chosen = new Set(String(draft.audience || '').split(',').filter(Boolean))
+  const selected = audiences.filter((a) => chosen.has(a.id))
+  const audienceNames = (list) => list.map((a) => a.label.toLowerCase()).join(' + ')
+
+  // For the list on the left, where a chip has room for two names at most.
+  function audienceChip(value) {
+    const ids = new Set(String(value || '').split(',').filter(Boolean))
+    const names = audiences.filter((a) => ids.has(a.id)).map((a) => a.label)
+    if (names.length === 0) return value
+    return names.length > 2 ? `${names.length} lists` : names.join(' + ')
+  }
+
+  // Until the preview has run, the sum is the best available figure — it counts
+  // anyone on two lists twice, so it is only ever an over-estimate, and the
+  // server recounts before anything is sent.
+  const estimate = selected.reduce((total, a) => total + a.count, 0)
+  const recipientCount = preview?.recipientCount ?? estimate
+
+  function setAudience(ids) {
+    update('audience', audiences.filter((a) => ids.has(a.id)).map((a) => a.id).join(','))
+    setSampleIndex(0)
+  }
+
+  function toggleAudience(id) {
+    const next = new Set(chosen)
+    if (next.has(id)) next.delete(id)
+    else next.add(id)
+    setAudience(next)
+  }
 
   const load = useCallback(async () => {
     const res = await fetch('/api/admin/campaigns', { headers: auth })
@@ -58,6 +92,51 @@ export default function CampaignManager({ secret }) {
   }, [secret])
 
   useEffect(() => { load() }, [load])
+
+  // What is already known about the chosen lists' deliverability. Read-only and
+  // free — running the check itself is the button below.
+  const loadVerification = useCallback(async () => {
+    if (!draft.audience) return setVerification(null)
+
+    const res = await fetch(`/api/admin/campaigns/verify?audience=${encodeURIComponent(draft.audience)}`, { headers: auth })
+    const data = await res.json().catch(() => null)
+    setVerification(res.ok ? data : null)
+  }, [draft.audience, secret])
+
+  useEffect(() => { loadVerification() }, [loadVerification])
+
+  // A few hundred mailboxes take longer to probe than one request may live, so
+  // the server hands back a task id and this asks again until it is done.
+  async function runVerification() {
+    setBusy('verify')
+    setNotice(null)
+
+    let taskId = null
+    for (let round = 0; round < 8; round++) {
+      const res = await fetch('/api/admin/campaigns/verify', {
+        method: 'POST',
+        headers: auth,
+        body: JSON.stringify({ audience: draft.audience, taskId }),
+      })
+      const data = await res.json().catch(() => ({}))
+
+      if (!res.ok) {
+        setBusy('')
+        return setNotice({ kind: 'error', text: data.error || 'The check could not be run.' })
+      }
+
+      if (data.summary) setVerification((current) => ({ ...current, ...data.summary }))
+      if (data.run?.done) break
+
+      taskId = data.run?.taskId
+      if (!taskId) break
+    }
+
+    setBusy('')
+    // Blocked addresses drop out of the lists, so the counts move too.
+    await Promise.all([load(), loadVerification()])
+    setNotice({ kind: 'ok', text: 'The list has been checked.' })
+  }
 
   useEffect(() => {
     setTestEmail(localStorage.getItem('pepmed-campaign-test-email') || '')
@@ -69,6 +148,11 @@ export default function CampaignManager({ secret }) {
       setPreview(null)
       return
     }
+
+    // Superseded requests must not land. Counting a big list crosses to another
+    // database and can take seconds, so a slow reply for an audience the
+    // organiser has already changed could otherwise overwrite a newer count.
+    let live = true
 
     const timer = setTimeout(async () => {
       const res = await fetch('/api/admin/campaigns/preview', {
@@ -83,10 +167,10 @@ export default function CampaignManager({ secret }) {
         }),
       })
       const data = await res.json().catch(() => null)
-      if (data && !data.error) setPreview(data)
+      if (live && data && !data.error) setPreview(data)
     }, 500)
 
-    return () => clearTimeout(timer)
+    return () => { live = false; clearTimeout(timer) }
   }, [draft.subject, draft.bodyHtml, draft.preheader, draft.audience, sampleIndex, secret])
 
   function update(field, value) {
@@ -95,7 +179,8 @@ export default function CampaignManager({ secret }) {
     setNotice(null)
   }
 
-  function insertAtCursor(text) {
+  function insertAtCursor(raw) {
+    const text = raw.replaceAll('%SITE%', window.location.origin)
     const field = bodyRef.current
     if (!field) return update('bodyHtml', draft.bodyHtml + text)
 
@@ -211,7 +296,7 @@ export default function CampaignManager({ secret }) {
                 <div className="admin__sponsor-row-meta">
                   <span className={`admin__status admin__status--${STATUS_KIND[c.status] || 'new'}`}>{c.status}</span>
                   <span className="admin__sponsor-tier">
-                    {c.status === 'sent' ? `${c.sentCount} sent` : c.audience}
+                    {c.status === 'sent' ? `${c.sentCount} sent` : audienceChip(c.audience)}
                   </span>
                 </div>
               </div>
@@ -241,20 +326,57 @@ export default function CampaignManager({ secret }) {
           />
         </label>
 
-        <label className="admin__field">
+        <div className="admin__field">
           <span>Audience</span>
-          <select
-            className="admin__input"
-            value={draft.audience}
-            disabled={sent}
-            onChange={(e) => { update('audience', e.target.value); setSampleIndex(0) }}
-          >
+
+          <div className="admin__audience">
             {audiences.map((a) => (
-              <option key={a.id} value={a.id}>{a.label} — {a.count}</option>
+              <label
+                key={a.id}
+                className={`admin__audience-row ${chosen.has(a.id) ? 'admin__audience-row--on' : ''}`}
+                title={a.unavailable || a.description}
+              >
+                <input
+                  type="checkbox"
+                  checked={chosen.has(a.id)}
+                  disabled={sent || Boolean(a.unavailable)}
+                  onChange={() => toggleAudience(a.id)}
+                />
+                <span className="admin__audience-label">
+                  {a.label}
+                  <em>{a.unavailable || a.description}</em>
+                </span>
+                <span className="admin__audience-count">{a.unavailable ? '—' : a.count}</span>
+              </label>
             ))}
-          </select>
-          {audience && <span className="admin__field-note">{audience.description}</span>}
-        </label>
+          </div>
+
+          <div className="admin__audience-actions">
+            <button
+              type="button"
+              className="admin__status-btn"
+              disabled={sent}
+              onClick={() => setAudience(new Set(audiences.filter((a) => !a.unavailable).map((a) => a.id)))}
+            >
+              All lists
+            </button>
+            <button
+              type="button"
+              className="admin__status-btn"
+              disabled={sent || selected.length === 0}
+              onClick={() => setAudience(new Set())}
+            >
+              None
+            </button>
+            <span className="admin__field-note">
+              {selected.length === 0
+                ? 'Pick at least one list.'
+                : `${audienceNames(selected)} — ${recipientCount} recipient${recipientCount === 1 ? '' : 's'} after duplicates and opt-outs.`}
+            </span>
+          </div>
+
+          {selected.length > 0 && <VerificationStrip summary={verification} busy={busy === 'verify'} onRun={runVerification} disabled={sent} />}
+        </div>
 
         <label className="admin__field">
           <span>Subject</span>
@@ -346,13 +468,17 @@ export default function CampaignManager({ secret }) {
                   Send to {recipientCount} recipient{recipientCount === 1 ? '' : 's'}
                 </button>
                 {!draft.id && <span className="admin__field-note">Save the draft before it can be sent.</span>}
-                {draft.id && recipientCount === 0 && <span className="admin__field-note">That audience is empty.</span>}
+                {draft.id && recipientCount === 0 && (
+                  <span className="admin__field-note">
+                    {selected.length === 0 ? 'No list is selected.' : 'Those lists are empty.'}
+                  </span>
+                )}
               </div>
             ) : (
               <div className="admin__campaign-confirm">
                 <p>
-                  This goes to <strong>{recipientCount}</strong> real {audience?.label.toLowerCase()} and cannot be
-                  recalled. Type <code>SEND</code> to confirm.
+                  This goes to <strong>{recipientCount}</strong> real people on {audienceNames(selected)} and cannot
+                  be recalled. Type <code>SEND</code> to confirm.
                 </p>
                 <div className="admin__campaign-test">
                   <input
@@ -443,6 +569,60 @@ export default function CampaignManager({ secret }) {
           </>
         )}
       </div>
+    </div>
+  )
+}
+
+// What is known about the chosen lists' deliverability, and the button to find
+// out. Kept beside the audience rather than near the send button on purpose:
+// checking is what you do while picking who to write to, not at the moment of
+// committing.
+function VerificationStrip({ summary, busy, onRun, disabled }) {
+  if (!summary) return null
+
+  if (!summary.configured) {
+    return (
+      <span className="admin__field-note">
+        Address checking is off — set REOON_API_KEY to find dead addresses before a send finds them for you.
+      </span>
+    )
+  }
+
+  const { total, verified, unverified, blocked, risky, credits } = summary
+
+  const state = unverified === 0
+    ? `All ${total} addresses checked.`
+    : verified === 0
+      ? `None of the ${total} addresses have been checked yet.`
+      : `${verified} of ${total} checked.`
+
+  return (
+    <div className="admin__verify">
+      <div className="admin__verify-text">
+        <span>{state}</span>
+        {blocked > 0 && (
+          <span className="admin__verify-bad">
+            {blocked} undeliverable — skipped, and already out of the count above.
+          </span>
+        )}
+        {risky > 0 && (
+          <span className="admin__verify-warn">
+            {risky} worth a look (catch-all, shared mailbox, or no answer) — these are still sent.
+          </span>
+        )}
+        {credits && (
+          <span className="admin__muted">{credits.instant.toLocaleString()} credits left</span>
+        )}
+      </div>
+
+      <button
+        type="button"
+        className="admin__status-btn"
+        onClick={onRun}
+        disabled={busy || disabled || unverified === 0}
+      >
+        {busy ? 'Checking…' : unverified === 0 ? 'Nothing to check' : `Check ${unverified} address${unverified === 1 ? '' : 'es'}`}
+      </button>
     </div>
   )
 }
