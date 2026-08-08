@@ -39,7 +39,11 @@ export async function POST(request) {
   const recipient = samples[recipientIndex] || samples[0] || SAMPLE_RECIPIENT
   const isRealRecipient = samples.length > 0
 
-  const unsubUrl = unsubscribeUrl(siteUrl(request), recipient.email)
+  // Signed for the stand-in address, never for the real person the preview is
+  // rendered against: an unsubscribe link works the instant it is clicked, and
+  // the organiser reading their own draft must not be one stray click away from
+  // dropping an attendee off the list.
+  const unsubUrl = unsubscribeUrl(siteUrl(request), SAMPLE_RECIPIENT.email)
 
   return NextResponse.json({
     subject: applyMergeTags(subject, recipient, { escape: false }),

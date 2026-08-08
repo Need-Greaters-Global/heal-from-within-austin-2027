@@ -32,8 +32,13 @@ const MAX_RECIPIENTS = 5000
 
 const REPLY_TO = process.env.CAMPAIGN_REPLY_TO || 'conference@pepmed.org'
 
-function buildMessage(campaign, recipient, origin) {
-  const unsubUrl = unsubscribeUrl(origin, recipient.email)
+// `unsubscribeFor` exists for the test send, where the two differ: the message
+// is rendered against a real person from the list so merge tags get real data,
+// but it is delivered to the organiser — and an unsubscribe link is live the
+// moment it is clicked. Minting it for the sampled person meant testing your
+// own draft could quietly drop a paying attendee off the list.
+function buildMessage(campaign, recipient, origin, unsubscribeFor = recipient.email) {
+  const unsubUrl = unsubscribeUrl(origin, unsubscribeFor)
 
   return {
     from: EMAIL_FROM,
@@ -72,7 +77,7 @@ async function sendTest({ campaign, testEmail, origin }) {
   const [firstRecipient] = await getRecipients(campaign.audience).catch(() => [])
   const recipient = firstRecipient || SAMPLE_RECIPIENT
 
-  const message = buildMessage(campaign, recipient, origin)
+  const message = buildMessage(campaign, recipient, origin, testEmail.trim())
 
   await sendEmail({
     ...message,
