@@ -4,6 +4,7 @@ import { isAdminAuthorized } from '@/lib/admin-auth'
 import { resend, sendEmail, EMAIL_FROM } from '@/lib/resend'
 import { getRecipients } from '@/lib/campaign-audiences'
 import { unsubscribeUrl } from '@/lib/unsubscribe'
+import { siteUrl } from '@/lib/site-url'
 import {
   applyMergeTags,
   renderCampaignHtml,
@@ -30,12 +31,6 @@ const BATCH_PAUSE_MS = 600
 const MAX_RECIPIENTS = 5000
 
 const REPLY_TO = process.env.CAMPAIGN_REPLY_TO || 'conference@pepmed.org'
-
-function baseUrl(request) {
-  return request.headers.get('origin')
-    || process.env.NEXT_PUBLIC_SITE_URL
-    || 'https://pepmed.org'
-}
 
 function buildMessage(campaign, recipient, origin) {
   const unsubUrl = unsubscribeUrl(origin, recipient.email)
@@ -214,7 +209,7 @@ export async function POST(request) {
   }
 
   const body = await request.json().catch(() => ({}))
-  const origin = baseUrl(request)
+  const origin = siteUrl(request)
 
   try {
     if (body.mode === 'test') {

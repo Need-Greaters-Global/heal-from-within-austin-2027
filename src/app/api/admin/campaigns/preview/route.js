@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { isAdminAuthorized } from '@/lib/admin-auth'
 import { getRecipients } from '@/lib/campaign-audiences'
 import { unsubscribeUrl } from '@/lib/unsubscribe'
+import { siteUrl } from '@/lib/site-url'
 import {
   applyMergeTags,
   renderCampaignHtml,
@@ -15,12 +16,6 @@ import {
 // be a second implementation of the template and could drift from the real one.
 // It goes through the same renderer the send route uses, against a real person
 // from the chosen list, so merge tags are checked against real data.
-
-function baseUrl(request) {
-  return request.headers.get('origin')
-    || process.env.NEXT_PUBLIC_SITE_URL
-    || 'https://pepmed.org'
-}
 
 export async function POST(request) {
   if (!isAdminAuthorized(request)) {
@@ -44,7 +39,7 @@ export async function POST(request) {
   const recipient = samples[recipientIndex] || samples[0] || SAMPLE_RECIPIENT
   const isRealRecipient = samples.length > 0
 
-  const unsubUrl = unsubscribeUrl(baseUrl(request), recipient.email)
+  const unsubUrl = unsubscribeUrl(siteUrl(request), recipient.email)
 
   return NextResponse.json({
     subject: applyMergeTags(subject, recipient, { escape: false }),
