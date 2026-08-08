@@ -83,9 +83,51 @@ export function normalizeBody(body) {
     .join('\n')
 }
 
+// A body that opens with this marker is a finished, edge-to-edge design and
+// brings its own width, colour and spacing. It is rendered without the padded
+// white card and the wordmark above it — but never without the footer below,
+// because that is where the unsubscribe link lives.
+const FULL_BLEED_MARKER = /^\s*<!--\s*full-bleed\s*-->/i
+
+export function isFullBleed(bodyHtml) {
+  return FULL_BLEED_MARKER.test(String(bodyHtml || ''))
+}
+
 export function renderCampaignHtml({ bodyHtml, preheader = '', recipient, unsubscribeUrl: unsubUrl }) {
   const body = stripActiveContent(applyMergeTags(normalizeBody(bodyHtml), recipient))
   const preheaderText = applyMergeTags(preheader, recipient)
+
+  const footerNote = `You are receiving this because you registered, joined the waitlist, RSVPd to an event, signed up for
+        hearing updates, or contacted the American Academy of Peptide Medicine.
+        ${unsubUrl ? `<a href="${escapeHtml(unsubUrl)}" style="color: #7A8B9C;">Unsubscribe</a>` : '<span>Unsubscribe link appears on the real send.</span>'}`
+
+  if (isFullBleed(bodyHtml)) {
+    return `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+  </head>
+  <body style="margin: 0; padding: 0; background: #0B1B29;">
+    ${preheaderText ? `<div style="display: none; max-height: 0; overflow: hidden; opacity: 0;">${preheaderText}</div>` : ''}
+    ${body}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background: #0B1B29;">
+      <tr>
+        <td align="center" style="padding: 0 20px 32px;">
+          <div style="max-width: 600px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 11px; line-height: 1.6; color: #5A7086; text-align: center;">
+            <p style="margin: 0 0 8px;">
+              American Academy of Peptide Medicine<br />
+              PepMed 2026 Regenerative Health World Congress · September 17–18, 2026 · Washington, DC
+            </p>
+            <p style="margin: 0;">${footerNote}</p>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`
+  }
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -109,9 +151,7 @@ export function renderCampaignHtml({ bodyHtml, preheader = '', recipient, unsubs
         PepMed 2026 Regenerative Health World Congress · September 17–18, 2026 · Washington, DC
       </p>
       <p style="font-size: 11px; color: #7A8B9C; line-height: 1.6; margin: 0;">
-        You are receiving this because you registered, joined the waitlist, RSVPd to an event, signed up for
-        hearing updates, or contacted the American Academy of Peptide Medicine.
-        ${unsubUrl ? `<a href="${escapeHtml(unsubUrl)}" style="color: #7A8B9C;">Unsubscribe</a>` : '<span>Unsubscribe link appears on the real send.</span>'}
+        ${footerNote}
       </p>
     </div>
   </body>
