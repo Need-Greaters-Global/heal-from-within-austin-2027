@@ -9,6 +9,15 @@ import './Speakers.css'
 // Order matters — the grid is 4-across, so the first four fill the top row.
 // Lineup order per Sara, Aug 4 2026: Tatem, Means, Robichaux, Buhler pulled to
 // the top row; Albert dropped down (his tag also went Keynote → Medical).
+// Aug 11 2026: four names appended from Sara's photo drop — Yurth, LaValle,
+// Kupiec, Boes. Sara reviewed the same day and held two of the drop back until
+// she confirms them: Jay Bhaumik (Founder & CEO, Thesis Pharmacy) and Dr. Matt
+// Cook (Founder & President, BioReset Medical). Their photos are staged at
+// /images/speakers/{jay-bhaumik,matt-cook}.jpg — do not restore either without
+// her go-ahead.
+// LaValle carries his A4M/IPS peptide chairs per Sara, not his Life Time title.
+// Aug 12 2026: Lilly Beach cleared by Sara — her title is Sara's wording. Full
+// bio still to come, and her tag is a placeholder until it lands.
 const SPEAKERS = [
   {
     name: 'Dr. Alex Tatem, MD',
@@ -89,6 +98,46 @@ const SPEAKERS = [
     tag: 'Longevity',
     initials: 'JS',
     img: '/images/speakers/jimmy-st-louis.jpg',
+  },
+  {
+    name: 'Dr. Elizabeth Yurth, MD',
+    role: 'Co-Founder & Chief Medical Officer',
+    org: 'Boulder Longevity Institute',
+    tag: 'Longevity',
+    initials: 'EY',
+    img: '/images/speakers/elizabeth-yurth.jpg',
+  },
+  {
+    name: 'James LaValle, R.Ph., CCN',
+    role: 'Chair, Peptide Certification Program · Chair, International Peptide Society',
+    org: 'A4M / IPS',
+    tag: 'Peptide Education',
+    initials: 'JL',
+    img: '/images/speakers/james-lavalle.jpg',
+  },
+  {
+    name: 'Thomas Kupiec, Ph.D.',
+    role: 'Founder & CEO',
+    org: 'ARL Bio Pharma',
+    tag: 'Testing & Quality',
+    initials: 'TK',
+    img: '/images/speakers/thomas-kupiec.jpg',
+  },
+  {
+    name: 'Michael Boes',
+    role: "Chief MAHA Officer · Fmr. Senior Advisor, U.S. Dept. of Health & Human Services",
+    org: "Steak 'n Shake",
+    tag: 'Policy',
+    initials: 'MB',
+    img: '/images/speakers/michael-boes.jpg',
+  },
+  {
+    name: 'Lilly Beach',
+    role: 'Chief Executive Officer',
+    org: 'American Sciences',
+    tag: 'Industry',
+    initials: 'LB',
+    img: '/images/speakers/lilly-beach.jpg',
   },
 ]
 

@@ -42,7 +42,18 @@
 /* Grid */
 .speakers__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  /* Deliberately not four equal columns. The outer cards are padded on one side
+     only — they sit flush against the section edge — while the middle two are
+     padded on both, so equal columns render the middle photos 32px narrower.
+     The outer columns give up 16px each and the middle two take 16px each,
+     which lands every card on the same content width, (100% - 192px) / 4, with
+     the dividers still centred in their 64px gutters and the row still flush at
+     both ends. The four values sum to 100%. */
+  grid-template-columns:
+    calc((100% - 64px) / 4)
+    calc((100% + 64px) / 4)
+    calc((100% + 64px) / 4)
+    calc((100% - 64px) / 4);
   gap: 0;
   border-bottom: 1px solid var(--color-border);
 }
