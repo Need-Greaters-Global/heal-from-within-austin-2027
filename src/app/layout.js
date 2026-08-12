@@ -1,5 +1,6 @@
 import './globals.css'
 import CookieConsent from '@/components/CookieConsent/CookieConsent'
+import GoogleAnalytics from '@/components/Analytics/GoogleAnalytics'
 
 export const metadata = {
   title: {
@@ -34,6 +35,14 @@ export const metadata = {
     index: true,
     follow: true,
   },
+  // Search Console's HTML-tag verification method. Set
+  // NEXT_PUBLIC_GSC_VERIFICATION to the token from the meta tag Google offers
+  // and it renders itself; leave it unset and nothing is emitted. Only needed
+  // if the Google Analytics verification method is not used, which is usually
+  // the easier route now that the GA4 tag is on the site.
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
+    : {}),
 }
 
 export default function RootLayout({ children }) {
@@ -64,6 +73,7 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <CookieConsent />
+        <GoogleAnalytics />
       </body>
     </html>
   )

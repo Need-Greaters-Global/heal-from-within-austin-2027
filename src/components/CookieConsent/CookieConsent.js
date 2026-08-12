@@ -3,6 +3,21 @@
 import { useState, useEffect } from 'react'
 import './CookieConsent.css'
 
+// Tell Google Analytics what the visitor just chose. The tag loads with every
+// storage type denied (see components/Analytics/GoogleAnalytics.js), so without
+// this call the toggles below would change nothing and the Reject button would
+// be decoration. Guarded because the tag only renders when NEXT_PUBLIC_GA_ID is
+// set, so on a preview deployment there is nothing to talk to.
+function syncConsent(prefs) {
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return
+  window.gtag('consent', 'update', {
+    analytics_storage: prefs.analytics ? 'granted' : 'denied',
+    ad_storage: prefs.marketing ? 'granted' : 'denied',
+    ad_user_data: prefs.marketing ? 'granted' : 'denied',
+    ad_personalization: prefs.marketing ? 'granted' : 'denied',
+  })
+}
+
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -23,17 +38,20 @@ export default function CookieConsent() {
   function acceptAll() {
     const allAccepted = { necessary: true, analytics: true, marketing: true }
     localStorage.setItem('aapm-cookie-consent', JSON.stringify(allAccepted))
+    syncConsent(allAccepted)
     setVisible(false)
   }
 
   function savePrefs() {
     localStorage.setItem('aapm-cookie-consent', JSON.stringify(prefs))
+    syncConsent(prefs)
     setVisible(false)
   }
 
   function rejectAll() {
     const minimal = { necessary: true, analytics: false, marketing: false }
     localStorage.setItem('aapm-cookie-consent', JSON.stringify(minimal))
+    syncConsent(minimal)
     setVisible(false)
   }
 
