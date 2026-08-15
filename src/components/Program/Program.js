@@ -51,7 +51,7 @@ export default function Program() {
                 >
                   <div className="program__num">
                     <span className="program__num-text">
-                      {String(session.index).padStart(2, '0')}
+                      {session.time || String(session.index).padStart(2, '0')}
                     </span>
                   </div>
                   <div className="program__session">
@@ -59,6 +59,24 @@ export default function Program() {
                       <h3 className="program__session-title">{session.title}</h3>
                       {session.topic && (
                         <span className="program__session-topic">{session.topic}</span>
+                      )}
+                      {session.speakers && (
+                        <ul className="program__speakers">
+                          {session.speakers.map((speaker) => (
+                            <li key={speaker.name} className="program__speaker">
+                              {speaker.role && (
+                                <span className="program__speaker-role">{speaker.role} · </span>
+                              )}
+                              <span className="program__speaker-name">{speaker.name}</span>
+                              {speaker.org && (
+                                <span className="program__speaker-org"> · {speaker.org}</span>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {session.tba && (
+                        <span className="program__tba">{session.tba}</span>
                       )}
                     </div>
                     {TYPE_LABELS[session.type] && (
@@ -74,8 +92,8 @@ export default function Program() {
         </div>
 
         <p className="program__disclaimer">
-          Draft agenda — all sessions are in development and subject to change. Speakers are
-          tentative and will be announced once confirmed. Continuing education credit is not yet
+          Tentative program. Sessions and times are subject to change, and additional speakers
+          will be announced as they are confirmed. Continuing education credit is not yet
           available and is pending accreditation.
         </p>
 

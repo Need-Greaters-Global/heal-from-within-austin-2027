@@ -1,14 +1,18 @@
-// AAPM 2026 Annual Conference — draft run of show.
+// PepMed 2026 — tentative run of show.
 //
-// Source: client draft deck, Jul 31 2026 (Day 1 / Day 2 run-of-show pages).
-// This supersedes the v7 xlsx-derived agenda in docs/programming/.
+// Source: PepMed_2026_Speaker_Sponsorship_Tracker.xlsx (Sara, Aug 15 2026),
+// "Day 1 Run of Show" / "Day 2 Run of Show" tabs. Session names, order and
+// times follow the run-of-show tabs verbatim.
 //
-// TITLES ONLY — per client instruction (Jul 31 2026), speakers are NOT to be
-// published until confirmed. Do not add `speaker` / `institution` /
-// `moderator` fields back without sign-off.
+// SPEAKERS: per the Aug 15 2026 call, Sara signed off on publishing names —
+// but ONLY people marked confirmed. Every seat that is tentative, proposed,
+// request-out or open stays off this page as a "to be announced" line. Do not
+// add a name here unless the tracker marks that person confirmed; declined
+// people (Terri DeNeui, Jillian Michaels) must never reappear.
 //
-// Day 2 is provisional: the client is sending a specific Day 2 run of show
-// by Tue Aug 4 2026.
+// Names held back despite being confirmed, pending spelling/affiliation
+// confirmation from the tracker: Lily/Lilly Beach (Domestic Manufacturing)
+// and Kristen/Kristin Gullot(t)/Gulotte (Fifty States moderator).
 
 export const TYPE_LABELS = {
   keynote: 'Keynote',
@@ -31,20 +35,114 @@ export const DAYS = [
     date: 'Thursday, September 17',
     theme: 'Policy · Science · Practice · Public Trust',
     sessions: [
-      { period: 'morning', title: 'Welcome & Opening Remarks', type: 'remarks' },
-      { period: 'morning', title: 'The State of Play', type: 'session' },
-      { period: 'morning', title: 'Peptides for Those Who Served', type: 'session', topic: 'Veteran health' },
-      { period: 'morning', title: 'Across the Female Lifespan', type: 'session', topic: "Women's health" },
-      { period: 'morning', title: 'Optimizing the Male Patient', type: 'session', topic: "Men's health" },
-      { period: 'morning', title: 'Performance, Recovery & Regeneration', type: 'session' },
-      { period: 'morning', title: 'Lunch & Featured Keynote', type: 'keynote', topic: 'Keynote in development' },
-      { period: 'afternoon', title: 'Reach & Responsibility', type: 'session', topic: 'Communicating to the public' },
-      { period: 'afternoon', title: 'Made in America', type: 'session', topic: 'Domestic manufacturing' },
-      { period: 'afternoon', title: 'Compounding to a Higher Standard', type: 'session', topic: 'Quality & standards' },
-      { period: 'afternoon', title: 'The Next Frontier: Stem Cells', type: 'session', topic: 'Regenerative medicine' },
-      { period: 'afternoon', title: 'Fifty States, Fifty Rulebooks', type: 'session', topic: 'State regulation' },
-      { period: 'afternoon', title: 'Where Do We Go From Here?', type: 'session', topic: 'Post-PCAC landscape' },
-      { period: 'afternoon', title: 'Closing Remarks & Reception', type: 'remarks' },
+      { period: 'morning', time: '8:00 AM', title: 'Registration, Check-In & Breakfast', type: 'break' },
+      {
+        period: 'morning', time: '8:40 AM', title: 'Welcome & Opening Remarks', type: 'remarks',
+        speakers: [
+          { name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' },
+          { name: 'Sara Totri', org: 'COO, AAPM' },
+          { name: 'Dr. Pradeep Albert, MD', org: 'AAPM Medical Advisory Board' },
+        ],
+      },
+      {
+        period: 'morning', time: '8:55 AM', title: 'State of Play: What Happened at PCAC and What It Means', type: 'session',
+        speakers: [
+          { name: 'Sara Totri', role: 'Moderator', org: 'COO, AAPM' },
+          { name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' },
+          { name: 'Michael Boes', org: 'AAPM Government Advisory Board' },
+        ],
+        tba: 'Additional panelists to be announced',
+      },
+      {
+        period: 'morning', time: '9:30 AM', title: "Peptide Therapeutics in Women's Health", type: 'session',
+        speakers: [
+          { name: 'Dr. Jessica Duncan, MD', org: 'IVIM Health' },
+          { name: 'Dr. Betsy Yurth, MD' },
+        ],
+        tba: 'Moderator and additional panelists to be announced',
+      },
+      {
+        period: 'morning', time: '10:00 AM', title: "Peptide Therapeutics in Men's Health", type: 'session',
+        speakers: [
+          { name: 'Dan DeNeui', org: 'Farmakeio' },
+          { name: 'Dr. Alex Tatem, MD' },
+        ],
+        tba: 'Moderator and additional panelists to be announced',
+      },
+      {
+        period: 'morning', time: '10:30 AM', title: 'Serving Those Who Served: Peptide Medicine and Veteran Health', type: 'session',
+        speakers: [
+          { name: 'Chad Robichaux', org: 'Mighty Oaks Foundation' },
+        ],
+        tba: 'Moderator and additional panelists to be announced',
+      },
+      {
+        period: 'morning', time: '11:00 AM', title: 'The Future of American Healthcare', type: 'session',
+        speakers: [
+          { name: 'Tony Lyons', role: 'Moderator', org: 'Skyhorse Publishing' },
+          { name: 'Calley Means', org: 'Senior Adviser, Office of the Secretary, HHS' },
+          { name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' },
+        ],
+        tba: 'Additional panelists to be announced',
+      },
+      {
+        period: 'morning', time: '11:35 AM', title: 'Human Performance and Recovery: Peptides in Athletic Populations', type: 'session',
+        speakers: [
+          { name: 'Jimmy St. Louis', role: 'Moderator', org: 'Agentis' },
+        ],
+        tba: 'Athlete panelists to be announced',
+      },
+      {
+        period: 'morning', time: '12:10 PM', title: 'Lunch & Featured Keynote', type: 'keynote',
+        tba: 'Keynote speaker to be announced',
+      },
+      {
+        period: 'afternoon', time: '1:40 PM', title: 'Reach and Responsibility: Communicating Peptide Medicine to the Public', type: 'session',
+        speakers: [
+          { name: 'Dr. Alex Tatem, MD', role: 'Moderator' },
+        ],
+        tba: 'Panelists to be announced',
+      },
+      {
+        period: 'afternoon', time: '2:15 PM', title: "What's Next for Compounding and the Industry", type: 'session',
+        tba: 'Speakers to be announced',
+      },
+      {
+        period: 'afternoon', time: '3:00 PM', title: 'Domestic Manufacturing and the Peptide Supply Chain', type: 'session',
+        speakers: [
+          { name: 'Gov. Phil Bryant', role: 'Moderator', org: 'Former Governor of Mississippi' },
+          { name: 'Tom Kupiec, PhD', org: 'ARL' },
+        ],
+        tba: 'Additional speakers to be announced',
+      },
+      {
+        period: 'afternoon', time: '3:35 PM', title: 'The Next Frontier: Stem Cells and Regenerative Medicine', type: 'session',
+        speakers: [
+          { name: 'Chuck Meeker, PhD, JD', org: 'AAPM Medical Advisory Board' },
+          { name: 'Jimmy St. Louis', org: 'Agentis' },
+        ],
+        tba: 'Moderator to be announced',
+      },
+      {
+        period: 'afternoon', time: '4:10 PM', title: 'Fifty States, Fifty Rulebooks: State Regulation of Peptide Medicine', type: 'session',
+        speakers: [
+          { name: 'Gov. Ricardo Rossello', org: 'Former Governor of Puerto Rico' },
+          { name: 'Gov. Phil Bryant', org: 'Former Governor of Mississippi' },
+        ],
+        tba: 'Moderator and additional panelists to be announced',
+      },
+      {
+        period: 'afternoon', time: '4:45 PM', title: 'Where Do We Go From Here: The Post-PCAC Landscape', type: 'session',
+        speakers: [
+          { name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' },
+        ],
+        tba: 'Moderator and additional panelists to be announced',
+      },
+      {
+        period: 'afternoon', time: '5:15 PM', title: 'Day 1 Closing Remarks', type: 'remarks',
+        speakers: [{ name: 'AAPM Leadership' }],
+      },
+      { period: 'afternoon', time: '5:30 PM', title: 'Evening Reception', type: 'break' },
     ],
   },
   {
@@ -52,23 +150,33 @@ export const DAYS = [
     label: 'Day 2',
     date: 'Friday, September 18',
     theme: 'Clinical Education & Practice',
-    note: 'Continuing education programming. Academic partnerships in development.',
+    note: 'Continuing education programming. Session times and additional sessions to be announced.',
     sessions: [
-      { period: 'morning', title: 'Breakfast & CE Check-In', type: 'break', topic: 'Attendance capture begins' },
-      { period: 'morning', title: 'Opening & CE Housekeeping', type: 'remarks' },
-      { period: 'morning', title: 'Keynote: The Science of Peptides', type: 'keynote' },
-      { period: 'morning', title: 'Peptide Pharmacology', type: 'session' },
-      { period: 'morning', title: 'BPC-157 & TB-500', type: 'session' },
-      { period: 'morning', title: 'Compounding Standards', type: 'session' },
-      { period: 'afternoon', title: 'Interpreting Labs', type: 'session' },
-      { period: 'afternoon', title: 'Physician + Pharmacy', type: 'fireside' },
-      { period: 'afternoon', title: 'Academic Medicine', type: 'fireside' },
-      { period: 'afternoon', title: 'Building a Peptide Practice', type: 'fireside' },
-      // Was 'CE Workshop' / type 'workshop' — retitled Aug 4 2026 because the
-      // client confirmed there are no workshops at the event. Awaiting Sara's
-      // sign-off; revert this line if she wants the session named otherwise.
-      { period: 'afternoon', title: 'CE Session', type: 'session' },
-      { period: 'afternoon', title: 'Closing Keynote', type: 'keynote' },
+      { period: 'morning', time: '8:00 AM', title: 'Registration, Check-In & Breakfast', type: 'break' },
+      {
+        period: 'morning', time: '8:40 AM', title: 'Welcome & Opening Remarks', type: 'remarks',
+        speakers: [{ name: 'Dr. Pradeep Albert, MD', org: 'AAPM Medical Advisory Board' }],
+      },
+      {
+        period: 'morning', time: '9:00 AM', title: 'A Systems-Biology Framework for Precision Peptide Therapy', type: 'session',
+        speakers: [{ name: 'Jim LaValle', org: 'Virtual session' }],
+      },
+      {
+        period: 'morning', time: '10:00 AM', title: 'Nutrients + Peptides', type: 'session',
+        speakers: [{ name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' }],
+      },
+      {
+        period: 'morning', time: '11:00 AM', title: 'Clinical Session', type: 'session', topic: 'Topic to be announced',
+        speakers: [{ name: 'Dr. Betsy Yurth, MD' }],
+      },
+      {
+        period: 'afternoon', time: '12:30 PM', title: 'Case-Based Clinical Reviews', type: 'session', topic: 'Cardiology case series',
+        speakers: [{ name: 'Dr. Abid Husain, MD' }],
+      },
+      {
+        period: 'afternoon', time: '2:30 PM', title: 'Clinical Session', type: 'session', topic: 'Topic to be announced',
+        speakers: [{ name: 'Dr. Pradeep Albert, MD', org: 'AAPM Medical Advisory Board' }],
+      },
     ],
   },
 ]
