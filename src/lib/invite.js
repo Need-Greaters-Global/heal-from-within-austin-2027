@@ -1,10 +1,13 @@
 // Invitation codes (server-only).
 //
-// Two kinds exist. Per-guest codes live in the InviteCode table: each one is
-// countable, revocable, and normally good for exactly one registration. The
-// legacy SPECIAL_INVITE_CODE is a single shared string with no limit and no
-// expiry — it is still honoured because guests were handed it before the table
-// existed, but nothing new should use it. Unset the env var to retire it.
+// Three kinds exist. Per-guest comp codes live in the InviteCode table with
+// percentOff NULL: each one is countable, revocable, and normally good for
+// exactly one free registration. Discount codes live in the same table with
+// percentOff set (e.g. 25): they never comp anyone — the paid checkout applies
+// the percentage to the tier price instead. The legacy SPECIAL_INVITE_CODE is
+// a single shared string with no limit and no expiry — it is still honoured
+// because guests were handed it before the table existed, but nothing new
+// should use it. Unset the env var to retire it.
 //
 // Codes are worth a $750–1,000 ticket, so nothing here is ever exposed to the
 // client bundle and every check happens server-side.
@@ -38,6 +41,12 @@ export const INVITE_STATE = {
   SPENT: 'spent',
   EXPIRED: 'expired',
   DISABLED: 'disabled',
+  // A discount code posted to the complimentary route, or a comp code posted
+  // to the paid checkout. Each IS a real code — just the wrong kind for the
+  // door it was presented at — so it gets its own message instead of reading
+  // as invalid.
+  NOT_COMP: 'not-comp',
+  NOT_DISCOUNT: 'not-discount',
 }
 
 const MESSAGES = {
@@ -45,6 +54,8 @@ const MESSAGES = {
   [INVITE_STATE.SPENT]: 'This invitation code has already been used.',
   [INVITE_STATE.EXPIRED]: 'This invitation code has expired.',
   [INVITE_STATE.DISABLED]: 'This invitation code is no longer active.',
+  [INVITE_STATE.NOT_COMP]: 'This code gives a discount on a paid registration, not a complimentary ticket.',
+  [INVITE_STATE.NOT_DISCOUNT]: 'This code grants a complimentary registration — apply it on the form instead of paying.',
 }
 
 export function inviteMessage(state) {
@@ -68,7 +79,12 @@ export async function inspectInviteCode(input) {
   if (record.expiresAt && record.expiresAt <= new Date()) return { state: INVITE_STATE.EXPIRED }
   if (record.usedCount >= record.maxUses) return { state: INVITE_STATE.SPENT }
 
-  return { state: INVITE_STATE.VALID, id: record.id, label: record.label }
+  return {
+    state: INVITE_STATE.VALID,
+    id: record.id,
+    label: record.label,
+    percentOff: record.percentOff ?? null,
+  }
 }
 
 // Spends one use, atomically.
@@ -92,6 +108,7 @@ export async function redeemInviteCode(input) {
        AND "disabledAt" IS NULL
        AND ("expiresAt" IS NULL OR "expiresAt" > NOW())
        AND "usedCount" < "maxUses"
+       AND "percentOff" IS NULL
     RETURNING "id", "label"
   `
 
@@ -100,8 +117,48 @@ export async function redeemInviteCode(input) {
   }
 
   // Nothing claimed — say precisely why, so the guest isn't left guessing.
-  const { state } = await inspectInviteCode(code)
-  return { ok: false, state: state === INVITE_STATE.VALID ? INVITE_STATE.SPENT : state }
+  // A still-valid code that the UPDATE refused can only be a discount code,
+  // which is worth 25% off a ticket, not 100% — never let it comp anyone.
+  const { state, percentOff } = await inspectInviteCode(code)
+  if (state === INVITE_STATE.VALID) {
+    return { ok: false, state: percentOff != null ? INVITE_STATE.NOT_COMP : INVITE_STATE.SPENT }
+  }
+  return { ok: false, state }
+}
+
+// Spends one use of a *discount* code, atomically — the paid-checkout twin of
+// redeemInviteCode(), with the same single-UPDATE limit check. Claimed when
+// the PaymentIntent is minted, not when the payment settles: counting at
+// settlement left the window between N checkouts and their N confirmations
+// wide open, so a single-use discount code was effectively unlimited. The
+// price of claiming up front is that an abandoned card form holds a use until
+// /api/checkout hands it back on the next attempt (releaseInviteCode).
+export async function claimDiscountUse(input) {
+  const code = normalizeCode(input)
+  if (!code) return { ok: false, state: INVITE_STATE.UNKNOWN }
+
+  const claimed = await prisma.$queryRaw`
+    UPDATE "InviteCode"
+       SET "usedCount" = "usedCount" + 1
+     WHERE "code" = ${code}
+       AND "disabledAt" IS NULL
+       AND ("expiresAt" IS NULL OR "expiresAt" > NOW())
+       AND "usedCount" < "maxUses"
+       AND "percentOff" IS NOT NULL
+    RETURNING "id", "label", "percentOff"
+  `
+
+  if (claimed.length === 1) {
+    return { ok: true, id: claimed[0].id, label: claimed[0].label, percentOff: claimed[0].percentOff }
+  }
+
+  // Nothing claimed — a still-valid code the UPDATE refused can only be a
+  // comp code, which belongs to /api/invite-register, never to a card payment.
+  const { state, percentOff } = await inspectInviteCode(code)
+  if (state === INVITE_STATE.VALID) {
+    return { ok: false, state: percentOff == null ? INVITE_STATE.NOT_DISCOUNT : INVITE_STATE.SPENT }
+  }
+  return { ok: false, state }
 }
 
 // Hands a use back when the registration it was claimed for could not be

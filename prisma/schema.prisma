@@ -78,6 +78,13 @@ model InviteCode {
   maxUses   Int @default(1)
   usedCount Int @default(0)
 
+  // What the code is worth. Null means a full comp — the guest pays nothing
+  // and never touches Stripe (the original invite behaviour). A number (1–99)
+  // makes it a discount code instead: the registration stays in the paid
+  // checkout at percentOff % off the tier price. The two are mutually
+  // exclusive paths, and each route rejects the other kind.
+  percentOff Int?
+
   expiresAt  DateTime?
   disabledAt DateTime?
   createdAt  DateTime  @default(now())

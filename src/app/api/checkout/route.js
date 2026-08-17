@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server'
 import { stripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
 import { checkoutLimiter } from '@/lib/rate-limit'
-import { resolveAmount, getTicket } from '@/lib/tickets'
+import { resolveAmount, getTicket, discountedAmount } from '@/lib/tickets'
+import { claimDiscountUse, releaseInviteCode, inviteMessage, normalizeCode } from '@/lib/invite'
 import { verifyRegistration } from '@/lib/verify-registration'
 import { STATUS } from '@/lib/verification'
 import { isSettled } from '@/lib/registration-status'
@@ -29,7 +30,7 @@ export async function POST(request) {
 
   try {
     const body = await request.json()
-    const { organization, role, ticketId, npi } = body
+    const { organization, role, ticketId, npi, discountCode } = body
 
     const firstName = normalizeName(body.firstName)
     const lastName = normalizeName(body.lastName)
@@ -40,8 +41,8 @@ export async function POST(request) {
     }
 
     // Price is resolved server-side from the catalog — never from the client.
-    const amount = resolveAmount(ticketId)
-    if (amount == null) {
+    const baseAmount = resolveAmount(ticketId)
+    if (baseAmount == null) {
       return NextResponse.json({ error: 'Invalid or unavailable ticket type.' }, { status: 400 })
     }
 
@@ -74,59 +75,109 @@ export async function POST(request) {
       )
     }
 
-    // A retry after a declined card can reuse the previous intent as long as
-    // nothing about it changed — no point stacking up dead intents.
-    const paymentIntent = await reusableIntent(existing, amount) ||
-      await stripe.paymentIntents.create({
-        amount,
-        currency: 'usd',
-        payment_method_types: ['card'],
-        metadata: { ticketType: getTicket(ticketId).id },
+    // A draft left by an earlier attempt may still be holding a discount use.
+    // Hand it back (and detach it) before this attempt claims its own, so a
+    // retry on a single-use code doesn't find its only use held by the very
+    // draft it is replacing — and a later overwrite can't release it twice.
+    if (existing?.inviteCodeId) {
+      await releaseInviteCode(existing.inviteCodeId)
+      await prisma.registration.update({
+        where: { id: existing.id },
+        data: { inviteCodeId: null },
       })
-
-    // stripeSessionId is unique; release it from any other unpaid row first.
-    await prisma.registration.updateMany({
-      where: { stripeSessionId: paymentIntent.id, paymentStatus: 'pending', email: { not: email } },
-      data: { stripeSessionId: null },
-    })
-
-    const data = {
-      firstName,
-      lastName,
-      email,
-      organization: organization || null,
-      role,
-      ticketType: getTicket(ticketId).id,
-      amount,
-      stripeSessionId: paymentIntent.id,
-      paymentStatus: 'pending',
-      verificationStatus: verification.status,
-      verificationType: verification.type,
-      verificationValue: verification.value,
-      verificationNote: verification.note,
-      verifiedAt: verification.status === STATUS.AUTO_APPROVED ? new Date() : null,
     }
 
-    const registration = existing
-      ? await prisma.registration.update({ where: identity, data })
-      : await prisma.registration.create({ data })
+    // A discount code trims the catalog price by its percentage — resolved
+    // here, server-side, exactly like the price itself. The client sends only
+    // the code string; the percentage it displayed is never trusted. The
+    // claim is a single limit-checked UPDATE, so N people racing on the last
+    // use of a capped code get exactly one discounted intent between them.
+    // Comp codes (percentOff null) belong to /api/invite-register and are
+    // refused, so a free-ticket code can't be half-spent on a card payment.
+    // `discountRejected` tells the form to drop the applied code and let the
+    // visitor retry at full price rather than resubmitting into the same 400.
+    let discount = null
+    if (discountCode) {
+      const claim = await claimDiscountUse(discountCode)
+      if (!claim.ok) {
+        return NextResponse.json(
+          { error: inviteMessage(claim.state), discountRejected: true },
+          { status: 400 }
+        )
+      }
+      discount = claim
+    }
 
-    await stripe.paymentIntents.update(paymentIntent.id, {
-      metadata: {
-        registrationId: registration.id,
+    const amount = discountedAmount(baseAmount, discount?.percentOff)
+
+    // Everything past the claim must either finish or hand the use back — a
+    // Stripe hiccup or a failed write must not burn a use nobody received.
+    try {
+      // A retry after a declined card can reuse the previous intent as long as
+      // nothing about it changed — no point stacking up dead intents.
+      const paymentIntent = await reusableIntent(existing, amount) ||
+        await stripe.paymentIntents.create({
+          amount,
+          currency: 'usd',
+          payment_method_types: ['card'],
+          metadata: { ticketType: getTicket(ticketId).id },
+        })
+
+      // stripeSessionId is unique; release it from any other unpaid row first.
+      await prisma.registration.updateMany({
+        where: { stripeSessionId: paymentIntent.id, paymentStatus: 'pending', email: { not: email } },
+        data: { stripeSessionId: null },
+      })
+
+      const data = {
         firstName,
         lastName,
         email,
+        organization: organization || null,
         role,
         ticketType: getTicket(ticketId).id,
-      },
-      receipt_email: email,
-    })
+        amount,
+        // Which discount is holding a use for this attempt. Explicitly null
+        // otherwise, so a draft that once carried a code doesn't keep it.
+        inviteCodeId: discount?.id || null,
+        stripeSessionId: paymentIntent.id,
+        paymentStatus: 'pending',
+        verificationStatus: verification.status,
+        verificationType: verification.type,
+        verificationValue: verification.value,
+        verificationNote: verification.note,
+        verifiedAt: verification.status === STATUS.AUTO_APPROVED ? new Date() : null,
+      }
 
-    return NextResponse.json({
-      registrationId: registration.id,
-      clientSecret: paymentIntent.client_secret,
-    })
+      const registration = existing
+        ? await prisma.registration.update({ where: identity, data })
+        : await prisma.registration.create({ data })
+
+      await stripe.paymentIntents.update(paymentIntent.id, {
+        metadata: {
+          registrationId: registration.id,
+          firstName,
+          lastName,
+          email,
+          role,
+          ticketType: getTicket(ticketId).id,
+          // Visible in the Stripe dashboard, so a discounted charge explains
+          // itself without a trip back to the database.
+          ...(discount && { discountCode: normalizeCode(discountCode), percentOff: String(discount.percentOff) }),
+        },
+        receipt_email: email,
+      })
+
+      return NextResponse.json({
+        registrationId: registration.id,
+        clientSecret: paymentIntent.client_secret,
+      })
+    } catch (checkoutError) {
+      // The use was already claimed; give it back rather than burning it on a
+      // checkout nobody completed. Mirrors /api/invite-register.
+      if (discount) await releaseInviteCode(discount.id)
+      throw checkoutError
+    }
   } catch (error) {
     if (error.code === 'P2002') {
       return NextResponse.json({ error: 'This person is already registered with this email address.' }, { status: 409 })

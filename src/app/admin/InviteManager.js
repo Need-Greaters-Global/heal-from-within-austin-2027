@@ -24,6 +24,11 @@ export default function InviteManager({ secret }) {
   const [label, setLabel] = useState('')
   const [count, setCount] = useState(1)
   const [maxUses, setMaxUses] = useState(1)
+  // Blank = comp code; a number = percent-off discount code.
+  const [percentOff, setPercentOff] = useState('')
+  // Optional memorable code (e.g. EmpowerPeptide) instead of a generated one.
+  const [customCode, setCustomCode] = useState('')
+  const [createError, setCreateError] = useState('')
   const [creating, setCreating] = useState(false)
   const [justCreated, setJustCreated] = useState([])
   const [copied, setCopied] = useState('')
@@ -44,18 +49,44 @@ export default function InviteManager({ secret }) {
   async function handleCreate(e) {
     e.preventDefault()
     setCreating(true)
-    const res = await fetch('/api/admin/invites', {
-      method: 'POST',
-      headers: auth,
-      body: JSON.stringify({ label, count, maxUses }),
-    })
-    const data = await res.json().catch(() => ({}))
-    setJustCreated(data.created || [])
-    setLabel('')
-    setCount(1)
-    setMaxUses(1)
-    setCreating(false)
-    await load()
+    setCreateError('')
+
+    // The finally clause is what un-sticks the Create button when the fetch
+    // itself rejects — otherwise a network blip disables it for good.
+    try {
+      const res = await fetch('/api/admin/invites', {
+        method: 'POST',
+        headers: auth,
+        body: JSON.stringify({
+          label,
+          // The count input locks to 1 while a custom code is typed; send
+          // what the admin sees, not the stale batch size behind it.
+          count: customCode.trim() ? 1 : count,
+          maxUses,
+          percentOff,
+          customCode,
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+
+      if (!res.ok) {
+        // Leave the form filled so a rejected custom code can be corrected.
+        setCreateError(data.error || 'Could not create the code.')
+        return
+      }
+
+      setJustCreated(data.created || [])
+      setLabel('')
+      setCount(1)
+      setMaxUses(1)
+      setPercentOff('')
+      setCustomCode('')
+      await load()
+    } catch {
+      setCreateError('Could not reach the server. Please try again.')
+    } finally {
+      setCreating(false)
+    }
   }
 
   async function toggle(code) {
@@ -84,10 +115,11 @@ export default function InviteManager({ secret }) {
         <button
           className="admin__export"
           onClick={() => {
-            const rows = [['Code', 'For', 'Status', 'Used', 'Redeemed by']]
+            const rows = [['Code', 'For', 'Worth', 'Status', 'Used', 'Redeemed by']]
               .concat(codes.map((c) => [
                 formatCode(c.code),
                 c.label || '',
+                c.percentOff ? `${c.percentOff}% off` : 'Comp',
                 statusOf(c).label,
                 `${c.usedCount}/${c.maxUses}`,
                 c.redemptions.map((r) => `${r.firstName} ${r.lastName} <${r.email}>`).join('; '),
@@ -124,7 +156,11 @@ export default function InviteManager({ secret }) {
         />
         <label className="admin__invite-field">
           <span>How many</span>
-          <input type="number" min="1" max="50" value={count}
+          {/* A custom code is necessarily a single code, so the batch size
+              locks to 1 while one is being typed. */}
+          <input type="number" min="1" max="50"
+            value={customCode.trim() ? 1 : count}
+            disabled={Boolean(customCode.trim())}
             onChange={(e) => setCount(e.target.value)} />
         </label>
         <label className="admin__invite-field">
@@ -132,10 +168,23 @@ export default function InviteManager({ secret }) {
           <input type="number" min="1" value={maxUses}
             onChange={(e) => setMaxUses(e.target.value)} />
         </label>
+        <label className="admin__invite-field">
+          <span>% off (blank = comp)</span>
+          <input type="number" min="1" max="99" placeholder="—" value={percentOff}
+            onChange={(e) => setPercentOff(e.target.value)} />
+        </label>
+        <input
+          className="admin__invite-input"
+          placeholder="Custom code (optional, e.g. EmpowerPeptide — otherwise random)"
+          value={customCode}
+          onChange={(e) => setCustomCode(e.target.value)}
+        />
         <button className="admin__invite-create" type="submit" disabled={creating}>
           {creating ? 'Creating…' : 'Create codes'}
         </button>
       </form>
+
+      {createError && <p className="admin__invite-warning">{createError}</p>}
 
       {justCreated.length > 0 && (
         <div className="admin__invite-fresh">
@@ -162,6 +211,7 @@ export default function InviteManager({ secret }) {
               <tr>
                 <th>Code</th>
                 <th>For</th>
+                <th>Worth</th>
                 <th>Status</th>
                 <th>Used</th>
                 <th>Redeemed by</th>
@@ -180,6 +230,7 @@ export default function InviteManager({ secret }) {
                       </button>
                     </td>
                     <td>{c.label || <span className="admin__muted">—</span>}</td>
+                    <td>{c.percentOff ? `${c.percentOff}% off` : 'Comp'}</td>
                     <td><span className={`admin__status admin__status--${status.kind}`}>{status.label}</span></td>
                     <td>{c.usedCount}/{c.maxUses}</td>
                     <td>

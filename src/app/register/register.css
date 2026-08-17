@@ -405,6 +405,13 @@
   color: var(--color-primary);
 }
 
+/* The pre-discount price, struck through beside the discounted total. */
+.rp-form__total-was {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-right: 10px;
+}
+
 /* Submit */
 .rp-form__submit {
   font-family: var(--font-mono);
@@ -587,6 +594,18 @@
 
 .rp-form__invite-row .rp-form__input {
   flex: 1;
+}
+
+/* Applied-discount state: the confirmation line sits where the input was,
+   with the Remove button beside it. */
+.rp-form__invite-row .rp-form__check {
+  flex: 1;
+  align-self: center;
+}
+
+.rp-form__invite-row .rp-form__invite-btn {
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 .rp-form__invite-btn {

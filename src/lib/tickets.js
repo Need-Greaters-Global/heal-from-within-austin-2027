@@ -111,6 +111,16 @@ export function resolveAmount(id, now = Date.now()) {
   return currentAmount(ticket, now)
 }
 
+// Price after a percent-off discount code, in cents. Shared by the server
+// (authoritative charge in /api/checkout) and the client (displayed total), so
+// the number on the button is always the number on the card. Rounded to the
+// cent; null percentOff passes the price through untouched.
+export function discountedAmount(cents, percentOff) {
+  if (cents == null) return null
+  if (percentOff == null) return cents
+  return Math.round((cents * (100 - percentOff)) / 100)
+}
+
 // Tickets a visitor can actually select in the checkout right now.
 export function purchasableTickets() {
   return TICKETS.filter((t) => t.purchasable)

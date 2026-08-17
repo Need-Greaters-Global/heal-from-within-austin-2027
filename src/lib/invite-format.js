@@ -13,9 +13,15 @@ export function normalizeCode(input) {
   return String(input ?? '').trim().toUpperCase().replace(/[\s-]/g, '')
 }
 
+// Length of a machine-generated code — the only kind that gets hyphenated.
+const GENERATED_LENGTH = 12
+
 // Readable form, for anywhere a human reads or retypes a code: admin listings,
-// emailed invitations, printed cards.
+// emailed invitations, printed cards. Only the 12-character generated codes
+// are chunked; a vanity discount code like EMPOWERPEPTIDE is a word and reads
+// worse cut into fours ("EMPO-WERP-EPTI-DE").
 export function formatCode(code) {
   const clean = normalizeCode(code)
+  if (clean.length !== GENERATED_LENGTH) return clean
   return clean.match(/.{1,4}/g)?.join('-') || clean
 }

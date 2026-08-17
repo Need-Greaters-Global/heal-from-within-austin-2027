@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { randomBytes } from 'crypto'
 import { prisma } from '@/lib/prisma'
 import { isAdminAuthorized } from '@/lib/admin-auth'
-import { generateCode, normalizeCode } from '@/lib/invite'
+import { generateCode, normalizeCode, isLegacySharedCode } from '@/lib/invite'
 
 const MAX_BATCH = 50
 
@@ -42,10 +42,53 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
-  const { label, count = 1, maxUses = 1, expiresAt } = await request.json().catch(() => ({}))
+  const { label, count = 1, maxUses = 1, expiresAt, percentOff, customCode } = await request.json().catch(() => ({}))
 
   const howMany = Math.min(Math.max(parseInt(count, 10) || 1, 1), MAX_BATCH)
   const uses = Math.max(parseInt(maxUses, 10) || 1, 1)
+
+  // Blank means a comp code (the default); a number makes every code in the
+  // batch a percent discount instead. 100% off is a comp code, not a
+  // discount — leave the field blank for that. Number(), not parseInt(): the
+  // admin typing "25%" or "1e3" should hear about it, not get a silent 25 or 1.
+  let discountPercent = null
+  if (percentOff != null && String(percentOff).trim() !== '') {
+    discountPercent = Number(String(percentOff).trim())
+    if (!Number.isInteger(discountPercent) || discountPercent < 1 || discountPercent > 99) {
+      return NextResponse.json({ error: 'Discount must be a whole number between 1 and 99.' }, { status: 400 })
+    }
+  }
+
+  // A memorable marketing code ("EmpowerPeptide") instead of a generated one.
+  // Normalized like everything a guest types, so case, spaces and dashes
+  // never matter. Necessarily a single code — a batch can't share one string.
+  // Minimum 8 characters: /api/verify-invite is rate limited on the promise
+  // that codes aren't guessable, and a 4-character word doesn't keep it.
+  let vanity = null
+  if (customCode != null && String(customCode).trim() !== '') {
+    vanity = normalizeCode(customCode)
+    if (!/^[A-Z0-9]{8,32}$/.test(vanity)) {
+      return NextResponse.json(
+        { error: 'Custom codes must be 8–32 letters and numbers (spaces and dashes are ignored).' },
+        { status: 400 }
+      )
+    }
+    // The legacy shared code is checked BEFORE the table on redemption, and it
+    // comps a full ticket. A discount code that collides with it would grant
+    // free registrations, not 25% off — refuse the collision outright.
+    if (isLegacySharedCode(vanity)) {
+      return NextResponse.json(
+        { error: 'That code collides with the legacy shared invitation code (SPECIAL_INVITE_CODE). Choose another.' },
+        { status: 409 }
+      )
+    }
+    if (howMany > 1) {
+      return NextResponse.json(
+        { error: 'A custom code is a single code — leave "How many" at 1.' },
+        { status: 400 }
+      )
+    }
+  }
 
   let expiry = null
   if (expiresAt) {
@@ -60,18 +103,23 @@ export async function POST(request) {
     // Retry on the astronomically unlikely collision rather than failing the
     // whole batch.
     for (let attempt = 0; attempt < 5; attempt++) {
-      const code = generateCode(randomBytes)
+      const code = vanity || generateCode(randomBytes)
       try {
         created.push(await prisma.inviteCode.create({
           data: {
             code: normalizeCode(code),
             label: label?.trim() || null,
             maxUses: uses,
+            percentOff: discountPercent,
             expiresAt: expiry,
           },
         }))
         break
       } catch (error) {
+        // A custom code that already exists is a real answer, not a retry.
+        if (vanity && error.code === 'P2002') {
+          return NextResponse.json({ error: `The code ${vanity} already exists.` }, { status: 409 })
+        }
         if (error.code !== 'P2002' || attempt === 4) throw error
       }
     }

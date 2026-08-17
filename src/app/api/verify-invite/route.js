@@ -15,11 +15,13 @@ export async function POST(request) {
   }
 
   const { code } = await request.json().catch(() => ({}))
-  const { state, label } = await inspectInviteCode(code)
+  const { state, label, percentOff } = await inspectInviteCode(code)
 
   if (state !== INVITE_STATE.VALID) {
     return NextResponse.json({ valid: false, reason: state, error: inviteMessage(state) })
   }
 
-  return NextResponse.json({ valid: true, label: label || null })
+  // percentOff tells the form which mode the code unlocks: null switches it
+  // into complimentary mode, a number keeps it in the paid flow at a discount.
+  return NextResponse.json({ valid: true, label: label || null, percentOff: percentOff ?? null })
 }

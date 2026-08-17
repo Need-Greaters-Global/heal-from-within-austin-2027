@@ -5,7 +5,7 @@ import { loadStripe } from '@stripe/stripe-js'
 import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js'
 import Navbar from '@/components/Navbar/Navbar'
 import Footer from '@/components/Footer/Footer'
-import { TICKETS, purchasableTickets, getTicket, currentAmount, formatPrice, ticketNote, isEarlyBirdOpen } from '@/lib/tickets'
+import { TICKETS, purchasableTickets, getTicket, currentAmount, discountedAmount, formatPrice, ticketNote, isEarlyBirdOpen } from '@/lib/tickets'
 import { verificationFor, emailMatchesDomains, isValidNpiFormat } from '@/lib/verification'
 import './register.css'
 
@@ -63,7 +63,7 @@ const STRIPE_APPEARANCE = {
   },
 }
 
-function RegisterForm({ ticket }) {
+function RegisterForm({ ticket, discount, onDiscountChange }) {
   const stripe = useStripe()
   const elements = useElements()
   const [role, setRole] = useState('')
@@ -81,7 +81,10 @@ function RegisterForm({ ticket }) {
   const formRef = useRef(null)
   const chargeAttempted = useRef(false)
 
-  const priceLabel = inviteApplied ? 'Complimentary' : formatPrice(currentAmount(ticket), true)
+  // What the card is actually charged: the tier price, minus an applied
+  // percent-off code. The server recomputes both from scratch on submit.
+  const payAmount = discountedAmount(currentAmount(ticket), discount?.percentOff)
+  const priceLabel = inviteApplied ? 'Complimentary' : formatPrice(payAmount, true)
   // An applied invitation code supersedes the selected tier entirely: the
   // guest is comped, so no tier-eligibility check applies and Stripe is skipped.
   const rule = inviteApplied ? null : verificationFor(ticket.id)
@@ -137,15 +140,31 @@ function RegisterForm({ ticket }) {
 
   async function handleApplyInvite() {
     setInviteError('')
-    const res = await fetch('/api/verify-invite', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code: inviteCode }),
-    })
-    const data = await res.json().catch(() => ({}))
+
+    // A dropped connection rejects at fetch — without the catch, Apply
+    // silently does nothing and the visitor is left staring at the button.
+    let data
+    try {
+      const res = await fetch('/api/verify-invite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: inviteCode }),
+      })
+      data = await res.json().catch(() => ({}))
+    } catch {
+      setInviteError('We couldn\'t reach the server. Please check your connection and try again.')
+      return
+    }
 
     if (data.valid) {
-      setInviteApplied(true)
+      // The same field accepts both kinds of code; percentOff decides the
+      // mode. A discount code keeps the paid flow at a reduced price; a comp
+      // code (percentOff null) switches the form into complimentary mode.
+      if (data.percentOff != null) {
+        onDiscountChange({ code: inviteCode, percentOff: data.percentOff, label: data.label })
+      } else {
+        setInviteApplied(true)
+      }
       setError('')
     } else {
       // The server distinguishes not-a-code from already-used and expired.
@@ -243,11 +262,29 @@ function RegisterForm({ ticket }) {
     const regRes = await fetch('/api/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ firstName, lastName, email, organization, role, ticketId: ticket.id, npi }),
+      body: JSON.stringify({
+        firstName,
+        lastName,
+        email,
+        organization,
+        role,
+        ticketId: ticket.id,
+        npi,
+        // Only the code string travels; the server resolves what it's worth.
+        discountCode: discount?.code || undefined,
+      }),
     })
     const regData = await regRes.json().catch(() => ({}))
 
     if (!regRes.ok || !regData.clientSecret) {
+      // A code that went stale between Apply and Pay (spent, revoked,
+      // expired) would otherwise wedge the form: the discounted total sticks
+      // and every resubmit hits the same rejection. Drop it so the visitor
+      // can retry at full price.
+      if (regData.discountRejected) {
+        onDiscountChange(null)
+        setInviteCode('')
+      }
       setError(regData.error || 'Something went wrong.')
       setSubmitting(false)
       return
@@ -414,6 +451,20 @@ function RegisterForm({ ticket }) {
             <p className="rp-form__check rp-form__check--ok">
               ✓ Invitation code applied — your registration is complimentary.
             </p>
+          ) : discount ? (
+            <div className="rp-form__invite-row">
+              <p className="rp-form__check rp-form__check--ok">
+                ✓ Code applied — {discount.percentOff}% off
+                {discount.label ? ` (${discount.label})` : ''}.
+              </p>
+              <button
+                type="button"
+                className="rp-form__invite-btn"
+                onClick={() => { onDiscountChange(null); setInviteCode('') }}
+              >
+                Remove
+              </button>
+            </div>
           ) : (
             <>
               <label className="rp-form__label">Invitation Code (optional)</label>
@@ -443,7 +494,12 @@ function RegisterForm({ ticket }) {
           <span className="rp-form__total-label">
             {inviteApplied ? 'Special Invite' : ticket.label}
           </span>
-          <span className="rp-form__total-price">{priceLabel}</span>
+          <span className="rp-form__total-price">
+            {discount && !inviteApplied && (
+              <s className="rp-form__total-was">{formatPrice(currentAmount(ticket), true)}</s>
+            )}
+            {priceLabel}
+          </span>
         </div>
 
         {!inviteApplied && ticketNote(ticket) && (
@@ -476,6 +532,10 @@ function RegisterForm({ ticket }) {
 
 export default function RegisterPage() {
   const [ticketId, setTicketId] = useState('general')
+  // An applied percent-off code: { code, percentOff, label } or null. Lives
+  // here rather than in the form because the Elements amount below must match
+  // the discounted PaymentIntent, or confirmPayment refuses the mismatch.
+  const [discount, setDiscount] = useState(null)
 
   // Fall back to General if the current selection is no longer available.
   const available = purchasableTickets()
@@ -488,7 +548,7 @@ export default function RegisterPage() {
   // which both burned the rate limit and littered Stripe with dead intents.
   const elementsOptions = {
     mode: 'payment',
-    amount: currentAmount(selected),
+    amount: discountedAmount(currentAmount(selected), discount?.percentOff),
     currency: 'usd',
     paymentMethodTypes: ['card'],
     appearance: STRIPE_APPEARANCE,
@@ -561,7 +621,7 @@ export default function RegisterPage() {
 
             <div className="rp-main__right">
               <Elements stripe={stripePromise} options={elementsOptions}>
-                <RegisterForm ticket={selected} />
+                <RegisterForm ticket={selected} discount={discount} onDiscountChange={setDiscount} />
               </Elements>
             </div>
           </div>
