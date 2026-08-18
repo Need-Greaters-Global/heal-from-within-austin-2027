@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import InviteManager from './InviteManager'
 import CampaignManager from './CampaignManager'
+import PushManager from './PushManager'
 import { DinnerRsvps, HearingSignups } from './PepmedForms'
 import { downloadCsv } from '@/lib/csv'
 import './admin.css'
@@ -177,7 +178,7 @@ export default function AdminDashboard() {
       </header>
 
       <nav className="admin__tabs">
-        {['overview', 'registrations', 'verification', 'revenue', 'invites', 'campaigns', 'contacts', 'sponsors', 'waitlist', 'dinner', 'hearing'].map((tab) => (
+        {['overview', 'registrations', 'verification', 'revenue', 'invites', 'campaigns', 'app push', 'contacts', 'sponsors', 'waitlist', 'dinner', 'hearing'].map((tab) => (
           <button
             key={tab}
             className={`admin__tab ${activeTab === tab ? 'admin__tab--active' : ''}`}
@@ -469,6 +470,10 @@ export default function AdminDashboard() {
 
         {activeTab === 'campaigns' && (
           <CampaignManager secret={secret} />
+        )}
+
+        {activeTab === 'app push' && (
+          <PushManager secret={secret} />
         )}
 
         {activeTab === 'contacts' && (
