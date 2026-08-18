@@ -15,6 +15,7 @@ export default function PushManager({ secret }) {
   const [error, setError] = useState('')
   const [confirming, setConfirming] = useState(false)
   const [sending, setSending] = useState(false)
+  const [configured, setConfigured] = useState(true)
 
   const load = useCallback(async () => {
     setListError('')
@@ -22,10 +23,12 @@ export default function PushManager({ secret }) {
       const res = await fetch('/api/admin/app-announcements', {
         headers: { Authorization: `Bearer ${secret}` },
       })
-      if (!res.ok) throw new Error()
+      if (!res.ok) throw new Error(`app-announcements GET ${res.status}`)
       const json = await res.json()
       setAnnouncements(json.announcements)
-    } catch {
+      if (json.configured === false) setConfigured(false)
+    } catch (err) {
+      console.error(err)
       setAnnouncements([])
       setListError('Could not load past announcements.')
     }
@@ -43,27 +46,36 @@ export default function PushManager({ secret }) {
     setNotice('')
     setError('')
 
-    const res = await fetch('/api/admin/app-announcements', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(draft),
-    })
-    const json = await res.json().catch(() => ({}))
-    setSending(false)
+    try {
+      const res = await fetch('/api/admin/app-announcements', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(draft),
+      })
+      const json = await res.json().catch(() => ({}))
 
-    if (!res.ok) {
-      setError(json.error || 'Could not send the announcement.')
-      return
+      if (!res.ok) {
+        setError(json.error || 'Could not send the announcement.')
+        // The app may have sent it anyway — refresh so the operator can see
+        // whether it landed before deciding to retry.
+        load()
+        return
+      }
+
+      const push = json.push || {}
+      setNotice(
+        push.error
+          ? 'Published — push delivery failed, but the announcement is live on the app’s Home screen.'
+          : `Published — pushed to ${push.sent ?? 0} device(s)${push.pruned ? `, removed ${push.pruned} stale device(s)` : ''}.`,
+      )
+      setDraft(EMPTY_DRAFT)
+      load()
+    } catch {
+      setError('Could not reach the server — the announcement may not have been sent. Check the list below before retrying.')
+      load()
+    } finally {
+      setSending(false)
     }
-
-    const push = json.push || {}
-    setNotice(
-      push.error
-        ? 'Published — push delivery failed, but the announcement is live on the app’s Home screen.'
-        : `Published — pushed to ${push.sent ?? 0} device(s)${push.pruned ? `, removed ${push.pruned} stale device(s)` : ''}.`,
-    )
-    setDraft(EMPTY_DRAFT)
-    load()
   }
 
   return (
@@ -95,9 +107,19 @@ export default function PushManager({ secret }) {
             onChange={(e) => setDraft({ ...draft, body: e.target.value })}
           />
         </label>
+        {!configured && (
+          <p className="admin__invite-warning" role="alert">
+            CONFERENCE_STAFF_KEY is not set on this deployment — sending is
+            disabled until it is configured.
+          </p>
+        )}
         {confirming ? (
           <div className="admin__actions">
-            <button className="admin__action-btn admin__action-btn--primary" onClick={send}>
+            <button
+              className="admin__action-btn admin__action-btn--primary"
+              disabled={!ready}
+              onClick={send}
+            >
               Yes, send to everyone
             </button>
             <button className="admin__action-btn" onClick={() => setConfirming(false)}>
@@ -108,15 +130,15 @@ export default function PushManager({ secret }) {
           <div className="admin__actions">
             <button
               className="admin__action-btn admin__action-btn--primary"
-              disabled={!ready || sending}
+              disabled={!ready || sending || !configured}
               onClick={() => setConfirming(true)}
             >
               {sending ? 'Sending…' : 'Send notification'}
             </button>
           </div>
         )}
-        {notice && <p className="admin__card-note">{notice}</p>}
-        {error && <p className="admin__invite-warning">{error}</p>}
+        {notice && <p className="admin__card-note" role="status">{notice}</p>}
+        {error && <p className="admin__invite-warning" role="alert">{error}</p>}
       </div>
 
       <div className="admin__card">

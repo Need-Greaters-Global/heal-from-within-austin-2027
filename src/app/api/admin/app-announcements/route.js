@@ -24,12 +24,20 @@ export async function GET(request) {
   if (denied) return denied
 
   try {
-    const res = await fetch(`${APP_API_URL}/api/announcements`, { cache: 'no-store' })
-    const json = await res.json()
-    if (!res.ok || !json.success) {
-      throw new Error(json.error || `app API responded ${res.status}`)
+    const res = await fetch(`${APP_API_URL}/api/announcements`, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(10000),
+    })
+    const json = await res.json().catch(() => null)
+    if (!res.ok || !json?.success) {
+      throw new Error(json?.error || `app API responded ${res.status}`)
     }
-    return NextResponse.json({ announcements: json.data })
+    return NextResponse.json({
+      announcements: json.data,
+      // Lets the dashboard disable the compose card up front instead of the
+      // operator finding out after writing and confirming a message.
+      configured: Boolean(process.env.CONFERENCE_STAFF_KEY),
+    })
   } catch (error) {
     console.error('app announcements fetch failed:', error)
     return NextResponse.json({ error: 'Could not reach the conference app API' }, { status: 502 })
@@ -62,16 +70,30 @@ export async function POST(request) {
   try {
     const res = await fetch(`${APP_API_URL}/api/announcements`, {
       method: 'POST',
+      signal: AbortSignal.timeout(10000),
       headers: {
         'Content-Type': 'application/json',
         'x-staff-key': process.env.CONFERENCE_STAFF_KEY,
       },
       body: JSON.stringify({ title: cleanTitle, body: cleanBody }),
     })
-    const json = await res.json()
-    if (!res.ok || !json.success) {
+    // The app API stores + pushes before it answers, so from here on a
+    // failure means "unknown", not "not sent" — the messages must say so or
+    // the operator retries and every phone gets the announcement twice.
+    const json = await res.json().catch(() => null)
+    if (res.status === 401 || res.status === 403) {
       return NextResponse.json(
-        { error: json.error || 'The conference app rejected the announcement' },
+        { error: 'The conference app rejected the staff key — check CONFERENCE_STAFF_KEY' },
+        { status: 502 },
+      )
+    }
+    if (!res.ok || !json?.success) {
+      return NextResponse.json(
+        {
+          error:
+            json?.error ||
+            'No clear answer from the conference app — check the sent list below before retrying',
+        },
         { status: 502 },
       )
     }
@@ -79,6 +101,12 @@ export async function POST(request) {
     return NextResponse.json(json.data)
   } catch (error) {
     console.error('app announcement publish failed:', error)
-    return NextResponse.json({ error: 'Could not reach the conference app API' }, { status: 502 })
+    return NextResponse.json(
+      {
+        error:
+          'Could not reach the conference app — the announcement may or may not have gone out; check the sent list below before retrying',
+      },
+      { status: 502 },
+    )
   }
 }

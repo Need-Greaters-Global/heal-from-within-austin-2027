@@ -41,4 +41,9 @@ export const authLimiter = rateLimit({ interval: 60000, limit: 5 })
 // and still its own bucket so two colleagues behind one office IP don't lock
 // each other out.
 export const inviteLimiter = rateLimit({ interval: 60000, limit: 20 })
+// Keyed on ip+email by the contact route: the conference app's in-app form
+// puts every attendee on the venue's single NAT address, so a pure-IP bucket
+// of 3 would lock the whole hall out after three messages. The ip-only
+// companion bucket below still caps how fast one address can rotate emails.
 export const contactLimiter = rateLimit({ interval: 300000, limit: 3 })
+export const contactIpLimiter = rateLimit({ interval: 300000, limit: 60 })
