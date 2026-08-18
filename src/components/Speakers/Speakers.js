@@ -18,11 +18,13 @@ import './Speakers.css'
 // LaValle carries his A4M/IPS peptide chairs per Sara, not his Life Time title.
 // Aug 12 2026: Lilly Beach cleared by Sara — her title is Sara's wording. Full
 // bio still to come, and her tag is a placeholder until it lands.
+// Aug 18 2026: Tatem's headshot and affiliation updated (Corporate Director of
+// Men's Health, U.S. Urology Partners) per Sara's forward of his Aug 17 email.
 const SPEAKERS = [
   {
     name: 'Dr. Alex Tatem, MD',
-    role: 'Medical Advisory Board',
-    org: 'AAPM',
+    role: "Corporate Director of Men's Health · Fellowship-Trained Men's Health Specialist",
+    org: 'U.S. Urology Partners',
     tag: "Men's Health",
     initials: 'AT',
     img: '/images/speakers/alex-tatem.jpg',
