@@ -7,6 +7,113 @@
    counterpart there lives here.
    =========================== */
 
+/* ===========================
+   Hero
+
+   Shorter than the homepage's 100vh video hero on purpose: this page exists to
+   be filled in, and a full-screen photograph would push the form itself below
+   the fold on a laptop. It fades to white at the bottom so the photograph hands
+   off to the register-page layout underneath instead of ending on a hard edge.
+   =========================== */
+
+.il-hero {
+  position: relative;
+  min-height: 58vh;
+  display: flex;
+  align-items: flex-end;
+  padding: calc(var(--header-height) + 40px) 0 0;
+  overflow: hidden;
+  background: #0A0F19;
+}
+
+.il-hero__bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/home/DC_panorama.png');
+  background-size: cover;
+  /* The dome sits high in the frame; anchoring to the centre would crop it out
+     on a short viewport. */
+  background-position: center 35%;
+  background-repeat: no-repeat;
+}
+
+/* Three stops, each earning its keep: a floor under the navbar, which is in
+   its transparent white-wordmark mode here and would otherwise sit on an open
+   sunset sky; a light middle so the dome is still a photograph and not a grey
+   panel; and a deep base under the headline, which is where the picture is at
+   its brightest (wet marble) and the type is at its largest. */
+.il-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(10, 15, 25, 0.55) 0%, rgba(10, 15, 25, 0.18) 38%, rgba(10, 15, 25, 0.88) 100%);
+}
+
+.il-hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 0 48px 56px;
+}
+
+.il-hero__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  opacity: 0.9;
+  text-shadow: 0 1px 12px rgba(10, 15, 25, 0.6);
+  margin-bottom: 20px;
+}
+
+.il-hero__title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  line-height: 0.95;
+  color: var(--color-white);
+  text-shadow: 0 2px 24px rgba(10, 15, 25, 0.45);
+}
+
+.il-hero__sub {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  opacity: 0.8;
+  text-shadow: 0 1px 12px rgba(10, 15, 25, 0.6);
+}
+
+@media (max-width: 900px) {
+  .il-hero {
+    min-height: 46vh;
+  }
+
+  .il-hero__inner {
+    padding: 0 24px 40px;
+  }
+
+  /* Both of these are long, wide-tracked mono strings; at full size they are
+     the one thing on this page that would decide the width of a phone. */
+  .il-hero__label {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+
+  .il-hero__sub {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+}
+
 .il-intro {
   font-size: 0.9rem;
   line-height: 1.7;

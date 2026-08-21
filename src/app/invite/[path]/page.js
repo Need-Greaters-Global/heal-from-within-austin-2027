@@ -41,14 +41,23 @@ export default async function InvitePage({ params }) {
 
   return (
     <>
-      <Navbar dark={false} />
+      {/* Dark navbar: this page opens on a photograph, not on white like
+          /register, so the transparent-over-hero treatment is the right one. */}
+      <Navbar />
 
-      <div className="rp-hero">
-        <div className="rp-hero__inner">
-          <span className="rp-hero__label">September 17–18, 2026 &middot; Washington, DC</span>
-          <h1 className="rp-hero__title">{link.headline || "You're Invited"}</h1>
+      {/* The Capitol, at the top, because of who this page is for: the people
+          being invited work on the Hill, and the picture says that before a
+          word of the copy does. Same photograph as the homepage break, so the
+          invitation reads as part of the congress rather than a lookalike. */}
+      <header className="il-hero">
+        <div className="il-hero__bg" />
+        <div className="il-hero__overlay" />
+        <div className="il-hero__inner">
+          <span className="il-hero__label">September 17–18, 2026 &middot; Washington, DC</span>
+          <h1 className="il-hero__title">{link.headline || "You're Invited"}</h1>
+          <p className="il-hero__sub">PepMed 2026 &middot; Regenerative Health World Congress</p>
         </div>
-      </div>
+      </header>
 
       <section className="rp-main">
         <div className="rp-main__inner">
