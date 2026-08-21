@@ -75,6 +75,11 @@ export async function inspectInviteCode(input) {
   const record = await prisma.inviteCode.findUnique({ where: { code } })
 
   if (!record) return { state: INVITE_STATE.UNKNOWN }
+  // An invitation *link* also has a row here, and therefore a code — but its
+  // seats belong to its URL. Every link row is created with a random code
+  // nobody is ever shown, and the two doors stay strictly separate: typing
+  // one must not spend the other. See src/lib/invite-link.js.
+  if (record.linkPath) return { state: INVITE_STATE.UNKNOWN }
   if (record.disabledAt) return { state: INVITE_STATE.DISABLED }
   if (record.expiresAt && record.expiresAt <= new Date()) return { state: INVITE_STATE.EXPIRED }
   if (record.usedCount >= record.maxUses) return { state: INVITE_STATE.SPENT }
@@ -109,6 +114,7 @@ export async function redeemInviteCode(input) {
        AND ("expiresAt" IS NULL OR "expiresAt" > NOW())
        AND "usedCount" < "maxUses"
        AND "percentOff" IS NULL
+       AND "linkPath" IS NULL
     RETURNING "id", "label"
   `
 
@@ -145,6 +151,7 @@ export async function claimDiscountUse(input) {
        AND ("expiresAt" IS NULL OR "expiresAt" > NOW())
        AND "usedCount" < "maxUses"
        AND "percentOff" IS NOT NULL
+       AND "linkPath" IS NULL
     RETURNING "id", "label", "percentOff"
   `
 

@@ -63,8 +63,49 @@ export const TICKETS = [
     amount: 0,
     eligibility: 'Personally invited guests',
     note: 'Invitation code required',
+    access: 'Both days — September 17–18',
     // Never listed or selectable in the normal checkout — unlocked only by a
     // valid code, which is checked server-side against SPECIAL_INVITE_CODE.
+    purchasable: false,
+    inviteOnly: true,
+  },
+  // Comped seats for invited government and policy staff, who by law can
+  // neither buy a ticket nor accept a discount (Sara Totri, Aug 21 2026).
+  // Reachable only through an invitation link — see src/lib/invite-link.js.
+  //
+  // One tier per day-scope, rather than one tier with a "days" setting, because
+  // the scope has to survive on the registration row itself: the badge, the
+  // check-in desk and the CSV export all read ticketType, and a guest comped
+  // for Friday must not read as a two-day attendee at Thursday's door. Which
+  // one a link hands out is a dropdown in /admin, so the answer can change
+  // after the link has been sent.
+  {
+    id: 'gov-day-one',
+    label: 'Government Guest — Day One',
+    amount: 0,
+    eligibility: 'Invited government and policy staff',
+    note: 'Government email required',
+    access: 'Day One only — Thursday, September 17',
+    purchasable: false,
+    inviteOnly: true,
+  },
+  {
+    id: 'gov-day-two',
+    label: 'Government Guest — Day Two',
+    amount: 0,
+    eligibility: 'Invited government and policy staff',
+    note: 'Government email required',
+    access: 'Day Two only — Friday, September 18',
+    purchasable: false,
+    inviteOnly: true,
+  },
+  {
+    id: 'gov-full',
+    label: 'Government Guest — Both Days',
+    amount: 0,
+    eligibility: 'Invited government and policy staff',
+    note: 'Government email required',
+    access: 'Both days — September 17–18',
     purchasable: false,
     inviteOnly: true,
   },
@@ -124,6 +165,18 @@ export function discountedAmount(cents, percentOff) {
 // Tickets a visitor can actually select in the checkout right now.
 export function purchasableTickets() {
   return TICKETS.filter((t) => t.purchasable)
+}
+
+// Comped tiers, for the invitation-link picker in /admin. Never sold, never
+// listed on the register page.
+export function inviteOnlyTickets() {
+  return TICKETS.filter((t) => t.inviteOnly)
+}
+
+// True only for a tier an invitation may comp. Guards the link routes against
+// a ticketType that would otherwise seat someone in a paid tier for nothing.
+export function isInviteOnlyTicket(id) {
+  return Boolean(getTicket(id)?.inviteOnly)
 }
 
 // Lowest and highest price on sale right now, for the homepage range.

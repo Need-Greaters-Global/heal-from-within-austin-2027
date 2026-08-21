@@ -1,0 +1,38 @@
+/* ===========================
+   Invitation Link Page
+
+   Everything structural comes from register.css, which this page imports —
+   the invitation is meant to read as part of the conference site, not as a
+   lookalike that drifts the next time the site is restyled. Only what has no
+   counterpart there lives here.
+   =========================== */
+
+.il-intro {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  margin-bottom: 20px;
+}
+
+/* The panel that replaces the form once a link is full, expired or revoked. */
+.il-closed__text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+}
+
+.il-closed__cta {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--color-primary);
+  border-bottom: 1px solid var(--color-primary);
+  padding-bottom: 2px;
+  text-decoration: none;
+}
+
+.il-closed__cta:hover {
+  opacity: 0.7;
+}

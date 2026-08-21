@@ -20,6 +20,10 @@ export async function GET(request) {
   }
 
   const codes = await prisma.inviteCode.findMany({
+    // Invitation links live in the same table but are a different object with
+    // a different door — they have their own tab, and their generated code is
+    // never meant to be seen or typed. See /api/admin/invite-links.
+    where: { linkPath: null },
     orderBy: { createdAt: 'desc' },
     include: {
       redemptions: {

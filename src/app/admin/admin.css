@@ -1418,3 +1418,81 @@
 .admin__verify-warn {
   color: #b45309;
 }
+
+/* ===========================
+   Invitation Links
+   =========================== */
+
+.admin__link-hint {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #7A8B9C;
+  margin-bottom: 16px;
+  max-width: 70ch;
+}
+
+.admin__invite-field--wide {
+  flex: 1 1 320px;
+}
+
+.admin__link-path {
+  display: flex;
+  align-items: center;
+  border: 1px solid #E2E8F0;
+  background: #fff;
+}
+
+.admin__link-prefix {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: #7A8B9C;
+  padding: 0 0 0 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.admin__link-path input {
+  flex: 1;
+  width: auto;
+  min-width: 100px;
+  border: none;
+  padding: 10px 12px 10px 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+}
+
+.admin__link-path input:focus {
+  outline: none;
+}
+
+.admin__link-domains {
+  width: 120px;
+  border: 1px solid #E2E8F0;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.admin__link-capacity {
+  width: 70px;
+  border: 1px solid #E2E8F0;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.admin__link-select {
+  border: 1px solid #E2E8F0;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  background: #fff;
+}
+
+.admin__link-actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}

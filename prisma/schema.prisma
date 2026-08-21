@@ -85,6 +85,34 @@ model InviteCode {
   // exclusive paths, and each route rejects the other kind.
   percentOff Int?
 
+  // Everything below turns a code into a *link*: a branded landing page at
+  // /invite/<linkPath> where the grant is spent by visiting the URL instead of
+  // typing a secret. Built for Capitol Hill staff, who by law can neither pay
+  // for a ticket nor accept a discount code (Sara Totri, Aug 21 2026), and
+  // deliberately generic so the next event gets its own link from /admin
+  // rather than another deploy.
+  //
+  // Null linkPath = an ordinary typed code, unchanged. A link is always a full
+  // comp — a percent-off link would be a discount nobody typed a code for —
+  // and the database enforces that, not just the route.
+  linkPath String? @unique
+
+  // Comma-separated email suffixes the registrant's own address must match,
+  // e.g. ".gov" or ".gov,.mil". Null means anyone holding the link may use it.
+  // Checked server-side; the mailbox IS the proof, since the confirmation and
+  // badge go there.
+  requiredDomains String?
+
+  // Which invite-only ticket the comp is issued as — day one only, or both
+  // days. Null falls back to INVITE_TICKET_ID ('special-invite'). A column
+  // rather than a constant so the scope of a link can be changed from /admin
+  // after it has been sent.
+  ticketType String?
+
+  // Optional headline for the landing page ("You're invited to Day One").
+  // Falls back to the ticket label.
+  headline String?
+
   expiresAt  DateTime?
   disabledAt DateTime?
   createdAt  DateTime  @default(now())

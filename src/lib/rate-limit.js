@@ -35,6 +35,14 @@ export const npiLimiter = rateLimit({ interval: 60000, limit: 30 })
 
 export const authLimiter = rateLimit({ interval: 60000, limit: 5 })
 
+// Complimentary registration — typed invitation codes and invitation links.
+// An invitation link is forwarded around one building and claimed by dozens of
+// colleagues who all leave through the same congressional NAT address, so the
+// 10/min general bucket would lock a whole office out of a 50-seat link within
+// the first minute. Nothing here is a payment, and the seat count is capped by
+// the link itself, so the cost of erring high is small.
+export const compRegisterLimiter = rateLimit({ interval: 60000, limit: 30 })
+
 // Invitation codes are 12 characters from a 30-character alphabet — about
 // 5×10^17 combinations, so guessing is not the threat and a tight limit only
 // punishes a guest retyping the code off a printed invitation. Still capped,

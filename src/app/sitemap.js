@@ -10,6 +10,10 @@ import { SITE_URL } from '@/lib/site';
 //                       when that redirect is removed
 //   /sponsors/thank-you  post-transaction confirmation
 //   /register/success    post-checkout confirmation, needs a Stripe session id
+//   /invite/*            personal invitations; the path IS the credential, so
+//                        it is kept out of here and marked noindex on the page
+//                        rather than named in robots.txt, which would publish
+//                        the very address it is meant to protect
 //
 // No <lastmod> is emitted. Nothing here tracks a real per-page modified date,
 // and stamping every URL with the build time would be a value Google is told to

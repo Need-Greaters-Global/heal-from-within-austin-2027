@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from 'react'
 import InviteManager from './InviteManager'
+import InviteLinkManager from './InviteLinkManager'
 import CampaignManager from './CampaignManager'
 import PushManager from './PushManager'
 import { DinnerRsvps, HearingSignups } from './PepmedForms'
 import { downloadCsv } from '@/lib/csv'
+import { getTicket } from '@/lib/tickets'
 import './admin.css'
 
 const ROLE_LABELS = {
@@ -18,12 +20,15 @@ const ROLE_LABELS = {
   other: 'Other',
 }
 
+// Retired ids that are no longer in the ticket catalog but still sit on old
+// registration rows. Everything current is read from the catalog itself, so a
+// new tier shows up here without being spelled out twice.
 const TICKET_LABELS = {
   'early-bird': 'Early Bird, General',
-  general: 'General Admission',
-  medical: 'Medical Professional',
-  government: 'Government / Policy',
-  student: 'Student / Trainee',
+}
+
+function ticketLabel(id) {
+  return TICKET_LABELS[id] || getTicket(id)?.label || id
 }
 
 // The dinner and hearing lists come from pepmed.org's own database, so they
@@ -178,7 +183,7 @@ export default function AdminDashboard() {
       </header>
 
       <nav className="admin__tabs">
-        {['overview', 'registrations', 'verification', 'revenue', 'invites', 'campaigns', 'app push', 'contacts', 'sponsors', 'waitlist', 'dinner', 'hearing'].map((tab) => (
+        {['overview', 'registrations', 'verification', 'revenue', 'invites', 'links', 'campaigns', 'app push', 'contacts', 'sponsors', 'waitlist', 'dinner', 'hearing'].map((tab) => (
           <button
             key={tab}
             className={`admin__tab ${activeTab === tab ? 'admin__tab--active' : ''}`}
@@ -336,7 +341,7 @@ export default function AdminDashboard() {
                       <tr key={r.id}>
                         <td>{r.firstName} {r.lastName}</td>
                         <td>{r.email}</td>
-                        <td>{TICKET_LABELS[r.ticketType] || r.ticketType}</td>
+                        <td>{ticketLabel(r.ticketType)}</td>
                         <td>{r.verificationNote || '—'}</td>
                         <td>
                           <div className="admin__actions">
@@ -466,6 +471,10 @@ export default function AdminDashboard() {
 
         {activeTab === 'invites' && (
           <InviteManager secret={secret} />
+        )}
+
+        {activeTab === 'links' && (
+          <InviteLinkManager secret={secret} />
         )}
 
         {activeTab === 'campaigns' && (

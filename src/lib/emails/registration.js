@@ -5,7 +5,14 @@ import { sendEmail, EMAIL_FROM as FROM, ADMIN_TO } from '@/lib/resend'
 import { getTicket, formatPrice } from '@/lib/tickets'
 
 export async function sendRegistrationEmails(registration) {
-  const ticketLabel = getTicket(registration.ticketType)?.label || 'General Admission'
+  const ticket = getTicket(registration.ticketType)
+  const ticketLabel = ticket?.label || 'General Admission'
+  // Comped invitation tiers can be day one only, so the confirmation has to
+  // say which days the pass is actually good for — "September 17–18" above it
+  // is the congress, not necessarily this badge.
+  const accessLine = ticket?.access
+    ? `<p style="font-size: 15px; color: #1A2B3C; margin: 0 0 4px;"><strong>Access:</strong> ${ticket.access}</p>`
+    : ''
   const isComp = registration.amount === 0
   const paidAmount = isComp ? 'Complimentary' : formatPrice(registration.amount, true)
 
@@ -34,6 +41,7 @@ export async function sendRegistrationEmails(registration) {
           <p style="font-size: 15px; color: #1A2B3C; margin: 0 0 4px;"><strong>Date:</strong> September 17–18, 2026</p>
           <p style="font-size: 15px; color: #1A2B3C; margin: 0 0 4px;"><strong>Location:</strong> Washington, DC</p>
           <p style="font-size: 15px; color: #1A2B3C; margin: 0 0 4px;"><strong>Ticket:</strong> ${ticketLabel}</p>
+          ${accessLine}
         </div>
         <div style="background: #F6F8FA; padding: 24px; margin-bottom: 24px;">
           <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #7A8B9C; margin: 0 0 12px;">Registrant</p>
