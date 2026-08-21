@@ -44,17 +44,22 @@ function buildMessage(campaign, recipient, origin, unsubscribeFor = recipient.em
     from: EMAIL_FROM,
     to: recipient.email,
     replyTo: REPLY_TO,
-    subject: applyMergeTags(campaign.subject, recipient, { escape: false }),
+    subject: applyMergeTags(campaign.subject, recipient, {
+      escape: false,
+      urls: { unsubscribe: unsubUrl, site: origin },
+    }),
     html: renderCampaignHtml({
       bodyHtml: campaign.bodyHtml,
       preheader: campaign.preheader,
       recipient,
       unsubscribeUrl: unsubUrl,
+      siteUrl: origin,
     }),
     text: renderCampaignText({
       bodyHtml: campaign.bodyHtml,
       recipient,
       unsubscribeUrl: unsubUrl,
+      siteUrl: origin,
     }),
     // Puts the one-click unsubscribe in Gmail's and Outlook's own UI, which is
     // what keeps a bulk send out of the spam folder.

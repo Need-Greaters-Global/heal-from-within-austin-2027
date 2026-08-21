@@ -12,6 +12,15 @@ export const MERGE_TAGS = [
   { tag: '{{fullName}}', description: 'Full name — "there" when unknown' },
   { tag: '{{email}}', description: 'Their email address' },
   { tag: '{{organization}}', description: 'Organization — blank when unknown' },
+  // Link tags. The footer's opt-out is fixed and always present, but a
+  // campaign often wants the same link in the body — "if these emails aren't
+  // useful, unsubscribe here" reads better mid-letter than in 11px grey at the
+  // bottom, and some sends are worth ending on a real call to action. Each one
+  // resolves per recipient at send time, exactly like the footer link does,
+  // so nothing here is a URL an author has to paste and keep up to date.
+  { tag: '{{unsubscribeUrl}}', description: 'Their own signed opt-out link — put it anywhere in the body' },
+  { tag: '{{registerUrl}}', description: 'The registration page' },
+  { tag: '{{siteUrl}}', description: 'The conference site' },
 ]
 
 // Stands in for a real recipient when the audience is still empty, so the
@@ -43,10 +52,11 @@ function stripActiveContent(html) {
     .replace(/javascript:/gi, '')
 }
 
-function mergeValues(recipient = {}) {
+function mergeValues(recipient = {}, urls = {}) {
   const firstName = (recipient.firstName || '').trim()
   const lastName = (recipient.lastName || '').trim()
   const fullName = [firstName, lastName].filter(Boolean).join(' ')
+  const site = String(urls.site || '').replace(/\/+$/, '')
 
   return {
     '{{firstName}}': firstName || 'there',
@@ -54,13 +64,21 @@ function mergeValues(recipient = {}) {
     '{{fullName}}': fullName || 'there',
     '{{email}}': recipient.email || '',
     '{{organization}}': recipient.organization || '',
+    '{{unsubscribeUrl}}': urls.unsubscribe || '',
+    '{{registerUrl}}': site ? `${site}/register` : '',
+    '{{siteUrl}}': site,
   }
 }
 
 // `escape` is off for the subject line, which is plain text and must not gain
-// &amp; entities, and on for anything dropped into HTML.
-export function applyMergeTags(text, recipient, { escape = true } = {}) {
-  const values = mergeValues(recipient)
+// &amp; entities, and on for anything dropped into HTML — including URLs, whose
+// query separators have to become &amp; inside an href to be valid HTML.
+//
+// A tag whose value is empty is dropped rather than left as literal
+// `{{registerUrl}}` text: an unresolvable tag in a sent email is a bug the
+// recipient reads, and an empty href is a link that goes nowhere quietly.
+export function applyMergeTags(text, recipient, { escape = true, urls = {} } = {}) {
+  const values = mergeValues(recipient, urls)
 
   return String(text || '').replace(/\{\{\s*(\w+)\s*\}\}/g, (match, name) => {
     const key = `{{${name}}}`
@@ -93,9 +111,10 @@ export function isFullBleed(bodyHtml) {
   return FULL_BLEED_MARKER.test(String(bodyHtml || ''))
 }
 
-export function renderCampaignHtml({ bodyHtml, preheader = '', recipient, unsubscribeUrl: unsubUrl }) {
-  const body = stripActiveContent(applyMergeTags(normalizeBody(bodyHtml), recipient))
-  const preheaderText = applyMergeTags(preheader, recipient)
+export function renderCampaignHtml({ bodyHtml, preheader = '', recipient, unsubscribeUrl: unsubUrl, siteUrl = '' }) {
+  const urls = { unsubscribe: unsubUrl, site: siteUrl }
+  const body = stripActiveContent(applyMergeTags(normalizeBody(bodyHtml), recipient, { urls }))
+  const preheaderText = applyMergeTags(preheader, recipient, { urls })
 
   const footerNote = `You are receiving this because you registered, joined the waitlist, RSVPd to an event, signed up for
         hearing updates, or contacted the American Academy of Peptide Medicine.
@@ -160,8 +179,11 @@ export function renderCampaignHtml({ bodyHtml, preheader = '', recipient, unsubs
 
 // A text/plain alternative goes out with every campaign: HTML-only mail scores
 // worse with spam filters and is unreadable in text-only clients.
-export function renderCampaignText({ bodyHtml, recipient, unsubscribeUrl: unsubUrl }) {
-  const body = applyMergeTags(normalizeBody(bodyHtml), recipient, { escape: false })
+export function renderCampaignText({ bodyHtml, recipient, unsubscribeUrl: unsubUrl, siteUrl = '' }) {
+  const body = applyMergeTags(normalizeBody(bodyHtml), recipient, {
+    escape: false,
+    urls: { unsubscribe: unsubUrl, site: siteUrl },
+  })
 
   const text = body
     .replace(/<br\s*\/?>/gi, '\n')

@@ -43,12 +43,14 @@ export async function POST(request) {
   // rendered against: an unsubscribe link works the instant it is clicked, and
   // the organiser reading their own draft must not be one stray click away from
   // dropping an attendee off the list.
-  const unsubUrl = unsubscribeUrl(siteUrl(request), SAMPLE_RECIPIENT.email)
+  const origin = siteUrl(request)
+  const unsubUrl = unsubscribeUrl(origin, SAMPLE_RECIPIENT.email)
+  const urls = { unsubscribe: unsubUrl, site: origin }
 
   return NextResponse.json({
-    subject: applyMergeTags(subject, recipient, { escape: false }),
-    html: renderCampaignHtml({ bodyHtml, preheader, recipient, unsubscribeUrl: unsubUrl }),
-    text: renderCampaignText({ bodyHtml, recipient, unsubscribeUrl: unsubUrl }),
+    subject: applyMergeTags(subject, recipient, { escape: false, urls }),
+    html: renderCampaignHtml({ bodyHtml, preheader, recipient, unsubscribeUrl: unsubUrl, siteUrl: origin }),
+    text: renderCampaignText({ bodyHtml, recipient, unsubscribeUrl: unsubUrl, siteUrl: origin }),
     recipient,
     isRealRecipient,
     samples,

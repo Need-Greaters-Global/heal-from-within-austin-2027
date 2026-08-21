@@ -27,6 +27,11 @@ const SNIPPETS = [
   { label: 'Panel', html: '<div style="background: #F6F8FA; padding: 24px; margin: 0 0 24px;"><p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #7A8B9C; margin: 0 0 12px;">Details</p><p style="margin: 0;">Date, venue, anything worth setting apart.</p></div>' },
   { label: 'Bullets', html: '<ul style="margin: 0 0 16px; padding-left: 20px;">\n  <li>First point</li>\n  <li>Second point</li>\n</ul>' },
   { label: 'Divider', html: '<hr style="border: none; border-top: 1px solid #E2E8F0; margin: 32px 0;" />' },
+  // The footer always carries an opt-out, but 11px grey at the very bottom is
+  // easy to miss; a line in the body itself reads as an offer rather than
+  // small print. {{unsubscribeUrl}} is resolved per recipient at send time, so
+  // this is the same signed link the footer uses, not a second mechanism.
+  { label: 'Opt-out line', html: '<p style="margin: 24px 0 0; font-size: 12px; color: #7A8B9C;">Prefer not to receive these? <a href="{{unsubscribeUrl}}" style="color: #7A8B9C;">Unsubscribe here</a>.</p>' },
 ]
 
 const STATUS_KIND = { draft: 'new', sending: 'pending', sent: 'paid', failed: 'revoked' }
