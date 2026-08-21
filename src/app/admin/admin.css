@@ -1419,6 +1419,70 @@
   color: #b45309;
 }
 
+/* The hand-entered list, folded away under the audience picker until it is
+   wanted — most sends never touch it, and it is a table inside a form column. */
+.admin__manual {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.admin__manual-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #E2E8F0;
+  background: #F6F8FA;
+}
+
+.admin__manual-box {
+  width: 100%;
+  background: #FFFFFF;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.admin__manual-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.admin__manual-note {
+  flex: 1 1 220px;
+  background: #FFFFFF;
+}
+
+.admin__manual-name {
+  display: flex;
+  gap: 6px;
+}
+
+.admin__manual-name input,
+.admin__manual-panel td input {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  font-size: 0.78rem;
+  background: #FFFFFF;
+}
+
+.admin__manual-panel .admin__table {
+  background: #FFFFFF;
+}
+
+.admin__manual-panel code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+}
+
 /* ===========================
    Invitation Links
    =========================== */

@@ -16,7 +16,7 @@ datasource db {
 // `migrate reset` against this URL.
 
 model Registration {
-  id              String   @id @default(cuid())
+  id              String  @id @default(cuid())
   firstName       String
   lastName        String
   // NOT unique on its own — a clinic's shared mailbox (info@practice.com) is
@@ -26,11 +26,11 @@ model Registration {
   email           String
   organization    String?
   role            String
-  ticketType      String   @default("general")
-  amount          Int      @default(49900)
-  currency        String   @default("usd")
-  stripeSessionId String?  @unique
-  paymentStatus   String   @default("pending")
+  ticketType      String  @default("general")
+  amount          Int     @default(49900)
+  currency        String  @default("usd")
+  stripeSessionId String? @unique
+  paymentStatus   String  @default("pending")
 
   // Stamped when the confirmation email actually goes out, and claimed
   // atomically so the client callback and the Stripe webhook can both try
@@ -53,8 +53,8 @@ model Registration {
   inviteCodeId String?
   inviteCode   InviteCode? @relation(fields: [inviteCodeId], references: [id])
 
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   // One badge per person, not per inbox. Blocks the same human registering
   // twice while letting colleagues share an address.
@@ -69,10 +69,10 @@ model Registration {
 // stops working after they use it, and the admin can see exactly who redeemed
 // what.
 model InviteCode {
-  id     String  @id @default(cuid())
-  code   String  @unique
+  id    String  @id @default(cuid())
+  code  String  @unique
   // Who it was cut for — "Dr. Jane Smith, keynote guest". Shown in /admin.
-  label  String?
+  label String?
 
   // Single-use is the default; raise it for a code handed to a small group.
   maxUses   Int @default(1)
@@ -183,7 +183,7 @@ model EmailCampaign {
 // binary — does the campaign go to this address or not — and the raw payload is
 // a snapshot of a mailbox that can change tomorrow anyway.
 model EmailVerification {
-  email String @id
+  email      String   @id
   // Reoon's power-mode status: safe | invalid | disabled | disposable |
   // inbox_full | catch_all | role_account | spamtrap | unknown. Which of these
   // actually stop a send is a policy decision, and lives in
@@ -211,5 +211,24 @@ model ContactMessage {
   organization String?
   message      String?
   status       String   @default("new")
+  createdAt    DateTime @default(now())
+}
+
+// People typed into the mailing list by hand.
+//
+// Every other audience is a by-product of something the person did — they
+// registered, they wrote in, they RSVPd. This one is for everybody else: a
+// journalist, a society president, a speaker's assistant, the twenty names on a
+// list somebody emailed over. Keyed by address so the same person cannot be
+// entered twice, and read through the same opt-out and deliverability filters
+// as every other list, so adding a name here can never put mail in front of
+// someone who has already opted out.
+model MailingContact {
+  email        String   @id
+  firstName    String?
+  lastName     String?
+  organization String?
+  // Why they are on the list — shown only in the dashboard, never mailed.
+  note         String?
   createdAt    DateTime @default(now())
 }

@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { MERGE_TAGS } from '@/lib/emails/campaign'
-import { campaignPrompt } from '@/lib/emails/campaign-prompt'
+import { unsubscribePrompt, UNSUBSCRIBE_SNIPPET } from '@/lib/emails/campaign-prompt'
+import MailingListEditor from './MailingListEditor'
 
 // Writing and sending a campaign.
 //
@@ -32,7 +33,7 @@ const SNIPPETS = [
   // easy to miss; a line in the body itself reads as an offer rather than
   // small print. {{unsubscribeUrl}} is resolved per recipient at send time, so
   // this is the same signed link the footer uses, not a second mechanism.
-  { label: 'Opt-out line', html: '<p style="margin: 24px 0 0; font-size: 12px; color: #7A8B9C;">Prefer not to receive these? <a href="{{unsubscribeUrl}}" style="color: #7A8B9C;">Unsubscribe here</a>.</p>' },
+  { label: 'Opt-out line', html: UNSUBSCRIBE_SNIPPET },
 ]
 
 const STATUS_KIND = { draft: 'new', sending: 'pending', sent: 'paid', failed: 'revoked' }
@@ -203,16 +204,16 @@ export default function CampaignManager({ secret }) {
   }
 
   // Clipboard access is refused outside a secure context and when the tab is
-  // not focused; falling back to opening the panel means the prompt is still
+  // not focused; falling back to opening the panel means the note is still
   // reachable by hand instead of the button doing nothing at all.
   async function copyPrompt() {
     try {
-      await navigator.clipboard.writeText(campaignPrompt())
+      await navigator.clipboard.writeText(unsubscribePrompt())
       setPromptCopied(true)
       setTimeout(() => setPromptCopied(false), 2000)
     } catch {
       setPromptOpen(true)
-      setNotice({ kind: 'error', text: 'Could not reach the clipboard — the prompt is shown below, select and copy it.' })
+      setNotice({ kind: 'error', text: 'Could not reach the clipboard — the note is shown below, select and copy it.' })
     }
   }
 
@@ -397,6 +398,8 @@ export default function CampaignManager({ secret }) {
             </span>
           </div>
 
+          <MailingListEditor secret={secret} disabled={sent} onChange={load} />
+
           {selected.length > 0 && <VerificationStrip summary={verification} busy={busy === 'verify'} onRun={runVerification} disabled={sent} />}
         </div>
 
@@ -432,21 +435,21 @@ export default function CampaignManager({ secret }) {
                 </button>
               ))}
               {/* Most bodies are drafted somewhere else and pasted in here.
-                  This hands that other model the half of the contract it
-                  cannot see — the wrapper, the footer, and the fact that the
-                  unsubscribe link is a merge tag and not an address it should
-                  invent. */}
+                  This is the one thing that other model cannot work out on its
+                  own: the opt-out link is a merge tag, signed per recipient,
+                  and not an address for it to invent. Paste it onto the end of
+                  whatever prompt is being used over there. */}
               <button type="button" className="admin__chip admin__chip--accent" onClick={copyPrompt}>
-                {promptCopied ? 'Prompt copied' : 'Copy AI prompt'}
+                {promptCopied ? 'Copied' : 'Copy unsubscribe prompt'}
               </button>
               <button type="button" className="admin__chip" onClick={() => setPromptOpen((open) => !open)}>
-                {promptOpen ? 'Hide prompt' : 'Read prompt'}
+                {promptOpen ? 'Hide it' : 'Read it'}
               </button>
             </div>
           )}
 
           {promptOpen && !sent && (
-            <pre className="admin__prompt">{campaignPrompt()}</pre>
+            <pre className="admin__prompt">{unsubscribePrompt()}</pre>
           )}
           <textarea
             ref={bodyRef}

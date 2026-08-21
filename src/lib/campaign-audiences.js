@@ -53,6 +53,16 @@ export const AUDIENCES = [
     description: 'People who asked to be kept posted on the FDA hearing.',
     external: true,
   },
+  // Names typed in by hand in the dashboard. Deliberately last: dedupe keeps
+  // the first record it sees for an address, and a registration knows more
+  // about somebody than a pasted line does. Anyone already on a list above
+  // therefore keeps their real name; anyone who is on no list at all — the
+  // press contact, the society president — gets in through this one.
+  {
+    id: 'manual',
+    label: 'Added by hand',
+    description: 'People you entered yourself, on no other list.',
+  },
 ]
 
 export const AUDIENCE_IDS = AUDIENCES.map((a) => a.id)
@@ -169,6 +179,20 @@ async function hearing() {
   return rows.map((row) => ({ email: row.email, ...splitName(row.name), organization: '' }))
 }
 
+async function manual() {
+  const rows = await prisma.mailingContact.findMany({
+    select: { email: true, firstName: true, lastName: true, organization: true },
+    orderBy: { createdAt: 'desc' },
+  })
+
+  return rows.map((row) => ({
+    email: row.email,
+    firstName: row.firstName || '',
+    lastName: row.lastName || '',
+    organization: row.organization || '',
+  }))
+}
+
 const SOURCES = {
   registrants: () => registrants(true),
   'registrants-incomplete': () => registrants(false),
@@ -177,6 +201,7 @@ const SOURCES = {
   sponsors,
   dinner,
   hearing,
+  manual,
 }
 
 function dedupe(people) {
