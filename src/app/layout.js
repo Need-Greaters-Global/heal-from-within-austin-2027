@@ -1,8 +1,12 @@
 import './globals.css'
 import CookieConsent from '@/components/CookieConsent/CookieConsent'
 import GoogleAnalytics from '@/components/Analytics/GoogleAnalytics'
+import { SITE_URL } from '@/lib/site'
 
 export const metadata = {
+  // Resolves the relative Open Graph and Twitter image paths below, and any
+  // canonical URL, against the real domain instead of localhost.
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'PepMed 2026 | Regenerative Health World Congress',
     template: '%s | PepMed 2026',
