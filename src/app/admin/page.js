@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import InviteManager from './InviteManager'
 import InviteLinkManager from './InviteLinkManager'
+import RegistrationsTable from './RegistrationsTable'
 import CampaignManager from './CampaignManager'
 import PushManager from './PushManager'
 import { DinnerRsvps, HearingSignups } from './PepmedForms'
@@ -278,40 +279,12 @@ export default function AdminDashboard() {
         )}
 
         {activeTab === 'registrations' && (
-          <div className="admin__card">
-            <div className="admin__card-header">
-              <h3 className="admin__card-title">All Registrations ({registrations.length})</h3>
-              <button className="admin__export" onClick={handleExport}>Export CSV</button>
-            </div>
-            <div className="admin__table-wrap">
-              <table className="admin__table">
-                <thead>
-                  <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Organization</th>
-                    <th>Role</th>
-                    <th>Ticket</th>
-                    <th>Status</th>
-                    <th>Date</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {registrations.map((r) => (
-                    <tr key={r.id}>
-                      <td>{r.firstName} {r.lastName}</td>
-                      <td>{r.email}</td>
-                      <td>{r.organization || '—'}</td>
-                      <td>{ROLE_LABELS[r.role] || r.role}</td>
-                      <td>{ticketLabel(r.ticketType)}</td>
-                      <td><span className={`admin__status admin__status--${r.paymentStatus}`}>{r.paymentStatus}</span></td>
-                      <td>{new Date(r.createdAt).toLocaleDateString()}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <RegistrationsTable
+            registrations={registrations}
+            secret={secret}
+            onChanged={refreshData}
+            onExport={handleExport}
+          />
         )}
 
         {activeTab === 'verification' && (

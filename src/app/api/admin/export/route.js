@@ -1,17 +1,7 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { isAdminAuthorized } from '@/lib/admin-auth'
-import { formatCode } from '@/lib/invite-format'
-
-// How a comped guest got in, in the form they would recognise: the address
-// they opened, or the code they were sent. Empty for anyone who paid — and for
-// the handful comped with the legacy shared code, which predates this column
-// and left no row to point at.
-function invitedVia(inviteCode) {
-  if (!inviteCode) return ''
-  if (inviteCode.linkPath) return `/invite/${inviteCode.linkPath}`
-  return formatCode(inviteCode.code)
-}
+import { invitedVia } from '@/lib/invite-format'
 
 export async function GET(request) {
   if (!isAdminAuthorized(request)) {

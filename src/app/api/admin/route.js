@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { authLimiter } from '@/lib/rate-limit'
 import { isAdminAuthorized } from '@/lib/admin-auth'
+import { invitedVia } from '@/lib/invite-format'
 
 const TIER_AMOUNTS = {
   Platinum: 2500000,
@@ -27,7 +28,16 @@ export async function GET(request) {
     totalPaid,
     roleCounts,
   ] = await Promise.all([
-    prisma.registration.findMany({ orderBy: { createdAt: 'desc' } }),
+    prisma.registration.findMany({
+      orderBy: { createdAt: 'desc' },
+      // Which invitation seated a comped guest, so the dashboard can show at a
+      // glance who walked in on a link. Resolved to a display string below and
+      // then dropped: a link's `code` is an internal value nobody was ever
+      // shown, and there is no reason for it to reach a browser.
+      include: {
+        inviteCode: { select: { label: true, code: true, linkPath: true } },
+      },
+    }),
     prisma.contactMessage.findMany({ orderBy: { createdAt: 'desc' } }),
     prisma.sponsorInquiry.findMany({ orderBy: { createdAt: 'desc' } }),
     prisma.registration.count({ where: { paymentStatus: 'paid' } }),
@@ -37,6 +47,13 @@ export async function GET(request) {
       where: { paymentStatus: 'paid' },
     }),
   ])
+
+  // `inviteCode` goes no further than this function.
+  const registrationRows = registrations.map(({ inviteCode, ...registration }) => ({
+    ...registration,
+    invitedVia: invitedVia(inviteCode),
+    invitationLabel: inviteCode?.label || '',
+  }))
 
   const registrationRevenue = registrations
     .filter((r) => r.paymentStatus === 'paid')
@@ -82,7 +99,7 @@ export async function GET(request) {
     },
     roleCounts: roleCounts.map((r) => ({ role: r.role, count: r._count.role })),
     dailyRegistrations: Object.entries(daily).map(([date, count]) => ({ date, count })),
-    registrations,
+    registrations: registrationRows,
     contacts,
     sponsors,
     waitlist,

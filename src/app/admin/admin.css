@@ -1580,3 +1580,15 @@
   border-color: var(--color-primary, #5B9EA5);
   color: var(--color-primary, #5B9EA5);
 }
+
+.admin__invited-via code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--color-primary, #5B9EA5);
+  word-break: break-all;
+}
+
+.admin__invited-via .admin__muted {
+  display: block;
+  font-size: 0.7rem;
+}

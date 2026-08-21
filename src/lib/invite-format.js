@@ -25,3 +25,17 @@ export function formatCode(code) {
   if (clean.length !== GENERATED_LENGTH) return clean
   return clean.match(/.{1,4}/g)?.join('-') || clean
 }
+
+// How a comped guest got in, in the form they would recognise: the address they
+// opened, or the code they were sent.
+//
+// A link row has a code too, but it is generated, never shown to anyone, and
+// walled off from the typed-code path in src/lib/invite.js — so a link is
+// always described by its address. Empty for anyone who paid, and for the
+// guests comped with the legacy shared code, which predates the invitation
+// table and left no row to point at.
+export function invitedVia(inviteCode) {
+  if (!inviteCode) return ''
+  if (inviteCode.linkPath) return `/invite/${inviteCode.linkPath}`
+  return formatCode(inviteCode.code)
+}
