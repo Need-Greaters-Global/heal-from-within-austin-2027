@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { MERGE_TAGS } from '@/lib/emails/campaign'
+import { campaignPrompt } from '@/lib/emails/campaign-prompt'
 
 // Writing and sending a campaign.
 //
@@ -48,6 +49,8 @@ export default function CampaignManager({ secret }) {
   const [confirmText, setConfirmText] = useState('')
   const [confirming, setConfirming] = useState(false)
   const [busy, setBusy] = useState('')
+  const [promptOpen, setPromptOpen] = useState(false)
+  const [promptCopied, setPromptCopied] = useState(false)
   const [notice, setNotice] = useState(null)
   const [verification, setVerification] = useState(null)
   const bodyRef = useRef(null)
@@ -197,6 +200,20 @@ export default function CampaignManager({ secret }) {
       field.focus()
       field.setSelectionRange(start + text.length, start + text.length)
     })
+  }
+
+  // Clipboard access is refused outside a secure context and when the tab is
+  // not focused; falling back to opening the panel means the prompt is still
+  // reachable by hand instead of the button doing nothing at all.
+  async function copyPrompt() {
+    try {
+      await navigator.clipboard.writeText(campaignPrompt())
+      setPromptCopied(true)
+      setTimeout(() => setPromptCopied(false), 2000)
+    } catch {
+      setPromptOpen(true)
+      setNotice({ kind: 'error', text: 'Could not reach the clipboard — the prompt is shown below, select and copy it.' })
+    }
   }
 
   async function save() {
@@ -414,7 +431,22 @@ export default function CampaignManager({ secret }) {
                   {s.label}
                 </button>
               ))}
+              {/* Most bodies are drafted somewhere else and pasted in here.
+                  This hands that other model the half of the contract it
+                  cannot see — the wrapper, the footer, and the fact that the
+                  unsubscribe link is a merge tag and not an address it should
+                  invent. */}
+              <button type="button" className="admin__chip admin__chip--accent" onClick={copyPrompt}>
+                {promptCopied ? 'Prompt copied' : 'Copy AI prompt'}
+              </button>
+              <button type="button" className="admin__chip" onClick={() => setPromptOpen((open) => !open)}>
+                {promptOpen ? 'Hide prompt' : 'Read prompt'}
+              </button>
             </div>
+          )}
+
+          {promptOpen && !sent && (
+            <pre className="admin__prompt">{campaignPrompt()}</pre>
           )}
           <textarea
             ref={bodyRef}

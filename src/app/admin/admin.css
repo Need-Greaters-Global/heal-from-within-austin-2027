@@ -1496,3 +1496,87 @@
   gap: 6px;
   white-space: nowrap;
 }
+
+/* ===========================
+   Registration Editing
+   =========================== */
+
+/* Comped guests were the one payment status with no colour, so every
+   invitation-seated registration read as an unstyled fragment next to the
+   green paid rows. */
+.admin__status--comp {
+  color: var(--color-primary);
+  background: rgba(91, 158, 165, 0.1);
+}
+
+.admin__row--editing {
+  background: #F9FBFC;
+}
+
+.admin__edit-input {
+  width: 100%;
+  min-width: 90px;
+  border: 1px solid #E2E8F0;
+  padding: 7px 9px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  background: #fff;
+}
+
+.admin__edit-input:focus {
+  outline: none;
+  border-color: var(--color-primary, #5B9EA5);
+}
+
+.admin__edit-input--wide {
+  min-width: 190px;
+}
+
+/* First and last name are one column in the table and two fields in the
+   editor; stacking keeps the row from doubling in width while it is open. */
+.admin__edit-names {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 130px;
+}
+
+/* The row actions are buttons sized for a full-width form elsewhere in the
+   dashboard; inside a dense table they need to be small enough that a row does
+   not grow taller than its neighbours. */
+.admin__table .admin__actions .admin__action-btn {
+  padding: 6px 12px;
+  font-size: 0.6rem;
+  white-space: nowrap;
+}
+
+.admin__table .admin__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.admin__action-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* The AI brief, shown in full for reading rather than only copied — an author
+   should be able to see what their model was told before trusting its output. */
+.admin__prompt {
+  margin: 10px 0 0;
+  padding: 16px;
+  max-height: 340px;
+  overflow: auto;
+  background: #0B1B29;
+  color: #C9D6E2;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.admin__chip--accent {
+  border-color: var(--color-primary, #5B9EA5);
+  color: var(--color-primary, #5B9EA5);
+}
