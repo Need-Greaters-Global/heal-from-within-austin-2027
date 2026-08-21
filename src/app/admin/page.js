@@ -291,6 +291,7 @@ export default function AdminDashboard() {
                     <th>Email</th>
                     <th>Organization</th>
                     <th>Role</th>
+                    <th>Ticket</th>
                     <th>Status</th>
                     <th>Date</th>
                   </tr>
@@ -302,6 +303,7 @@ export default function AdminDashboard() {
                       <td>{r.email}</td>
                       <td>{r.organization || '—'}</td>
                       <td>{ROLE_LABELS[r.role] || r.role}</td>
+                      <td>{ticketLabel(r.ticketType)}</td>
                       <td><span className={`admin__status admin__status--${r.paymentStatus}`}>{r.paymentStatus}</span></td>
                       <td>{new Date(r.createdAt).toLocaleDateString()}</td>
                     </tr>
