@@ -263,6 +263,13 @@ export const SPEAKERS = [
     socials: {
       linkedin: 'https://www.linkedin.com/in/pradeep-albert-md-8301ab9',
     },
+    // Bio pasted by the user Aug 25 (night); the leading name/tagline lines
+    // ("Regenerative Medicine • AI Healthcare • Longevity Science") dropped
+    // per the usual convention, paragraphs verbatim.
+    bio: [
+      'Dr. Pradeep Albert stands at the forefront of regenerative medicine and health optimization, where his unique integration of clinical expertise, technological innovation, and educational leadership has established him as a pioneering figure in the field. With over two decades of experience and thousands of regenerative procedures performed, he brings unparalleled practical insight to the science of living younger, longer.',
+      'As a fellowship-trained musculoskeletal radiologist with extensive experience in sports medicine, Dr. Albert has developed sophisticated image-guided techniques that enhance the precision and efficacy of regenerative treatments. His work with professional athletes from the NFL, MLB, NBA, and NHL has refined his approach to tissue recovery and functional optimization.',
+    ],
   },
   {
     name: 'Chuck Meeker, Ph.D., Esq.',
