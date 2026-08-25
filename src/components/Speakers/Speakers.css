@@ -206,26 +206,42 @@
   color: var(--color-primary);
 }
 
-/* Bio modal */
+/* Bio drawer — slides in from the right */
 .speakers__modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 100;
   background: rgba(15, 25, 35, 0.6);
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
+  justify-content: flex-end;
+  animation: speakers-backdrop-in 0.2s ease;
 }
 
 .speakers__modal {
   position: relative;
   background: var(--color-bg);
-  width: 100%;
-  max-width: 720px;
-  max-height: calc(100vh - 48px);
+  width: min(560px, 100vw);
+  height: 100%;
   overflow-y: auto;
   padding: 48px;
+  animation: speakers-drawer-in 0.28s ease;
+}
+
+@keyframes speakers-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes speakers-drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speakers__modal-backdrop,
+  .speakers__modal {
+    animation: none;
+  }
 }
 
 .speakers__modal-close {
@@ -294,13 +310,8 @@
 }
 
 @media (max-width: 640px) {
-  .speakers__modal-backdrop {
-    padding: 12px;
-  }
-
   .speakers__modal {
     padding: 32px 24px;
-    max-height: calc(100vh - 24px);
   }
 
   .speakers__modal-header {
