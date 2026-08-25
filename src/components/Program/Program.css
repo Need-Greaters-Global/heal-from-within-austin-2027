@@ -213,6 +213,40 @@
   color: var(--color-text-secondary);
 }
 
+/* Session sponsor */
+.program__session-titlerow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.program__sponsor {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.program__sponsor-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+  white-space: nowrap;
+}
+
+/* The MuseCell asset is white-on-transparent, so it sits on a dark chip. */
+.program__sponsor-logo {
+  display: block;
+  height: 26px;
+  width: auto;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  background: var(--color-black);
+}
+
 /* Speakers */
 .program__speakers {
   list-style: none;
