@@ -11,8 +11,9 @@
 // people (Terri DeNeui, Jillian Michaels) must never reappear.
 //
 // Names held back despite being confirmed, pending spelling/affiliation
-// confirmation from the tracker: Lily/Lilly Beach (Domestic Manufacturing)
-// and Kristen/Kristin Gullot(t)/Gulotte (Fifty States moderator).
+// confirmation from the tracker: Lily/Lilly Beach (Domestic Manufacturing).
+// Kristen Gullott's hold lifted Aug 25 — spelling settled per her own
+// LinkedIn/IG accounts, now moderating Fifty States below.
 
 export const TYPE_LABELS = {
   keynote: 'Keynote',
@@ -118,8 +119,19 @@ export const DAYS = [
         tba: 'Additional panelists to be announced',
       },
       {
+        // Aug 25 2026: panel filled per the user's ask + the Aug 25 tracker
+        // run-of-show (all five listed there). Tracker status is still
+        // "Named - No Agreement" for these — user overrode the confirmed-only
+        // rule. No moderator named in the run-of-show.
         period: 'afternoon', time: '2:15 PM', title: "What's Next for Compounding and the Industry", type: 'session',
-        tba: 'Speakers to be announced',
+        speakers: [
+          { name: 'Shawn Hodges, PharmD', org: 'Revelation Pharma' },
+          { name: 'Tim Fensky, R.Ph.', org: 'The Peptide Council' },
+          { name: 'Dr. Jay Bhaumik', org: 'Thesis Pharmacy' },
+          { name: 'Nate Hill', org: 'Strive Pharmacy' },
+          { name: 'Shaun Noorian', org: 'Empower Pharmacy' },
+        ],
+        tba: 'Moderator to be announced',
       },
       {
         period: 'afternoon', time: '3:00 PM', title: 'Domestic Manufacturing and the Peptide Supply Chain', type: 'session',
@@ -143,12 +155,15 @@ export const DAYS = [
         tba: 'Moderator to be announced',
       },
       {
+        // Aug 25 2026: Kristen Gullott confirmed as moderator (tracker +
+        // user's ask; spelling per her own LinkedIn/IG handles).
         period: 'afternoon', time: '4:10 PM', title: 'Fifty States, Fifty Rulebooks: State Regulation of Peptide Medicine', type: 'session',
         speakers: [
+          { name: 'Kristen Gullott', role: 'Moderator', org: 'AAPM Government Advisory Board' },
           { name: 'Gov. Ricardo Rossello', org: 'Former Governor of Puerto Rico' },
           { name: 'Gov. Phil Bryant', org: 'Former Governor of Mississippi' },
         ],
-        tba: 'Moderator and additional panelists to be announced',
+        tba: 'Additional panelists to be announced',
       },
       {
         period: 'afternoon', time: '4:45 PM', title: 'Where Do We Go From Here: The Post-PCAC Landscape', type: 'session',

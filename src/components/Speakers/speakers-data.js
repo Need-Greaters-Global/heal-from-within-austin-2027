@@ -10,7 +10,7 @@
 // she confirms them: Jay Bhaumik (Founder & CEO, Thesis Pharmacy) and Dr. Matt
 // Cook (Founder & President, BioReset Medical). Their photos are staged at
 // /images/speakers/{jay-bhaumik,matt-cook}.jpg — do not restore either without
-// her go-ahead.
+// her go-ahead. (Bhaumik's hold lifted Aug 25, see below; Cook still held.)
 // LaValle carries his A4M/IPS peptide chairs per Sara, not his Life Time title.
 // Aug 12 2026: Lilly Beach cleared by Sara — her title is Sara's wording. Full
 // bio still to come, and her tag is a placeholder until it lands.
@@ -97,6 +97,24 @@
 // Aug 25 2026 (late evening): Kupiec, Boes and Bryant bios added — Sara's
 // wording, pasted by the user from her doc comments. Kupiec's hard-wrapped
 // lines rejoined; otherwise verbatim.
+// Aug 25 2026 (late evening): the 2:15 PM compounding panel filled per the
+// user's direct ask + the updated tracker (Aug 25 copy of the run-of-show,
+// which lists all five): Shawn Hodges, Tim Fensky, Jay Bhaumik, Nate Hill,
+// Shaun Noorian. NOTE: the tracker still marks them "Named - No Agreement" —
+// the user overrode the confirmed-only rule for these five. Jay Bhaumik's
+// Aug 11 hold is lifted by the same ask; his staged photo is now live.
+// Kristen Gullott added as Fifty States moderator (tracker: Confirmed).
+// Spelling per her own accounts (LinkedIn "Kristen Palasciano Gullott",
+// IG @kpgullott) — the tracker flags three variants, this follows her handle.
+// Roles verified Aug 25: Hodges CEO of Revelation Pharma (revelationpharma
+// .com press release, Oct 2022); Noorian Founder & CEO of Empower Pharmacy
+// (empowerpharmacy.com); Fensky has no verifiable Peptide Council title, so
+// his card carries "Compounding Pharmacist" + tracker org, LinkedIn URL from
+// his own profile. Bhaumik role/bio from the tracker's Speaker Bios tab
+// (Chairman, Thesis Pharmacy & BMK Pharma). Photos from the aapm-next board
+// folder (Noorian, Gullott; Bhaumik already staged at 800x608 like the rest
+// of the board set). Hodges, Fensky and Nate Hill have no photo yet —
+// initials cards until Sara sends headshots.
 
 export const SPEAKERS = [
   {
@@ -155,6 +173,11 @@ export const SPEAKERS = [
       tiktok: 'https://www.tiktok.com/@dralextatem',
       linkedin: 'https://www.linkedin.com/in/alextatemmd',
     },
+    // Bio verbatim from Tatem's own Aug 17 email to Sara (same thread as
+    // his Aug 18 headshot/affiliation update).
+    bio: [
+      "Board-certified urologist and fellowship-trained men's health specialist who runs one of the country's highest-volume men's health practices. Dr. Tatem's early research included peptide secretagogues years before the current wave of interest, and he has since authored more than 25 peer-reviewed papers on testosterone, peptides and performance medicine. He co-authored the American Urological Association's Core Curriculum on testosterone deficiency and testified before the FDA's Pharmacy Compounding Advisory Committee. Outside the clinic, he breaks down hormone and peptide science for more than 230,000 YouTube subscribers.",
+    ],
   },
   {
     name: 'Calley Means',
@@ -484,5 +507,74 @@ export const SPEAKERS = [
       'Colton served in the Marine Corps infantry for four years, before serving on the USMC Scout Sniper Platoon for two years. After the Marine Corps, Colton joined the US Army Special Forces, serving with 20th Special Forces Group as an 18B (Weapons and Tactics Specialist). Colton spent 12+ years as a Green Beret and is currently in the process of medical retirement. Colton has been on deployments to Afghanistan, Europe, Africa, most Central Asian States, as well as to the Arabian Peninsula. Colton is passionate about giving back to the veteran and law enforcement community through the Outreach Division at Core Medical Group, where he currently serves as the Department Director. He is also a board member and manager of the Core Medical Foundation, which donates bloodwork, telehealth, and HRT to veterans and 1st responders.',
       'Colton is also a husband, father, and most importantly a follower of Christ.',
     ],
+  },
+  {
+    // Bio verbatim from Taylor McKinnon's Aug 24 email (Hodges' EA, in
+    // Sara's AAPM x Revelation thread). Headshot + logo were attached to
+    // that email but not received here yet — initials card until they land.
+    name: 'Shawn Hodges, PharmD',
+    role: 'Chief Executive Officer',
+    org: 'Revelation Pharma',
+    tag: 'Compounding',
+    initials: 'SH',
+    bio: [
+      'Dr. Shawn Hodges graduated with a Doctorate in Pharmacy from TTUHSC School of Pharmacy in 2001. After graduating, Dr. Hodges was awarded a one-year fellowship with Eli Lilly where he served as a liaison between FDA and the Lilly Regulatory Affairs team, to help navigate the drug approval process. After completing his fellowship, he worked for the nation’s largest hospice pharmacy provider, by counseling healthcare professionals on appropriate use of medications to treat end of life care patients. In 2007, Dr. Hodges, with an entrepreneurial spirit, decided to head out on his own by purchasing a compounding-only pharmacy called Innovation Compounding. Fast forward to 2021, Dr. Hodges’ pharmacy dispensed over hundreds of thousands of sterile and non-sterile compounds to patients in 49 states and was also recognized as a top 5 small business by the Cobb Chamber of Commerce. At the end of 2021, Shawn sold Innovation Compounding to Revelation Pharma and eventually became CEO of the company.',
+    ],
+  },
+  {
+    name: 'Tim Fensky, R.Ph.',
+    role: 'Compounding Pharmacist',
+    org: 'The Peptide Council',
+    tag: 'Compounding',
+    initials: 'TF',
+    socials: {
+      linkedin: 'https://www.linkedin.com/in/timothy-fensky-6086663b',
+    },
+  },
+  {
+    name: 'Dr. Jay Bhaumik',
+    role: 'Chairman',
+    org: 'Thesis Pharmacy & BMK Pharma',
+    tag: 'Compounding',
+    initials: 'JB',
+    img: '/images/speakers/jay-bhaumik.jpg',
+    socials: {
+      x: 'https://x.com/JayBhaumik',
+    },
+    bio: [
+      'Chairman of Thesis Pharmacy and BMK Pharma, compounding pharmacies dedicated to personalized medicine and patient-centered care. Dr. Jay Bhaumik brings extensive experience in pharmacy operations, regulatory compliance, quality systems, and healthcare innovation. His work focuses on advancing customized therapies, improving patient access to care, and supporting operational excellence across the compounding pharmacy industry.',
+    ],
+  },
+  {
+    name: 'Nate Hill',
+    role: 'Chief Executive Officer · AAPM Advisory Board',
+    org: 'Strive Pharmacy',
+    tag: 'Compounding',
+    initials: 'NH',
+    socials: {
+      instagram: 'https://www.instagram.com/nitronate',
+    },
+  },
+  {
+    name: 'Shaun Noorian',
+    role: 'Founder & Chief Executive Officer',
+    org: 'Empower Pharmacy',
+    tag: 'Compounding',
+    initials: 'SN',
+    img: '/images/speakers/shaun-noorian.jpg',
+    socials: {
+      linkedin: 'https://www.linkedin.com/in/shaun-noorian',
+    },
+  },
+  {
+    name: 'Kristen Gullott',
+    role: 'Government Advisory Board',
+    org: 'AAPM',
+    tag: 'Policy',
+    initials: 'KG',
+    img: '/images/speakers/kristen-gullott.jpg',
+    socials: {
+      instagram: 'https://www.instagram.com/kpgullott',
+    },
   },
 ]
