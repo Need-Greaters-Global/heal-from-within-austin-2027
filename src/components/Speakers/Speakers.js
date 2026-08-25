@@ -133,7 +133,7 @@ export default function Speakers() {
         </div>
 
         <div className="speakers__grid">
-          {SPEAKERS.map((speaker, i) => {
+          {SPEAKERS.filter((speaker) => !speaker.hidden).map((speaker, i) => {
             const { name, role, org, tag, initials, img, bio, socials } = speaker
             const hasBio = Boolean(bio?.length)
             return (

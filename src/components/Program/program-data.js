@@ -58,7 +58,9 @@ export const DAYS = [
         speakers: [
           { name: 'Dr. Jessica Duncan, MD', org: 'IVIM Health' },
           { name: 'Dr. Betsy Yurth, MD' },
-          { name: 'Dr. Sara Szal, MD' },
+          // Szal hidden Aug 25 — still being confirmed per Sara; restore when
+          // she confirms (her grid card in speakers-data is flagged hidden too).
+          // { name: 'Dr. Sara Szal, MD' },
         ],
         tba: 'Moderator and additional panelists to be announced',
       },

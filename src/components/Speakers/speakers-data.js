@@ -267,6 +267,9 @@ export const SPEAKERS = [
     },
   },
   {
+    // Hidden per Sara's Aug 25 text: "she is still being confirmed. It will
+    // likely happen though" — flip `hidden` off when Sara confirms her.
+    hidden: true,
     name: 'Dr. Sara Szal, MD',
     role: 'Clinical Assistant Professor, Thomas Jefferson University · Director, Precision Medicine & Longevity',
     org: 'Marcus Institute of Integrative Health',
