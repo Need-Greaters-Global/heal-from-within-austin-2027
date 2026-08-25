@@ -80,6 +80,7 @@ export const SPEAKERS = [
     socials: {
       instagram: 'https://www.instagram.com/dralextatem',
       x: 'https://x.com/DrAlexTatem',
+      tiktok: 'https://www.tiktok.com/@dralextatem',
       linkedin: 'https://www.linkedin.com/in/alextatemmd',
     },
   },
@@ -162,7 +163,6 @@ export const SPEAKERS = [
     initials: 'LR',
     img: '/images/speakers/lee-rosebush.jpg',
     socials: {
-      instagram: 'https://www.instagram.com/lee.rosebush',
       x: 'https://x.com/LeeRosebush',
       linkedin: 'https://www.linkedin.com/in/lee-rosebush-83600b13',
     },
@@ -179,9 +179,9 @@ export const SPEAKERS = [
     tag: 'Medical',
     initials: 'PA',
     img: '/images/speakers/pradeep-albert.jpg',
+    // IG/X removed Aug 25: the tracker's @pradeep_albert and @pradeepalbertmd
+    // don't exist, and drpradeepalbert.com lists no socials.
     socials: {
-      instagram: 'https://www.instagram.com/pradeep_albert',
-      x: 'https://x.com/pradeepalbertmd',
       linkedin: 'https://www.linkedin.com/in/pradeep-albert-md-8301ab9',
     },
   },
@@ -193,7 +193,6 @@ export const SPEAKERS = [
     initials: 'CM',
     img: '/images/speakers/chuck-meeker.jpg',
     socials: {
-      instagram: 'https://www.instagram.com/chuck.meeker',
       linkedin: 'https://www.linkedin.com/in/chuckmeeker',
     },
     bio: [
@@ -253,7 +252,6 @@ export const SPEAKERS = [
     initials: 'MB',
     img: '/images/speakers/michael-boes.jpg',
     socials: {
-      instagram: 'https://www.instagram.com/mtboes',
       linkedin: 'https://www.linkedin.com/in/michael-boes',
     },
   },
@@ -265,7 +263,7 @@ export const SPEAKERS = [
     initials: 'LB',
     img: '/images/speakers/lilly-beach.jpg',
     socials: {
-      instagram: 'https://www.instagram.com/lillyolmsteadbeach',
+      linkedin: 'https://www.linkedin.com/in/lilly-beach-49ab953a5',
     },
   },
   {
