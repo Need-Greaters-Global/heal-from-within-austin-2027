@@ -1,0 +1,363 @@
+// Confirmed lineup — source: Sara Totri call, Jul 31 2026.
+// Only names Sara explicitly cleared appear here. Removed that day: John Bel
+// Edwards, Dr. Mark Hyman, Gary Brecka, Danese Rexroad. More names expected
+// Mon/Tue — add only on her confirmation.
+// Order matters — the grid is 4-across, so the first four fill the top row.
+// Lineup order per Sara, Aug 4 2026: Tatem, Means, Robichaux, Buhler pulled to
+// the top row; Albert dropped down (his tag also went Keynote → Medical).
+// Aug 11 2026: four names appended from Sara's photo drop — Yurth, LaValle,
+// Kupiec, Boes. Sara reviewed the same day and held two of the drop back until
+// she confirms them: Jay Bhaumik (Founder & CEO, Thesis Pharmacy) and Dr. Matt
+// Cook (Founder & President, BioReset Medical). Their photos are staged at
+// /images/speakers/{jay-bhaumik,matt-cook}.jpg — do not restore either without
+// her go-ahead.
+// LaValle carries his A4M/IPS peptide chairs per Sara, not his Life Time title.
+// Aug 12 2026: Lilly Beach cleared by Sara — her title is Sara's wording. Full
+// bio still to come, and her tag is a placeholder until it lands.
+// Aug 18 2026: Tatem's headshot and affiliation updated (Corporate Director of
+// Men's Health, U.S. Urology Partners) per Sara's forward of his Aug 17 email.
+//
+// BIOS: `bio` is an array of paragraphs, verbatim from the tracker's "Speaker
+// Bios" tab (PepMed_2026_Speaker_Sponsorship_Tracker.xlsx, Aug 18 2026). Only
+// Rosebush, Buhler and Meeker have real bios there — everyone else's cell is a
+// one-line title, so their cards stay non-clickable until a bio lands. Leading
+// title lines that duplicate the card's role/org are dropped from the bio.
+// Aug 25 2026: Dr. Sara Szal added (Women's Health Panel) per Sharon's Aug 18
+// email in Sara Totri's thread; bio verbatim from that email. Headshot is the
+// transparent-background PNG from that thread, resized to 800px and saved as
+// webp — the card's muted background shows through behind her.
+// Aug 25 2026: Dr. Jesse Morse added per Sara's Aug 19 "Dr. Jesse Morse -- Day 2"
+// email (headshot + drjessemorse.com; role/org taken from his site). He speaks
+// Day 2, but no time slot was given, so he is NOT in program-data.js yet — add
+// him there when Sara confirms his session. No bio yet, card non-clickable.
+// Aug 25 2026: Colton Hill added per Sara's Aug 20 forward (Chryss in Chad
+// Robichaux's inbox → Colton's own Aug 18 email) — "add under the veteran
+// panel", so he's also on the 10:30 AM Day 1 veteran session in program-data.
+// Bio verbatim from that email minus the leading "Colton Hill:" label; fixed a
+// doubled "an an" and "12+years" spacing. Headshot promised but not yet
+// received — img omitted until it lands at /images/speakers/colton-hill.webp.
+// Aug 25 2026: Ray Care added per Sara's Aug 20 forward (same Chryss/Robichaux
+// pipeline) — veteran panel, also on the 10:30 AM Day 1 session. His email had
+// only two title lines, no real bio, so the card is non-clickable; role/org are
+// his own wording. Headshot was a tall portrait — pre-cropped to the top square
+// (head + shoulders) before the webp resize so the 1:1 card doesn't crop his
+// face out.
+// Aug 25 2026: Dr. Jessica Duncan added to the grid (headshot from user, same
+// top-square webp treatment). She was already on the 9:30 AM Women's Health
+// panel in program-data. Role/org verified via ivimhealth.com: Chief Medical
+// Officer, MD, DABOM, DABA. No bio yet — card non-clickable.
+// SOCIALS: `socials` URLs are built from the handles in the tracker's "Speaker
+// Bios" tab (Aug 25 2026 copy) — Instagram/X/TikTok. LinkedIn URLs supplied by
+// the user Aug 25 (the tracker only had display names, no URLs). Still missing
+// LinkedIn: Kupiec and Beach.
+// Szal, Morse, Care, Hill and Hawke aren't in the tracker tab; their socials
+// were pulled Aug 25 from their own sites/accounts — Morse: drjessemorse.com;
+// Care: raycashcare.com; Hawke: @hawkebr IG (bio says Head Swim Coach,
+// Enhanced Games) + @insidewithBH X; Hill: his "Colton Hill - Core Medical
+// Group" LinkedIn. Szal's official site saraszalmd.com still links her
+// pre-name-change handles (she published as Sara Gottfried, MD — same person
+// as the tracker's "Dr. Sara Gottfried" row): IG @saragottfriedmd,
+// X @DrGottfried.
+// NOTE: Terri DeNeui is Confirmed in the Bios tab but DECLINED in the
+// Speaker Tracker tab ("remove from all published materials") — do not add her
+// until Sara resolves the conflict.
+// Aug 25 2026: Brett Hawke added per Sara's Aug 20 forward of the Enhanced
+// Games intro thread — bio verbatim from his own email (heading/title lines
+// dropped; closing philosophy folded into the last paragraph), headshot a
+// transparent cutout from the same thread, same treatment as the rest.
+// Also added to the 11:35 AM athletic panel in program-data (Jimmy St. Louis
+// moderates, per the thread). Enhanced may add Cody Miller or Megan Romano to
+// that panel — pending their confirmation.
+
+export const SPEAKERS = [
+  {
+    name: 'Dr. Alex Tatem, MD',
+    role: "Corporate Director of Men's Health · Fellowship-Trained Men's Health Specialist",
+    org: 'U.S. Urology Partners',
+    tag: "Men's Health",
+    initials: 'AT',
+    img: '/images/speakers/alex-tatem.jpg',
+    socials: {
+      instagram: 'https://www.instagram.com/dralextatem',
+      x: 'https://x.com/DrAlexTatem',
+      tiktok: 'https://www.tiktok.com/@dralextatem',
+      linkedin: 'https://www.linkedin.com/in/alextatemmd',
+    },
+  },
+  {
+    name: 'Calley Means',
+    role: 'Senior Advisor, U.S. Dept. of Health & Human Services · Co-Founder',
+    org: 'TrueMed',
+    tag: 'Policy',
+    initials: 'CM',
+    img: '/images/speakers/calley-means.jpg',
+    socials: {
+      instagram: 'https://www.instagram.com/calleymeans',
+      x: 'https://x.com/calleymeans',
+      linkedin: 'https://www.linkedin.com/in/calley-means-a29b5512',
+    },
+  },
+  {
+    name: 'Chad Robichaux',
+    role: 'Founder & President · Fmr. Force Recon Marine',
+    org: 'Mighty Oaks Foundation',
+    tag: 'Veteran Health',
+    initials: 'CR',
+    img: '/images/speakers/chad-robichaux.jpg',
+    socials: {
+      instagram: 'https://www.instagram.com/chadrobo_official',
+      x: 'https://x.com/ChadRobo',
+      linkedin: 'https://www.linkedin.com/in/chad-robichaux',
+    },
+  },
+  {
+    name: 'Brigham Buhler',
+    role: 'Founder & CEO',
+    org: 'Ways2Well / ReviveRx',
+    tag: 'Practice',
+    initials: 'BB',
+    img: '/images/speakers/brigham-buhler.jpg',
+    socials: {
+      instagram: 'https://www.instagram.com/brigham.buhler',
+      x: 'https://x.com/ferrisbuhler81',
+      linkedin: 'https://www.linkedin.com/in/brigham-b-5b4364198',
+    },
+    bio: [
+      "My career in the healthcare system for the last 15 years has taught me first hand how broken the system is, leaving patients without the care they deserve, or information they need to manage their health journey.",
+      "The average primary care physician has to be a “jack of all trades” and can only spend an average of 8 minutes per patient to diagnose and cover health history—which isn't enough. Access to diagnostic information and time spent with patients seemed to be missing in the overall patient experience. I founded Ways2Well in 2017 and launched in 2018 to provide low cost preventative wellness through in depth lab diagnostics; giving patients access, education and solutions to manage their current health states.",
+      "At Ways2Well, the analysis of comprehensive panels are used to detect genetic and bio markers for disease states and chronic illness. I want to create a better standard of patient care and make the patient journey more approachable and friendly. We are empowering patients to take control of their health before chronic illness and diseases develop through convenient, cost effective and customizable treatment plans and our virtual health platform.",
+      "Prior to founding Ways2Well, Buhler spent 15 years in the medical industry supporting the nation’s leading surgeons with Eli Lilly and Stryker. He is a graduate of University of Houston Bauer College of Business. Buhler is co-founder of Ways2Well sister company ReviveRx pharmacy, a licensed compounding pharmacy headquartered in Houston, Texas.",
+    ],
+  },
+  {
+    name: 'Dr. Ricardo Rosselló, Ph.D.',
+    role: 'Fmr. Governor of PR · U.S. Congressional Delegate · CVO',
+    org: 'RMI Health',
+    tag: 'Policy & Science',
+    initials: 'RR',
+    img: '/images/speakers/ricardo-rosello.jpg',
+    socials: {
+      instagram: 'https://www.instagram.com/ricardorossello',
+      x: 'https://x.com/ricardorossello',
+      linkedin: 'https://www.linkedin.com/in/ricardorossello',
+    },
+  },
+  {
+    name: 'Governor Phil Bryant',
+    role: 'Fmr. Governor of MS · Senior Advisor',
+    org: 'America First Policy Institute',
+    tag: 'Policy',
+    initials: 'PB',
+    img: '/images/speakers/phil-bryant.jpg',
+    socials: {
+      instagram: 'https://www.instagram.com/philbryantms',
+      x: 'https://x.com/PhilBryantMS',
+      linkedin: 'https://www.linkedin.com/in/phil-bryant-3ab2571b1',
+    },
+  },
+  {
+    name: 'Lee Rosebush',
+    role: 'Government Advisory Board',
+    org: 'AAPM',
+    tag: 'Policy',
+    initials: 'LR',
+    img: '/images/speakers/lee-rosebush.jpg',
+    socials: {
+      x: 'https://x.com/LeeRosebush',
+      linkedin: 'https://www.linkedin.com/in/lee-rosebush-83600b13',
+    },
+    bio: [
+      'With a unique background as a defense, regulatory, and registered patent attorney who has also worked as a registered pharmacist, Lee Rosebush provides his clients with legal counsel that is grounded in first-hand experience. Lee possesses a unique understanding of the pharmaceutical industry which, combined with his attention to detail and experience working with biologics, medical device, and healthcare companies, gives clients a single source for regulatory and litigation counsel. With post-graduate degrees in finance and business, Lee is frequently sought out to help expedite corporate deals involving healthcare entities. He also advises private equity and public and private companies in due diligence matters and buy-sell transactions.',
+      'Clients further benefit from Lee’s ability to smoothly shift between the legal, governmental, and pharmaceutical environments, which helps him more easily reduce the time needed to secure operating licenses or assist drug manufacturers avoid compliance actions from governmental agencies. Active with the Drug Quality and Security Act (DQSA), as well as the Federal Food and Drug Administration’s (FDA) regulation of pharmacy compounding, Lee speaks and writes on both issues, and is passionate about orchestrating and advocating for pharmacists and pharmacies.',
+      'In March 2015, Lee was named a Rising Star (one of the top four Life Science attorneys in the nation under the age of 40) by Law360. In June 2016, he was named a “Recognized Practitioner” by Chambers in the Healthcare – Pharma practice area, and in June 2025 he was again ranked by Chambers in the same area.',
+    ],
+  },
+  {
+    name: 'Dr. Pradeep Albert, MD',
+    role: 'Medical Advisory Board',
+    org: 'AAPM',
+    tag: 'Medical',
+    initials: 'PA',
+    img: '/images/speakers/pradeep-albert.jpg',
+    // IG/X removed Aug 25: the tracker's @pradeep_albert and @pradeepalbertmd
+    // don't exist, and drpradeepalbert.com lists no socials.
+    socials: {
+      linkedin: 'https://www.linkedin.com/in/pradeep-albert-md-8301ab9',
+    },
+  },
+  {
+    name: 'Chuck Meeker, Ph.D., Esq.',
+    role: 'Founder · Attorney & Scientist',
+    org: 'Hyagen Medical',
+    tag: 'Legal',
+    initials: 'CM',
+    img: '/images/speakers/chuck-meeker.jpg',
+    socials: {
+      linkedin: 'https://www.linkedin.com/in/chuckmeeker',
+    },
+    bio: [
+      'Chuck Meeker, Ph.D., Esq., serves as a uniquely qualified authority for the American Academy of Peptide Medicine, bridging the gap between molecular science, federal law, and practical industry execution. As the Founder and President of Hyagen Medical and a practicing attorney, Dr. Meeker leverages his background as a Ph.D. cancer biologist and biochemist to oversee the rigorous vetting and third-party validation of biologic products. With over 12 years of experience developing successful FDA compliance and intellectual property strategies, he provides healthcare practitioners with the essential framework needed to ensure strict adherence to state and federal regulations. His perspective and experience center on standardizing truthful communication and correcting the disconnect between biology, medicine, and regulatory enforcement. Dr. Meeker’s dedication to protecting patients and providers through education and disciplined application makes him a critical asset in helping 503A compounding pharmacies and 503B outsourcing facilities achieve and maintain certified accreditation of compliance.',
+    ],
+  },
+  {
+    name: 'Jimmy St. Louis',
+    role: 'CEO · President, Personalized Health Association',
+    org: 'Agentis Longevity',
+    tag: 'Longevity',
+    initials: 'JS',
+    img: '/images/speakers/jimmy-st-louis.jpg',
+    socials: {
+      instagram: 'https://www.instagram.com/jimmysstlouisofficial',
+      x: 'https://x.com/jimmsu84',
+      linkedin: 'https://www.linkedin.com/in/jimmy-st-louis',
+    },
+  },
+  {
+    name: 'Dr. Elizabeth Yurth, MD',
+    role: 'Co-Founder & Chief Medical Officer',
+    org: 'Boulder Longevity Institute',
+    tag: 'Longevity',
+    initials: 'EY',
+    img: '/images/speakers/elizabeth-yurth.jpg',
+    socials: {
+      instagram: 'https://www.instagram.com/dryurth',
+      linkedin: 'https://www.linkedin.com/in/elizabeth-yurth-md-abaarm-faarm-faarfm-5745217a',
+    },
+  },
+  {
+    name: 'James LaValle, R.Ph., CCN',
+    role: 'Chair, Peptide Certification Program · Chair, International Peptide Society',
+    org: 'A4M / IPS',
+    tag: 'Peptide Education',
+    initials: 'JL',
+    img: '/images/speakers/james-lavalle.jpg',
+    socials: {
+      instagram: 'https://www.instagram.com/therealjimlavalle',
+      linkedin: 'https://www.linkedin.com/in/james-lavalle-1a6b8858',
+    },
+  },
+  {
+    name: 'Thomas Kupiec, Ph.D.',
+    role: 'Founder & CEO',
+    org: 'ARL Bio Pharma',
+    tag: 'Testing & Quality',
+    initials: 'TK',
+    img: '/images/speakers/thomas-kupiec.jpg',
+  },
+  {
+    name: 'Michael Boes',
+    role: "Chief MAHA Officer · Fmr. Senior Advisor, U.S. Dept. of Health & Human Services",
+    org: "Steak 'n Shake",
+    tag: 'Policy',
+    initials: 'MB',
+    img: '/images/speakers/michael-boes.jpg',
+    socials: {
+      linkedin: 'https://www.linkedin.com/in/michael-boes',
+    },
+  },
+  {
+    name: 'Lilly Beach',
+    role: 'Chief Executive Officer',
+    org: 'American Sciences',
+    tag: 'Industry',
+    initials: 'LB',
+    img: '/images/speakers/lilly-beach.jpg',
+    socials: {
+      linkedin: 'https://www.linkedin.com/in/lilly-beach-49ab953a5',
+    },
+  },
+  {
+    // Hidden per Sara's Aug 25 text: "she is still being confirmed. It will
+    // likely happen though" — flip `hidden` off when Sara confirms her.
+    hidden: true,
+    name: 'Dr. Sara Szal, MD',
+    role: 'Clinical Assistant Professor, Thomas Jefferson University · Director, Precision Medicine & Longevity',
+    org: 'Marcus Institute of Integrative Health',
+    tag: "Women's Health",
+    initials: 'SS',
+    img: '/images/speakers/sara-szal.webp',
+    socials: {
+      instagram: 'https://www.instagram.com/saragottfriedmd',
+      x: 'https://x.com/DrGottfried',
+    },
+    bio: [
+      'Sara Szal, MD, is a physician, researcher, educator, mother, and author working where physiology and hormones meet the mind. Harvard- and MIT-trained, she pairs modern therapeutics with upstream tools such as continuous glucose monitoring, microbiome analysis, and metabolomics to address root causes. The author of four New York Times bestsellers, including The Autoimmune Cure, she serves as Clinical Assistant Professor in the Department of Integrative Medicine and Nutritional Sciences at Thomas Jefferson University and Director of Precision Medicine and Longevity at the Marcus Institute of Integrative Health. Her focus is using personalized data to map the links between hormones, stress biology, brain and mental health. Follow Dr. Sara at The Female Edge on Substack https://substack.com/@saraszalmd',
+    ],
+  },
+  {
+    name: 'Dr. Jesse Morse, MD',
+    role: 'Sports Medicine & Regenerative Medicine Physician',
+    org: 'The Osteopathic Center',
+    tag: 'Sports Medicine',
+    initials: 'JM',
+    img: '/images/speakers/jesse-morse.webp',
+    socials: {
+      instagram: 'https://www.instagram.com/drjessemorse',
+      x: 'https://x.com/drjessemorse',
+      linkedin: 'https://www.linkedin.com/in/jesse-a-morse-m-d-3a42a721',
+    },
+  },
+  {
+    name: 'Brett Hawke',
+    role: 'Head Swimming Coach · Two-Time Olympian · Founder, Sprint Revolution',
+    org: 'Enhanced Games',
+    tag: 'Athletic Performance',
+    initials: 'BH',
+    img: '/images/speakers/brett-hawke.webp',
+    socials: {
+      instagram: 'https://www.instagram.com/hawkebr',
+      x: 'https://x.com/insidewithBH',
+    },
+    bio: [
+      'Brett Hawke is a two-time Olympian, three-time Olympic coach, high-performance executive, entrepreneur, and founder of Sprint Revolution, with more than 25 years of experience building athletes, teams, systems, and businesses designed to perform at the highest level. His career spans Olympic and professional sport, NCAA Division I athletics, executive leadership, business development, media, and performance consulting.',
+      'A former Australian Olympic sprinter, Hawke transitioned from competing at the highest level into coaching, where he became recognized for his work with some of the fastest swimmers in history. Early in his coaching career, he worked with Cesar Cielo, helping guide him to Olympic gold in the 50m freestyle at the 2008 Beijing Olympic Games. Across his career, Hawke has coached Olympic medalists, world champions, NCAA champions, and world-record holders.',
+      'From 2009 to 2018, Hawke served as Head Swimming Coach at Auburn University, leading one of the most established NCAA Division I swimming programs in the United States. He was responsible for the complete high-performance operation, including athlete recruitment, staff leadership and development, budgets, program culture, and competitive strategy.',
+      'His career later expanded beyond traditional coaching into business and executive leadership. As Vice President of Fitter & Faster Swim Clinics, Hawke helped lead national expansion, business operations, strategic partnerships, and organizational growth. He later served as Head of Acquisition & Account Management at AnyQuestion, leading customer acquisition, enterprise relationships, strategic partnerships, and growth initiatives.',
+      'In 2023, Hawke founded Sprint Revolution, an international high-performance consulting and education company built around his philosophy of “Build Speed Through Speed.” Through Sprint Revolution, he works with athletes, coaches, clubs, and organizations on performance strategy, program design, coach development, and the science and application of speed.',
+      'At the center of Hawke’s approach is what he calls Precision Coaching — understanding the individual rather than forcing every athlete into the same system. His methodology combines performance science, objective measurement, coaching instinct, and more than two decades of experience working with elite performers. He focuses on identifying the variables that actually determine performance and building training around the athlete’s individual strengths, weaknesses, and capabilities.',
+      'In 2025, Hawke became Head Swimming Coach of the Enhanced Games Performance Team, taking responsibility for building the world’s first professional swimming performance program. His role encompasses athlete recruitment, roster construction, training architecture, performance strategy, competition planning, and leadership of a multidisciplinary team spanning coaching, sports science, medical, and athlete support.',
+      'That program produced one of the defining achievements of his career when Kristian Gkolomeev swam 20.81 in the 50m freestyle — the fastest performance ever recorded in the event.',
+      'Beyond coaching, Hawke is the host of Inside with Brett Hawke, where his conversations with elite athletes, coaches, and leaders explore the mindset, preparation, pressure, and decision-making behind world-class performance.',
+      'Today, Hawke’s work sits at the intersection of elite sport, performance science, leadership, and business. Whether working with an Olympic athlete, developing a coach, building a professional performance team, or speaking to executives, his philosophy remains consistent: Understand the individual. Build the right environment. Establish a clear standard. Measure what matters. And create the confidence to perform when it matters most.',
+    ],
+  },
+  {
+    name: 'Dr. Jessica Duncan, MD',
+    role: 'Chief Medical Officer',
+    org: 'IVIM Health',
+    tag: "Women's Health",
+    initials: 'JD',
+    img: '/images/speakers/jessica-duncan.webp',
+    socials: {
+      instagram: 'https://www.instagram.com/doctorjessica.md',
+      linkedin: 'https://www.linkedin.com/in/jessica-duncan-md',
+    },
+  },
+  {
+    name: 'Ray Care',
+    role: 'Fmr. U.S. Navy SEAL · CIA Contractor',
+    org: 'Leadership & Mindset Coach · Speaker',
+    tag: 'Veteran Health',
+    initials: 'RC',
+    img: '/images/speakers/ray-care.webp',
+    socials: {
+      instagram: 'https://www.instagram.com/raycashcare',
+      x: 'https://x.com/navysealraycare',
+      linkedin: 'https://www.linkedin.com/in/ray-cash-care-aaa75326',
+    },
+  },
+  {
+    name: 'Colton Hill',
+    role: 'Outreach Department Director · Fmr. Green Beret & Marine Scout Sniper',
+    org: 'Core Medical Group',
+    tag: 'Veteran Health',
+    initials: 'CH',
+    socials: {
+      linkedin: 'https://www.linkedin.com/in/colton-hill-2b50b4186',
+    },
+    bio: [
+      'Colton served in the Marine Corps infantry for four years, before serving on the USMC Scout Sniper Platoon for two years. After the Marine Corps, Colton joined the US Army Special Forces, serving with 20th Special Forces Group as an 18B (Weapons and Tactics Specialist). Colton spent 12+ years as a Green Beret and is currently in the process of medical retirement. Colton has been on deployments to Afghanistan, Europe, Africa, most Central Asian States, as well as to the Arabian Peninsula. Colton is passionate about giving back to the veteran and law enforcement community through the Outreach Division at Core Medical Group, where he currently serves as the Department Director. He is also a board member and manager of the Core Medical Foundation, which donates bloodwork, telehealth, and HRT to veterans and 1st responders.',
+      'Colton is also a husband, father, and most importantly a follower of Christ.',
+    ],
+  },
+]

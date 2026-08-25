@@ -56,7 +56,19 @@ export default function Program() {
                   </div>
                   <div className="program__session">
                     <div className="program__session-main">
-                      <h3 className="program__session-title">{session.title}</h3>
+                      <div className="program__session-titlerow">
+                        <h3 className="program__session-title">{session.title}</h3>
+                        {session.sponsor && (
+                          <span className="program__sponsor">
+                            <span className="program__sponsor-label">Sponsored by</span>
+                            <img
+                              className="program__sponsor-logo"
+                              src={session.sponsor.logo}
+                              alt={session.sponsor.name}
+                            />
+                          </span>
+                        )}
+                      </div>
                       {session.topic && (
                         <span className="program__session-topic">{session.topic}</span>
                       )}

@@ -1,149 +1,121 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { SPEAKERS } from './speakers-data'
 import './Speakers.css'
 
-// Confirmed lineup — source: Sara Totri call, Jul 31 2026.
-// Only names Sara explicitly cleared appear here. Removed that day: John Bel
-// Edwards, Dr. Mark Hyman, Gary Brecka, Danese Rexroad. More names expected
-// Mon/Tue — add only on her confirmation.
-// Order matters — the grid is 4-across, so the first four fill the top row.
-// Lineup order per Sara, Aug 4 2026: Tatem, Means, Robichaux, Buhler pulled to
-// the top row; Albert dropped down (his tag also went Keynote → Medical).
-// Aug 11 2026: four names appended from Sara's photo drop — Yurth, LaValle,
-// Kupiec, Boes. Sara reviewed the same day and held two of the drop back until
-// she confirms them: Jay Bhaumik (Founder & CEO, Thesis Pharmacy) and Dr. Matt
-// Cook (Founder & President, BioReset Medical). Their photos are staged at
-// /images/speakers/{jay-bhaumik,matt-cook}.jpg — do not restore either without
-// her go-ahead.
-// LaValle carries his A4M/IPS peptide chairs per Sara, not his Life Time title.
-// Aug 12 2026: Lilly Beach cleared by Sara — her title is Sara's wording. Full
-// bio still to come, and her tag is a placeholder until it lands.
-// Aug 18 2026: Tatem's headshot and affiliation updated (Corporate Director of
-// Men's Health, U.S. Urology Partners) per Sara's forward of his Aug 17 email.
-const SPEAKERS = [
-  {
-    name: 'Dr. Alex Tatem, MD',
-    role: "Corporate Director of Men's Health · Fellowship-Trained Men's Health Specialist",
-    org: 'U.S. Urology Partners',
-    tag: "Men's Health",
-    initials: 'AT',
-    img: '/images/speakers/alex-tatem.jpg',
+const SOCIAL_ICONS = {
+  instagram: {
+    label: 'Instagram',
+    path: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM17.75 5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z',
   },
-  {
-    name: 'Calley Means',
-    role: 'Senior Advisor, U.S. Dept. of Health & Human Services · Co-Founder',
-    org: 'TrueMed',
-    tag: 'Policy',
-    initials: 'CM',
-    img: '/images/speakers/calley-means.jpg',
+  x: {
+    label: 'X (Twitter)',
+    path: 'M17.53 3H20.5l-6.56 7.5L21.5 21h-6.05l-4.74-6.2L5.29 21H2.32l7.02-8.02L2.5 3h6.2l4.28 5.66L17.53 3zm-1.06 16.2h1.68L7.6 4.7H5.8l10.67 14.5z',
   },
-  {
-    name: 'Chad Robichaux',
-    role: 'Founder & President · Fmr. Force Recon Marine',
-    org: 'Mighty Oaks Foundation',
-    tag: 'Veteran Health',
-    initials: 'CR',
-    img: '/images/speakers/chad-robichaux.jpg',
+  tiktok: {
+    label: 'TikTok',
+    path: 'M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.78.12V9.77a5.76 5.76 0 0 0-.78-.05 5.68 5.68 0 1 0 5.68 5.68V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.34 4.34 0 0 1-3.24-1.48z',
   },
-  {
-    name: 'Brigham Buhler',
-    role: 'Founder & CEO',
-    org: 'Ways2Well / ReviveRx',
-    tag: 'Practice',
-    initials: 'BB',
-    img: '/images/speakers/brigham-buhler.jpg',
+  linkedin: {
+    label: 'LinkedIn',
+    path: 'M4.98 4.5C4.98 5.88 3.87 7 2.5 7S.02 5.88.02 4.5 1.13 2 2.5 2s2.48 1.12 2.48 2.5zM.5 8.5h4V22h-4V8.5zm7.5 0h3.83v1.84h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.14V22h-4v-6.68c0-1.59-.03-3.64-2.22-3.64-2.22 0-2.56 1.73-2.56 3.53V22H8V8.5z',
   },
-  {
-    name: 'Dr. Ricardo Rosselló, Ph.D.',
-    role: 'Fmr. Governor of PR · U.S. Congressional Delegate · CVO',
-    org: 'RMI Health',
-    tag: 'Policy & Science',
-    initials: 'RR',
-    img: '/images/speakers/ricardo-rosello.jpg',
-  },
-  {
-    name: 'Governor Phil Bryant',
-    role: 'Fmr. Governor of MS · Senior Advisor',
-    org: 'America First Policy Institute',
-    tag: 'Policy',
-    initials: 'PB',
-    img: '/images/speakers/phil-bryant.jpg',
-  },
-  {
-    name: 'Lee Rosebush',
-    role: 'Government Advisory Board',
-    org: 'AAPM',
-    tag: 'Policy',
-    initials: 'LR',
-    img: '/images/speakers/lee-rosebush.jpg',
-  },
-  {
-    name: 'Dr. Pradeep Albert, MD',
-    role: 'Medical Advisory Board',
-    org: 'AAPM',
-    tag: 'Medical',
-    initials: 'PA',
-    img: '/images/speakers/pradeep-albert.jpg',
-  },
-  {
-    name: 'Chuck Meeker, Ph.D., Esq.',
-    role: 'Founder · Attorney & Scientist',
-    org: 'Hyagen Medical',
-    tag: 'Legal',
-    initials: 'CM',
-    img: '/images/speakers/chuck-meeker.jpg',
-  },
-  {
-    name: 'Jimmy St. Louis',
-    role: 'CEO · President, Personalized Health Association',
-    org: 'Agentis Longevity',
-    tag: 'Longevity',
-    initials: 'JS',
-    img: '/images/speakers/jimmy-st-louis.jpg',
-  },
-  {
-    name: 'Dr. Elizabeth Yurth, MD',
-    role: 'Co-Founder & Chief Medical Officer',
-    org: 'Boulder Longevity Institute',
-    tag: 'Longevity',
-    initials: 'EY',
-    img: '/images/speakers/elizabeth-yurth.jpg',
-  },
-  {
-    name: 'James LaValle, R.Ph., CCN',
-    role: 'Chair, Peptide Certification Program · Chair, International Peptide Society',
-    org: 'A4M / IPS',
-    tag: 'Peptide Education',
-    initials: 'JL',
-    img: '/images/speakers/james-lavalle.jpg',
-  },
-  {
-    name: 'Thomas Kupiec, Ph.D.',
-    role: 'Founder & CEO',
-    org: 'ARL Bio Pharma',
-    tag: 'Testing & Quality',
-    initials: 'TK',
-    img: '/images/speakers/thomas-kupiec.jpg',
-  },
-  {
-    name: 'Michael Boes',
-    role: "Chief MAHA Officer · Fmr. Senior Advisor, U.S. Dept. of Health & Human Services",
-    org: "Steak 'n Shake",
-    tag: 'Policy',
-    initials: 'MB',
-    img: '/images/speakers/michael-boes.jpg',
-  },
-  {
-    name: 'Lilly Beach',
-    role: 'Chief Executive Officer',
-    org: 'American Sciences',
-    tag: 'Industry',
-    initials: 'LB',
-    img: '/images/speakers/lilly-beach.jpg',
-  },
-]
+}
+
+function SocialLinks({ socials, name }) {
+  if (!socials) return null
+  const stop = (e) => e.stopPropagation()
+  return (
+    <div className="speakers__socials">
+      {Object.entries(SOCIAL_ICONS).map(([key, { label, path }]) => {
+        const href = socials[key]
+        if (!href) return null
+        return (
+          <a
+            key={key}
+            className="speakers__social"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${name} on ${label}`}
+            onClick={stop}
+            onKeyDown={stop}
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d={path} />
+            </svg>
+          </a>
+        )
+      })}
+    </div>
+  )
+}
+
+function SpeakerModal({ speaker, onClose }) {
+  const closeRef = useRef(null)
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    // No body scroll lock: locking made the page jump to the top on open.
+    // preventScroll keeps the focus move from scrolling the page.
+    closeRef.current?.focus({ preventScroll: true })
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [onClose])
+
+  const { name, role, org, tag, initials, img, bio, socials } = speaker
+
+  // Portalled to <body>: an ancestor with a transform/filter turns
+  // position:fixed into a local containing block, which pinned the drawer to
+  // the section instead of the viewport.
+  return createPortal(
+    <div className="speakers__modal-backdrop" onClick={onClose}>
+      <div
+        className="speakers__modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${name} — bio`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button className="speakers__modal-close" onClick={onClose} aria-label="Close bio" ref={closeRef}>
+          ×
+        </button>
+        <div className="speakers__modal-header">
+          <div className="speakers__modal-img">
+            {img ? (
+              <img className="speakers__modal-photo" src={img} alt={name} />
+            ) : (
+              <span className="speakers__card-monogram" aria-hidden="true">{initials}</span>
+            )}
+          </div>
+          <div className="speakers__modal-id">
+            <span className="speakers__card-tag">{tag}</span>
+            <h3 className="speakers__modal-name">{name}</h3>
+            <p className="speakers__card-role">{role}</p>
+            {org && <p className="speakers__card-org">{org}</p>}
+            <SocialLinks socials={socials} name={name} />
+          </div>
+        </div>
+        <div className="speakers__modal-bio">
+          {bio.map((paragraph, i) => (
+            <p key={i}>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+    </div>,
+    document.body
+  )
+}
 
 export default function Speakers() {
+  const [openSpeaker, setOpenSpeaker] = useState(null)
+
   return (
     <section className="speakers" id="speakers">
       <div className="speakers__inner">
@@ -161,23 +133,44 @@ export default function Speakers() {
         </div>
 
         <div className="speakers__grid">
-          {SPEAKERS.map(({ name, role, org, tag, initials, img }, i) => (
-            <div key={i} className="speakers__card">
-              <div className="speakers__card-img">
-                {img ? (
-                  <img className="speakers__card-photo" src={img} alt={name} loading="lazy" />
-                ) : (
-                  <span className="speakers__card-monogram" aria-hidden="true">{initials}</span>
-                )}
+          {SPEAKERS.filter((speaker) => !speaker.hidden).map((speaker, i) => {
+            const { name, role, org, tag, initials, img, bio, socials } = speaker
+            const hasBio = Boolean(bio?.length)
+            return (
+              <div
+                key={i}
+                className={`speakers__card${hasBio ? ' speakers__card--clickable' : ''}`}
+                {...(hasBio && {
+                  role: 'button',
+                  tabIndex: 0,
+                  'aria-haspopup': 'dialog',
+                  onClick: () => setOpenSpeaker(speaker),
+                  onKeyDown: (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      setOpenSpeaker(speaker)
+                    }
+                  },
+                })}
+              >
+                <div className="speakers__card-img">
+                  {img ? (
+                    <img className="speakers__card-photo" src={img} alt={name} loading="lazy" />
+                  ) : (
+                    <span className="speakers__card-monogram" aria-hidden="true">{initials}</span>
+                  )}
+                </div>
+                <div className="speakers__card-info">
+                  <span className="speakers__card-tag">{tag}</span>
+                  <h3 className="speakers__card-name">{name}</h3>
+                  <p className="speakers__card-role">{role}</p>
+                  {org && <p className="speakers__card-org">{org}</p>}
+                  <SocialLinks socials={socials} name={name} />
+                  {hasBio && <span className="speakers__card-more">Read Bio +</span>}
+                </div>
               </div>
-              <div className="speakers__card-info">
-                <span className="speakers__card-tag">{tag}</span>
-                <h3 className="speakers__card-name">{name}</h3>
-                <p className="speakers__card-role">{role}</p>
-                {org && <p className="speakers__card-org">{org}</p>}
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
 
         <div className="speakers__footer">
@@ -185,6 +178,10 @@ export default function Speakers() {
         </div>
 
       </div>
+
+      {openSpeaker && (
+        <SpeakerModal speaker={openSpeaker} onClose={() => setOpenSpeaker(null)} />
+      )}
     </section>
   )
 }

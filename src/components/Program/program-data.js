@@ -58,6 +58,9 @@ export const DAYS = [
         speakers: [
           { name: 'Dr. Jessica Duncan, MD', org: 'IVIM Health' },
           { name: 'Dr. Betsy Yurth, MD' },
+          // Szal hidden Aug 25 — still being confirmed per Sara; restore when
+          // she confirms (her grid card in speakers-data is flagged hidden too).
+          // { name: 'Dr. Sara Szal, MD' },
         ],
         tba: 'Moderator and additional panelists to be announced',
       },
@@ -73,6 +76,8 @@ export const DAYS = [
         period: 'morning', time: '10:30 AM', title: 'Serving Those Who Served: Peptide Medicine and Veteran Health', type: 'session',
         speakers: [
           { name: 'Chad Robichaux', org: 'Mighty Oaks Foundation' },
+          { name: 'Colton Hill', org: 'Core Medical Group' },
+          { name: 'Ray Care', org: 'Fmr. U.S. Navy SEAL' },
         ],
         tba: 'Moderator and additional panelists to be announced',
       },
@@ -89,6 +94,7 @@ export const DAYS = [
         period: 'morning', time: '11:35 AM', title: 'Human Performance and Recovery: Peptides in Athletic Populations', type: 'session',
         speakers: [
           { name: 'Jimmy St. Louis', role: 'Moderator', org: 'Agentis' },
+          { name: 'Brett Hawke', org: 'Head Swimming Coach, Enhanced Games' },
         ],
         tba: 'Athlete panelists to be announced',
       },
@@ -117,6 +123,11 @@ export const DAYS = [
       },
       {
         period: 'afternoon', time: '3:35 PM', title: 'The Next Frontier: Stem Cells and Regenerative Medicine', type: 'session',
+        // Panel sponsorship per Sara's Aug 21 forward of the MuseCell thread
+        // ($20k panel inclusion). Logo is their white horizontal SVG — the
+        // Program component renders it on a dark chip since the section
+        // background is light.
+        sponsor: { name: 'MuseCell Innovations', logo: '/images/sponsors/musecell-horizontal-white.svg' },
         speakers: [
           { name: 'Chuck Meeker, PhD, JD', org: 'AAPM Medical Advisory Board' },
           { name: 'Jimmy St. Louis', org: 'Agentis' },
