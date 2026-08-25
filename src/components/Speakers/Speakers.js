@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { SPEAKERS } from './speakers-data'
 import './Speakers.css'
 
@@ -70,7 +71,10 @@ function SpeakerModal({ speaker, onClose }) {
 
   const { name, role, org, tag, initials, img, bio, socials } = speaker
 
-  return (
+  // Portalled to <body>: an ancestor with a transform/filter turns
+  // position:fixed into a local containing block, which pinned the drawer to
+  // the section instead of the viewport.
+  return createPortal(
     <div className="speakers__modal-backdrop" onClick={onClose}>
       <div
         className="speakers__modal"
@@ -104,7 +108,8 @@ function SpeakerModal({ speaker, onClose }) {
           ))}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
