@@ -34,8 +34,9 @@
 // Robichaux's inbox → Colton's own Aug 18 email) — "add under the veteran
 // panel", so he's also on the 10:30 AM Day 1 veteran session in program-data.
 // Bio verbatim from that email minus the leading "Colton Hill:" label; fixed a
-// doubled "an an" and "12+years" spacing. Headshot promised but not yet
-// received — img omitted until it lands at /images/speakers/colton-hill.webp.
+// doubled "an an" and "12+years" spacing. Headshot landed Aug 25 (evening)
+// via Sara's text ("Sent Colton hill photo and bio") — transparent cutout,
+// standard top-square webp treatment.
 // Aug 25 2026: Ray Care added per Sara's Aug 20 forward (same Chryss/Robichaux
 // pipeline) — veteran panel, also on the 10:30 AM Day 1 session. His email had
 // only two title lines, no real bio, so the card is non-clickable; role/org are
@@ -85,8 +86,59 @@
 // @bengreenfieldfitness + X @bengreenfield). Headshots landed same evening
 // (user-supplied transparent cutouts, standard webp pipeline). No bios yet —
 // cards non-clickable until Sara sends them.
+// Aug 25 2026 (evening): top row reordered per Sara's text ("Please bring up
+// Ben Greenfield, Gary Brecka, and brigham to be on top line") — Greenfield,
+// Brecka, Buhler now lead in her stated order; Tatem fills the fourth slot,
+// the rest keep their prior order.
+// Aug 25 2026 (evening): Jim LaValle's bio added verbatim from Christian
+// LaValle's Aug 23 email (forwarded by Sara) — the full version, not the
+// email's "Short Bio". Same email carried his Day 2 talk title/description
+// (now in program-data) and a headshot; the site keeps its existing photo.
 
 export const SPEAKERS = [
+  {
+    name: 'Ben Greenfield',
+    role: 'Author · Biohacker · Podcaster · Athlete',
+    org: 'Ben Greenfield Life',
+    tag: 'Media & Outreach',
+    initials: 'BG',
+    img: '/images/speakers/ben-greenfield.webp',
+    socials: {
+      instagram: 'https://www.instagram.com/bengreenfieldfitness',
+      x: 'https://x.com/bengreenfield',
+    },
+  },
+  {
+    name: 'Gary Brecka',
+    role: 'Human Biologist · Host, The Ultimate Human Podcast',
+    org: '10X Health System',
+    tag: 'Media & Outreach',
+    initials: 'GB',
+    img: '/images/speakers/gary-brecka.webp',
+    socials: {
+      instagram: 'https://www.instagram.com/garybrecka',
+      x: 'https://x.com/thegarybrecka',
+    },
+  },
+  {
+    name: 'Brigham Buhler',
+    role: 'Founder & CEO',
+    org: 'Ways2Well / ReviveRx',
+    tag: 'Practice',
+    initials: 'BB',
+    img: '/images/speakers/brigham-buhler.jpg',
+    socials: {
+      instagram: 'https://www.instagram.com/brigham.buhler',
+      x: 'https://x.com/ferrisbuhler81',
+      linkedin: 'https://www.linkedin.com/in/brigham-b-5b4364198',
+    },
+    bio: [
+      "My career in the healthcare system for the last 15 years has taught me first hand how broken the system is, leaving patients without the care they deserve, or information they need to manage their health journey.",
+      "The average primary care physician has to be a “jack of all trades” and can only spend an average of 8 minutes per patient to diagnose and cover health history—which isn't enough. Access to diagnostic information and time spent with patients seemed to be missing in the overall patient experience. I founded Ways2Well in 2017 and launched in 2018 to provide low cost preventative wellness through in depth lab diagnostics; giving patients access, education and solutions to manage their current health states.",
+      "At Ways2Well, the analysis of comprehensive panels are used to detect genetic and bio markers for disease states and chronic illness. I want to create a better standard of patient care and make the patient journey more approachable and friendly. We are empowering patients to take control of their health before chronic illness and diseases develop through convenient, cost effective and customizable treatment plans and our virtual health platform.",
+      "Prior to founding Ways2Well, Buhler spent 15 years in the medical industry supporting the nation’s leading surgeons with Eli Lilly and Stryker. He is a graduate of University of Houston Bauer College of Business. Buhler is co-founder of Ways2Well sister company ReviveRx pharmacy, a licensed compounding pharmacy headquartered in Houston, Texas.",
+    ],
+  },
   {
     name: 'Dr. Alex Tatem, MD',
     role: "Corporate Director of Men's Health · Fellowship-Trained Men's Health Specialist",
@@ -126,25 +178,6 @@ export const SPEAKERS = [
       x: 'https://x.com/ChadRobo',
       linkedin: 'https://www.linkedin.com/in/chad-robichaux',
     },
-  },
-  {
-    name: 'Brigham Buhler',
-    role: 'Founder & CEO',
-    org: 'Ways2Well / ReviveRx',
-    tag: 'Practice',
-    initials: 'BB',
-    img: '/images/speakers/brigham-buhler.jpg',
-    socials: {
-      instagram: 'https://www.instagram.com/brigham.buhler',
-      x: 'https://x.com/ferrisbuhler81',
-      linkedin: 'https://www.linkedin.com/in/brigham-b-5b4364198',
-    },
-    bio: [
-      "My career in the healthcare system for the last 15 years has taught me first hand how broken the system is, leaving patients without the care they deserve, or information they need to manage their health journey.",
-      "The average primary care physician has to be a “jack of all trades” and can only spend an average of 8 minutes per patient to diagnose and cover health history—which isn't enough. Access to diagnostic information and time spent with patients seemed to be missing in the overall patient experience. I founded Ways2Well in 2017 and launched in 2018 to provide low cost preventative wellness through in depth lab diagnostics; giving patients access, education and solutions to manage their current health states.",
-      "At Ways2Well, the analysis of comprehensive panels are used to detect genetic and bio markers for disease states and chronic illness. I want to create a better standard of patient care and make the patient journey more approachable and friendly. We are empowering patients to take control of their health before chronic illness and diseases develop through convenient, cost effective and customizable treatment plans and our virtual health platform.",
-      "Prior to founding Ways2Well, Buhler spent 15 years in the medical industry supporting the nation’s leading surgeons with Eli Lilly and Stryker. He is a graduate of University of Houston Bauer College of Business. Buhler is co-founder of Ways2Well sister company ReviveRx pharmacy, a licensed compounding pharmacy headquartered in Houston, Texas.",
-    ],
   },
   {
     name: 'Dr. Ricardo Rosselló, Ph.D.',
@@ -252,6 +285,13 @@ export const SPEAKERS = [
       instagram: 'https://www.instagram.com/therealjimlavalle',
       linkedin: 'https://www.linkedin.com/in/james-lavalle-1a6b8858',
     },
+    bio: [
+      'James B. LaValle, R.Ph., CCN, is a clinical pharmacist, author, and board-certified clinical nutritionist with more than 40 years of experience in metabolic and integrative medicine. He is founder and CEO of Metabolic Code Enterprises, clinical co-chair of the American Academy of Anti-Aging Medicine, chair of the International Peptide Society, and a scientific advisor to organizations across health, wellness, and performance.',
+      "LaValle's work spans clinical care, professional education, health technology, elite performance, and healthy aging. He has worked with Olympians, professional sports organizations, military special operations forces, first responders, healthcare professionals, and individuals navigating complex health and performance challenges. Organizations that have drawn on his expertise include the Chicago Blackhawks, Anaheim Ducks, San Jose Sharks, Toronto Maple Leafs, Orlando Magic, Philadelphia Eagles, New England Patriots, Houston Astros, and St. Louis Cardinals. In 2019, he was appointed Integrative Medicine Program Director for the Pro Football Hall of Fame Health and Performance Program.",
+      'A dedicated educator, LaValle taught for two decades at the University of Cincinnati College of Pharmacy and has held faculty roles at the University of Cincinnati College of Medicine, the New York College of Chiropractic and Oriental Medicine, and the George Washington University School of Medicine and Health Sciences. He has trained thousands of healthcare professionals in the practical application of integrative health programs, precision nutrition, metabolic assessment, and peptide therapeutics.',
+      "LaValle has authored more than 26 books, including Your Blood Never Lies and the best-selling Cracking the Metabolic Code, as well as more than 200 articles. American Druggist named him one of the 50 Most Influential Pharmacists, and he previously served as a nutrition correspondent on ESPN2's top-rated BodyShaping fitness program.",
+      "He formerly served as Chief Science Officer at Life Time, where he led scientific initiatives and strategic relationships supporting MIORA, the company's longevity and performance program. He now focuses on advancing metabolic, precision, and performance health through Metabolic Code Enterprises, education, clinical program development, and strategic advisory work.",
+    ],
   },
   {
     name: 'Thomas Kupiec, Ph.D.',
@@ -423,6 +463,7 @@ export const SPEAKERS = [
     org: 'Core Medical Group',
     tag: 'Veteran Health',
     initials: 'CH',
+    img: '/images/speakers/colton-hill.webp',
     socials: {
       linkedin: 'https://www.linkedin.com/in/colton-hill-2b50b4186',
     },
@@ -430,29 +471,5 @@ export const SPEAKERS = [
       'Colton served in the Marine Corps infantry for four years, before serving on the USMC Scout Sniper Platoon for two years. After the Marine Corps, Colton joined the US Army Special Forces, serving with 20th Special Forces Group as an 18B (Weapons and Tactics Specialist). Colton spent 12+ years as a Green Beret and is currently in the process of medical retirement. Colton has been on deployments to Afghanistan, Europe, Africa, most Central Asian States, as well as to the Arabian Peninsula. Colton is passionate about giving back to the veteran and law enforcement community through the Outreach Division at Core Medical Group, where he currently serves as the Department Director. He is also a board member and manager of the Core Medical Foundation, which donates bloodwork, telehealth, and HRT to veterans and 1st responders.',
       'Colton is also a husband, father, and most importantly a follower of Christ.',
     ],
-  },
-  {
-    name: 'Gary Brecka',
-    role: 'Human Biologist · Host, The Ultimate Human Podcast',
-    org: '10X Health System',
-    tag: 'Media & Outreach',
-    initials: 'GB',
-    img: '/images/speakers/gary-brecka.webp',
-    socials: {
-      instagram: 'https://www.instagram.com/garybrecka',
-      x: 'https://x.com/thegarybrecka',
-    },
-  },
-  {
-    name: 'Ben Greenfield',
-    role: 'Author · Biohacker · Podcaster · Athlete',
-    org: 'Ben Greenfield Life',
-    tag: 'Media & Outreach',
-    initials: 'BG',
-    img: '/images/speakers/ben-greenfield.webp',
-    socials: {
-      instagram: 'https://www.instagram.com/bengreenfieldfitness',
-      x: 'https://x.com/bengreenfield',
-    },
   },
 ]
