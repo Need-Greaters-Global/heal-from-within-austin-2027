@@ -63,10 +63,11 @@
 // until Sara resolves the conflict.
 // Aug 25 2026: Brett Hawke added per Sara's Aug 20 forward of the Enhanced
 // Games intro thread — bio verbatim from his own email (heading/title lines
-// dropped; closing philosophy folded into the last paragraph), headshot from
-// the same thread. Also added to the 11:35 AM athletic panel in program-data
-// (Jimmy St. Louis moderates, per the thread). Enhanced may add Cody Miller or
-// Megan Romano to that panel — pending their confirmation.
+// dropped; closing philosophy folded into the last paragraph), headshot a
+// transparent cutout from the same thread, same treatment as the rest.
+// Also added to the 11:35 AM athletic panel in program-data (Jimmy St. Louis
+// moderates, per the thread). Enhanced may add Cody Miller or Megan Romano to
+// that panel — pending their confirmation.
 
 export const SPEAKERS = [
   {
