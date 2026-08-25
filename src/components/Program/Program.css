@@ -213,6 +213,21 @@
   color: var(--color-text-secondary);
 }
 
+/* Long-form talk description (paragraphs) */
+.program__session-desc {
+  margin-top: 10px;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.program__session-desc p {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
 /* Session sponsor */
 .program__session-titlerow {
   display: flex;

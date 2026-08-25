@@ -90,6 +90,13 @@ export default function Program() {
                       {session.tba && (
                         <span className="program__tba">{session.tba}</span>
                       )}
+                      {session.description && (
+                        <div className="program__session-desc">
+                          {session.description.map((paragraph) => (
+                            <p key={paragraph}>{paragraph}</p>
+                          ))}
+                        </div>
+                      )}
                     </div>
                     {TYPE_LABELS[session.type] && (
                       <span className={`program__session-type program__session-type--${session.type}`}>

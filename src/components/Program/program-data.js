@@ -107,9 +107,12 @@ export const DAYS = [
         period: 'afternoon', time: '1:40 PM', title: 'Reach and Responsibility: Communicating Peptide Medicine to the Public', type: 'session',
         // Aug 25 2026: Brecka + Greenfield added per Sara's text; the tracker
         // has Brecka moderating this panel, so Tatem moves to panelist.
+        // Aug 25 2026 (evening): Brigham Buhler added per Sara's text
+        // ("Brigham Buhler is on the reach nd responsibility panel").
         speakers: [
           { name: 'Gary Brecka', role: 'Moderator', org: 'The Ultimate Human · 10X Health System' },
           { name: 'Ben Greenfield', org: 'Ben Greenfield Life' },
+          { name: 'Brigham Buhler', org: 'Ways2Well / ReviveRx' },
           { name: 'Dr. Alex Tatem, MD' },
         ],
         tba: 'Additional panelists to be announced',
@@ -174,7 +177,16 @@ export const DAYS = [
         speakers: [{ name: 'Dr. Pradeep Albert, MD', org: 'AAPM Medical Advisory Board' }],
       },
       {
-        period: 'morning', time: '9:00 AM', title: 'A Systems-Biology Framework for Precision Peptide Therapy', type: 'session',
+        // Aug 25 2026: real talk title + description from Christian LaValle's
+        // Aug 23 email (forwarded by Sara) — replaces the placeholder title
+        // "A Systems-Biology Framework for Precision Peptide Therapy", which
+        // was actually the talk's subtitle (now the `topic` line).
+        period: 'morning', time: '9:00 AM', title: 'Signal, Substrate, System', type: 'session',
+        topic: 'A systems-biology framework for precision peptide therapy',
+        description: [
+          'Signal, Substrate, System presents Jim LaValle’s systems-biology approach to peptide therapy. Rather than viewing peptides as stand-alone solutions or relying on indiscriminate multi-peptide stacks, Jim will explain how clinical response depends on matching the right biological signal to the patient’s nutrient status, metabolic health, mitochondrial function, inflammatory burden, gut integrity, sleep, medication use, and recovery capacity. Using MOTS-c, BPC-157, KPV, TB-500, Semax, and Epitalon as practical examples, the session will demonstrate how to identify the dominant biological bottleneck, select the fewest appropriate peptides, provide targeted nutritional support, monitor outcomes, and determine when an additional peptide is truly justified.',
+          'The presentation will also address how clinicians can critically interpret the available evidence and navigate the evolving regulatory, sourcing, quality, and compounding landscape while maintaining patient safety, clinical accountability, and realistic expectations.',
+        ],
         speakers: [{ name: 'Jim LaValle', org: 'Virtual session' }],
       },
       {
