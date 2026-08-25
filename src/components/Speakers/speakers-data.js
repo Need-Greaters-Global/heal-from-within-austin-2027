@@ -364,6 +364,7 @@ export const SPEAKERS = [
     org: 'EVEXIAS Health Solutions',
     tag: "Women's Health",
     initials: 'TD',
+    img: '/images/speakers/terri-deneui.webp',
     socials: {
       instagram: 'https://www.instagram.com/drterrideneui',
     },
@@ -380,6 +381,7 @@ export const SPEAKERS = [
     org: 'Farmakeio',
     tag: "Men's Health",
     initials: 'DD',
+    img: '/images/speakers/dan-deneui.webp',
     socials: {
       instagram: 'https://www.instagram.com/evexias_health_solutions',
     },
