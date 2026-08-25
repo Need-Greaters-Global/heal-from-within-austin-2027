@@ -82,8 +82,9 @@
 // (Tatem moves to panelist there), Greenfield as speaker. Titles/orgs from the
 // tracker's Speaker Bios tab; IG/X handles from the tracker, all four verified
 // live Aug 25 (Brecka IG @garybrecka + X @thegarybrecka; Greenfield IG
-// @bengreenfieldfitness + X @bengreenfield). No headshots or bios yet —
-// monogram cards, non-clickable — collect both when Sara sends them.
+// @bengreenfieldfitness + X @bengreenfield). Headshots landed same evening
+// (user-supplied transparent cutouts, standard webp pipeline). No bios yet —
+// cards non-clickable until Sara sends them.
 
 export const SPEAKERS = [
   {
@@ -436,6 +437,7 @@ export const SPEAKERS = [
     org: '10X Health System',
     tag: 'Media & Outreach',
     initials: 'GB',
+    img: '/images/speakers/gary-brecka.webp',
     socials: {
       instagram: 'https://www.instagram.com/garybrecka',
       x: 'https://x.com/thegarybrecka',
@@ -447,6 +449,7 @@ export const SPEAKERS = [
     org: 'Ben Greenfield Life',
     tag: 'Media & Outreach',
     initials: 'BG',
+    img: '/images/speakers/ben-greenfield.webp',
     socials: {
       instagram: 'https://www.instagram.com/bengreenfieldfitness',
       x: 'https://x.com/bengreenfield',
