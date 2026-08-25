@@ -116,6 +116,12 @@
 // of the board set). Hodges, Fensky and Nate Hill have no photo yet —
 // initials cards until Sara sends headshots.
 
+// HEADSHOT FRAMING (Aug 25 2026, user's ask): all transparent-cutout webps
+// are normalized to ~26% headroom above the hair, figure anchored to the
+// bottom edge of the 800x800 canvas — matching the board-set jpgs so faces
+// sit at the same height across the grid. Apply the same treatment to any
+// new cutout (scale = (1 - 0.26) / (1 - headroom), composite bottom-center).
+
 export const SPEAKERS = [
   {
     name: 'Ben Greenfield',
