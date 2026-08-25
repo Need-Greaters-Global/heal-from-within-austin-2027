@@ -58,9 +58,16 @@
 // pre-name-change handles (she published as Sara Gottfried, MD — same person
 // as the tracker's "Dr. Sara Gottfried" row): IG @saragottfriedmd,
 // X @DrGottfried.
-// NOTE: Terri DeNeui is Confirmed in the Bios tab but DECLINED in the
-// Speaker Tracker tab ("remove from all published materials") — do not add her
-// until Sara resolves the conflict.
+// Aug 25 2026 (evening): Sara resolved the DeNeui conflict by text ("Need to
+// add Terri and Dan Deneui asap") and emailed both bios — Terri is on the site
+// as Women's Health MODERATOR (per the live tracker's run-of-show), Dan is on
+// the Men's Health panel. Nick Koumalatsos added to the veteran panel per
+// Kaitlyn Fletcher's Aug 25 email (bio + headshot). Duncan's bio + X/TikTok
+// came from her own email signature. Terri's X (@DrTerriDeNeui) could not be
+// verified — only her IG is linked. Dan has no personal socials in the
+// tracker; his card carries the verified EVEXIAS company IG. Terri and Dan
+// still need headshots (Sara says they're "in the google folder" — not found
+// in Drive yet).
 // Aug 25 2026: Brett Hawke added per Sara's Aug 20 forward of the Enhanced
 // Games intro thread — bio verbatim from his own email (heading/title lines
 // dropped; closing philosophy folded into the last paragraph), headshot a
@@ -330,8 +337,13 @@ export const SPEAKERS = [
     img: '/images/speakers/jessica-duncan.webp',
     socials: {
       instagram: 'https://www.instagram.com/doctorjessica.md',
+      x: 'https://x.com/doctorjessicamd',
+      tiktok: 'https://www.tiktok.com/@doctorjessica.md',
       linkedin: 'https://www.linkedin.com/in/jessica-duncan-md',
     },
+    bio: [
+      "Dr. Jessica Duncan, MD, is a board-certified physician in both Obesity Medicine and Anesthesiology and serves as Chief Medical Officer at Ivim Health, where she oversees the company's entire clinical program and the physicians and nurse practitioners who care for patients across the country. With more than 15 years of clinical experience, she leads Ivim's approach to metabolic and hormonal health, spanning GLP-1 weight care, hormone therapy, and midlife and menopause care, and has built patient-centered protocols grounded in individualized, comprehensive, and bias-free treatment. Dr. Duncan is an advocate for dismantling outdated, stigmatizing approaches to obesity and women's health, and for making high-quality care accessible to more people. She earned her MD from Rutgers New Jersey Medical School and completed her residency at Weill Cornell New York-Presbyterian. Based in Atlanta, she brings both deep clinical expertise and human-centered leadership to Ivim's mission.",
+    ],
   },
   {
     name: 'Ray Care',
@@ -345,6 +357,53 @@ export const SPEAKERS = [
       x: 'https://x.com/navysealraycare',
       linkedin: 'https://www.linkedin.com/in/ray-cash-care-aaa75326',
     },
+  },
+  {
+    name: 'Dr. Terri DeNeui, DNP, APRN',
+    role: 'Founder & Chief Science Officer · Creator, EvexiPEL Method',
+    org: 'EVEXIAS Health Solutions',
+    tag: "Women's Health",
+    initials: 'TD',
+    socials: {
+      instagram: 'https://www.instagram.com/drterrideneui',
+    },
+    bio: [
+      'Dr. Terri DeNeui is a board-certified Adult Acute Care Nurse Practitioner, entrepreneur, Chief Science Officer, and a leading national advocate for healthcare reform. She serves on the Executive Committee of the America First Policy Institute (AFPI) and the America First Women’s Initiative (AFWI) positioning her as a strategic voice in shaping the future of American healthcare policy.',
+      'Holding the terminal academic degree, a Doctor of Nursing Practice (DNP), Dr. DeNeui graduated Summa Cum Laude from the University of Texas at Arlington, solidifying her expertise in advanced clinical research translation and application. As a pioneering figure in preventative medicine, she is the Founder of EVEXIAS Medical Centers (established 2008) and the Founder and Chief Science Officer of EVEXIAS Health Solutions.',
+      'Dr. DeNeui is the creator of the proprietary EvexiPEL Method of hormone optimization. This method, validated by extensive outcomes research, has been used to treat tens of thousands of patients and has trained thousands of healthcare providers globally in advanced functional and regenerative therapies.',
+      'An acclaimed thought leader and educator, Dr. DeNeui serves as lead teaching faculty for the A4M World Congress on Anti-Aging Medicine. Her academic contributions include serving as the Primary Author of the peer-reviewed article "Best Practices in Care for the Menopausal Patient" (JAANP 2019) as well as the lead clinical researcher and author of “Impact of Menopausal Hormone Therapy on Brain Health in Postmenopausal Women” (Journal of Women’s Health 2025). She is also the author of the celebrated consumer book, Hormone Havoc: Dispelling the Myths and Misconceptions about Hormones in Women and Men (2023).',
+    ],
+  },
+  {
+    name: 'Dan DeNeui',
+    role: 'Founding Member & Chief Executive Officer, EVEXIAS Health Solutions',
+    org: 'Farmakeio',
+    tag: "Men's Health",
+    initials: 'DD',
+    socials: {
+      instagram: 'https://www.instagram.com/evexias_health_solutions',
+    },
+    bio: [
+      'Dan DeNeui is a distinguished executive and accomplished entrepreneur who has excelled in multiple fields, including strategic planning and executive sales coaching. He has a history of founding and developing multiple multi-million dollar businesses, demonstrating a profound ability to build significant enterprises. His success is distinguished by a deep understanding of human behavior and psychology, which informs his strategic planning, public speaking, and leadership approach.',
+      'This comprehensive background was key to his success at EVEXIAS Health Solutions. As a founding member and the Chief Executive Officer, Dan was instrumental in crafting the strategy and developing the national sales team that propelled EVEXIAS to national leadership in integrative medicine. He leveraged years of experience in sales leadership development, strategic financial services, and complex national contract negotiation to achieve remarkable corporate success.',
+      'Dan’s civic leadership is equally significant. He is an Executive Board Member for the America First Policy Institute (AFPI), where he contributes strategic insights to key national policy debates. Further demonstrating his commitment, he is an active Republican National Committee Partner and provides guidance as an Advisory Board member for MAHA Compounding (part of MAHA Action).',
+      'Dan is a devoted philanthropist. His extensive support benefits organizations such as Christ in Crisis, India Gospel Mission, Reach the Least, Victory Church, Grace, and XO Marriage, in addition to his role as a founding member of the Ignite UNC college ministry.',
+    ],
+  },
+  {
+    name: 'Nick Koumalatsos',
+    role: 'Fmr. U.S. Marine Special Operations · Entrepreneur & Business Coach',
+    org: 'Core Medical Group',
+    tag: 'Veteran Health',
+    initials: 'NK',
+    img: '/images/speakers/nick-koumalatsos.webp',
+    socials: {
+      instagram: 'https://www.instagram.com/nickkoumalatsos',
+      x: 'https://x.com/NickKoumalatsos',
+    },
+    bio: [
+      "Nick Koumalatsos is a seasoned entrepreneur and business coach with a background in Special Operations. A driving force in the world of business, Nick founded Johnny Slicks, a booming organic grooming brand, and leads Agoge, a high-impact coaching program designed to skyrocket business success. His expertise lies in scaling businesses, smashing through growth barriers, and building formidable teams. As a managing partner with Core Medical Group, Nick also emphasizes a holistic approach to men's health, including Hormone Replacement Therapy (HRT). Whether it's through his books, coaching programs, or speaking engagements, Nick empowers leaders and entrepreneurs to dominate in their respective fields. Unlock your potential with Nick Koumalatsos—the entrepreneur, coach, and leader who not only talks the talk but walks the walk.",
+    ],
   },
   {
     name: 'Colton Hill',

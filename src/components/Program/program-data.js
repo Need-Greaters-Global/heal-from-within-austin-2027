@@ -56,13 +56,14 @@ export const DAYS = [
       {
         period: 'morning', time: '9:30 AM', title: "Peptide Therapeutics in Women's Health", type: 'session',
         speakers: [
+          { name: 'Dr. Terri DeNeui, DNP, APRN', role: 'Moderator', org: 'EVEXIAS Health Solutions' },
           { name: 'Dr. Jessica Duncan, MD', org: 'IVIM Health' },
           { name: 'Dr. Betsy Yurth, MD' },
           // Szal hidden Aug 25 — still being confirmed per Sara; restore when
           // she confirms (her grid card in speakers-data is flagged hidden too).
           // { name: 'Dr. Sara Szal, MD' },
         ],
-        tba: 'Moderator and additional panelists to be announced',
+        tba: 'Additional panelists to be announced',
       },
       {
         period: 'morning', time: '10:00 AM', title: "Peptide Therapeutics in Men's Health", type: 'session',
@@ -75,11 +76,11 @@ export const DAYS = [
       {
         period: 'morning', time: '10:30 AM', title: 'Serving Those Who Served: Peptide Medicine and Veteran Health', type: 'session',
         speakers: [
-          { name: 'Chad Robichaux', org: 'Mighty Oaks Foundation' },
+          { name: 'Chad Robichaux', role: 'Moderator', org: 'Mighty Oaks Foundation' },
           { name: 'Colton Hill', org: 'Core Medical Group' },
+          { name: 'Nick Koumalatsos', org: 'Fmr. U.S. Marine Special Operations' },
           { name: 'Ray Care', org: 'Fmr. U.S. Navy SEAL' },
         ],
-        tba: 'Moderator and additional panelists to be announced',
       },
       {
         period: 'morning', time: '11:00 AM', title: 'The Future of American Healthcare', type: 'session',
