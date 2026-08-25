@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SPEAKERS } from './speakers-data'
 import './Speakers.css'
 
@@ -53,15 +53,18 @@ function SocialLinks({ socials, name }) {
 }
 
 function SpeakerModal({ speaker, onClose }) {
+  const closeRef = useRef(null)
+
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose()
     }
     document.addEventListener('keydown', onKeyDown)
-    document.body.style.overflow = 'hidden'
+    // No body scroll lock: locking made the page jump to the top on open.
+    // preventScroll keeps the focus move from scrolling the page.
+    closeRef.current?.focus({ preventScroll: true })
     return () => {
       document.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = ''
     }
   }, [onClose])
 
@@ -76,7 +79,7 @@ function SpeakerModal({ speaker, onClose }) {
         aria-label={`${name} — bio`}
         onClick={(e) => e.stopPropagation()}
       >
-        <button className="speakers__modal-close" onClick={onClose} aria-label="Close bio" autoFocus>
+        <button className="speakers__modal-close" onClick={onClose} aria-label="Close bio" ref={closeRef}>
           ×
         </button>
         <div className="speakers__modal-header">
