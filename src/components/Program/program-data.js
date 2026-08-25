@@ -105,10 +105,14 @@ export const DAYS = [
       },
       {
         period: 'afternoon', time: '1:40 PM', title: 'Reach and Responsibility: Communicating Peptide Medicine to the Public', type: 'session',
+        // Aug 25 2026: Brecka + Greenfield added per Sara's text; the tracker
+        // has Brecka moderating this panel, so Tatem moves to panelist.
         speakers: [
-          { name: 'Dr. Alex Tatem, MD', role: 'Moderator' },
+          { name: 'Gary Brecka', role: 'Moderator', org: 'The Ultimate Human · 10X Health System' },
+          { name: 'Ben Greenfield', org: 'Ben Greenfield Life' },
+          { name: 'Dr. Alex Tatem, MD' },
         ],
-        tba: 'Panelists to be announced',
+        tba: 'Additional panelists to be announced',
       },
       {
         period: 'afternoon', time: '2:15 PM', title: "What's Next for Compounding and the Industry", type: 'session',

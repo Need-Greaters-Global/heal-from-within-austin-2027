@@ -75,6 +75,15 @@
 // Also added to the 11:35 AM athletic panel in program-data (Jimmy St. Louis
 // moderates, per the thread). Enhanced may add Cody Miller or Megan Romano to
 // that panel — pending their confirmation.
+// Aug 25 2026 (evening): Gary Brecka and Ben Greenfield added per Sara's text
+// ("Do we have Ben Greenfield or Gary Brecka on there? We need to do that.").
+// This reverses Brecka's Jul 31 removal, on Sara's direct ask. Both sit on the
+// Day 1 "Reach and Responsibility" panel per the tracker — Brecka as MODERATOR
+// (Tatem moves to panelist there), Greenfield as speaker. Titles/orgs from the
+// tracker's Speaker Bios tab; IG/X handles from the tracker, all four verified
+// live Aug 25 (Brecka IG @garybrecka + X @thegarybrecka; Greenfield IG
+// @bengreenfieldfitness + X @bengreenfield). No headshots or bios yet —
+// monogram cards, non-clickable — collect both when Sara sends them.
 
 export const SPEAKERS = [
   {
@@ -420,5 +429,27 @@ export const SPEAKERS = [
       'Colton served in the Marine Corps infantry for four years, before serving on the USMC Scout Sniper Platoon for two years. After the Marine Corps, Colton joined the US Army Special Forces, serving with 20th Special Forces Group as an 18B (Weapons and Tactics Specialist). Colton spent 12+ years as a Green Beret and is currently in the process of medical retirement. Colton has been on deployments to Afghanistan, Europe, Africa, most Central Asian States, as well as to the Arabian Peninsula. Colton is passionate about giving back to the veteran and law enforcement community through the Outreach Division at Core Medical Group, where he currently serves as the Department Director. He is also a board member and manager of the Core Medical Foundation, which donates bloodwork, telehealth, and HRT to veterans and 1st responders.',
       'Colton is also a husband, father, and most importantly a follower of Christ.',
     ],
+  },
+  {
+    name: 'Gary Brecka',
+    role: 'Human Biologist · Host, The Ultimate Human Podcast',
+    org: '10X Health System',
+    tag: 'Media & Outreach',
+    initials: 'GB',
+    socials: {
+      instagram: 'https://www.instagram.com/garybrecka',
+      x: 'https://x.com/thegarybrecka',
+    },
+  },
+  {
+    name: 'Ben Greenfield',
+    role: 'Author · Biohacker · Podcaster · Athlete',
+    org: 'Ben Greenfield Life',
+    tag: 'Media & Outreach',
+    initials: 'BG',
+    socials: {
+      instagram: 'https://www.instagram.com/bengreenfieldfitness',
+      x: 'https://x.com/bengreenfield',
+    },
   },
 ]
