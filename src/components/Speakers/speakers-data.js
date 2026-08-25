@@ -94,6 +94,9 @@
 // LaValle's Aug 23 email (forwarded by Sara) — the full version, not the
 // email's "Short Bio". Same email carried his Day 2 talk title/description
 // (now in program-data) and a headshot; the site keeps its existing photo.
+// Aug 25 2026 (late evening): Kupiec, Boes and Bryant bios added — Sara's
+// wording, pasted by the user from her doc comments. Kupiec's hard-wrapped
+// lines rejoined; otherwise verbatim.
 
 export const SPEAKERS = [
   {
@@ -204,6 +207,9 @@ export const SPEAKERS = [
       x: 'https://x.com/PhilBryantMS',
       linkedin: 'https://www.linkedin.com/in/phil-bryant-3ab2571b1',
     },
+    bio: [
+      'The 64th Governor of Mississippi from 2012 to 2020, championing limited government, healthcare freedom, and economic development. A former state auditor and respected voice in Republican policy circles, he brings deep federal and state government relationships to AAPM (American Academy of Peptide Medicine).',
+    ],
   },
   {
     name: 'Lee Rosebush',
@@ -300,6 +306,10 @@ export const SPEAKERS = [
     tag: 'Testing & Quality',
     initials: 'TK',
     img: '/images/speakers/thomas-kupiec.jpg',
+    bio: [
+      'Dr. Thomas Kupiec is the CEO of ARL Bio Pharma and DNA Solutions and the Managing Editor of International Journal of Pharmaceutical Compounding. He received his Ph.D. in Pharmaceutical Sciences from the University of Oklahoma Health Sciences Center College of Pharmacy. He currently serves on the Regional University System of Oklahoma (RUSO) Board of Regents, the Oklahoma Center for the Advancement of Science and Technology (OCAST) Board of Directors, the National Safety Council Alcohol, Drugs and Impairment Division Board, Sports Medicine Research and Testing Laboratory, the YMCA of Greater Oklahoma City Board of Directors, the National Advisory Board for the University of Oklahoma College of Pharmacy, and the Oklahoma Hall of Fame Board of Directors. He has served on The Foundation Board of Trustees at the University of Central Oklahoma, as a graduate faculty member at the OU Health Sciences Center, and has held teaching appointments at several universities. He has published numerous articles, abstracts, and book chapters in a variety of fields including pharmaceutical sciences, forensic sciences, and pharmacogenomics. Dr. Kupiec is often requested as a guest lecturer and a speaker at national and regional pharmaceutical conferences.',
+      'Additionally, he provides consultation and expert witness testimony in the fields of forensic toxicology and pharmaceutical sciences including litigation, patent infringement, and medication errors. He has testified in over 100 cases in state and federal courts involving both civil and criminal issues, for prosecution as well as defense.',
+    ],
   },
   {
     name: 'Michael Boes',
@@ -311,6 +321,9 @@ export const SPEAKERS = [
     socials: {
       linkedin: 'https://www.linkedin.com/in/michael-boes',
     },
+    bio: [
+      'Former Senior Advisor at the U.S. Department of Health and Human Services (HHS) in the Office of the Assistant Secretary of Health, and former Acting Chief of Staff for the Assistant Secretary for Planning and Evaluation under President Trump and Secretary Kennedy. Contributed to federal policy and regulatory efforts focused on nutrition reform and FDA oversight of regenerative medicine. Holds a master’s degree from Southern Methodist University and a bachelor’s degree from Texas Christian University.',
+    ],
   },
   {
     name: 'Lilly Beach',
