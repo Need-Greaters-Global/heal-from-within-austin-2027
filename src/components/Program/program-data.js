@@ -4,6 +4,19 @@
 // "Day 1 Run of Show" / "Day 2 Run of Show" tabs. Session names, order and
 // times follow the run-of-show tabs verbatim.
 //
+// Aug 26 2026: times re-synced to the Aug 25 tracker copy per Sara's text
+// ("need to adjust the timing of the panels"). Day 1: Pledge of Allegiance
+// added 8:30 (Goldberg not marked confirmed, so no name), Future of American
+// Healthcare 11:00→10:05, Veteran Health 10:30→10:40, Men's Health 10:00 AM
+// →1:05 PM (now afternoon). NOT added: the "What Good Looks Like" telehealth
+// panel — its tracker time is broken ("10:05-10:35 PM" clashes with existing
+// slots) and no seat on it is a confirmed named person; ask Sara for its
+// real slot. Day 2: Albert 2:30→1:30, Matt Cook 2:30, Jesse Morse 3:30 (his
+// pending-slot note is resolved), Marisol Duque 4:30 — all straight from the
+// Day 2 tab, which never carries confirmed-marks (same basis as the existing
+// Day 2 rows). Cook/Duque are program-only; no speaker-grid cards (Cook's
+// card is still held back per Sara's Aug 11 hold, Duque has no title/photo).
+//
 // SPEAKERS: per the Aug 15 2026 call, Sara signed off on publishing names —
 // but ONLY people marked confirmed. Every seat that is tentative, proposed,
 // request-out or open stays off this page as a "to be announced" line. Do not
@@ -37,6 +50,7 @@ export const DAYS = [
     theme: 'Policy · Science · Practice · Public Trust',
     sessions: [
       { period: 'morning', time: '8:00 AM', title: 'Registration, Check-In & Breakfast', type: 'break' },
+      { period: 'morning', time: '8:30 AM', title: 'Pledge of Allegiance', type: 'remarks' },
       {
         period: 'morning', time: '8:40 AM', title: 'Welcome & Opening Remarks', type: 'remarks',
         speakers: [
@@ -67,30 +81,22 @@ export const DAYS = [
         tba: 'Additional panelists to be announced',
       },
       {
-        period: 'morning', time: '10:00 AM', title: "Peptide Therapeutics in Men's Health", type: 'session',
-        speakers: [
-          { name: 'Dan DeNeui', org: 'Farmakeio' },
-          { name: 'Dr. Alex Tatem, MD' },
-        ],
-        tba: 'Moderator and additional panelists to be announced',
-      },
-      {
-        period: 'morning', time: '10:30 AM', title: 'Serving Those Who Served: Peptide Medicine and Veteran Health', type: 'session',
-        speakers: [
-          { name: 'Chad Robichaux', role: 'Moderator', org: 'Mighty Oaks Foundation' },
-          { name: 'Colton Hill', org: 'Core Medical Group' },
-          { name: 'Nick Koumalatsos', org: 'Fmr. U.S. Marine Special Operations' },
-          { name: 'Ray Care', org: 'Fmr. U.S. Navy SEAL' },
-        ],
-      },
-      {
-        period: 'morning', time: '11:00 AM', title: 'The Future of American Healthcare', type: 'session',
+        period: 'morning', time: '10:05 AM', title: 'The Future of American Healthcare', type: 'session',
         speakers: [
           { name: 'Tony Lyons', role: 'Moderator', org: 'Skyhorse Publishing' },
           { name: 'Calley Means', org: 'Senior Adviser, Office of the Secretary, HHS' },
           { name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' },
         ],
         tba: 'Additional panelists to be announced',
+      },
+      {
+        period: 'morning', time: '10:40 AM', title: 'Serving Those Who Served: Peptide Medicine and Veteran Health', type: 'session',
+        speakers: [
+          { name: 'Chad Robichaux', role: 'Moderator', org: 'Mighty Oaks Foundation' },
+          { name: 'Colton Hill', org: 'Core Medical Group' },
+          { name: 'Nick Koumalatsos', org: 'Fmr. U.S. Marine Special Operations' },
+          { name: 'Ray Care', org: 'Fmr. U.S. Navy SEAL' },
+        ],
       },
       {
         period: 'morning', time: '11:35 AM', title: 'Human Performance and Recovery: Peptides in Athletic Populations', type: 'session',
@@ -103,6 +109,14 @@ export const DAYS = [
       {
         period: 'morning', time: '12:10 PM', title: 'Lunch & Featured Keynote', type: 'keynote',
         tba: 'Keynote speaker to be announced',
+      },
+      {
+        period: 'afternoon', time: '1:05 PM', title: "Peptide Therapeutics in Men's Health", type: 'session',
+        speakers: [
+          { name: 'Dan DeNeui', org: 'Farmakeio' },
+          { name: 'Dr. Alex Tatem, MD' },
+        ],
+        tba: 'Moderator and additional panelists to be announced',
       },
       {
         period: 'afternoon', time: '1:40 PM', title: 'Reach and Responsibility: Communicating Peptide Medicine to the Public', type: 'session',
@@ -217,8 +231,20 @@ export const DAYS = [
         speakers: [{ name: 'Dr. Abid Husain, MD' }],
       },
       {
-        period: 'afternoon', time: '2:30 PM', title: 'Clinical Session', type: 'session', topic: 'Topic to be announced',
+        period: 'afternoon', time: '1:30 PM', title: 'Clinical Session', type: 'session', topic: 'Topic to be announced',
         speakers: [{ name: 'Dr. Pradeep Albert, MD', org: 'AAPM Medical Advisory Board' }],
+      },
+      {
+        period: 'afternoon', time: '2:30 PM', title: 'Clinical Session', type: 'session', topic: 'Topic to be announced',
+        speakers: [{ name: 'Dr. Matt Cook, MD', org: 'BioReset Medical' }],
+      },
+      {
+        period: 'afternoon', time: '3:30 PM', title: 'Clinical Session', type: 'session', topic: 'Topic to be announced',
+        speakers: [{ name: 'Dr. Jesse Morse, MD', org: 'The Osteopathic Center' }],
+      },
+      {
+        period: 'afternoon', time: '4:30 PM', title: 'Clinical Session', type: 'session', topic: 'Topic to be announced',
+        speakers: [{ name: 'Dr. Marisol Duque, MD' }],
       },
     ],
   },
