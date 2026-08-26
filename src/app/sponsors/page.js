@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Footer from '@/components/Footer/Footer'
 import Navbar from '@/components/Navbar/Navbar'
+import ExhibitCheckout from './ExhibitCheckout'
 import './sponsors.css'
 
 // Sponsorship tiers — source: 2026 Sponsorship Prospectus (final five-tier
@@ -188,6 +189,8 @@ export default function SponsorsPage() {
           </div>
         </div>
       </section>
+
+      <ExhibitCheckout />
 
       <section className="sp-audience">
         <div className="sp-audience__inner">

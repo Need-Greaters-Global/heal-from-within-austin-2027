@@ -109,7 +109,25 @@ export const TICKETS = [
     purchasable: false,
     inviteOnly: true,
   },
+  // The two attendee passes included with a paid Exhibit Sponsorship (Sara,
+  // Aug 25 2026 — "$3,500 ... they will get 2 tickets"). The sponsorship is
+  // charged through /api/sponsors/exhibit, never through the ticket checkout,
+  // so the tier itself is worth $0 and not purchasable — it exists so the
+  // badge, check-in desk and CSV export can tell these rows apart.
+  {
+    id: 'exhibit-sponsor',
+    label: 'Exhibit Sponsor',
+    amount: 0,
+    eligibility: 'Included with Exhibit Sponsorship',
+    access: 'Both days — September 17–18',
+    purchasable: false,
+    inviteOnly: false,
+  },
 ]
+
+// Exhibit Sponsorship price in cents — resolved server-side only, like every
+// other price in this file.
+export const EXHIBIT_SPONSORSHIP_AMOUNT = 350000
 
 export function getTicket(id) {
   return TICKETS.find((t) => t.id === id) || null

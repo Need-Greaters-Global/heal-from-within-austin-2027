@@ -558,3 +558,119 @@
     padding-right: 0;
   }
 }
+
+/* Exhibit Sponsorship — the one tier purchasable directly online */
+.sp-exhibit {
+  padding: 60px 0 80px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-soft);
+}
+
+.sp-exhibit__inner {
+  padding: 0 48px;
+}
+
+.sp-exhibit__content {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 60px;
+}
+
+.sp-exhibit__label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.sp-exhibit__title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 4rem);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--color-black);
+  margin-bottom: 16px;
+}
+
+.sp-exhibit__price {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: var(--color-primary);
+  display: block;
+  margin-bottom: 20px;
+}
+
+.sp-exhibit__benefits {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.sp-exhibit__benefits li {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  padding-left: 18px;
+  position: relative;
+}
+
+.sp-exhibit__benefits li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 2px;
+  background: var(--color-primary);
+}
+
+.sp-exhibit__note {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--color-text-light);
+}
+
+.sp-exhibit__attendee {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  padding: 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sp-exhibit__attendee-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+.sp-exhibit__payment {
+  border-top: 1px solid var(--color-border);
+  padding-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .sp-exhibit__inner {
+    padding: 0 20px;
+  }
+
+  .sp-exhibit__content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

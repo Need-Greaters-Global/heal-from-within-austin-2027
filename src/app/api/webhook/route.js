@@ -3,6 +3,7 @@ import { stripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
 import { sendEmail, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
 import { confirmPaidRegistration } from '@/lib/confirm-registration'
+import { confirmExhibitSponsorship } from '@/lib/confirm-exhibit'
 
 export async function POST(request) {
   const body = await request.text()
@@ -57,7 +58,9 @@ export async function POST(request) {
   if (event.type === 'payment_intent.succeeded') {
     const pi = event.data.object
 
-    if (pi.metadata?.registrationId) {
+    if (pi.metadata?.exhibitSponsorship === '1') {
+      await confirmExhibitSponsorship(pi)
+    } else if (pi.metadata?.registrationId) {
       await confirmPaidRegistration(pi.id)
     }
   }
