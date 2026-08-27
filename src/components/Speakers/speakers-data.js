@@ -226,6 +226,12 @@ export const SPEAKERS = [
       x: 'https://x.com/ChadRobo',
       linkedin: 'https://www.linkedin.com/in/chad-robichaux',
     },
+    bio: [
+      'Chad Robichaux is a former Force Recon Marine and DoD Contractor who served on eight deployments to Afghanistan as part of a Joint Special Operations Command (JSOC) Task Force. After overcoming his personal battles with PTSD, Chad founded Mighty Oaks, a leading non-profit that has served over half a million warriors in the military and first responder communities. He currently serves as the National Director of Outreach for the Department of War & Veterans Affairs for the Core Medical Foundation.',
+      "As a highly sought-after public speaker, Chad is regularly featured on a wide range of national media. He is considered a subject matter expert on PTSD, veterans' care, and national security, having advised presidential administrations, Congress, the Senate, the VA, and the DoW.",
+      'Chad is the co-founder of several nonprofits focused on rescuing Americans and vulnerable people groups trapped or captured in conflict zones around the world. In 2021, he led the largest civilian evacuation in American history, rescuing over 17,000 people who were trapped during the Afghanistan withdrawal, including his long-time interpreter and friend, Aziz. The story is chronicled in his Wall Street Journal bestselling book Saving Aziz, set for cinematic adaptation. His book, A Mission Without Borders, a USA Today bestseller, highlights rescue and humanitarian aid missions Chad has led to Ukraine since 2022. He is also the USA Today bestseller of his new fiction series, Silent Horizons.',
+      'Chad holds an MBA from the New York Institute of Technology, is a board-certified pastoral counselor with the AACC, and is completing a graduate degree in nonprofit management program at Harvard University. He is a lifelong martial artist, a Professional World MMA Champion, and a 4th degree Brazilian Jiu-Jitsu Black Belt. He is a devoted Christian, father to two daughters, two sons, and six grandchildren. Through his resilience, passion, and heart to serve others, Chad remains an inspiring figure worldwide as the host of The Resilient Show.',
+    ],
   },
   {
     name: 'Dr. Ricardo Rosselló, Ph.D.',
