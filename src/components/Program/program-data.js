@@ -153,11 +153,15 @@ export const DAYS = [
       },
       {
         period: 'afternoon', time: '3:00 PM', title: 'Domestic Manufacturing and the Peptide Supply Chain', type: 'session',
+        // Aug 27 2026: Bryant removed as moderator — the live run-of-show has
+        // him off this panel (he stays on Fifty States, confirmed by Sara's
+        // text). The sheet's new moderator (Rich McCormick) and panelist
+        // (Matt Montes De Oca, Strive) are HELD per Sara: "Don't add
+        // McCormick or Matt yet — confirming today!" Add them when she does.
         speakers: [
-          { name: 'Gov. Phil Bryant', role: 'Moderator', org: 'Former Governor of Mississippi' },
           { name: 'Tom Kupiec, PhD', org: 'ARL' },
         ],
-        tba: 'Additional speakers to be announced',
+        tba: 'Moderator and additional speakers to be announced',
       },
       {
         period: 'afternoon', time: '3:35 PM', title: 'The Next Frontier: Stem Cells and Regenerative Medicine', type: 'session',
