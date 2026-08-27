@@ -124,11 +124,15 @@ export const DAYS = [
         // has Brecka moderating this panel, so Tatem moves to panelist.
         // Aug 25 2026 (evening): Brigham Buhler added per Sara's text
         // ("Brigham Buhler is on the reach nd responsibility panel").
+        // Aug 27 2026: moderator corrected back to Tatem per the LIVE
+        // run-of-show (read via Drive) — its Moderator column says "Dr. Alex
+        // Tatem - Confirmed" and lists "Gary Brecka - Virtual" as a panelist.
+        // The old Speaker Tracker tab (Brecka as moderator) is stale.
         speakers: [
-          { name: 'Gary Brecka', role: 'Moderator', org: 'The Ultimate Human · 10X Health System' },
+          { name: 'Dr. Alex Tatem, MD', role: 'Moderator' },
+          { name: 'Gary Brecka', org: 'The Ultimate Human · 10X Health System (virtual)' },
           { name: 'Ben Greenfield', org: 'Ben Greenfield Life' },
           { name: 'Brigham Buhler', org: 'Ways2Well / ReviveRx' },
-          { name: 'Dr. Alex Tatem, MD' },
         ],
         tba: 'Additional panelists to be announced',
       },
@@ -239,7 +243,9 @@ export const DAYS = [
         speakers: [{ name: 'Dr. Matt Cook, MD', org: 'BioReset Medical' }],
       },
       {
-        period: 'afternoon', time: '3:30 PM', title: 'Clinical Session', type: 'session', topic: 'Topic to be announced',
+        // Aug 27 2026: real title from the live run-of-show (Day 2 tab).
+        period: 'afternoon', time: '3:30 PM', title: 'Peptides & the Immune System', type: 'session',
+        topic: 'Precision tools for immune optimization',
         speakers: [{ name: 'Dr. Jesse Morse, MD', org: 'The Osteopathic Center' }],
       },
       {
