@@ -138,7 +138,6 @@ export const SPEAKERS = [
   {
     name: 'Gary Brecka',
     role: 'Human Biologist · Host, The Ultimate Human Podcast',
-    org: '10X Health System',
     tag: 'Media & Outreach',
     initials: 'GB',
     img: '/images/speakers/gary-brecka.webp',

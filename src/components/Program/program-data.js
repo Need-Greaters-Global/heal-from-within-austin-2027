@@ -130,7 +130,7 @@ export const DAYS = [
         // The old Speaker Tracker tab (Brecka as moderator) is stale.
         speakers: [
           { name: 'Dr. Alex Tatem, MD', role: 'Moderator' },
-          { name: 'Gary Brecka', org: 'The Ultimate Human · 10X Health System (virtual)' },
+          { name: 'Gary Brecka', org: 'The Ultimate Human (virtual)' },
           { name: 'Ben Greenfield', org: 'Ben Greenfield Life' },
           { name: 'Brigham Buhler', org: 'Ways2Well / ReviveRx' },
         ],
