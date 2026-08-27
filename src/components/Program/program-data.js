@@ -231,7 +231,8 @@ export const DAYS = [
         speakers: [{ name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' }],
       },
       {
-        period: 'morning', time: '11:00 AM', title: 'Clinical Session', type: 'session', topic: 'Topic to be announced',
+        period: 'morning', time: '11:00 AM', title: 'The Peptide Playbook', type: 'session',
+        topic: 'Seasonal & Circadian Optimization for Longevity Medicine',
         speakers: [{ name: 'Dr. Betsy Yurth, MD' }],
       },
       {

@@ -198,6 +198,23 @@ export const SPEAKERS = [
     },
   },
   {
+    name: 'Admiral Brian Christine, M.D.',
+    role: 'Assistant Secretary for Health',
+    org: 'U.S. Department of Health and Human Services (HHS)',
+    tag: 'Policy',
+    initials: 'BC',
+    img: '/images/speakers/brian-christine.webp',
+    bio: [
+      "Admiral Brian Christine serves as the 18th Assistant Secretary for Health at the U.S. Department of Health and Human Services (HHS). In this role, he provides leadership on the nation's public health priorities, including chronic disease prevention and efforts to strengthen the nation's overall health.",
+      "ADM Christine also leads the U.S. Public Health Service Commissioned Corps, one of the nation's eight uniformed services, composed of more than 5,000 public health professionals dedicated to protecting, promoting, and advancing the health and safety of the nation.",
+      'President Donald Trump nominated ADM Christine for this position, and he was subsequently confirmed by the U.S. Senate.',
+      "As Assistant Secretary for Health, ADM Christine is focused on restoring trust in public health, radical transparency, and tackling the epidemic. His leadership emphasizes putting patients first, strengthening the integrity of public health institutions, and ensuring that every American has the opportunity to live a healthier, more fulfilling life.",
+      "ADM Christine earned his Doctor of Medicine degree from Emory University and completed his residency in Urology at the University of Alabama at Birmingham. An internationally recognized leader in Men's Health, he established a practice regarded as a global Center of Excellence, treating patients from across the United States and abroad.",
+      'ADM Christine has published peer-reviewed research, lectured extensively, and trained surgeons around the world. He is a member of several leading professional organizations, including the American Urologic Association, the Sexual Medicine Society of North America, the International Society for Sexual Medicine, and the International Continence Society.',
+      'As a "Mainstreet Physician" treating the men, the women, and children of our republic, ADM Christine has demonstrated a deep commitment to service, innovation, and improving the health and well-being of all Americans.',
+    ],
+  },
+  {
     name: 'Chad Robichaux',
     role: 'Founder & President · Fmr. Force Recon Marine',
     org: 'Mighty Oaks Foundation',
@@ -304,7 +321,7 @@ export const SPEAKERS = [
     },
   },
   {
-    name: 'Dr. Elizabeth Yurth, MD',
+    name: 'Dr. Elizabeth Yurth, MD, ABPMR, ABAARM, FAARM',
     role: 'Co-Founder & Chief Medical Officer',
     org: 'Boulder Longevity Institute',
     tag: 'Longevity',
@@ -314,6 +331,11 @@ export const SPEAKERS = [
       instagram: 'https://www.instagram.com/dryurth',
       linkedin: 'https://www.linkedin.com/in/elizabeth-yurth-md-abaarm-faarm-faarfm-5745217a',
     },
+    bio: [
+      'Dr. Elizabeth Yurth is a double board-certified physician in Physical Medicine and Rehabilitation and Anti-Aging and Regenerative Medicine, and one of the earliest physicians in the United States to bring peptide therapeutics into responsible clinical practice. Fellowship-trained in spine and sports medicine at a Stanford-affiliated group, she served as a team physician for Stanford and Santa Clara University and consulted for the San Francisco 49ers before turning her focus to the cellular science of aging.',
+      'For twenty years she has led Boulder Longevity Institute, which she co-founded as one of the first full-spectrum longevity clinics in the world, integrating hormone optimization, peptide therapy, regenerative orthopedics, and cellular medicine. Her work centers on a pathway-first model that targets the cellular machinery of aging, from mitochondrial function to autophagy and inflammatory signaling. She has played a foundational role in developing the clinical frameworks, dosing strategies, and safety protocols many practitioners now rely on, and through her Human Optimization Academy she has trained clinicians worldwide in peptide and hormone therapeutics. She holds faculty appointments with IPS, Longevity Docs, and nuBioAge.',
+      "In 2026 she was invited to present testimony before the FDA's Pharmacy Compounding Advisory Committee on the therapeutic use of compounded peptides, drawing on three decades of clinical experience to translate emerging science into protocols clinicians can use safely.",
+    ],
   },
   {
     name: 'James LaValle, R.Ph., CCN',
@@ -522,13 +544,13 @@ export const SPEAKERS = [
   },
   {
     // Bio verbatim from Taylor McKinnon's Aug 24 email (Hodges' EA, in
-    // Sara's AAPM x Revelation thread). Headshot + logo were attached to
-    // that email but not received here yet — initials card until they land.
+    // Sara's AAPM x Revelation thread).
     name: 'Shawn Hodges, PharmD',
     role: 'Chief Executive Officer',
     org: 'Revelation Pharma',
     tag: 'Compounding',
     initials: 'SH',
+    img: '/images/speakers/shawn-hodges.webp',
     bio: [
       'Dr. Shawn Hodges graduated with a Doctorate in Pharmacy from TTUHSC School of Pharmacy in 2001. After graduating, Dr. Hodges was awarded a one-year fellowship with Eli Lilly where he served as a liaison between FDA and the Lilly Regulatory Affairs team, to help navigate the drug approval process. After completing his fellowship, he worked for the nation’s largest hospice pharmacy provider, by counseling healthcare professionals on appropriate use of medications to treat end of life care patients. In 2007, Dr. Hodges, with an entrepreneurial spirit, decided to head out on his own by purchasing a compounding-only pharmacy called Innovation Compounding. Fast forward to 2021, Dr. Hodges’ pharmacy dispensed over hundreds of thousands of sterile and non-sterile compounds to patients in 49 states and was also recognized as a top 5 small business by the Cobb Chamber of Commerce. At the end of 2021, Shawn sold Innovation Compounding to Revelation Pharma and eventually became CEO of the company.',
     ],
