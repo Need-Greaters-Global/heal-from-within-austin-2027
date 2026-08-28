@@ -8,9 +8,13 @@
 // Aug 11 2026: four names appended from Sara's photo drop — Yurth, LaValle,
 // Kupiec, Boes. Sara reviewed the same day and held two of the drop back until
 // she confirms them: Jay Bhaumik (Founder & CEO, Thesis Pharmacy) and Dr. Matt
-// Cook (Founder & President, BioReset Medical). Their photos are staged at
-// /images/speakers/{jay-bhaumik,matt-cook}.jpg — do not restore either without
-// her go-ahead. (Bhaumik's hold lifted Aug 25, see below; Cook still held.)
+// Cook (Founder & President, BioReset Medical). (Bhaumik's hold lifted Aug 25,
+// see below.)
+// Aug 27 2026 (email, Sara Totri, 11:11 PM): Cook's hold lifted — "please
+// update headshot and bio for Dr. Cook on the conference website", forwarding
+// Aria Sahota's (BioReset Medical) updated short bio and headshot. Bio used
+// verbatim; the Aug 12 staged jpg was replaced with the new headshot (BG
+// removed, same top-square webp treatment as the rest of the grid).
 // LaValle carries his A4M/IPS peptide chairs per Sara, not his Life Time title.
 // Aug 12 2026: Lilly Beach cleared by Sara — her title is Sara's wording. Full
 // bio still to come, and her tag is a placeholder until it lands.
@@ -595,6 +599,18 @@ export const SPEAKERS = [
     },
     bio: [
       'Chairman of Thesis Pharmacy and BMK Pharma, compounding pharmacies dedicated to personalized medicine and patient-centered care. Dr. Jay Bhaumik brings extensive experience in pharmacy operations, regulatory compliance, quality systems, and healthcare innovation. His work focuses on advancing customized therapies, improving patient access to care, and supporting operational excellence across the compounding pharmacy industry.',
+    ],
+  },
+  {
+    name: 'Dr. Matt Cook, MD',
+    role: 'Founder & President',
+    org: 'BioReset Medical',
+    tag: 'Longevity',
+    initials: 'MC',
+    img: '/images/speakers/matt-cook.webp',
+    bio: [
+      'Dr. Cook is a recognized thought leader in longevity and regenerative medicine, with more than 20 years of experience as an anesthesiologist and 14 years specializing in functional and regenerative medicine. His extensive expertise in biologics, peptides, and personalized medicine has established him as a respected authority in the field and a pioneering voice in the evolution of modern longevity care.',
+      'As a Peptide Fellow for the American Academy of Anti-Aging Medicine, Dr. Cook continues to advance the application of innovative therapies and precision medicine. He co-founded LIFE OS with Ben Greenfield, the operating system for longevity medicine designed to connect patients, physicians, pharmacies, laboratories, diagnostics, and technology partners through a unified platform. By bringing together the fragmented infrastructure of personalized healthcare, LIFE OS is helping make precision medicine more connected, scalable, and accessible.',
     ],
   },
   {
