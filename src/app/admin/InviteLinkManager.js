@@ -41,6 +41,7 @@ export default function InviteLinkManager({ secret }) {
   const [domains, setDomains] = useState('.gov')
   const [ticketType, setTicketType] = useState(DEFAULT_TICKET)
   const [headline, setHeadline] = useState('')
+  const [logo, setLogo] = useState('')
   const [createError, setCreateError] = useState('')
   const [creating, setCreating] = useState(false)
   const [justCreated, setJustCreated] = useState(null)
@@ -85,7 +86,7 @@ export default function InviteLinkManager({ secret }) {
       const res = await fetch('/api/admin/invite-links', {
         method: 'POST',
         headers: auth,
-        body: JSON.stringify({ label, linkPath, capacity, domains, ticketType, headline }),
+        body: JSON.stringify({ label, linkPath, capacity, domains, ticketType, headline, logo }),
       })
       const data = await res.json().catch(() => ({}))
 
@@ -99,6 +100,7 @@ export default function InviteLinkManager({ secret }) {
       setLabel('')
       setLinkPath('')
       setHeadline('')
+      setLogo('')
       await load()
     } catch {
       setCreateError('Could not reach the server. Please try again.')
@@ -206,6 +208,12 @@ export default function InviteLinkManager({ secret }) {
           value={headline}
           onChange={(e) => setHeadline(e.target.value)}
         />
+        <input
+          className="admin__invite-input"
+          placeholder="Logo path (optional, e.g. /images/sponsors/ivim-mark.svg)"
+          value={logo}
+          onChange={(e) => setLogo(e.target.value)}
+        />
         <button className="admin__invite-create" type="submit" disabled={creating}>
           {creating ? 'Creating…' : 'Create link'}
         </button>
@@ -259,7 +267,10 @@ export default function InviteLinkManager({ secret }) {
                         {copied === url && <span> ✓</span>}
                       </button>
                     </td>
-                    <td>{link.label || <span className="admin__muted">—</span>}</td>
+                    <td>
+                      {link.logo && <img className="admin__invite-logo" src={link.logo} alt="" />}
+                      {link.label || <span className="admin__muted">—</span>}
+                    </td>
                     <td>
                       {isEditing ? (
                         <select

@@ -34,6 +34,7 @@ const LINK_FIELDS = {
   linkPath: true,
   label: true,
   headline: true,
+  logo: true,
   maxUses: true,
   usedCount: true,
   requiredDomains: true,
@@ -82,6 +83,10 @@ function readSettings(body, { partial }) {
 
   if (!partial || body.headline !== undefined) {
     data.headline = String(body.headline ?? '').trim() || null
+  }
+
+  if (!partial || body.logo !== undefined) {
+    data.logo = String(body.logo ?? '').trim() || null
   }
 
   if (!partial || body.capacity !== undefined) {

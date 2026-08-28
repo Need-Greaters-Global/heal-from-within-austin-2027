@@ -51,6 +51,7 @@ export async function findInviteLink(input) {
     path,
     label: record.label,
     headline: record.headline,
+    logo: record.logo,
     domains,
     domainLabel: describeDomains(domains),
     ticketLabel: ticket?.label || 'Special Invite',

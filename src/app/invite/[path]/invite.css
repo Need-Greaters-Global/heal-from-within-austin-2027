@@ -69,6 +69,22 @@
   margin-bottom: 20px;
 }
 
+/* White chip behind the logo: sponsor marks are colored for a light
+   background, and this hero is a dark photo — without it, a dark logo like
+   IVIM's would disappear into the overlay. */
+.il-hero__logo {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+  background: var(--color-white);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(10, 15, 25, 0.35);
+}
+
 .il-hero__title {
   font-family: var(--font-body);
   font-weight: 800;

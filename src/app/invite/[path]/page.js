@@ -54,6 +54,7 @@ export default async function InvitePage({ params }) {
         <div className="il-hero__overlay" />
         <div className="il-hero__inner">
           <span className="il-hero__label">September 17–18, 2026 &middot; Washington, DC</span>
+          {link.logo && <img className="il-hero__logo" src={link.logo} alt="" />}
           <h1 className="il-hero__title">{link.headline || "You're Invited"}</h1>
           <p className="il-hero__sub">PepMed 2026 &middot; Regenerative Health World Congress</p>
         </div>
