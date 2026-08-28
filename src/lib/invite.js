@@ -89,6 +89,7 @@ export async function inspectInviteCode(input) {
     id: record.id,
     label: record.label,
     percentOff: record.percentOff ?? null,
+    logo: record.logo ?? null,
   }
 }
 

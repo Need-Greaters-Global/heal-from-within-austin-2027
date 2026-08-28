@@ -77,6 +77,10 @@ function RegisterForm({ ticket, discount, onDiscountChange }) {
   const [inviteCode, setInviteCode] = useState('')
   const [inviteApplied, setInviteApplied] = useState(false)
   const [inviteError, setInviteError] = useState('')
+  // Sponsor logo carried by a comp code — discount codes carry theirs on
+  // `discount.logo` instead, since that object already tracks the rest of
+  // the applied code's identity.
+  const [inviteLogo, setInviteLogo] = useState(null)
   const dropdownRef = useRef(null)
   const formRef = useRef(null)
   const chargeAttempted = useRef(false)
@@ -161,9 +165,10 @@ function RegisterForm({ ticket, discount, onDiscountChange }) {
       // mode. A discount code keeps the paid flow at a reduced price; a comp
       // code (percentOff null) switches the form into complimentary mode.
       if (data.percentOff != null) {
-        onDiscountChange({ code: inviteCode, percentOff: data.percentOff, label: data.label })
+        onDiscountChange({ code: inviteCode, percentOff: data.percentOff, label: data.label, logo: data.logo })
       } else {
         setInviteApplied(true)
+        setInviteLogo(data.logo || null)
       }
       setError('')
     } else {
@@ -449,11 +454,13 @@ function RegisterForm({ ticket, discount, onDiscountChange }) {
         <div className="rp-form__invite">
           {inviteApplied ? (
             <p className="rp-form__check rp-form__check--ok">
+              {inviteLogo && <img className="rp-form__invite-logo" src={inviteLogo} alt="" />}
               ✓ Invitation code applied — your registration is complimentary.
             </p>
           ) : discount ? (
             <div className="rp-form__invite-row">
               <p className="rp-form__check rp-form__check--ok">
+                {discount.logo && <img className="rp-form__invite-logo" src={discount.logo} alt="" />}
                 ✓ Code applied — {discount.percentOff}% off
                 {discount.label ? ` (${discount.label})` : ''}.
               </p>

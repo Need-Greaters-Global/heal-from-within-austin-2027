@@ -46,7 +46,7 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
-  const { label, count = 1, maxUses = 1, expiresAt, percentOff, customCode } = await request.json().catch(() => ({}))
+  const { label, count = 1, maxUses = 1, expiresAt, percentOff, customCode, logo } = await request.json().catch(() => ({}))
 
   const howMany = Math.min(Math.max(parseInt(count, 10) || 1, 1), MAX_BATCH)
   const uses = Math.max(parseInt(maxUses, 10) || 1, 1)
@@ -116,6 +116,7 @@ export async function POST(request) {
             maxUses: uses,
             percentOff: discountPercent,
             expiresAt: expiry,
+            logo: logo?.trim() || null,
           },
         }))
         break

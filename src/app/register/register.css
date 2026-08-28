@@ -465,6 +465,15 @@
   color: #e63946;
 }
 
+.rp-form__invite-logo {
+  height: 16px;
+  width: auto;
+  max-width: 80px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
 /* Loading skeleton */
 .rp-skeleton {
   display: flex;

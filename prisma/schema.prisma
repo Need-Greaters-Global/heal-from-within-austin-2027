@@ -85,6 +85,13 @@ model InviteCode {
   // exclusive paths, and each route rejects the other kind.
   percentOff Int?
 
+  // Optional sponsor/partner branding — a path like /images/sponsors/foo.svg,
+  // same convention as Program's session.sponsor.logo. Shown in /admin next
+  // to the code, and on /register once the code is applied, so a partner
+  // code (e.g. a telehealth partner's discount) visibly carries their brand
+  // instead of reading as a generic promo code.
+  logo String?
+
   // Everything below turns a code into a *link*: a branded landing page at
   // /invite/<linkPath> where the grant is spent by visiting the URL instead of
   // typing a secret. Built for Capitol Hill staff, who by law can neither pay

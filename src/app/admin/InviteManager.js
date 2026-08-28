@@ -28,6 +28,8 @@ export default function InviteManager({ secret }) {
   const [percentOff, setPercentOff] = useState('')
   // Optional memorable code (e.g. EmpowerPeptide) instead of a generated one.
   const [customCode, setCustomCode] = useState('')
+  // Optional sponsor logo path (e.g. /images/sponsors/ivim-mark.svg).
+  const [logo, setLogo] = useState('')
   const [createError, setCreateError] = useState('')
   const [creating, setCreating] = useState(false)
   const [justCreated, setJustCreated] = useState([])
@@ -65,6 +67,7 @@ export default function InviteManager({ secret }) {
           maxUses,
           percentOff,
           customCode,
+          logo,
         }),
       })
       const data = await res.json().catch(() => ({}))
@@ -81,6 +84,7 @@ export default function InviteManager({ secret }) {
       setMaxUses(1)
       setPercentOff('')
       setCustomCode('')
+      setLogo('')
       await load()
     } catch {
       setCreateError('Could not reach the server. Please try again.')
@@ -179,6 +183,12 @@ export default function InviteManager({ secret }) {
           value={customCode}
           onChange={(e) => setCustomCode(e.target.value)}
         />
+        <input
+          className="admin__invite-input"
+          placeholder="Logo path (optional, e.g. /images/sponsors/ivim-mark.svg)"
+          value={logo}
+          onChange={(e) => setLogo(e.target.value)}
+        />
         <button className="admin__invite-create" type="submit" disabled={creating}>
           {creating ? 'Creating…' : 'Create codes'}
         </button>
@@ -229,7 +239,10 @@ export default function InviteManager({ secret }) {
                         {copied === formatCode(c.code) && <span> ✓</span>}
                       </button>
                     </td>
-                    <td>{c.label || <span className="admin__muted">—</span>}</td>
+                    <td>
+                      {c.logo && <img className="admin__invite-logo" src={c.logo} alt="" />}
+                      {c.label || <span className="admin__muted">—</span>}
+                    </td>
                     <td>{c.percentOff ? `${c.percentOff}% off` : 'Comp'}</td>
                     <td><span className={`admin__status admin__status--${status.kind}`}>{status.label}</span></td>
                     <td>{c.usedCount}/{c.maxUses}</td>

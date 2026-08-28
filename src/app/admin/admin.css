@@ -1100,6 +1100,15 @@
   color: inherit;
 }
 
+.admin__invite-logo {
+  height: 18px;
+  width: auto;
+  max-width: 60px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
 .admin__invite-toggle {
   background: none;
   border: 1px solid #E2E8F0;
