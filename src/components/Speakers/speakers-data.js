@@ -122,6 +122,17 @@
 // sit at the same height across the grid. Apply the same treatment to any
 // new cutout (scale = (1 - 0.26) / (1 - headroom), composite bottom-center).
 
+// SPONSOR LOGO ON CARD (Aug 28 2026, per Sara's Aug 27 call — "I'd love to
+// put some of the logos actually in their card"): optional `orgLogo` field,
+// path to a logo image, rendered as a small badge in the bottom-right corner
+// of the card headshot (Speakers.js/.css). Wired for Jessica Duncan (IVIM
+// Health) from the brand pack the user provided Aug 28 — assets saved at
+// public/images/sponsors/ivim-{mark,partial,full}.svg, the compact "mark"
+// used for the card badge since the full/partial wordmarks are too wide to
+// read at badge size. Still pending: iBeam's logo (waiting on their design
+// team) and every other sponsor's mark. Add `orgLogo: '/images/sponsors/
+// <file>'` to a speaker once a logo lands.
+
 export const SPEAKERS = [
   {
     name: 'Ben Greenfield',
@@ -461,6 +472,7 @@ export const SPEAKERS = [
     tag: "Women's Health",
     initials: 'JD',
     img: '/images/speakers/jessica-duncan.webp',
+    orgLogo: '/images/sponsors/ivim-mark.svg',
     socials: {
       instagram: 'https://www.instagram.com/doctorjessica.md',
       x: 'https://x.com/doctorjessicamd',

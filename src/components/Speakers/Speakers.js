@@ -134,7 +134,7 @@ export default function Speakers() {
 
         <div className="speakers__grid">
           {SPEAKERS.filter((speaker) => !speaker.hidden).map((speaker, i) => {
-            const { name, role, org, tag, initials, img, bio, socials } = speaker
+            const { name, role, org, tag, initials, img, bio, socials, orgLogo } = speaker
             const hasBio = Boolean(bio?.length)
             return (
               <div
@@ -158,6 +158,9 @@ export default function Speakers() {
                     <img className="speakers__card-photo" src={img} alt={name} loading="lazy" />
                   ) : (
                     <span className="speakers__card-monogram" aria-hidden="true">{initials}</span>
+                  )}
+                  {orgLogo && (
+                    <img className="speakers__card-logo" src={orgLogo} alt={org ? `${org} logo` : ''} loading="lazy" />
                   )}
                 </div>
                 <div className="speakers__card-info">

@@ -84,6 +84,7 @@
 
 /* Card Image Placeholder */
 .speakers__card-img {
+  position: relative;
   width: 100%;
   aspect-ratio: 1;
   background: var(--color-bg-muted);
@@ -92,6 +93,20 @@
   justify-content: center;
   margin-bottom: 20px;
   overflow: hidden;
+}
+
+/* Sponsor/org logo badge, bottom-right corner of the headshot */
+.speakers__card-logo {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  max-width: 34%;
+  max-height: 34%;
+  object-fit: contain;
+  padding: 6px;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
 
 .speakers__card-photo {

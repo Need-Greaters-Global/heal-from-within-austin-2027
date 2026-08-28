@@ -112,9 +112,12 @@ export const DAYS = [
       },
       {
         period: 'afternoon', time: '1:05 PM', title: "Peptide Therapeutics in Men's Health", type: 'session',
+        // Aug 27 2026: Admiral Brian Christine added per Sara's call
+        // ("we need to add him to the men's health panel as well").
         speakers: [
           { name: 'Dan DeNeui', org: 'Farmakeio' },
           { name: 'Dr. Alex Tatem, MD' },
+          { name: 'Admiral Brian Christine, M.D.', org: 'HHS' },
         ],
         tba: 'Moderator and additional panelists to be announced',
       },
