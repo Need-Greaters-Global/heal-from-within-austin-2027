@@ -32,6 +32,9 @@ export default function InviteManager({ secret }) {
   const [logo, setLogo] = useState('')
   const [createError, setCreateError] = useState('')
   const [creating, setCreating] = useState(false)
+  // Per-row logo editing state, keyed by code id.
+  const [logoError, setLogoError] = useState({})
+  const [logoSaving, setLogoSaving] = useState('')
   const [justCreated, setJustCreated] = useState([])
   const [copied, setCopied] = useState('')
 
@@ -100,6 +103,35 @@ export default function InviteManager({ secret }) {
       body: JSON.stringify({ id: code.id, disabled: !code.disabledAt }),
     })
     await load()
+  }
+
+  // Sponsor logos are set on codes that already exist far more often than at
+  // the moment one is cut — a partner agrees the discount first and sends
+  // artwork later. Saves on blur, and only when the value actually changed,
+  // so tabbing through the table writes nothing.
+  async function saveLogo(code, value) {
+    const next = value.trim()
+    if (next === (code.logo || '')) return
+
+    setLogoError((prev) => ({ ...prev, [code.id]: '' }))
+    setLogoSaving(code.id)
+    try {
+      const res = await fetch('/api/admin/invites', {
+        method: 'PATCH',
+        headers: auth,
+        body: JSON.stringify({ id: code.id, logo: next }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        setLogoError((prev) => ({ ...prev, [code.id]: data.error || 'Could not save the logo.' }))
+        return
+      }
+      await load()
+    } catch {
+      setLogoError((prev) => ({ ...prev, [code.id]: 'Could not reach the server.' }))
+    } finally {
+      setLogoSaving('')
+    }
   }
 
   function copy(text) {
@@ -240,8 +272,28 @@ export default function InviteManager({ secret }) {
                       </button>
                     </td>
                     <td>
-                      {c.logo && <img className="admin__invite-logo" src={c.logo} alt="" />}
-                      {c.label || <span className="admin__muted">—</span>}
+                      <div>
+                        {c.logo && <img className="admin__invite-logo" src={c.logo} alt="" />}
+                        {c.label || <span className="admin__muted">—</span>}
+                      </div>
+                      <input
+                        // Re-keyed on the saved value so the field re-syncs
+                        // after a save; a bare defaultValue would keep showing
+                        // whatever was typed last.
+                        key={`${c.id}:${c.logo || ''}`}
+                        className="admin__invite-logo-input"
+                        type="text"
+                        defaultValue={c.logo || ''}
+                        placeholder="/images/sponsors/…"
+                        aria-label={`Sponsor logo path for code ${formatCode(c.code)}`}
+                        disabled={logoSaving === c.id}
+                        onBlur={(e) => saveLogo(c, e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') e.currentTarget.blur()
+                          if (e.key === 'Escape') { e.currentTarget.value = c.logo || ''; e.currentTarget.blur() }
+                        }}
+                      />
+                      {logoError[c.id] && <p className="admin__invite-logo-error">{logoError[c.id]}</p>}
                     </td>
                     <td>{c.percentOff ? `${c.percentOff}% off` : 'Comp'}</td>
                     <td><span className={`admin__status admin__status--${status.kind}`}>{status.label}</span></td>

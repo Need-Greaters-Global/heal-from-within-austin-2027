@@ -1109,6 +1109,38 @@
   margin-right: 8px;
 }
 
+.admin__invite-logo-input {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  margin-top: 5px;
+  padding: 3px 6px;
+  border: 1px solid #E2E8F0;
+  border-radius: 3px;
+  background: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  color: #64748B;
+}
+
+.admin__invite-logo-input:focus {
+  outline: none;
+  border-color: #94A3B8;
+  color: inherit;
+}
+
+.admin__invite-logo-input:disabled {
+  opacity: 0.5;
+}
+
+.admin__invite-logo-error {
+  margin: 4px 0 0;
+  max-width: 240px;
+  font-size: 0.62rem;
+  line-height: 1.4;
+  color: #E63946;
+}
+
 .admin__invite-toggle {
   background: none;
   border: 1px solid #E2E8F0;

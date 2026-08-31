@@ -26,6 +26,38 @@ export function generateCode(randomBytes) {
   return Array.from(bytes, (b) => CODE_ALPHABET[b % CODE_ALPHABET.length]).join('')
 }
 
+// Sponsor logo paths, validated because the value lands directly in an
+// `<img src>` on /register and in /admin.
+//
+// Same-origin paths only. An admin has no reason to point this at another
+// host, and allowing one would mean the registration page fetches artwork
+// from somewhere we do not control, on the page where people type card
+// details. `javascript:` and `data:` are refused for the same reason.
+//
+// Blank is a legitimate value: it is how a logo is removed.
+const LOGO_EXTENSIONS = /\.(svg|png|jpe?g|webp|avif)$/i
+
+export function normalizeLogoPath(input) {
+  const raw = String(input ?? '').trim()
+  if (raw === '') return { ok: true, value: null }
+
+  if (raw.length > 200) {
+    return { ok: false, error: 'Logo path is too long (200 characters max).' }
+  }
+  // A leading `//` is protocol-relative, i.e. another host wearing a path's
+  // clothing. Checked before the scheme test, which would let it through.
+  if (!raw.startsWith('/') || raw.startsWith('//')) {
+    return { ok: false, error: 'Logo must be a path on this site, starting with "/" (e.g. /images/sponsors/acme.svg).' }
+  }
+  if (raw.includes('..') || /[\s"'<>\\]/.test(raw)) {
+    return { ok: false, error: 'Logo path contains characters that are not allowed.' }
+  }
+  if (!LOGO_EXTENSIONS.test(raw.split('?')[0])) {
+    return { ok: false, error: 'Logo must be an .svg, .png, .jpg, .webp or .avif file.' }
+  }
+  return { ok: true, value: raw }
+}
+
 // The legacy shared code. Fails closed when unset.
 export function isLegacySharedCode(input) {
   const expected = process.env.SPECIAL_INVITE_CODE

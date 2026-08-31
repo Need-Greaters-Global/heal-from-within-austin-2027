@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { randomBytes } from 'crypto'
 import { prisma } from '@/lib/prisma'
 import { isAdminAuthorized } from '@/lib/admin-auth'
-import { generateCode, normalizeCode, isLegacySharedCode } from '@/lib/invite'
+import { generateCode, normalizeCode, isLegacySharedCode, normalizeLogoPath } from '@/lib/invite'
 
 const MAX_BATCH = 50
 
@@ -10,7 +10,7 @@ const MAX_BATCH = 50
 //
 // GET    — every code with its usage and who redeemed it
 // POST   — cut one or more new codes
-// PATCH  — disable (or re-enable) a code
+// PATCH  — disable (or re-enable) a code, or set its sponsor logo
 //
 // Codes are never deleted: a disabled code keeps its redemption history, which
 // is the whole point of moving off the single shared secret.
@@ -102,6 +102,11 @@ export async function POST(request) {
     }
   }
 
+  const logoPath = normalizeLogoPath(logo)
+  if (!logoPath.ok) {
+    return NextResponse.json({ error: logoPath.error }, { status: 400 })
+  }
+
   const created = []
   for (let i = 0; i < howMany; i++) {
     // Retry on the astronomically unlikely collision rather than failing the
@@ -116,7 +121,7 @@ export async function POST(request) {
             maxUses: uses,
             percentOff: discountPercent,
             expiresAt: expiry,
-            logo: logo?.trim() || null,
+            logo: logoPath.value,
           },
         }))
         break
@@ -138,16 +143,42 @@ export async function PATCH(request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
-  const { id, disabled } = await request.json().catch(() => ({}))
+  const body = await request.json().catch(() => ({}))
+  const { id } = body
 
   if (!id) {
     return NextResponse.json({ error: 'Missing id' }, { status: 400 })
   }
 
-  const updated = await prisma.inviteCode.update({
-    where: { id },
-    data: { disabledAt: disabled ? new Date() : null },
-  })
+  // Only fields the caller actually sent are written. This matters more than
+  // it looks: `disabled` used to be read unconditionally, so any PATCH that
+  // omitted it wrote `disabledAt: null` and silently un-revoked the code.
+  // Sending a logo must not restore a revoked code as a side effect.
+  const data = {}
 
-  return NextResponse.json({ code: updated })
+  if ('disabled' in body) {
+    data.disabledAt = body.disabled ? new Date() : null
+  }
+
+  if ('logo' in body) {
+    const logoPath = normalizeLogoPath(body.logo)
+    if (!logoPath.ok) {
+      return NextResponse.json({ error: logoPath.error }, { status: 400 })
+    }
+    data.logo = logoPath.value
+  }
+
+  if (Object.keys(data).length === 0) {
+    return NextResponse.json({ error: 'Nothing to update.' }, { status: 400 })
+  }
+
+  try {
+    const updated = await prisma.inviteCode.update({ where: { id }, data })
+    return NextResponse.json({ code: updated })
+  } catch (error) {
+    if (error.code === 'P2025') {
+      return NextResponse.json({ error: 'That code no longer exists.' }, { status: 404 })
+    }
+    throw error
+  }
 }
