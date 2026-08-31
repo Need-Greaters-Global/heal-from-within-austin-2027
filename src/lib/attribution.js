@@ -20,6 +20,23 @@
 
 export const ATTRIBUTION_COOKIE = 'pm_src'
 
+// The partner discount code the visitor arrived on, kept so it survives them
+// looking around the site before buying.
+//
+// Without this, a sponsor link worked exactly once: the code rode in on
+// ?code=, applied on that page load, and was gone the moment the visitor
+// clicked Venue or Program and came back through the navbar. They were then
+// quietly charged $1,000 instead of $750 — losing the discount the sponsor
+// had promised them, with nothing on screen to say why.
+//
+// Deliberately NOT HttpOnly, unlike pm_src: the registration form is a client
+// component and has to read this to re-apply it. That is safe because the code
+// is public marketing material, not a credential — it is printed on the
+// sponsor's slides. Forging the cookie gets an attacker exactly what typing
+// the code into the form already would, and /api/checkout re-resolves the code
+// and its percentage server-side regardless.
+export const CODE_COOKIE = 'pm_code'
+
 // 90 days: comfortably longer than the gap between the campaign and the
 // September congress, so a first touch in August still resolves in September.
 export const ATTRIBUTION_MAX_AGE = 60 * 60 * 24 * 90
@@ -49,6 +66,47 @@ export function attributionFromParams(searchParams) {
     utmCampaign: clean(searchParams.get('utm_campaign')),
     utmContent: clean(searchParams.get('utm_content')),
     firstTouchAt: new Date().toISOString(),
+  }
+}
+
+// The discount code on a request, if it carries a plausible one.
+//
+// Validated to the same shape /api/admin/invites enforces when minting a
+// custom code, so a crafted ?code= cannot push arbitrary length or content
+// into a cookie. Whether the code actually EXISTS is not decided here — that
+// is /api/verify-invite's job, and it is the only thing that can say.
+export function codeFromParams(searchParams) {
+  const raw = searchParams.get('code')
+  if (!raw) return null
+  const code = raw.trim().toUpperCase().replace(/[\s-]/g, '')
+  return /^[A-Z0-9]{8,32}$/.test(code) ? code : null
+}
+
+// Client-side read of the code cookie. Returns null in any situation where it
+// cannot be trusted, including a browser that blocks cookie access outright.
+export function readCodeCookie() {
+  if (typeof document === 'undefined') return null
+  try {
+    const hit = document.cookie
+      .split('; ')
+      .find((row) => row.startsWith(`${CODE_COOKIE}=`))
+    if (!hit) return null
+    const code = decodeURIComponent(hit.slice(CODE_COOKIE.length + 1))
+    return /^[A-Z0-9]{8,32}$/.test(code) ? code : null
+  } catch {
+    return null
+  }
+}
+
+// Forgets the code, for when the visitor explicitly removes it. Without this,
+// clicking Remove would only clear the form and the code would silently come
+// back on the next page view, which reads as the site ignoring them.
+export function clearCodeCookie() {
+  if (typeof document === 'undefined') return
+  try {
+    document.cookie = `${CODE_COOKIE}=; Max-Age=0; Path=/; SameSite=Lax`
+  } catch {
+    // Nothing to do. The form state is already cleared either way.
   }
 }
 

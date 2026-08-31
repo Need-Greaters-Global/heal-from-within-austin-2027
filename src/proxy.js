@@ -2,7 +2,9 @@ import { NextResponse } from 'next/server'
 import {
   ATTRIBUTION_COOKIE,
   ATTRIBUTION_MAX_AGE,
+  CODE_COOKIE,
   attributionFromParams,
+  codeFromParams,
   serializeAttribution,
 } from '@/lib/attribution'
 
@@ -23,24 +25,50 @@ import {
 // attribution by editing it from the console.
 
 export function proxy(request) {
-  const attribution = attributionFromParams(request.nextUrl.searchParams)
-  if (!attribution) return NextResponse.next()
+  const { searchParams } = request.nextUrl
+  const attribution = attributionFromParams(searchParams)
+  const code = codeFromParams(searchParams)
 
-  // First touch wins. A prospect who arrives on a sponsor's link, leaves, then
-  // returns a week later through a Google search is still that sponsor's — the
-  // sponsor is what caused the registration. Overwriting here would hand every
-  // conversion to whichever channel happened to be last, which is precisely the
-  // question nobody is asking.
-  if (request.cookies.has(ATTRIBUTION_COOKIE)) return NextResponse.next()
+  // Two independent concerns, handled independently on purpose. A sponsor may
+  // publish a link with a code and no UTMs, or UTMs and no code, and each has
+  // to work on its own.
+  if (!attribution && !code) return NextResponse.next()
 
   const response = NextResponse.next()
-  response.cookies.set(ATTRIBUTION_COOKIE, serializeAttribution(attribution), {
-    httpOnly: true,
+
+  const shared = {
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
     path: '/',
     maxAge: ATTRIBUTION_MAX_AGE,
-  })
+  }
+
+  // First touch wins for ATTRIBUTION. A prospect who arrives on a sponsor's
+  // link, leaves, then returns a week later through a Google search is still
+  // that sponsor's — the sponsor is what caused the registration. Overwriting
+  // here would hand every conversion to whichever channel happened to be last,
+  // which is precisely the question nobody is asking.
+  if (attribution && !request.cookies.has(ATTRIBUTION_COOKIE)) {
+    response.cookies.set(ATTRIBUTION_COOKIE, serializeAttribution(attribution), {
+      ...shared,
+      httpOnly: true,
+    })
+  }
+
+  // The CODE deliberately does NOT follow that rule: the newest one wins.
+  //
+  // The asymmetry is intentional. Attribution answers "who caused this sale",
+  // which is a first-touch question. The code answers "which offer is this
+  // visitor acting on right now", which is a last-touch one. Someone who
+  // clicks a Cellovian link today should get Cellovian's code applied, even if
+  // a Vesalius link first brought them to the site in July — while Vesalius
+  // keeps the credit for introducing them.
+  //
+  // Not HttpOnly: the registration form has to read it back. See
+  // src/lib/attribution.js for why that is safe.
+  if (code) {
+    response.cookies.set(CODE_COOKIE, code, { ...shared, httpOnly: false })
+  }
 
   return response
 }

@@ -8,6 +8,7 @@ import Footer from '@/components/Footer/Footer'
 import { TICKETS, purchasableTickets, getTicket, currentAmount, discountedAmount, formatPrice, ticketNote, isEarlyBirdOpen } from '@/lib/tickets'
 import { verificationFor, emailMatchesDomains, isValidNpiFormat } from '@/lib/verification'
 import { trackPurchase } from '@/lib/analytics'
+import { readCodeCookie, clearCodeCookie } from '@/lib/attribution'
 import './register.css'
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
@@ -312,6 +313,11 @@ function RegisterForm({ ticket, discount, onDiscountChange, initialCode = '' }) 
       if (regData.discountRejected) {
         onDiscountChange(null)
         setInviteCode('')
+        // Drop the cookie as well. A code that has been spent or revoked will
+        // keep failing, and leaving it behind would re-apply it on every
+        // subsequent page view — wedging the visitor in a loop of a discount
+        // that appears, then is refused at the moment they try to pay.
+        clearCodeCookie()
       }
       setError(regData.error || 'Something went wrong.')
       setSubmitting(false)
@@ -502,7 +508,10 @@ function RegisterForm({ ticket, discount, onDiscountChange, initialCode = '' }) 
               <button
                 type="button"
                 className="rp-form__invite-btn"
-                onClick={() => { onDiscountChange(null); setInviteCode('') }}
+                // Forgets the cookie too, or the code they just removed would
+                // reappear on the next page view and read as the site
+                // overriding them.
+                onClick={() => { onDiscountChange(null); setInviteCode(''); clearCodeCookie() }}
               >
                 Remove
               </button>
@@ -594,7 +603,13 @@ export default function RegisterPage() {
     // window.location rather than useSearchParams(), which would oblige this
     // route to carry a Suspense boundary to read a value that is not needed
     // until after hydration anyway.
-    const code = new URLSearchParams(window.location.search).get('code')
+    //
+    // Falls back to the cookie the proxy set, which is what makes a sponsor's
+    // discount survive the visitor reading the programme and the venue page
+    // before they buy. Without the fallback the code applied exactly once, on
+    // the single page load that carried ?code=, and anyone who looked around
+    // first was silently charged full price.
+    const code = new URLSearchParams(window.location.search).get('code') || readCodeCookie()
     if (!code) return
     setUrlCode(code)
 
