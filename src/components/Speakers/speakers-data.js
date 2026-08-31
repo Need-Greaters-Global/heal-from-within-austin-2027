@@ -136,6 +136,10 @@
 // read at badge size. Still pending: iBeam's logo (waiting on their design
 // team) and every other sponsor's mark. Add `orgLogo: '/images/sponsors/
 // <file>'` to a speaker once a logo lands.
+// Aug 31 2026: Jimmy St. Louis's bio added verbatim from Sara's message the
+// same day (paragraph breaks hers, wrapping rejoined). She sent it after
+// asking for him to go up on pepmed.org as a Government Advisory Board
+// member; that site carries a condensed version, this card the full text.
 
 export const SPEAKERS = [
   {
@@ -340,6 +344,16 @@ export const SPEAKERS = [
       x: 'https://x.com/jimmsu84',
       linkedin: 'https://www.linkedin.com/in/jimmy-st-louis',
     },
+    // Bio verbatim from Sara's Aug 31 message, the day she asked for him to go
+    // up on pepmed.org as a Government Advisory Board member. Paragraph breaks
+    // are hers; only the wrapping was rejoined.
+    bio: [
+      'Jimmy St. Louis is a healthcare entrepreneur, operator, and former elite athlete dedicated to driving the standard of personalized health, longevity, and regenerative medicine. He is the CEO of Agentis Longevity, a platform he is building to help people live healthier, happier, longer lives through innovative, best-in-class longevity treatments.',
+      'He also serves as President of the Personalized Health Association (PHA), where he leads a movement to advance regenerative and personalized healthcare through advocacy, education, and collaboration, bringing together clinicians, policymakers, scientists, and innovators to ensure patients have access to safe, effective, and individualized care across the United States.',
+      'Jimmy has led major initiatives across the healthcare landscape, driving two world-class healthcare organizations from concept to national scale. His work sits at the intersection of clinical excellence, patient empowerment, and healthcare innovation.',
+      'A former NFL player and member of the U.S. Rowing Team, Jimmy brings the discipline and performance mindset of elite athletics to everything he builds. With a multidisciplinary academic background — including a B.S. in Business Administration, an MBA, and dual M.S. degrees in Finance and Telecommunications — he is uniquely positioned to bridge high-performance health, wellness innovation, and consumer-focused care.',
+      'A lifelong wellness advocate and faith-driven leader, Jimmy believes that a longer life should mean more vibrant, purposeful years — not simply more time on the calendar. He lives in Nashville with his wife Jillian and their children Brooke, Phoenix, and Leonidas.',
+    ],
   },
   {
     name: 'Dr. Elizabeth Yurth, MD, ABPMR, ABAARM, FAARM',
