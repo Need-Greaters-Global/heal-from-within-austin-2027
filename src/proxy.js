@@ -8,18 +8,21 @@ import {
 
 // Captures marketing attribution at the door.
 //
-// This has to happen in middleware rather than on the registration page,
-// because the homepage's calls to action are bare `<a href="/register">`
-// anchors that drop the query string. Someone landing on a tagged homepage link
-// and then clicking "Register" arrives at /register with no UTMs at all, so
-// reading them on that page would miss most tagged traffic. Middleware sees the
-// first request, before any of that.
+// This has to happen here rather than on the registration page, because the
+// homepage's calls to action are bare `<a href="/register">` anchors that drop
+// the query string. Someone landing on a tagged homepage link and then clicking
+// "Register" arrives at /register with no UTMs at all, so reading them on that
+// page would miss most tagged traffic. The proxy sees the first request, before
+// any of that.
+//
+// Named proxy.js, not middleware.js: Next 16 renamed the convention and warns
+// on the old name.
 //
 // The cookie is HttpOnly: it is read by /api/checkout on the server and is not
 // the client's business. That also means a visitor cannot forge someone else's
 // attribution by editing it from the console.
 
-export function middleware(request) {
+export function proxy(request) {
   const attribution = attributionFromParams(request.nextUrl.searchParams)
   if (!attribution) return NextResponse.next()
 
