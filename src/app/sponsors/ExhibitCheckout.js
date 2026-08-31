@@ -235,7 +235,6 @@ export default function ExhibitCheckout() {
       <div className="sp-exhibit__inner">
         <div className="sp-exhibit__content">
           <div className="sp-exhibit__left">
-            <span className="sp-exhibit__label">Available Now</span>
             <h2 className="sp-exhibit__title">EXHIBIT SPONSORSHIP</h2>
             <span className="sp-exhibit__price">{formatPrice(EXHIBIT_SPONSORSHIP_AMOUNT)}</span>
             <ul className="sp-exhibit__benefits">
