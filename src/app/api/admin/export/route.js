@@ -23,7 +23,14 @@ export async function GET(request) {
     'First Name', 'Last Name', 'Email', 'Organization', 'Role',
     'Ticket Type', 'Payment Status', 'Amount',
     'Eligibility', 'Verified Via', 'Verification Note',
-    'Invited Via', 'Invitation For', 'Date',
+    'Invited Via', 'Invitation For',
+    // Two independent answers to "where did this registration come from".
+    // "Invited Via" is the code they typed, which is proof. The UTM columns are
+    // where they first arrived from, which is evidence — weaker, because it is
+    // lost when someone scans a sponsor's QR on their phone and registers on a
+    // laptop later. Read them together, and expect neither to be complete.
+    'Source', 'Medium', 'Campaign', 'Content', 'First Touch',
+    'Date',
   ]
   const rows = registrations.map((r) => [
     r.firstName,
@@ -39,6 +46,11 @@ export async function GET(request) {
     r.verificationNote || '',
     invitedVia(r.inviteCode),
     r.inviteCode?.label || '',
+    r.utmSource || '',
+    r.utmMedium || '',
+    r.utmCampaign || '',
+    r.utmContent || '',
+    r.firstTouchAt ? r.firstTouchAt.toISOString().split('T')[0] : '',
     r.createdAt.toISOString().split('T')[0],
   ])
 

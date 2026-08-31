@@ -7,6 +7,7 @@ import Navbar from '@/components/Navbar/Navbar'
 import Footer from '@/components/Footer/Footer'
 import { TICKETS, purchasableTickets, getTicket, currentAmount, discountedAmount, formatPrice, ticketNote, isEarlyBirdOpen } from '@/lib/tickets'
 import { verificationFor, emailMatchesDomains, isValidNpiFormat } from '@/lib/verification'
+import { trackPurchase } from '@/lib/analytics'
 import './register.css'
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
@@ -63,7 +64,7 @@ const STRIPE_APPEARANCE = {
   },
 }
 
-function RegisterForm({ ticket, discount, onDiscountChange }) {
+function RegisterForm({ ticket, discount, onDiscountChange, initialCode = '' }) {
   const stripe = useStripe()
   const elements = useElements()
   const [role, setRole] = useState('')
@@ -77,6 +78,17 @@ function RegisterForm({ ticket, discount, onDiscountChange }) {
   const [inviteCode, setInviteCode] = useState('')
   const [inviteApplied, setInviteApplied] = useState(false)
   const [inviteError, setInviteError] = useState('')
+
+  // Pre-fills the code field from ?code= on a sponsor link. Only ever fills an
+  // empty field, so it cannot overwrite something the visitor is mid-way
+  // through typing. A discount code will normally already have auto-applied
+  // upstairs and this field will be hidden behind the "code applied" panel;
+  // this covers the two cases that deliberately do not auto-apply — a comp
+  // code, and a code that did not validate — by putting the string in front of
+  // the visitor with the Apply button next to it.
+  useEffect(() => {
+    if (initialCode) setInviteCode((current) => current || initialCode)
+  }, [initialCode])
   // Sponsor logo carried by a comp code — discount codes carry theirs on
   // `discount.logo` instead, since that object already tracks the rest of
   // the applied code's identity.
@@ -247,6 +259,17 @@ function RegisterForm({ ticket, discount, onDiscountChange }) {
       }
 
       setSuccess(true)
+      // A comp is a conversion worth counting, at a value of zero. The tier is
+      // decided server-side for this path (the invitation says which seat it
+      // grants), so the selected tier on screen would be the wrong label — it
+      // is reported as a comp rather than guessed at.
+      trackPurchase({
+        registrationId: data.registrationId,
+        amountCents: 0,
+        ticketId: 'comp',
+        ticketLabel: 'Complimentary Registration',
+        coupon: inviteCode || undefined,
+      })
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
@@ -322,6 +345,18 @@ function RegisterForm({ ticket, discount, onDiscountChange }) {
       }).catch((err) => console.error('confirmation ping failed (webhook will cover it):', err))
 
       setSuccess(true)
+      // The only point at which GA4 learns a registration happened. The amount
+      // is recomputed from the catalog rather than read back from Stripe: it is
+      // the same figure the PaymentIntent was minted from a moment ago, and a
+      // second round-trip has no business standing between a paid registrant
+      // and their confirmation screen.
+      trackPurchase({
+        registrationId: regData.registrationId,
+        amountCents: discountedAmount(currentAmount(ticket), discount?.percentOff),
+        ticketId: ticket.id,
+        ticketLabel: ticket.label,
+        coupon: discount?.code,
+      })
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
@@ -543,6 +578,54 @@ export default function RegisterPage() {
   // here rather than in the form because the Elements amount below must match
   // the discounted PaymentIntent, or confirmPayment refuses the mismatch.
   const [discount, setDiscount] = useState(null)
+  // The code carried in on the URL, handed to the form so it can pre-fill the
+  // field in the cases that do not auto-apply.
+  const [urlCode, setUrlCode] = useState('')
+
+  // Applies a partner's discount straight from the link, so a sponsor's call to
+  // action is "click here, your 25% is already applied" instead of "go to the
+  // site and type CELLOVIANXPEPMED at checkout". That second instruction is why
+  // 19 live partner codes had produced 5 redemptions between them.
+  //
+  // Advisory only. /api/verify-invite spends nothing, and /api/checkout
+  // re-resolves the code and its percentage server-side — the price shown here
+  // is never trusted to become the price charged.
+  useEffect(() => {
+    // window.location rather than useSearchParams(), which would oblige this
+    // route to carry a Suspense boundary to read a value that is not needed
+    // until after hydration anyway.
+    const code = new URLSearchParams(window.location.search).get('code')
+    if (!code) return
+    setUrlCode(code)
+
+    let cancelled = false
+
+    ;(async () => {
+      try {
+        const res = await fetch('/api/verify-invite', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code }),
+        })
+        const data = await res.json().catch(() => ({}))
+        if (cancelled) return
+
+        // Only percent-off codes apply themselves. A comp code is worth a whole
+        // $750–1,000 ticket, and a URL is forwardable — so a comp arriving this
+        // way is left for the visitor to apply deliberately, never granted by a
+        // link someone passed on. An invalid code is likewise left in the field
+        // rather than announced as an error the moment the page opens.
+        if (data.valid && data.percentOff != null) {
+          setDiscount({ code, percentOff: data.percentOff, label: data.label, logo: data.logo })
+        }
+      } catch {
+        // No auto-apply, nothing broken: the field is pre-filled and Apply
+        // still works. Never surface this — the visitor did not ask for it.
+      }
+    })()
+
+    return () => { cancelled = true }
+  }, [])
 
   // Fall back to General if the current selection is no longer available.
   const available = purchasableTickets()
@@ -628,7 +711,7 @@ export default function RegisterPage() {
 
             <div className="rp-main__right">
               <Elements stripe={stripePromise} options={elementsOptions}>
-                <RegisterForm ticket={selected} discount={discount} onDiscountChange={setDiscount} />
+                <RegisterForm ticket={selected} discount={discount} onDiscountChange={setDiscount} initialCode={urlCode} />
               </Elements>
             </div>
           </div>

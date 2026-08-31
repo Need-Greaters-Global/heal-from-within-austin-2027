@@ -8,6 +8,7 @@ import { verifyRegistration } from '@/lib/verify-registration'
 import { STATUS } from '@/lib/verification'
 import { isSettled } from '@/lib/registration-status'
 import { identityWhere, normalizeEmail, normalizeName } from '@/lib/registrant-identity'
+import { readAttribution } from '@/lib/attribution'
 
 // One call, made once, at the moment the visitor actually pays: it validates
 // eligibility, creates the PaymentIntent, writes the Registration, and hands
@@ -147,6 +148,12 @@ export async function POST(request) {
         verificationValue: verification.value,
         verificationNote: verification.note,
         verifiedAt: verification.status === STATUS.AUTO_APPROVED ? new Date() : null,
+        // Where they came from, read from the HttpOnly cookie rather than the
+        // POST body so it cannot be spoofed. Spread whole (nulls included):
+        // this same object updates an existing draft row, and a partial spread
+        // would let a stale value survive a visitor who has since arrived by a
+        // different route.
+        ...readAttribution(request),
       }
 
       const registration = existing
@@ -164,6 +171,9 @@ export async function POST(request) {
           // Visible in the Stripe dashboard, so a discounted charge explains
           // itself without a trip back to the database.
           ...(discount && { discountCode: normalizeCode(discountCode), percentOff: String(discount.percentOff) }),
+          // So a sponsor-sourced charge explains itself in the Stripe
+          // dashboard without a trip back to the database.
+          ...(registration.utmSource && { utmSource: registration.utmSource }),
         },
         receipt_email: email,
       })

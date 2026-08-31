@@ -53,6 +53,21 @@ model Registration {
   inviteCodeId String?
   inviteCode   InviteCode? @relation(fields: [inviteCodeId], references: [id])
 
+  // Where this registration came from, captured on the visitor's FIRST tagged
+  // landing and carried in the `pm_src` cookie until checkout — see
+  // src/lib/attribution.js and src/middleware.js. Read server-side, so it
+  // cannot be claimed by a crafted POST body.
+  //
+  // Null for the untagged majority. Attribution here is deliberately weaker
+  // than the inviteCodeId above: a discount code is proof, a UTM is only
+  // evidence, and someone who scans a sponsor's QR on a phone and registers on
+  // a laptop two days later will show as null. Read the two together.
+  utmSource    String?
+  utmMedium    String?
+  utmCampaign  String?
+  utmContent   String?
+  firstTouchAt DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

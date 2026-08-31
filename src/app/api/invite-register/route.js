@@ -7,6 +7,7 @@ import { sendRegistrationEmails } from '@/lib/emails/registration'
 import { STATUS } from '@/lib/verification'
 import { isSettled } from '@/lib/registration-status'
 import { identityWhere, normalizeEmail, normalizeName } from '@/lib/registrant-identity'
+import { readAttribution } from '@/lib/attribution'
 
 // Complimentary registration for personally invited guests. No Stripe is
 // involved — Stripe cannot create a zero-amount PaymentIntent — so this route
@@ -105,6 +106,10 @@ export async function POST(request) {
       // confirmation as claimed so nothing else re-sends it. Cleared if the
       // send below throws.
       confirmationSentAt: new Date(),
+      // Mirrors /api/checkout. A comped guest still came from somewhere, and a
+      // sponsor whose link produced comped registrations rather than paid ones
+      // has still produced attendees — the report should be able to say so.
+      ...readAttribution(request),
     }
 
     let registration
