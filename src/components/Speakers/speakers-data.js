@@ -709,4 +709,26 @@ export const SPEAKERS = [
       'His work is built around a central idea: If we want to change human healthspan, we have to understand—and intelligently influence—the signals controlling the cell.',
     ],
   },
+  {
+    // Sep 1 2026: added off the Boulder Longevity thread — Sandy Hollander sent
+    // his headshot after Sara asked for it, and the same thread set his name
+    // form (see program-data). No bio came with it, so the card is
+    // non-clickable; role/org from his own LinkedIn ("Physician at Boulder
+    // Longevity Institute") and the a4m directory listing, not from the
+    // tracker, which carries only his session row and email. The headshot was
+    // a 381px transparent cutout — scaled and re-framed to the grid's standard
+    // 800x800 webp. Matching the canvas is not enough: every other card puts
+    // the top of the head at ~25% down and the head at ~1/3 of the frame
+    // width, so his was scaled to that and centred, or he'd read as a
+    // close-up next to the rest of the row.
+    name: 'Abid Husain, MD, FACC, ABAARM, FSSRP',
+    role: 'Cardiologist',
+    org: 'Boulder Longevity Institute',
+    tag: 'Cardiology',
+    initials: 'AH',
+    img: '/images/speakers/abid-husain.webp',
+    socials: {
+      linkedin: 'https://www.linkedin.com/in/abid-husain-md-facc-abaarm-00874419',
+    },
+  },
 ]

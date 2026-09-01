@@ -35,8 +35,9 @@
 // (both her Playbook talk and the women's health panel) and "Dr. Abid Husain,
 // MD" to read Abid Husain, MD, FACC, ABAARM, FSSRP. Their capitals were
 // emphasis, not a request for all-caps; the speaker grid card was renamed to
-// match. Husain still has no speaker card — his headshot is an attachment on
-// that thread and no bio has been sent.
+// match. Husain now has a speaker card too — his headshot came off the same
+// thread (Sandy Hollander, Sep 1); still no bio, so that card is
+// non-clickable.
 
 export const TYPE_LABELS = {
   keynote: 'Keynote',
