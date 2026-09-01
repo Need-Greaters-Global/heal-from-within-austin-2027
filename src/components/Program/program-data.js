@@ -8,10 +8,12 @@
 // ("need to adjust the timing of the panels"). Day 1: Pledge of Allegiance
 // added 8:30 (Goldberg not marked confirmed, so no name), Future of American
 // Healthcare 11:00→10:05, Veteran Health 10:30→10:40, Men's Health 10:00 AM
-// →1:05 PM (now afternoon). NOT added: the "What Good Looks Like" telehealth
-// panel — its tracker time is broken ("10:05-10:35 PM" clashes with existing
-// slots) and no seat on it is a confirmed named person; ask Sara for its
-// real slot. Day 2: Albert 2:30→1:30, Matt Cook 2:30, Jesse Morse 3:30 (his
+// →1:05 PM (now afternoon). The "What Good Looks Like" telehealth panel was
+// held off the page here — its tracker time is broken ("10:05-10:35 PM"
+// clashes with existing slots) and no seat on it was a confirmed named
+// person. Sep 1 2026: added anyway on Sara's direct ask, with her title and
+// the time still TBA — see the session row below. Her slot is STILL unknown.
+// Day 2: Albert 2:30→1:30, Matt Cook 2:30, Jesse Morse 3:30 (his
 // pending-slot note is resolved), Marisol Duque 4:30 — all straight from the
 // Day 2 tab, which never carries confirmed-marks (same basis as the existing
 // Day 2 rows). Duque is program-only, no speaker-grid card (no title/photo
@@ -27,6 +29,14 @@
 // confirmation from the tracker: Lily/Lilly Beach (Domestic Manufacturing).
 // Kristen Gullott's hold lifted Aug 25 — spelling settled per her own
 // LinkedIn/IG accounts, now moderating Fifty States below.
+// Sep 1 2026: name forms corrected on Boulder Longevity's request, forwarded
+// by Sara from Shannon Mullen — the team reviewed the agenda and asked for
+// "Dr. Betsy Yurth, MD" to read Elizabeth F. Yurth, MD, ABPMR, ABAARM, FAARM
+// (both her Playbook talk and the women's health panel) and "Dr. Abid Husain,
+// MD" to read Abid Husain, MD, FACC, ABAARM, FSSRP. Their capitals were
+// emphasis, not a request for all-caps; the speaker grid card was renamed to
+// match. Husain still has no speaker card — his headshot is an attachment on
+// that thread and no bio has been sent.
 
 export const TYPE_LABELS = {
   keynote: 'Keynote',
@@ -73,7 +83,7 @@ export const DAYS = [
         speakers: [
           { name: 'Dr. Terri DeNeui, DNP, APRN', role: 'Moderator', org: 'EVEXIAS Health Solutions' },
           { name: 'Dr. Jessica Duncan, MD', org: 'IVIM Health' },
-          { name: 'Dr. Betsy Yurth, MD' },
+          { name: 'Elizabeth F. Yurth, MD, ABPMR, ABAARM, FAARM' },
           // Szal hidden Aug 25 — still being confirmed per Sara; restore when
           // she confirms (her grid card in speakers-data is flagged hidden too).
           // { name: 'Dr. Sara Szal, MD' },
@@ -97,6 +107,28 @@ export const DAYS = [
           { name: 'Nick Koumalatsos', org: 'Fmr. U.S. Marine Special Operations' },
           { name: 'Ray Care', org: 'Fmr. U.S. Navy SEAL' },
         ],
+      },
+      {
+        // Sep 1 2026 (Sara, "Conference Website Updates" email): the telehealth
+        // panel finally has a title — hers verbatim — so it goes on the page.
+        // Its tracker slot is still broken ("10:05-10:35 PM" is a copy of the
+        // 10:05 AM Future of American Healthcare row), so the time stays TBA;
+        // run-of-show order puts it between the 10:40 veteran panel and 11:35
+        // Human Performance, which is where it sits. ASK SARA FOR THE SLOT —
+        // this is the second time of asking (first: Aug 27 SMS).
+        // Geoff Cook is not marked confirmed in the tracker, but Sara asked for
+        // him on the site by name; the third seat there ("Ivim — confirming
+        // with Taylor Kantor") is still open. The tracker also designates Ivim
+        // as this session's sponsor — no sponsor logo added here, since Ivim
+        // asked on Aug 31 to dial their branding back on the site.
+        period: 'morning', time: 'TBA',
+        title: 'How to do peptides right: What are the northstars for digital health providers offering peptides?',
+        type: 'session',
+        speakers: [
+          { name: 'Lee Rosebush, PharmD, JD', role: 'Moderator', org: 'Chairman, AAPM' },
+          { name: 'Geoff Cook', org: 'CEO, Noom' },
+        ],
+        tba: 'Session time and additional panelists to be announced',
       },
       {
         period: 'morning', time: '11:35 AM', title: 'Human Performance and Recovery: Peptides in Athletic Populations', type: 'session',
@@ -236,18 +268,36 @@ export const DAYS = [
       {
         period: 'morning', time: '11:00 AM', title: 'The Peptide Playbook', type: 'session',
         topic: 'Seasonal & Circadian Optimization for Longevity Medicine',
-        speakers: [{ name: 'Dr. Betsy Yurth, MD' }],
+        speakers: [{ name: 'Elizabeth F. Yurth, MD, ABPMR, ABAARM, FAARM' }],
       },
       {
         period: 'afternoon', time: '12:30 PM', title: 'Case-Based Clinical Reviews', type: 'session', topic: 'Cardiology case series',
-        speakers: [{ name: 'Dr. Abid Husain, MD' }],
+        speakers: [{ name: 'Abid Husain, MD, FACC, ABAARM, FSSRP' }],
       },
       {
-        period: 'afternoon', time: '1:30 PM', title: 'Clinical Session', type: 'session', topic: 'Topic to be announced',
-        speakers: [{ name: 'Dr. Pradeep Albert, MD', org: 'AAPM Medical Advisory Board' }],
+        // Sep 1 2026: real title and roster from the live Day 2
+        // run-of-show, prompted by Sara's ask to add Dr. Murphy ("he'll be
+        // speaking on Day 2"). The tracker seats two more here — Dr. Abud
+        // Bhakri and Dr. Reza Jazayeri, MD — but Sara's own email to Murphy
+        // calls Bhakri "(hopefully)", so both stay off until she confirms.
+        period: 'afternoon', time: '1:30 PM', title: 'Peptides for Life', type: 'session',
+        topic: 'What peptides they use clinically, and why',
+        speakers: [
+          { name: 'Dr. Pradeep Albert, MD', role: 'Moderator', org: 'AAPM Medical Advisory Board' },
+          { name: 'Dr. Steven A.R. Murphy, MD', org: 'Concierge Medical Associates' },
+        ],
+        tba: 'Additional panelists to be announced',
       },
       {
-        period: 'afternoon', time: '2:30 PM', title: 'Clinical Session', type: 'session', topic: 'Topic to be announced',
+        // Sep 1 2026: real lecture title from Aria Sahota's (BioReset) email —
+        // "Lecture Title FINAL (APPROVED BY DR. COOK)". The 60-minute CME
+        // framing is hers too; the slot runs 2:30–3:30, ahead of Morse at 3:30.
+        // Her lecture SUMMARY is deliberately NOT published: she sent it as a
+        // "draft placeholder", marked "Subject to change by DR. COOK" and still
+        // awaiting his and their team's review. Add it once she confirms it is
+        // final — same shape as LaValle's `description` above.
+        period: 'afternoon', time: '2:30 PM', title: 'Peptide Biology and Clinical Applications', type: 'session',
+        topic: '60-minute CME lecture',
         speakers: [{ name: 'Dr. Matt Cook, MD', org: 'BioReset Medical' }],
       },
       {

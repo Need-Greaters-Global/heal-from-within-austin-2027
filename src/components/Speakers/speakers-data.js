@@ -141,6 +141,28 @@
 // the medical expert, not on the branding — so her `orgLogo` is removed. The
 // badge itself (Speakers.js/.css) and the ivim-*.svg assets stay in place for
 // whichever sponsor logo lands next.
+// Sep 1 2026: Matt Cook's Instagram added — Aria Sahota (BioReset) sent it
+// direct to the user, following her earlier note with the BioReset Medical
+// site (bioresetmedical.com). The site link is NOT on his card: SOCIAL_ICONS
+// in Speakers.js only carries instagram/x/tiktok/linkedin, and no speaker's
+// card links a personal site (Morse's and Care's were used as sources only).
+// Adding one would mean a new globe icon for the whole grid — ask first.
+// Sep 1 2026 (Sara, "Conference Website Updates" email): Geoff Cook added as
+// a PLACEHOLDER card — name/role/org only, no headshot or bio yet ("they are
+// sending me a headshot and bio now"), so the card is non-clickable initials.
+// NOTE the live tracker's Day 1 row says "Geoff Cook, CEO of Zoom" — that is a
+// typo: Sara's email says Noom, and the Sponsors tab carries Noom as a
+// $150,000 Industry Partner (contact Emily Passer). Card says Noom.
+// Sep 1 2026: Dr. Steven A.R. Murphy added from Sara's "Fwd: Dr. Murphy x
+// PepMed" forward (his own Aug 31 email). Bio is his LONG version verbatim,
+// minus the credentials strapline under his name (same treatment as Hawke);
+// markdown emphasis stripped. Role from his signature ("Managing Partner")
+// plus "Founder of Concierge Medical Associates" in the bio itself. NO
+// HEADSHOT YET: his email attached two files as Drive links (a plain
+// "best headshot hazel eyes white coat.jpeg" and a "Headshot with credibilty
+// logos" variant), neither shared with ali@needgreaters.com — ask Sara to
+// forward the actual image file, and take the PLAIN one, not the logo variant.
+// No socials — he listed none, and none were invented.
 // Aug 31 2026: Jimmy St. Louis's bio added verbatim from Sara's message the
 // same day (paragraph breaks hers, wrapping rejoined). She sent it after
 // asking for him to go up on pepmed.org as a Government Advisory Board
@@ -361,7 +383,7 @@ export const SPEAKERS = [
     ],
   },
   {
-    name: 'Dr. Elizabeth Yurth, MD, ABPMR, ABAARM, FAARM',
+    name: 'Elizabeth F. Yurth, MD, ABPMR, ABAARM, FAARM',
     role: 'Co-Founder & Chief Medical Officer',
     org: 'Boulder Longevity Institute',
     tag: 'Longevity',
@@ -626,6 +648,9 @@ export const SPEAKERS = [
     tag: 'Longevity',
     initials: 'MC',
     img: '/images/speakers/matt-cook.webp',
+    socials: {
+      instagram: 'https://www.instagram.com/mattcookmd',
+    },
     bio: [
       'Dr. Cook is a recognized thought leader in longevity and regenerative medicine, with more than 20 years of experience as an anesthesiologist and 14 years specializing in functional and regenerative medicine. His extensive expertise in biologics, peptides, and personalized medicine has established him as a respected authority in the field and a pioneering voice in the evolution of modern longevity care.',
       'As a Peptide Fellow for the American Academy of Anti-Aging Medicine, Dr. Cook continues to advance the application of innovative therapies and precision medicine. He co-founded LIFE OS with Ben Greenfield, the operating system for longevity medicine designed to connect patients, physicians, pharmacies, laboratories, diagnostics, and technology partners through a unified platform. By bringing together the fragmented infrastructure of personalized healthcare, LIFE OS is helping make precision medicine more connected, scalable, and accessible.',
@@ -662,5 +687,26 @@ export const SPEAKERS = [
     socials: {
       instagram: 'https://www.instagram.com/kpgullott',
     },
+  },
+  {
+    name: 'Geoff Cook',
+    role: 'Chief Executive Officer',
+    org: 'Noom',
+    tag: 'Digital Health',
+    initials: 'GC',
+  },
+  {
+    name: 'Dr. Steven A.R. Murphy, MD',
+    role: 'Founder & Managing Partner',
+    org: 'Concierge Medical Associates',
+    tag: 'Longevity',
+    initials: 'SM',
+    bio: [
+      'Dr. Steven A.R. Murphy is a Yale-trained physician, molecular geneticist, professor, author, and entrepreneur with more than two decades of experience treating mitochondrial, metabolic, and complex chronic disease.',
+      'His work sits at the intersection of cell biology, mitochondrial medicine, peptide therapeutics, regenerative medicine, and longevity science, with a particular focus on translating molecular pathways into practical clinical strategies. Dr. Murphy approaches peptides not as isolated therapies, but as biologic signals capable of influencing cellular energetics, metabolism, inflammation, repair, and resilience.',
+      'Founder of Concierge Medical Associates in Greenwich, Connecticut, Dr. Murphy has lectured internationally on mitochondrial function, cellular signaling, longevity, and optimization surrounding regenerative and orthobiologic procedures. He is also a leading physician educator whose writing and educational programs have reached thousands of clinicians.',
+      'Dr. Murphy is currently developing a regenerative medicine academy and physician education platform, where he is responsible for education in cell biology, mitochondrial medicine, and patient optimization. He has also been invited to serve on several global organizations including the board of the United Kingdom Society for Longevity Medicine.',
+      'His work is built around a central idea: If we want to change human healthspan, we have to understand—and intelligently influence—the signals controlling the cell.',
+    ],
   },
 ]
