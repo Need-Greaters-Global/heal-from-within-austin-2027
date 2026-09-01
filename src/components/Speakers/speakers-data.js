@@ -136,6 +136,11 @@
 // read at badge size. Still pending: iBeam's logo (waiting on their design
 // team) and every other sponsor's mark. Add `orgLogo: '/images/sponsors/
 // <file>'` to a speaker once a logo lands.
+// Sep 1 2026: Ivim asked (Sarah Hopper → Sara, Aug 31) to take their mark
+// back off Jessica Duncan's card — they want the headshot focused on her as
+// the medical expert, not on the branding — so her `orgLogo` is removed. The
+// badge itself (Speakers.js/.css) and the ivim-*.svg assets stay in place for
+// whichever sponsor logo lands next.
 // Aug 31 2026: Jimmy St. Louis's bio added verbatim from Sara's message the
 // same day (paragraph breaks hers, wrapping rejoined). She sent it after
 // asking for him to go up on pepmed.org as a Government Advisory Board
@@ -490,7 +495,6 @@ export const SPEAKERS = [
     tag: "Women's Health",
     initials: 'JD',
     img: '/images/speakers/jessica-duncan.webp',
-    orgLogo: '/images/sponsors/ivim-mark.svg',
     socials: {
       instagram: 'https://www.instagram.com/doctorjessica.md',
       x: 'https://x.com/doctorjessicamd',
