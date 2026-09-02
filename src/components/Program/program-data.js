@@ -111,7 +111,10 @@ export const DAYS = [
       },
       {
         // Sep 1 2026 (Sara, "Conference Website Updates" email): the telehealth
-        // panel finally has a title — hers verbatim — so it goes on the page.
+        // panel finally has a title, so it goes on the page. Sep 2: title
+        // re-set to the exact wording of that email ("How to Do Peptides
+        // Right - The Northstar for Digital Health Providers Offering
+        // Peptides"), which is shorter than the tracker's question form.
         // Its tracker slot is still broken ("10:05-10:35 PM" is a copy of the
         // 10:05 AM Future of American Healthcare row), so the time stays TBA;
         // run-of-show order puts it between the 10:40 veteran panel and 11:35
@@ -123,7 +126,7 @@ export const DAYS = [
         // as this session's sponsor — no sponsor logo added here, since Ivim
         // asked on Aug 31 to dial their branding back on the site.
         period: 'morning', time: 'TBA',
-        title: 'How to do peptides right: What are the northstars for digital health providers offering peptides?',
+        title: 'How to Do Peptides Right – The Northstar for Digital Health Providers Offering Peptides',
         type: 'session',
         speakers: [
           { name: 'Lee Rosebush, PharmD, JD', role: 'Moderator', org: 'Chairman, AAPM' },
