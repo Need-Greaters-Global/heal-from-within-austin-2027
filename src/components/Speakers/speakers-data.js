@@ -750,4 +750,22 @@ export const SPEAKERS = [
       linkedin: 'https://www.linkedin.com/in/abid-husain-md-facc-abaarm-00874419',
     },
   },
+  {
+    // Sep 2 2026: added per Sara's Aug 27 email — "please add travis's bio and
+    // headshot to the congress website -- he is the moderator for the stem
+    // cell panel" (forwarding his own Aug 27 "Travis Smith Information"
+    // email). Bio verbatim from that email, except the missing verb in "he
+    // has closely with Secretary Kennedy" → "has worked closely". Role/org
+    // from the bio (current SGE with HHS/OASH). Headshot was his 1800x2250
+    // transparent PNG — re-framed to the grid's standard 800x800 crop.
+    name: 'Travis Smith, DO, FACEP',
+    role: 'Special Government Employee',
+    org: 'U.S. Department of Health & Human Services (OASH)',
+    tag: 'Policy',
+    initials: 'TS',
+    img: '/images/speakers/travis-smith.webp',
+    bio: [
+      'Travis Smith, DO, FACEP, is a board-certified emergency physician and federal health policy leader with over 20 years of clinical experience. A passionate advocate for empowering Americans to take ownership of their health through better nutrition, physical activity, and informed medical decision-making, Dr. Smith has translated that mission directly into federal policy. As a former Senior Advisor at HRSA and current Special Government Employee (SGE) with HHS/OASH, he has worked closely with Secretary Kennedy to help champion multiple landmark national reforms, including leading the Nutrition in Medical Education Initiative, which expanded comprehensive nutrition curricula across all U.S. medical schools and residency programs, and spearheading federal efforts to restore safe, regulated patient access to peptide therapies, aligning with the latest PCAC recommendations and HHS’s commitment to expanding evidence-based treatment options for patients and their physicians. A former Founding Dean of LECOM at Jacksonville University and dedicated academic physician with over a decade of teaching experience training medical students and residents, Dr. Smith brings exceptional depth in both institutional leadership and clinical education. He maintains a private concierge medicine practice in Ponte Vedra, Florida, while continuing to practice and stay active in emergency medicine.',
+    ],
+  },
 ]

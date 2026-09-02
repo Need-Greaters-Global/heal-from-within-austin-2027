@@ -206,11 +206,13 @@ export const DAYS = [
         // Program component renders it on a dark chip since the section
         // background is light.
         sponsor: { name: 'MuseCell Innovations', logo: '/images/sponsors/musecell-horizontal-white.svg' },
+        // Sep 2 2026: Travis Smith confirmed as moderator per Sara's Aug 27
+        // email ("he is the moderator for the stem cell panel").
         speakers: [
+          { name: 'Travis Smith, DO, FACEP', role: 'Moderator', org: 'HHS / OASH' },
           { name: 'Chuck Meeker, PhD, JD', org: 'AAPM Medical Advisory Board' },
           { name: 'Jimmy St. Louis', org: 'Agentis' },
         ],
-        tba: 'Moderator to be announced',
       },
       {
         // Aug 25 2026: Kristen Gullott confirmed as moderator (tracker +
