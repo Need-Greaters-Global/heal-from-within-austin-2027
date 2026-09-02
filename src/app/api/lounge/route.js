@@ -1,0 +1,97 @@
+import { NextResponse } from 'next/server'
+import { loungeLimiter } from '@/lib/rate-limit'
+import { getLoungeDay, getLoungeService, isLoungeSlot, normalizeAddons, formatSlot } from '@/lib/lounge'
+import { createLoungeBooking, BOOKING_RESULT } from '@/lib/lounge-bookings'
+import { sendLoungeConfirmation, notifyLoungeBooking } from '@/lib/emails/lounge'
+import { prisma } from '@/lib/prisma'
+
+// Books one Wellness Lounge appointment. Open to anyone holding the link —
+// there is no ticket check, because Devon's team distributes the link to the
+// attendee list themselves and the lounge is complimentary.
+
+const MAX = { name: 120, email: 320, phone: 40, organization: 200, notes: 1000 }
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+const clean = (value, max) => String(value ?? '').trim().slice(0, max)
+
+export async function POST(request) {
+  const ip = request.headers.get('x-forwarded-for') || 'unknown'
+  const { success } = loungeLimiter(ip)
+  if (!success) {
+    return NextResponse.json({ error: 'Too many requests. Please try again in a minute.' }, { status: 429 })
+  }
+
+  try {
+    const body = await request.json()
+
+    const day = getLoungeDay(body.day)
+    const slot = String(body.slot ?? '')
+    const service = getLoungeService(body.service)
+    if (!day || !isLoungeSlot(slot) || !service) {
+      return NextResponse.json({ error: 'Please choose a day, a time and a service.' }, { status: 400 })
+    }
+
+    const firstName = clean(body.firstName, MAX.name)
+    const lastName = clean(body.lastName, MAX.name)
+    const email = clean(body.email, MAX.email).toLowerCase()
+    const phone = clean(body.phone, MAX.phone)
+    const organization = clean(body.organization, MAX.organization) || null
+    const notes = clean(body.notes, MAX.notes) || null
+
+    if (!firstName || !lastName || !email || !phone) {
+      return NextResponse.json({ error: 'Name, email and phone are required.' }, { status: 400 })
+    }
+    if (!EMAIL.test(email)) {
+      return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 })
+    }
+
+    const { result, booking } = await createLoungeBooking({
+      day: day.id,
+      slot,
+      service: service.id,
+      addons: normalizeAddons(body.addons),
+      firstName,
+      lastName,
+      email,
+      phone,
+      organization,
+      notes,
+    })
+
+    if (result === BOOKING_RESULT.FULL) {
+      return NextResponse.json(
+        { error: `${formatSlot(slot)} on ${day.short} just filled up. Please pick another time.`, code: 'full' },
+        { status: 409 },
+      )
+    }
+    if (result === BOOKING_RESULT.DUPLICATE) {
+      return NextResponse.json(
+        { error: `You already have an appointment at ${formatSlot(slot)} on ${day.short}.`, code: 'duplicate' },
+        { status: 409 },
+      )
+    }
+
+    // The seat is held either way. A confirmation that fails to send is
+    // logged and left unstamped so it shows on the admin list as unsent.
+    try {
+      await sendLoungeConfirmation(booking)
+      await prisma.loungeBooking.update({
+        where: { id: booking.id },
+        data: { confirmationSentAt: new Date() },
+      })
+    } catch (error) {
+      console.error('lounge confirmation email failed:', error)
+    }
+    await notifyLoungeBooking(booking)
+
+    return NextResponse.json({ bookingId: booking.id })
+  } catch (error) {
+    // The unique index is also checked inside the transaction; this is the
+    // belt to that suspender.
+    if (error.code === 'P2002') {
+      return NextResponse.json({ error: 'You already have an appointment at that time.', code: 'duplicate' }, { status: 409 })
+    }
+    console.error('lounge booking failed:', error)
+    return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 })
+  }
+}

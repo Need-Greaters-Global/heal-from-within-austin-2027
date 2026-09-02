@@ -254,3 +254,37 @@ model MailingContact {
   note         String?
   createdAt    DateTime @default(now())
 }
+
+// Wellness Lounge appointments — Agentis Longevity's on-site clinic at the
+// congress (Sept 17–18 2026). Attendees pre-book a 30-minute slot for one of
+// two services; the Agentis team charts from this list before the event.
+//
+// Spec settled on the "Agentis/ Arete services at PepMed" thread, Sep 2 2026
+// (Lana Brindley 4:43 PM, Ashlin Steele 5:15 PM): slots every 30 minutes from
+// 8:30 AM to 5:00 PM with 1:00–1:30 PM blocked, three appointments per slot
+// across both services, one booking per attendee per slot (Ashlin, Aug 31:
+// "ensure an attendee cannot book more than one service within a 30 minute
+// interval"). The B12 / CoQ10 add-ons are paid on site, so they are stored
+// as interest flags only — no money moves through this table.
+//
+// `day` and `slot` are the ids from src/lib/lounge.js ("day1"/"day2",
+// "08:30"…"17:00" in Eastern time) rather than timestamps: the schedule is a
+// fixed grid, and a string key is what the capacity count groups on.
+model LoungeBooking {
+  id                 String    @id @default(cuid())
+  day                String
+  slot               String
+  service            String
+  addons             String?
+  firstName          String
+  lastName           String
+  email              String
+  phone              String
+  organization       String?
+  notes              String?
+  confirmationSentAt DateTime?
+  createdAt          DateTime  @default(now())
+
+  @@unique([email, day, slot])
+  @@index([day, slot])
+}

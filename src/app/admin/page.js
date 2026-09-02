@@ -7,6 +7,7 @@ import RegistrationsTable from './RegistrationsTable'
 import CampaignManager from './CampaignManager'
 import PushManager from './PushManager'
 import { DinnerRsvps, HearingSignups } from './PepmedForms'
+import LoungeManager from './LoungeManager'
 import { downloadCsv } from '@/lib/csv'
 import { getTicket } from '@/lib/tickets'
 import './admin.css'
@@ -184,7 +185,7 @@ export default function AdminDashboard() {
       </header>
 
       <nav className="admin__tabs">
-        {['overview', 'registrations', 'verification', 'revenue', 'invites', 'links', 'campaigns', 'app push', 'contacts', 'sponsors', 'waitlist', 'dinner', 'hearing'].map((tab) => (
+        {['overview', 'registrations', 'verification', 'revenue', 'invites', 'links', 'campaigns', 'app push', 'contacts', 'sponsors', 'lounge', 'waitlist', 'dinner', 'hearing'].map((tab) => (
           <button
             key={tab}
             className={`admin__tab ${activeTab === tab ? 'admin__tab--active' : ''}`}
@@ -511,6 +512,10 @@ export default function AdminDashboard() {
               </div>
             )}
           </div>
+        )}
+
+        {activeTab === 'lounge' && (
+          <LoungeManager secret={secret} />
         )}
 
         {activeTab === 'dinner' && (

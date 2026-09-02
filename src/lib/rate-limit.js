@@ -55,3 +55,7 @@ export const inviteLimiter = rateLimit({ interval: 60000, limit: 20 })
 // companion bucket below still caps how fast one address can rotate emails.
 export const contactLimiter = rateLimit({ interval: 300000, limit: 3 })
 export const contactIpLimiter = rateLimit({ interval: 300000, limit: 60 })
+
+// Wellness Lounge bookings: one attendee books once or twice, but a venue
+// full of phones shares an address — same reasoning as compRegisterLimiter.
+export const loungeLimiter = rateLimit({ interval: 60000, limit: 30 })
