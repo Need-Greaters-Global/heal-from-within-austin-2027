@@ -188,7 +188,8 @@ export const DAYS = [
           { name: 'Tim Fensky, R.Ph.', org: 'The Peptide Council' },
           { name: 'Dr. Jay Bhaumik', org: 'Thesis Pharmacy' },
           { name: 'Nate Hill', org: 'Strive Pharmacy' },
-          { name: 'Shaun Noorian', org: 'Empower Pharmacy' },
+          // Sep 2 2026 (Sara, text): "Please take shaun nooriqan off of here"
+          // — Noorian removed from this panel; his grid card is hidden too.
         ],
         tba: 'Moderator to be announced',
       },
@@ -263,7 +264,11 @@ export const DAYS = [
         // Aug 23 email (forwarded by Sara) — replaces the placeholder title
         // "A Systems-Biology Framework for Precision Peptide Therapy", which
         // was actually the talk's subtitle (now the `topic` line).
-        period: 'morning', time: '9:00 AM', title: 'Signal, Substrate, System', type: 'session',
+        // Sep 2 2026 (Sara, text, 7:34 PM, "ASAP"): title changed to
+        // "Metabolic Resilience and the Role of Nutrients and Peptides"; the
+        // description below still opens with the old title, kept as she gave
+        // no replacement copy.
+        period: 'morning', time: '9:00 AM', title: 'Metabolic Resilience and the Role of Nutrients and Peptides', type: 'session',
         topic: 'A systems-biology framework for precision peptide therapy',
         description: [
           'Signal, Substrate, System presents Jim LaValle’s systems-biology approach to peptide therapy. Rather than viewing peptides as stand-alone solutions or relying on indiscriminate multi-peptide stacks, Jim will explain how clinical response depends on matching the right biological signal to the patient’s nutrient status, metabolic health, mitochondrial function, inflammatory burden, gut integrity, sleep, medication use, and recovery capacity. Using MOTS-c, BPC-157, KPV, TB-500, Semax, and Epitalon as practical examples, the session will demonstrate how to identify the dominant biological bottleneck, select the fewest appropriate peptides, provide targeted nutritional support, monitor outcomes, and determine when an additional peptide is truly justified.',

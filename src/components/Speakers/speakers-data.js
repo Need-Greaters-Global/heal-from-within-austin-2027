@@ -667,6 +667,9 @@ export const SPEAKERS = [
     },
   },
   {
+    // Sep 2 2026: hidden — Sara's text pulled him off the compounding panel,
+    // his only session. Data kept so the card comes back with one flag.
+    hidden: true,
     name: 'Shaun Noorian',
     role: 'Founder & Chief Executive Officer',
     org: 'Empower Pharmacy',
