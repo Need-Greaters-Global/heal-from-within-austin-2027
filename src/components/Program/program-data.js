@@ -151,6 +151,10 @@ export const DAYS = [
           { name: 'Dan DeNeui', org: 'Farmakeio' },
           { name: 'Dr. Alex Tatem, MD' },
           { name: 'Admiral Brian Christine, M.D.', org: 'HHS' },
+          // Sep 2 2026: Sara's forward of his Aug 28 email asked only for the
+          // card; the seat here follows from the subject ("Jacob x PepMed
+          // 2026") and his company — men's health is the panel that fits.
+          { name: 'Jacob Nachinson', org: "Overtime Men's Health" },
         ],
         tba: 'Moderator and additional panelists to be announced',
       },

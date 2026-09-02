@@ -775,4 +775,23 @@ export const SPEAKERS = [
       'Travis Smith, DO, FACEP, is a board-certified emergency physician and federal health policy leader with over 20 years of clinical experience. A passionate advocate for empowering Americans to take ownership of their health through better nutrition, physical activity, and informed medical decision-making, Dr. Smith has translated that mission directly into federal policy. As a former Senior Advisor at HRSA and current Special Government Employee (SGE) with HHS/OASH, he has worked closely with Secretary Kennedy to help champion multiple landmark national reforms, including leading the Nutrition in Medical Education Initiative, which expanded comprehensive nutrition curricula across all U.S. medical schools and residency programs, and spearheading federal efforts to restore safe, regulated patient access to peptide therapies, aligning with the latest PCAC recommendations and HHS’s commitment to expanding evidence-based treatment options for patients and their physicians. A former Founding Dean of LECOM at Jacksonville University and dedicated academic physician with over a decade of teaching experience training medical students and residents, Dr. Smith brings exceptional depth in both institutional leadership and clinical education. He maintains a private concierge medicine practice in Ponte Vedra, Florida, while continuing to practice and stay active in emergency medicine.',
     ],
   },
+  {
+    // Sep 2 2026: added per Sara's forward ("please add headshot and bio to
+    // website") of Jacob's Aug 28 "Jacob x PepMed 2026" email. His "bio" is
+    // the two-line statement under his signature title, used verbatim minus
+    // the "Co Founder Overtime Health" line that repeats role/org — ask him
+    // for a fuller one if Sara wants the card to read like the others. The
+    // photo he attached is an editorial shot (seated, in profile, holding an
+    // hourglass), not a headshot: background removed with rembg, the arm and
+    // hourglass masked out, head-and-shoulders re-framed to the grid crop.
+    name: 'Jacob Nachinson',
+    role: 'Co-Founder',
+    org: "Overtime Men's Health",
+    tag: "Men's Health",
+    initials: 'JN',
+    img: '/images/speakers/jacob-nachinson.webp',
+    bio: [
+      'Rebuilding the modern man. Proving to the world what the human body is capable of and instilling confidence in others to do the same.',
+    ],
+  },
 ]
