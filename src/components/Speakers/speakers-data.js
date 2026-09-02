@@ -720,6 +720,13 @@ export const SPEAKERS = [
     org: 'Concierge Medical Associates',
     tag: 'Longevity',
     initials: 'SM',
+    // Sep 2 2026: headshot landed — the "best headshot hazel eyes white coat"
+    // from his Aug 31 email, which Sara's forward carried only as Drive links
+    // we could not open; the user pulled the file. 4096px transparent cutout,
+    // cropped flat at the coat, so it is scaled to run head-top-at-25% down
+    // to the canvas bottom rather than to the head-width target alone (head
+    // ends up ~37% of the frame, inside the grid's range).
+    img: '/images/speakers/steven-murphy.webp',
     bio: [
       'Dr. Steven A.R. Murphy is a Yale-trained physician, molecular geneticist, professor, author, and entrepreneur with more than two decades of experience treating mitochondrial, metabolic, and complex chronic disease.',
       'His work sits at the intersection of cell biology, mitochondrial medicine, peptide therapeutics, regenerative medicine, and longevity science, with a particular focus on translating molecular pathways into practical clinical strategies. Dr. Murphy approaches peptides not as isolated therapies, but as biologic signals capable of influencing cellular energetics, metabolism, inflammation, repair, and resilience.',
