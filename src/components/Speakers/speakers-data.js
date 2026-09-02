@@ -794,4 +794,25 @@ export const SPEAKERS = [
       'Rebuilding the modern man. Proving to the world what the human body is capable of and instilling confidence in others to do the same.',
     ],
   },
+  {
+    // Sep 2 2026: added from the bio + headshot the user pasted (the
+    // "Dominik Duscher, MD · PhD, President and Chief Executive Officer"
+    // block from musecellinnovations.com/team-dominik-duscher, the page
+    // Kaitlin Carroll pointed Sara to on Aug 21). MuseCell sponsors the stem
+    // cell panel and Sara's Aug 13 email asked for "a representative from
+    // Muse Cell on our Stem Cell panel", so he sits there in program-data.
+    // Bio verbatim, two paragraphs. Headshot was an 852x720 transparent
+    // cutout cropped flat at the bottom — scaled head-top-to-25% down to
+    // the canvas bottom, like Murphy's.
+    name: 'Dominik Duscher, MD, PhD',
+    role: 'President & Chief Executive Officer',
+    org: 'MuseCell Innovations',
+    tag: 'Longevity',
+    initials: 'DD',
+    img: '/images/speakers/dominik-duscher.webp',
+    bio: [
+      'Dominik Duscher MD PhD is a specialist in longevity medicine and plastic surgery, a scientist, bestselling author, consultant, and entrepreneur. After studying at the Medical University of Vienna, University College London, and Harvard Medical School, he completed a postdoctoral fellowship in Stem Cell Biology and Regenerative Medicine at Stanford University. From 2017–2020, Dr. Duscher was Director of the Research Department for Plastic Surgery at the Technical University of Munich. His research focuses on optimizing cell function in aging and diabetes, with a particular emphasis on regenerative mechanisms and translational applications. He holds several patents, has published more than 160 scientific papers, and has authored bestselling works in regenerative medicine and aging research. His work in skin and hair regeneration has led to the founding of multiple biotech companies. He is the director and owner of the Longevity Centre Munich, the first facility in Europe dedicated to institutionalized longevity medicine.',
+      'Dr. Duscher is widely recognized for his expansive expertise in cellular science and laboratory research, with a deep understanding of stem cell biology, tissue regeneration, and microenvironmental signaling. His work integrates rigorous laboratory methodologies with clinical innovation, enabling the translation of complex cellular insights into real-world therapeutic strategies. He is particularly adept at navigating advanced cell processing techniques, experimental design, and biomarker-driven evaluation, positioning him at the forefront of next-generation regenerative and longevity-focused interventions.',
+    ],
+  },
 ]
