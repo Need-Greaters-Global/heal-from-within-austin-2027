@@ -16,8 +16,9 @@
 // Day 2: Albert 2:30→1:30, Matt Cook 2:30, Jesse Morse 3:30 (his
 // pending-slot note is resolved), Marisol Duque 4:30 — all straight from the
 // Day 2 tab, which never carries confirmed-marks (same basis as the existing
-// Day 2 rows). Duque is program-only, no speaker-grid card (no title/photo
-// yet). Cook's grid-card hold lifted Aug 27 — see speakers-data.js.
+// Day 2 rows). Duque got her grid card Sep 2 (bio + photo from her own
+// email); her topic is still TBA. Cook's grid-card hold lifted Aug 27 — see
+// speakers-data.js.
 //
 // SPEAKERS: per the Aug 15 2026 call, Sara signed off on publishing names —
 // but ONLY people marked confirmed. Every seat that is tentative, proposed,

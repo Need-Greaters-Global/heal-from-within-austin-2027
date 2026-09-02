@@ -815,4 +815,26 @@ export const SPEAKERS = [
       'Dr. Duscher is widely recognized for his expansive expertise in cellular science and laboratory research, with a deep understanding of stem cell biology, tissue regeneration, and microenvironmental signaling. His work integrates rigorous laboratory methodologies with clinical innovation, enabling the translation of complex cellular insights into real-world therapeutic strategies. He is particularly adept at navigating advanced cell processing techniques, experimental design, and biomarker-driven evaluation, positioning him at the forefront of next-generation regenerative and longevity-focused interventions.',
     ],
   },
+  {
+    // Sep 2 2026: card added from Dr. Duque's own email to Sara ("I'm sending
+    // you my Bio and the photo that you requested"), forwarded by the user.
+    // Bio verbatim, five paragraphs. She gives no organization — her practice
+    // spans Latin America and Europe — so the card carries her specialty line
+    // instead of an org. Photo was a 708px JPEG on a black studio backdrop:
+    // background removed with rembg, framed to the grid crop (hair width
+    // used as the head width, like Szal's). Her Day 2 4:30 PM session was
+    // already in program-data; the topic is still to be announced.
+    name: 'Dr. Marisol Duque, MD',
+    role: 'Medical Surgeon · Anti-Aging, Integrative & Bio-regenerative Medicine',
+    tag: 'Longevity',
+    initials: 'MD',
+    img: '/images/speakers/marisol-duque.webp',
+    bio: [
+      'Dr. Marisol Duque is a distinguished medical surgeon with over 18 years of unwavering dedication to providing exceptional care and trust to patients throughout Latin America and Europe. Specializing in Anti-Aging and Aesthetics, Integrative Medicine, Bio-regenerative Medicine, Tissue Regeneration, Longevity, Homotoxicology, Neural Therapy, Dr. Duque’s expertise spans a wide spectrum of medical disciplines.',
+      'With a rich history of successfully treating over 10,000 patients afflicted with diverse pathologies, Dr. Duque firmly advocates for the pivotal role of awareness and the cultivation of healthy habits as the foundation of effective medical intervention. She firmly believes that fostering a patient’s understanding and practice of good habits serves as the primary form of medicine, empowering individuals to take charge of their health and well-being.',
+      'Dr. Duque’s medical practice seamlessly integrates both traditional and alternative approaches, offering comprehensive treatment programs tailored to address various health concerns including cardiovascular health, digestive health and metabolism, athletic performance optimization, and natural fertility cycle management, among others.',
+      'A trailblazer in the realms of natural anti-aging and tissue regeneration techniques, Dr. Duque has spearheaded the development of specialized medical programs aimed at addressing a myriad of skin and connective tissue pathologies through an integrative approach. Notably, she has pioneered a groundbreaking technique that mimics the body’s innate capacity for regeneration, marking a new epoch in autologous intelligent biology.',
+      'Driven by a passion for research, Dr. Duque has actively contributed to esteemed research groups affiliated with prestigious institutions such as George Washington University, Brown University, and Saint Laurent’s Institute, furthering the frontiers of medical knowledge and innovation.',
+    ],
+  },
 ]
