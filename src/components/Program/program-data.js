@@ -301,76 +301,68 @@ export const DAYS = [
     label: 'Day 2',
     date: 'Friday, September 18',
     theme: 'Clinical Education & Practice',
-    note: 'Continuing education programming. Session times and additional sessions to be announced.',
+    note: 'Continuing education programming.',
     sessions: [
+      // Sep 3 2026 (afternoon): Day 2 rebuilt from the live tracker after
+      // Sara's text ("I'm updating the schedule and details on day 2 right
+      // now ... prioritize getting that updated asap"). Times, titles and the
+      // description column are hers as of that read; descriptions are
+      // verbatim, only split into paragraphs.
       { period: 'morning', time: '8:00 AM', title: 'Registration, Check-In & Breakfast', type: 'break' },
       {
         period: 'morning', time: '8:40 AM', title: 'Welcome & Opening Remarks', type: 'remarks',
         speakers: [{ name: 'Dr. Pradeep Albert, MD', org: 'AAPM Medical Advisory Board' }],
       },
       {
-        // Aug 25 2026: real talk title + description from Christian LaValle's
-        // Aug 23 email (forwarded by Sara) — replaces the placeholder title
-        // "A Systems-Biology Framework for Precision Peptide Therapy", which
-        // was actually the talk's subtitle (now the `topic` line).
-        // Sep 2 2026 (Sara, text, 7:34 PM, "ASAP"): title changed to
-        // "Metabolic Resilience and the Role of Nutrients and Peptides"; the
-        // description below still opens with the old title, kept as she gave
-        // no replacement copy.
+        // Description is the tracker's (Sara's) — it replaces the "Signal,
+        // Substrate, System" copy from Christian LaValle's Aug 23 email.
         period: 'morning', time: '9:00 AM', title: 'Metabolic Resilience and the Role of Nutrients and Peptides', type: 'session',
         topic: 'A systems-biology framework for precision peptide therapy',
         description: [
-          'Signal, Substrate, System presents Jim LaValle’s systems-biology approach to peptide therapy. Rather than viewing peptides as stand-alone solutions or relying on indiscriminate multi-peptide stacks, Jim will explain how clinical response depends on matching the right biological signal to the patient’s nutrient status, metabolic health, mitochondrial function, inflammatory burden, gut integrity, sleep, medication use, and recovery capacity. Using MOTS-c, BPC-157, KPV, TB-500, Semax, and Epitalon as practical examples, the session will demonstrate how to identify the dominant biological bottleneck, select the fewest appropriate peptides, provide targeted nutritional support, monitor outcomes, and determine when an additional peptide is truly justified.',
-          'The presentation will also address how clinicians can critically interpret the available evidence and navigate the evolving regulatory, sourcing, quality, and compounding landscape while maintaining patient safety, clinical accountability, and realistic expectations.',
+          'Chronic low grade inflammation of metabolic origin, or metaflammation, links insulin resistance, cardiovascular risk, cognitive decline, and accelerated aging into a single clinical picture. In this session, James LaValle traces that pathway across five interconnected systems: glucose and lipid regulation, the HPA axis and allostatic load, gut barrier integrity and the microbiome, immune signaling, and mitochondrial function. For each, he reviews the published mechanism and the peptide and nutrient strategies being studied against it, including GLP-1 receptor agonists, BPC-157, KPV, larazotide, thymosin alpha-1, SS-31, and MOTS-c, alongside the clinical monitoring these approaches require. The session closes on mitochondrial protection as a recurring strategy for metabolic resilience, with a consistent emphasis on evidence informed, individualized care under licensed clinical judgment.',
         ],
         speakers: [{ name: 'Jim LaValle', org: 'Virtual session' }],
       },
       {
-        // Sep 3 2026: real title from the live Day 2 run-of-show (row 7). The
-        // tracker appends "+ Q&A" with a note asking "Can we do 15 minute QA
-        // at the end" — a question, not a decision, so the Q&A is not shown.
+        // Tracker title carries "+ Q&A"; shown as the topic line.
         period: 'morning', time: '10:00 AM', title: 'Peptides, Compounding, and the Law', type: 'session',
+        topic: 'With audience Q&A',
         speakers: [{ name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' }],
+        description: [
+          'Few areas of medicine are as legally murky as peptide compounding. The rules sit across two sections of one federal statute, an interim enforcement policy that shifts as substances are nominated and recategorized, fifty state pharmacy and medical practice regimes, and a set of quality standards that assume a monograph most peptides do not have. Add an FDA advisory committee vote in July 2026 that recommended six of seven peptides for the 503A bulks list, and the result is a field where confident answers are everywhere and reliable ones are scarce.',
+          'This session is built to replace that confusion with a method. Participants will learn a repeatable six-gate analysis that can be applied to any substance, on any day, regardless of how the lists have moved since: which section governs, whether the substance clears a gateway, whether the API and its documentation hold up, what state law adds, and what must appear on the prescription before anything is dispensed. Along the way the hour maps the lawful territory that exists right now, distinguishes the substances where the essentially-a-copy framework applies from those where it does not, addresses prescriber obligations and telehealth exposure, and closes with a practical standard for evaluating whether a compounding pharmacy is a defensible partner.',
+          'The goal is not a list of what is permitted today, which will be out of date within months. It is a durable way of reasoning that produces a defensible answer whenever the question comes up.',
+        ],
       },
       {
         period: 'morning', time: '11:00 AM', title: 'The Peptide Playbook', type: 'session',
         topic: 'Seasonal & Circadian Optimization for Longevity Medicine',
         speakers: [{ name: 'Elizabeth F. Yurth, MD, ABPMR, ABAARM, FAARM' }],
+        description: [
+          'Human physiology is not constant across the year. Immune and metabolic gene expression, growth hormone and IGF-1, testosterone, thyroid signaling, and mitochondrial density all vary with photoperiod, yet peptide protocols are typically prescribed the same way in January as in July. In this session, Elizabeth Yurth, MD, makes the case for circannual timing as a clinical variable. She frames peptides as endogenous signaling molecules that decline with age and can be restored on the same logic as hormone and micronutrient repletion, then maps a four season framework: conservation and mitochondrial support in winter, growth and regeneration in spring, maintenance and immune preparation in summer, metabolic optimization in autumn, with the solstices and equinoxes as transition points. Acute injury or illness overrides seasonal timing. Monitoring and lab interpretation are adjusted for normal seasonal variation.',
+        ],
       },
+      { period: 'morning', time: '12:00 PM', title: 'Lunch Break', type: 'break' },
       {
-        // Sep 3 2026: per Sara's text to the user ("we basically need to make
-        // a 30 min slot for keynote interview between Shaun Noorian and Emily
-        // Kaplan on day 2 ... with a 20 min break beforehand for lunch. I can
-        // update details in spreadsheet tomorrow AM"). Time is the tracker's
-        // 12:00–12:30 row (still yellow there — Sara's text is the
-        // confirmation). The 20-minute lunch break is NOT placed yet: Yurth
-        // runs to 12:00 and Husain starts 12:30, so there is no room until
-        // Sara reshuffles the sheet. Sponsor is Empower Pharmacy (her Sep 2
-        // tracker comment: "make sure empower logo is on here") — no logo
-        // asset has been sent, so no chip until one lands.
-        period: 'afternoon', time: '12:00 PM', title: 'Keynote Interview', type: 'keynote',
+        // Sara's Sep 3 text confirmed the seat; the tracker now titles it and
+        // moves it to 12:30 behind the lunch break. Sponsor is Empower
+        // Pharmacy (her Sep 2 tracker comment) — chip waits on a logo file.
+        period: 'afternoon', time: '12:30 PM', title: 'Keynote Discussion', type: 'keynote',
+        topic: 'Compounding Peptides for Millions: Quality Without Compromise',
         speakers: [
           { name: 'Shaun Noorian', org: 'Founder & CEO, Empower Pharmacy' },
           { name: 'Emily Kaplan', org: 'CEO & Co-Founder, MetFix' },
         ],
       },
       {
-        // Sep 3 2026: real title from the live Day 2 run-of-show (row 11,
-        // green) — replaces the "Case-Based Clinical Reviews" placeholder.
-        period: 'afternoon', time: '12:30 PM', title: 'Beyond Weight Loss', type: 'session',
+        period: 'afternoon', time: '1:00 PM', title: 'Beyond Weight Loss', type: 'session',
         topic: 'The Cardiovascular Revolution of GLP1 Therapy',
         speakers: [{ name: 'Abid Husain, MD, FACC, ABAARM, FSSRP' }],
       },
       {
-        // Sep 1 2026: real title and roster from the live Day 2
-        // run-of-show, prompted by Sara's ask to add Dr. Murphy ("he'll be
-        // speaking on Day 2"). Bhakri and Jazayeri were held back then
-        // because Sara's own email to Murphy called Bhakri "(hopefully)".
-        // Sep 3 2026: the row (12) is green/confirmed in the live tracker
-        // (user's screenshot), so both are seated; subtitle is the tracker's
-        // own ("The molecules clinicians keep coming back to"). Neither has
-        // a speaker card yet — no bio or headshot has been sent.
-        period: 'afternoon', time: '1:30 PM', title: 'Peptides for Life', type: 'session',
+        // 45-minute slot in the tracker (2:00–2:45). Bhakri and Jazayeri have
+        // no speaker card yet — no bio or headshot has been sent.
+        period: 'afternoon', time: '2:00 PM', title: 'Peptides for Life', type: 'session',
         topic: 'The molecules clinicians keep coming back to',
         speakers: [
           { name: 'Dr. Pradeep Albert, MD', role: 'Moderator', org: 'AAPM Medical Advisory Board' },
@@ -380,28 +372,26 @@ export const DAYS = [
         ],
       },
       {
-        // Sep 1 2026: real lecture title from Aria Sahota's (BioReset) email —
-        // "Lecture Title FINAL (APPROVED BY DR. COOK)". The 60-minute CME
-        // framing is hers too; the slot runs 2:30–3:30, ahead of Morse at 3:30.
-        // Her lecture SUMMARY is deliberately NOT published: she sent it as a
-        // "draft placeholder", marked "Subject to change by DR. COOK" and still
-        // awaiting his and their team's review. Add it once she confirms it is
-        // final — same shape as LaValle's `description` above.
-        period: 'afternoon', time: '2:30 PM', title: 'Peptide Biology and Clinical Applications', type: 'session',
+        // Title is Aria Sahota's "FINAL (APPROVED BY DR. COOK)". The summary
+        // she sent Sep 1 was marked a draft; Sara has since placed it in the
+        // tracker's description column and asked for the site to match, so it
+        // is published from there. Replace if BioReset sends a final edit.
+        period: 'afternoon', time: '3:00 PM', title: 'Peptide Biology and Clinical Applications', type: 'session',
         topic: '60-minute CME lecture',
         speakers: [{ name: 'Dr. Matt Cook, MD', org: 'BioReset Medical' }],
+        description: [
+          'This 60-minute CME lecture gives clinicians a practical, mechanism-forward framework for translating peptide biology into responsible clinical decision-making. It examines molecular identity, mechanism, human evidence, product quality, safety, and regulatory status across seven clinically discussed peptides—BPC-157, TB-500 (thymosin β4), KPV, MOTS-c, Semax, Epitalon, and emideltide/DSIP, while helping clinicians distinguish biological plausibility from established clinical evidence.',
+          'Each peptide is presented through a consistent arc of identity, mechanism, clinical application, and measurement, with published evidence, mechanistic rationale, and clinical experience explicitly differentiated throughout. The lecture concludes by integrating these mechanisms into phenotype-directed peptide combinations for tissue repair, epithelial-barrier support, neuroregulation, and metabolic recovery, emphasizing rational peptide selection, product quality, therapeutic sequencing, objective monitoring, and clear criteria for continuation, modification, or discontinuation.',
+        ],
       },
       {
-        // Aug 27 2026: real title from the live run-of-show (Day 2 tab).
-        period: 'afternoon', time: '3:30 PM', title: 'Peptides & the Immune System', type: 'session',
+        // Description still owed — Dr. Morse told Dakota (Sep 2) it comes Sep 3.
+        period: 'afternoon', time: '4:00 PM', title: 'Peptides & the Immune System', type: 'session',
         topic: 'Precision tools for immune optimization',
         speakers: [{ name: 'Dr. Jesse Morse, MD', org: 'The Osteopathic Center' }],
       },
       {
-        // Sep 3 2026: title, subtitle and description from the live Day 2
-        // run-of-show (row 15) — Dr. Duque's own copy, verbatim. The tracker
-        // has the slot as 4:30–5:30.
-        period: 'afternoon', time: '4:30 PM', title: 'Beyond Collagen', type: 'session',
+        period: 'afternoon', time: '5:00 PM', title: 'Beyond Collagen', type: 'session',
         topic: 'Peptide Signaling and Extracellular Matrix Remodeling in Skin',
         speakers: [{ name: 'Dr. Marisol Duque, MD' }],
         description: [
