@@ -876,4 +876,29 @@ export const SPEAKERS = [
       'Driven by a passion for research, Dr. Duque has actively contributed to esteemed research groups affiliated with prestigious institutions such as George Washington University, Brown University, and Saint Laurent’s Institute, furthering the frontiers of medical knowledge and innovation.',
     ],
   },
+  {
+    // Sep 3 2026: added from Sara's Sep 2 email "Emily Kaplan - Bio and
+    // Headshot" — bio verbatim (the inline metfix.org / brokenscience.org /
+    // kleiogroup.com / themorelife.company links dropped, plain text kept).
+    // Role/org from the bio's lead credential (CEO & co-founder, MetFix).
+    // Sara's email gave no panel, so she is NOT in program-data yet — seat
+    // her when Sara says where. Headshot: the user's transparent cutout,
+    // standard 26%-headroom 800x800 webp treatment (source was 577x695, so
+    // it is upscaled slightly).
+    name: 'Emily Kaplan',
+    role: 'CEO & Co-Founder',
+    org: 'MetFix',
+    tag: 'Media & Outreach',
+    initials: 'EK',
+    img: '/images/speakers/emily-kaplan.webp',
+    bio: [
+      'Emily Kaplan is a health and science entrepreneur, strategic advisor, and communications leader who helps turn complex ideas into durable institutions, influential narratives, and measurable action.',
+      'As CEO and co-founder of MetFix, Kaplan has built a metabolic-health education platform serving physicians, health coaches, and individuals through digital and in-person training. MetFix’s affiliate network includes more than 100 locations across the United States, United Kingdom, European Union, and Canada.',
+      'Kaplan is also CEO and co-founder of The Broken Science Initiative, which examines where incentives, evidence, and communication fail to serve patients and the public and advances a more clinically meaningful, outcomes-oriented approach to health and modern medicine.',
+      'She is founder and principal of The Kleio Group, a strategic advisory firm that advises executives, elected officials, public figures, and industry leaders on high-stakes strategy, negotiation, reputation, and growth. Kaplan helps clients anticipate and mitigate public, operational, and financial risk while identifying strategic opportunities to sharpen market positioning, expand influence, build alignment, and create durable enterprise value.',
+      'Kaplan serves on the board of The More Life Company (CSE: MLCO; OTC: TMLCF), a human-health and agricultural technology company developing patented platforms that address persistent barriers in molecular formulation and delivery. Its Quicksol™ technology is designed to improve the aqueous solubility of difficult molecules, while Quicksome™ is a rapid-dissolve sublingual platform being advanced to support needle-free delivery of selected peptides and other bioactive compounds. The company’s portfolio also includes Agrarius™, a water-soluble foliar application designed to improve plant photosynthesis, nutrient efficiency, and stress tolerance across crops and climates.',
+      'Previously, Kaplan produced for ABC News programs including 20/20, Primetime, and Good Morning America, and wrote for national newspapers and magazines. She is the author of two business-advice books published by HarperCollins Leadership.',
+      'Kaplan studied Advanced Negotiation and Mediation at Harvard Law School, earned a Master of Science from Northwestern University, and holds a B.A. in History and Psychology from Smith College.',
+    ],
+  },
 ]
