@@ -57,6 +57,21 @@ export const TICKETS = [
     note: '.edu email required',
     purchasable: true,
   },
+  // Single-day pass for Friday only (Sara Totri, iMessage, Sep 3 2026:
+  // "a Day 2 Only ticket option for $200 on the registration page"). Flat
+  // price, no early-bird step — it was created after Aug 10. Day one has no
+  // equivalent: Thursday's policy programme is the reason people buy the
+  // two-day ticket. `access` is what the confirmation email and badge print,
+  // so a Friday-only guest never reads as a two-day attendee at Thursday's door.
+  {
+    id: 'day-two',
+    label: 'Day 2 Only',
+    amount: 20000,
+    eligibility: 'Friday sessions only — no Thursday access',
+    note: 'Friday, Sep 18 only',
+    access: 'Day Two only — Friday, September 18',
+    purchasable: true,
+  },
   {
     id: 'special-invite',
     label: 'Special Invite',

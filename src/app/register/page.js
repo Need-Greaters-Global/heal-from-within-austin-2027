@@ -554,7 +554,9 @@ function RegisterForm({ ticket, discount, onDiscountChange, initialCode = '' }) 
         </div>
 
         {!inviteApplied && ticketNote(ticket) && (
-          <p className="rp-form__fine">{ticketNote(ticket)}. Eligibility verified at registration.</p>
+          <p className="rp-form__fine">
+            {ticketNote(ticket)}.{rule && ' Eligibility verified at registration.'}
+          </p>
         )}
 
         {!inviteApplied && (
@@ -717,7 +719,8 @@ export default function RegisterPage() {
                   {isEarlyBirdOpen() && 'Early Bird pricing closes August 10, 2026 — every rate goes up after that date. '}
                   Medical registration requires an NPI number, Government requires a
                   government email address, and Student requires a .edu email address —
-                  all verified at registration. Registration is non-refundable but transferable.
+                  all verified at registration. The Day 2 Only pass covers Friday,
+                  September 18 only. Registration is non-refundable but transferable.
                   Group rates available for 10+ from one organization — contact us at
                   <a href="mailto:conference@pepmed.org"> conference@pepmed.org</a>.
                 </p>

@@ -24,7 +24,7 @@ export default function Registration() {
               </div>
               <p className="reg__text">
                 {isEarlyBirdOpen() && 'Early Bird through August 10 — all rates go up after that. '}
-                Full 2-day access, all sessions, meals included.
+                Full 2-day access, all sessions, meals included. Day 2 Only pass available.
               </p>
               <a href="/register" className="reg__cta">
                 Register Now
