@@ -138,7 +138,15 @@ export const DAYS = [
         // here from Men's Health — the tracker seats him on this panel, which
         // is also what Sara's Aug 4 invitation to him was for. Bhakri and
         // Emmanuel Matadi (Enhanced Games) are on the row untagged — held.
+        // Sep 3 2026: Enhanced Games sponsor chip per Sara's Sep 2 ask ("please
+        // add logo on conference website -- we can talk placement") — placed
+        // here on the user's call, since Sara's Aug 4 note says this panel
+        // "is likely to be sponsored by Enhanced Games". Mark is the user's
+        // navy PNG recoloured to white for the black chip (same treatment as
+        // MuseCell's white SVG); swap for Dylan Shrier's official white SVG
+        // from the Sep 2 thread when it is pulled from the attachment.
         period: 'morning', time: '11:45 AM', title: 'Human Performance and Recovery: Peptides in Athletic Populations', type: 'session',
+        sponsor: { name: 'Enhanced Games', logo: '/images/sponsors/enhanced-games-white.png' },
         speakers: [
           { name: 'Jimmy St. Louis', role: 'Moderator', org: 'Agentis' },
           { name: 'Brett Hawke', org: 'Head Swimming Coach, Enhanced Games' },
