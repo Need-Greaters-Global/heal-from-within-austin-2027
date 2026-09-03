@@ -309,6 +309,26 @@ export const SPEAKERS = [
     ],
   },
   {
+    // Sep 3 2026: Sara's own card, from her Sep 2 email "Sara Totri Bio +
+    // Headshot for Conference Website" — bio verbatim, four paragraphs. She
+    // opens Day 1 and moderates the AAPM session in program-data. Headshot
+    // is her transparent cutout (a waist-up portrait): cropped to the top
+    // 0.82×width for head-and-shoulders, then the standard 26%-headroom
+    // 800x800 webp treatment.
+    name: 'Sara Totri',
+    role: 'Chief Operating Officer',
+    org: 'AAPM',
+    tag: 'Policy',
+    initials: 'ST',
+    img: '/images/speakers/sara-totri.webp',
+    bio: [
+      "Sara Totri is Chief Operating Officer of the American Academy of Peptide Medicine, the nonprofit academic society advancing the responsible clinical use of peptide therapies. She oversees the Academy's operations, membership growth, and the systems behind its federal and state advocacy work, and helps direct PepMed, the American Academy of Peptide Medicine's annual congress in Washington, DC.",
+      'Sara began her career in management consulting and went on to spend much of it in fintech, leading growth marketing and user experience design and research. That work centered on a single question: what actually stands between a person and the thing they are trying to do.',
+      "She encountered that question personally when neurologic Lyme disease interrupted her career. The experience showed her how much of a patient's access to novel therapeutics is determined not by the science but by regulatory structure, and how few patients have the means to navigate it.",
+      'She returned to the workforce applying that skillset to advocacy for safe, regulated, physician-supervised access through licensed compounding pharmacies. At The American Academy of Peptide Medicine she works to keep that access grounded in evidence, standards, and clear regulatory pathways rather than unregulated channels.',
+    ],
+  },
+  {
     name: 'Lee Rosebush',
     role: 'Government Advisory Board',
     org: 'AAPM',
