@@ -185,7 +185,7 @@ export const DAYS = [
         period: 'afternoon', time: '2:15 PM', title: "What's Next for Compounding and the Industry", type: 'session',
         speakers: [
           { name: 'Shawn Hodges, PharmD', org: 'Revelation Pharma' },
-          { name: 'Timothy D. Fensky, RPh, DPh, FACA', org: 'Pharmacy Insights' },
+          { name: 'Timothy D. Fensky, RPh, DPh, FACA', org: 'The Peptide Council' },
           { name: 'Dr. Jay Bhaumik', org: 'Thesis Pharmacy' },
           { name: 'Nate Hill', org: 'Strive Pharmacy' },
           // Sep 2 2026 (Sara, text): "Please take shaun nooriqan off of here"

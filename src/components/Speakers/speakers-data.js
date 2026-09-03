@@ -621,15 +621,14 @@ export const SPEAKERS = [
     // Sep 3 2026: bio + headshot from Tim's own Sep 1 email (forwarded by
     // Sara, "please update"). He sent three lengths and said "use one of
     // them or select specific parts" — the Medium bio is used verbatim (four
-    // paragraphs; the Long one is a full CV). Name form and role/org are his
-    // own wording from that bio: founder & principal consultant of Pharmacy
-    // Insights (the tracker's "The Peptide Council" org and the placeholder
-    // "Compounding Pharmacist" title are gone — his bio never mentions the
-    // Council). Headshot: his transparent cutout, standard 26%-headroom
-    // 800x800 webp treatment.
+    // paragraphs; the Long one is a full CV). Name form is his own from that
+    // bio. Org stays "The Peptide Council" per the tracker and the user's
+    // Sep 3 call ("Council iyidir"); his Pharmacy Insights title rides in
+    // the role line so both show. Headshot: his transparent cutout,
+    // standard 26%-headroom 800x800 webp treatment.
     name: 'Timothy D. Fensky, RPh, DPh, FACA',
-    role: 'Founder & Principal Consultant',
-    org: 'Pharmacy Insights',
+    role: 'Founder & Principal Consultant, Pharmacy Insights',
+    org: 'The Peptide Council',
     tag: 'Compounding',
     initials: 'TF',
     img: '/images/speakers/tim-fensky.webp',
