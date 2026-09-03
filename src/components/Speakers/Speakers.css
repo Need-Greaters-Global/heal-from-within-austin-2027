@@ -221,11 +221,14 @@
   color: var(--color-primary);
 }
 
-/* Bio drawer — slides in from the right */
+/* Bio drawer — slides in from the right. Sits above the fixed navbar
+   (z-index 1000, Navbar.css) and the cookie banner (900): at 100 the header
+   painted over the drawer's top edge and "Get Tickets" covered its close
+   button (user's screenshot, Sep 3 2026). */
 .speakers__modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 1100;
   background: rgba(15, 25, 35, 0.6);
   display: flex;
   justify-content: flex-end;
