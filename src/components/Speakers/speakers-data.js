@@ -309,26 +309,6 @@ export const SPEAKERS = [
     ],
   },
   {
-    // Sep 3 2026: Sara's own card, from her Sep 2 email "Sara Totri Bio +
-    // Headshot for Conference Website" — bio verbatim, four paragraphs. She
-    // opens Day 1 and moderates the AAPM session in program-data. Headshot
-    // is her transparent cutout (a waist-up portrait): cropped to the top
-    // 0.82×width for head-and-shoulders, then the standard 26%-headroom
-    // 800x800 webp treatment.
-    name: 'Sara Totri',
-    role: 'Chief Operating Officer',
-    org: 'AAPM',
-    tag: 'Policy',
-    initials: 'ST',
-    img: '/images/speakers/sara-totri.webp',
-    bio: [
-      "Sara Totri is Chief Operating Officer of the American Academy of Peptide Medicine, the nonprofit academic society advancing the responsible clinical use of peptide therapies. She oversees the Academy's operations, membership growth, and the systems behind its federal and state advocacy work, and helps direct PepMed, the American Academy of Peptide Medicine's annual congress in Washington, DC.",
-      'Sara began her career in management consulting and went on to spend much of it in fintech, leading growth marketing and user experience design and research. That work centered on a single question: what actually stands between a person and the thing they are trying to do.',
-      "She encountered that question personally when neurologic Lyme disease interrupted her career. The experience showed her how much of a patient's access to novel therapeutics is determined not by the science but by regulatory structure, and how few patients have the means to navigate it.",
-      'She returned to the workforce applying that skillset to advocacy for safe, regulated, physician-supervised access through licensed compounding pharmacies. At The American Academy of Peptide Medicine she works to keep that access grounded in evidence, standards, and clear regulatory pathways rather than unregulated channels.',
-    ],
-  },
-  {
     name: 'Lee Rosebush',
     role: 'Government Advisory Board',
     org: 'AAPM',
@@ -902,6 +882,27 @@ export const SPEAKERS = [
       'Kaplan serves on the board of The More Life Company (CSE: MLCO; OTC: TMLCF), a human-health and agricultural technology company developing patented platforms that address persistent barriers in molecular formulation and delivery. Its Quicksol™ technology is designed to improve the aqueous solubility of difficult molecules, while Quicksome™ is a rapid-dissolve sublingual platform being advanced to support needle-free delivery of selected peptides and other bioactive compounds. The company’s portfolio also includes Agrarius™, a water-soluble foliar application designed to improve plant photosynthesis, nutrient efficiency, and stress tolerance across crops and climates.',
       'Previously, Kaplan produced for ABC News programs including 20/20, Primetime, and Good Morning America, and wrote for national newspapers and magazines. She is the author of two business-advice books published by HarperCollins Leadership.',
       'Kaplan studied Advanced Negotiation and Mediation at Harvard Law School, earned a Master of Science from Northwestern University, and holds a B.A. in History and Psychology from Smith College.',
+    ],
+  },
+  {
+    // Sep 3 2026: Sara's own card, from her Sep 2 email "Sara Totri Bio +
+    // Headshot for Conference Website" — bio verbatim, four paragraphs. She
+    // opens Day 1 and moderates the AAPM session in program-data. Sits
+    // LAST in the grid on the user's Sep 3 ask ("bunu en sona ekle"). Headshot
+    // is her transparent cutout (a waist-up portrait): cropped to the top
+    // 0.82×width for head-and-shoulders, then the standard 26%-headroom
+    // 800x800 webp treatment.
+    name: 'Sara Totri',
+    role: 'Chief Operating Officer',
+    org: 'AAPM',
+    tag: 'Policy',
+    initials: 'ST',
+    img: '/images/speakers/sara-totri.webp',
+    bio: [
+      "Sara Totri is Chief Operating Officer of the American Academy of Peptide Medicine, the nonprofit academic society advancing the responsible clinical use of peptide therapies. She oversees the Academy's operations, membership growth, and the systems behind its federal and state advocacy work, and helps direct PepMed, the American Academy of Peptide Medicine's annual congress in Washington, DC.",
+      'Sara began her career in management consulting and went on to spend much of it in fintech, leading growth marketing and user experience design and research. That work centered on a single question: what actually stands between a person and the thing they are trying to do.',
+      "She encountered that question personally when neurologic Lyme disease interrupted her career. The experience showed her how much of a patient's access to novel therapeutics is determined not by the science but by regulatory structure, and how few patients have the means to navigate it.",
+      'She returned to the workforce applying that skillset to advocacy for safe, regulated, physician-supervised access through licensed compounding pharmacies. At The American Academy of Peptide Medicine she works to keep that access grounded in evidence, standards, and clear regulatory pathways rather than unregulated channels.',
     ],
   },
 ]
