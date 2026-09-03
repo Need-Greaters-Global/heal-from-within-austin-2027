@@ -78,11 +78,16 @@ export const DAYS = [
         // Buhler, Tatem and Fensky are also seated in the tracker but carry
         // no confirmation tag, so they stay off until Sara clears them.
         period: 'morning', time: '8:55 AM', title: 'State of Play: What Happened at PCAC and What It Means', type: 'session',
+        // Sep 3 2026 (evening): seats filled from the xlsx export of the live
+        // tracker, which carries the cell colours the Drive export lost —
+        // green = confirmed per Sara's legend.
         speakers: [
           { name: 'Lee Rosebush, PharmD, JD', role: 'Moderator', org: 'Chairman, AAPM' },
+          { name: 'Brigham Buhler', org: 'Ways2Well / ReviveRx' },
           { name: 'Michael Boes', org: 'AAPM Government Advisory Board' },
+          { name: 'Dr. Alex Tatem, MD' },
+          { name: 'Timothy D. Fensky, RPh, DPh, FACA', org: 'The Peptide Council' },
         ],
-        tba: 'Additional panelists to be announced',
       },
       {
         period: 'morning', time: '9:30 AM', title: "Peptide Therapeutics in Women's Health", type: 'session',
@@ -107,7 +112,13 @@ export const DAYS = [
           { name: 'Calley Means', org: 'Senior Adviser, Office of the Secretary, HHS' },
           { name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' },
         ],
-        tba: 'Additional panelists to be announced',
+      },
+      {
+        // Sep 3 2026 (evening): Emily Kaplan's solo session, green in the
+        // tracker's xlsx export (row 9). Title verbatim from the sheet.
+        period: 'morning', time: '10:40 AM', title: 'Time for a Health Freedom Revolution', type: 'session',
+        topic: 'How Our Current Healthcare Marketplace is not Designed to Treat the End User',
+        speakers: [{ name: 'Emily Kaplan', org: 'CEO & Co-Founder, MetFix' }],
       },
       {
         // Sep 1 2026 (Sara, "Conference Website Updates" email): the telehealth
@@ -128,6 +139,9 @@ export const DAYS = [
         period: 'morning', time: '11:15 AM',
         title: 'How to do peptides right: What are the northstars for digital health providers offering peptides?',
         type: 'session',
+        // Sponsor column reads Ivim (the lead sponsor). Chip uses the full
+        // wordmark with its dark text swapped to white for the black chip.
+        sponsor: { name: 'Ivim Health', logo: '/images/sponsors/ivim-full-white.svg' },
         speakers: [
           { name: 'Lee Rosebush, PharmD, JD', role: 'Moderator', org: 'Chairman, AAPM' },
           { name: 'Geoff Cook', org: 'CEO, Noom' },
@@ -159,21 +173,26 @@ export const DAYS = [
       {
         // Sep 3 2026: 12:35 PM per the live run-of-show. The keynote name on
         // the row (Diane Harshbarger) carries no confirmation tag — held.
+        // Sep 3 2026 (evening): green in the xlsx export. The sheet spells her
+        // "Diane Harshbarger"; the Congresswoman's name is Diana Harshbarger
+        // (TN-1, a compounding pharmacist by trade), used here.
         period: 'afternoon', time: '12:35 PM', title: 'Featured Keynote', type: 'keynote',
-        tba: 'Keynote speaker to be announced',
+        speakers: [{ name: 'Rep. Diana Harshbarger', org: 'U.S. House of Representatives' }],
       },
       {
         period: 'afternoon', time: '1:05 PM', title: "Peptide Therapeutics in Men's Health", type: 'session',
         // Aug 27 2026: Admiral Brian Christine added per Sara's call
         // ("we need to add him to the men's health panel as well").
+        // Sep 3 2026 (evening): Jimmy St. Louis in the moderator seat, green
+        // in the xlsx export. Sponsor column reads Bio Design — no logo yet.
         speakers: [
+          { name: 'Jimmy St. Louis', role: 'Moderator', org: 'Agentis' },
+          { name: 'Admiral Brian Christine, M.D.', org: 'HHS' },
           { name: 'Dan DeNeui', org: 'Farmakeio' },
           { name: 'Dr. Alex Tatem, MD' },
-          { name: 'Admiral Brian Christine, M.D.', org: 'HHS' },
           // Sep 3 2026: Jacob Nachinson moved to the 11:45 AM athletic panel,
           // where the live tracker actually seats him.
         ],
-        tba: 'Moderator and additional panelists to be announced',
       },
       {
         period: 'afternoon', time: '1:40 PM', title: 'Reach and Responsibility: Communicating Peptide Medicine to the Public', type: 'session',
@@ -185,13 +204,16 @@ export const DAYS = [
         // run-of-show (read via Drive) — its Moderator column says "Dr. Alex
         // Tatem - Confirmed" and lists "Gary Brecka - Virtual" as a panelist.
         // The old Speaker Tracker tab (Brecka as moderator) is stale.
+        // Sep 3 2026 (evening): the xlsx export has Dr. Jessica Duncan in the
+        // moderator seat (green) with Tatem as a panelist — supersedes the
+        // Aug "moderator back to Tatem" note. All five seats green.
         speakers: [
-          { name: 'Dr. Alex Tatem, MD', role: 'Moderator' },
-          { name: 'Gary Brecka', org: 'The Ultimate Human (virtual)' },
+          { name: 'Dr. Jessica Duncan, MD', role: 'Moderator', org: 'IVIM Health' },
+          { name: 'Dr. Alex Tatem, MD' },
           { name: 'Ben Greenfield', org: 'Ben Greenfield Life' },
           { name: 'Brigham Buhler', org: 'Ways2Well / ReviveRx' },
+          { name: 'Gary Brecka', org: 'The Ultimate Human (virtual)' },
         ],
-        tba: 'Additional panelists to be announced',
       },
       {
         // Aug 25 2026: panel filled per the user's ask + the Aug 25 tracker
@@ -199,15 +221,17 @@ export const DAYS = [
         // "Named - No Agreement" for these — user overrode the confirmed-only
         // rule. No moderator named in the run-of-show.
         period: 'afternoon', time: '2:15 PM', title: "What's Next for Compounding and the Industry", type: 'session',
+        // Sep 3 2026 (evening): Hodges sits in the tracker's moderator column
+        // (green), so he moderates.
         speakers: [
-          { name: 'Shawn Hodges, PharmD', org: 'Revelation Pharma' },
+          { name: 'Shawn Hodges, PharmD', role: 'Moderator', org: 'Revelation Pharma' },
           { name: 'Timothy D. Fensky, RPh, DPh, FACA', org: 'The Peptide Council' },
           { name: 'Dr. Jay Bhaumik', org: 'Thesis Pharmacy' },
           { name: 'Nate Hill', org: 'Strive Pharmacy' },
           // Sep 2 2026 (Sara, text): "Please take shaun nooriqan off of here"
-          // — Noorian removed from this panel; his grid card is hidden too.
+          // — Noorian removed from this panel (he now sits on the Day 2
+          // keynote discussion instead).
         ],
-        tba: 'Moderator to be announced',
       },
       {
         period: 'afternoon', time: '3:00 PM', title: 'Domestic Manufacturing and the Peptide Supply Chain', type: 'session',
@@ -245,6 +269,8 @@ export const DAYS = [
           { name: 'Jimmy St. Louis', org: 'Agentis' },
           // Sep 2 2026: the sponsor's own seat — see his card in speakers-data.
           { name: 'Dominik Duscher, MD, PhD', org: 'MuseCell Innovations' },
+          // Sep 3 2026 (evening): green in the xlsx export.
+          { name: 'Brigham Buhler', org: 'Ways2Well / ReviveRx' },
         ],
       },
       {
@@ -256,7 +282,8 @@ export const DAYS = [
         // Sep 2 2026 (Sara, same call): "we did get one more sitting
         // representative that's going to be moderating a panel ... Eli Crane
         // is going to be moderating the veteran panel" — that is the
-        // confirmation; the slot moved to 4:10 so he can be there.
+        // confirmation; the slot moved to 4:10 so he can be there. (His cell
+        // is still yellow in the Sep 3 xlsx export — kept on her spoken word.)
         period: 'afternoon', time: '4:10 PM', title: 'Serving Those Who Served: Peptide Medicine and Veteran Health', type: 'session',
         speakers: [
           { name: 'Rep. Eli Crane', role: 'Moderator', org: 'U.S. House of Representatives' },
@@ -276,16 +303,22 @@ export const DAYS = [
           { name: 'Kristen Gullott', role: 'Moderator', org: 'AAPM Government Advisory Board' },
           { name: 'Gov. Ricardo Rossello', org: 'Former Governor of Puerto Rico' },
           { name: 'Gov. Phil Bryant', org: 'Former Governor of Mississippi' },
+          // Sep 3 2026 (evening): green in the xlsx export. Perry and
+          // Tuberville on the same row are yellow — still held.
+          { name: 'Kellyanne Conway', org: 'Former Counselor to the President' },
         ],
         tba: 'Additional panelists to be announced',
       },
       {
         // Sep 3 2026: 5:15 PM per the live run-of-show.
         period: 'afternoon', time: '5:15 PM', title: 'Where Do We Go From Here: The Post-PCAC Landscape', type: 'session',
+        // Sep 3 2026 (evening): Buhler in the moderator column, green. Al
+        // Carter / NABP is yellow — held.
         speakers: [
+          { name: 'Brigham Buhler', role: 'Moderator', org: 'Ways2Well / ReviveRx' },
           { name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' },
         ],
-        tba: 'Moderator and additional panelists to be announced',
+        tba: 'Additional panelists to be announced',
       },
       {
         period: 'afternoon', time: '5:45 PM', title: 'Day 1 Closing Remarks', type: 'remarks',
