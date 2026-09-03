@@ -72,18 +72,25 @@ export const DAYS = [
         ],
       },
       {
+        // Sep 3 2026: re-synced to the live Day 1 run-of-show. Rosebush is the
+        // moderator there, tagged (CONFIRMED); Sara Totri is not on the row.
+        // Buhler, Tatem and Fensky are also seated in the tracker but carry
+        // no confirmation tag, so they stay off until Sara clears them.
         period: 'morning', time: '8:55 AM', title: 'State of Play: What Happened at PCAC and What It Means', type: 'session',
         speakers: [
-          { name: 'Sara Totri', role: 'Moderator', org: 'COO, AAPM' },
-          { name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' },
+          { name: 'Lee Rosebush, PharmD, JD', role: 'Moderator', org: 'Chairman, AAPM' },
           { name: 'Michael Boes', org: 'AAPM Government Advisory Board' },
         ],
         tba: 'Additional panelists to be announced',
       },
       {
         period: 'morning', time: '9:30 AM', title: "Peptide Therapeutics in Women's Health", type: 'session',
+        // Sep 3 2026: live run-of-show has Sara Totri (CONFIRMED) in the
+        // moderator seat and Terri DeNeui (CONFIRMED) as a panelist — the
+        // reverse of the Aug 25 sync.
         speakers: [
-          { name: 'Dr. Terri DeNeui, DNP, APRN', role: 'Moderator', org: 'EVEXIAS Health Solutions' },
+          { name: 'Sara Totri', role: 'Moderator', org: 'COO, AAPM' },
+          { name: 'Dr. Terri DeNeui, DNP, APRN', org: 'EVEXIAS Health Solutions' },
           { name: 'Dr. Jessica Duncan, MD', org: 'IVIM Health' },
           { name: 'Elizabeth F. Yurth, MD, ABPMR, ABAARM, FAARM' },
           // Szal hidden Aug 25 — still being confirmed per Sara; restore when
@@ -102,15 +109,6 @@ export const DAYS = [
         tba: 'Additional panelists to be announced',
       },
       {
-        period: 'morning', time: '10:40 AM', title: 'Serving Those Who Served: Peptide Medicine and Veteran Health', type: 'session',
-        speakers: [
-          { name: 'Chad Robichaux', role: 'Moderator', org: 'Mighty Oaks Foundation' },
-          { name: 'Colton Hill', org: 'Core Medical Group' },
-          { name: 'Nick Koumalatsos', org: 'Fmr. U.S. Marine Special Operations' },
-          { name: 'Ray Care', org: 'Fmr. U.S. Navy SEAL' },
-        ],
-      },
-      {
         // Sep 1 2026 (Sara, "Conference Website Updates" email): the telehealth
         // panel finally has a title — hers verbatim — so it goes on the page.
         // Its tracker slot is still broken ("10:05-10:35 PM" is a copy of the
@@ -123,25 +121,36 @@ export const DAYS = [
         // with Taylor Kantor") is still open. The tracker also designates Ivim
         // as this session's sponsor — no sponsor logo added here, since Ivim
         // asked on Aug 31 to dial their branding back on the site.
-        period: 'morning', time: 'TBA',
+        // Sep 3 2026: slot is 11:15–11:45 AM in the live run-of-show (the
+        // "10:05 PM" typo is gone). Sponsor column says Ivim; their rep is
+        // still "Confirming with Taylor Kantor", so no third seat yet.
+        period: 'morning', time: '11:15 AM',
         title: 'How to do peptides right: What are the northstars for digital health providers offering peptides?',
         type: 'session',
         speakers: [
           { name: 'Lee Rosebush, PharmD, JD', role: 'Moderator', org: 'Chairman, AAPM' },
           { name: 'Geoff Cook', org: 'CEO, Noom' },
         ],
-        tba: 'Session time and additional panelists to be announced',
+        tba: 'Additional panelists to be announced',
       },
       {
-        period: 'morning', time: '11:35 AM', title: 'Human Performance and Recovery: Peptides in Athletic Populations', type: 'session',
+        // Sep 3 2026: 11:45 AM per the live run-of-show. Jacob Nachinson moves
+        // here from Men's Health — the tracker seats him on this panel, which
+        // is also what Sara's Aug 4 invitation to him was for. Bhakri and
+        // Emmanuel Matadi (Enhanced Games) are on the row untagged — held.
+        period: 'morning', time: '11:45 AM', title: 'Human Performance and Recovery: Peptides in Athletic Populations', type: 'session',
         speakers: [
           { name: 'Jimmy St. Louis', role: 'Moderator', org: 'Agentis' },
           { name: 'Brett Hawke', org: 'Head Swimming Coach, Enhanced Games' },
+          { name: 'Jacob Nachinson', org: "Overtime Men's Health" },
         ],
         tba: 'Athlete panelists to be announced',
       },
+      { period: 'morning', time: '12:15 PM', title: 'Lunch Break', type: 'break' },
       {
-        period: 'morning', time: '12:10 PM', title: 'Lunch & Featured Keynote', type: 'keynote',
+        // Sep 3 2026: 12:35 PM per the live run-of-show. The keynote name on
+        // the row (Diane Harshbarger) carries no confirmation tag — held.
+        period: 'afternoon', time: '12:35 PM', title: 'Featured Keynote', type: 'keynote',
         tba: 'Keynote speaker to be announced',
       },
       {
@@ -152,10 +161,8 @@ export const DAYS = [
           { name: 'Dan DeNeui', org: 'Farmakeio' },
           { name: 'Dr. Alex Tatem, MD' },
           { name: 'Admiral Brian Christine, M.D.', org: 'HHS' },
-          // Sep 2 2026: Sara's forward of his Aug 28 email asked only for the
-          // card; the seat here follows from the subject ("Jacob x PepMed
-          // 2026") and his company — men's health is the panel that fits.
-          { name: 'Jacob Nachinson', org: "Overtime Men's Health" },
+          // Sep 3 2026: Jacob Nachinson moved to the 11:45 AM athletic panel,
+          // where the live tracker actually seats him.
         ],
         tba: 'Moderator and additional panelists to be announced',
       },
@@ -206,7 +213,9 @@ export const DAYS = [
         tba: 'Moderator and additional speakers to be announced',
       },
       {
-        period: 'afternoon', time: '3:35 PM', title: 'The Next Frontier: Stem Cells and Regenerative Medicine', type: 'session',
+        // Sep 3 2026: title per the live run-of-show. Buhler (Ways2Well) is on
+        // the row untagged — held.
+        period: 'afternoon', time: '3:35 PM', title: 'Beyond the Headlines: The Future of Stem Cells in America', type: 'session',
         // Panel sponsorship per Sara's Aug 21 forward of the MuseCell thread
         // ($20k panel inclusion). Logo is their white horizontal SVG — the
         // Program component renders it on a dark chip since the section
@@ -223,9 +232,26 @@ export const DAYS = [
         ],
       },
       {
+        // Sep 3 2026: moved from 10:40 AM to 4:10 PM per the live Day 1
+        // run-of-show. The tracker's moderator seat is Rep. Eli Crane
+        // (untagged — off until confirmed) with Robichaux as panelist 1, so
+        // he is no longer shown as moderator. Sponsor column reads
+        // "Metabolic Code" — no logo asset yet, chip not wired.
+        period: 'afternoon', time: '4:10 PM', title: 'Serving Those Who Served: Peptide Medicine and Veteran Health', type: 'session',
+        speakers: [
+          { name: 'Chad Robichaux', org: 'Mighty Oaks Foundation' },
+          { name: 'Colton Hill', org: 'Core Medical Group' },
+          { name: 'Nick Koumalatsos', org: 'Fmr. U.S. Marine Special Operations' },
+          { name: 'Ray Care', org: 'Fmr. U.S. Navy SEAL' },
+        ],
+        tba: 'Moderator to be announced',
+      },
+      {
         // Aug 25 2026: Kristen Gullott confirmed as moderator (tracker +
         // user's ask; spelling per her own LinkedIn/IG handles).
-        period: 'afternoon', time: '4:10 PM', title: 'Fifty States, Fifty Rulebooks: State Regulation of Peptide Medicine', type: 'session',
+        // Sep 3 2026: 4:40 PM per the live run-of-show. Conway, Perry and
+        // Tuberville are on the row, all untagged/"to confirm" — held.
+        period: 'afternoon', time: '4:40 PM', title: 'Fifty States, Fifty Rulebooks: State Regulation of Peptide Medicine', type: 'session',
         speakers: [
           { name: 'Kristen Gullott', role: 'Moderator', org: 'AAPM Government Advisory Board' },
           { name: 'Gov. Ricardo Rossello', org: 'Former Governor of Puerto Rico' },
@@ -234,17 +260,20 @@ export const DAYS = [
         tba: 'Additional panelists to be announced',
       },
       {
-        period: 'afternoon', time: '4:45 PM', title: 'Where Do We Go From Here: The Post-PCAC Landscape', type: 'session',
+        // Sep 3 2026: 5:15 PM per the live run-of-show.
+        period: 'afternoon', time: '5:15 PM', title: 'Where Do We Go From Here: The Post-PCAC Landscape', type: 'session',
         speakers: [
           { name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' },
         ],
         tba: 'Moderator and additional panelists to be announced',
       },
       {
-        period: 'afternoon', time: '5:15 PM', title: 'Day 1 Closing Remarks', type: 'remarks',
+        period: 'afternoon', time: '5:45 PM', title: 'Day 1 Closing Remarks', type: 'remarks',
         speakers: [{ name: 'AAPM Leadership' }],
       },
-      { period: 'afternoon', time: '5:30 PM', title: 'Evening Reception', type: 'break' },
+      // Sep 3 2026: the tracker no longer lists the reception; its header still
+      // says 5:25–6:55 PM from the Aug draft. Kept, pushed after closing.
+      { period: 'afternoon', time: '6:00 PM', title: 'Evening Reception', type: 'break' },
     ],
   },
   {
