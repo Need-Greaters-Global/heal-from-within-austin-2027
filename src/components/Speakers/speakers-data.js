@@ -822,13 +822,16 @@ export const SPEAKERS = [
     // photo he attached is an editorial shot (seated, in profile, holding an
     // hourglass), not a headshot: background removed with rembg, the arm and
     // hourglass masked out, head-and-shoulders re-framed to the grid crop.
-    // Sep 3 2026: photo pulled on the user's urgent ask — initials card
-    // until a proper headshot is cleared.
+    // Sep 3 2026: the rembg cutout was pulled on the user's urgent ask, then
+    // the ORIGINAL editorial photo went back up as-is, background and all
+    // ("background remove yapma"): square crop at full source width, head
+    // top at ~26% like the rest of the grid, Overtime logo kept whole.
     name: 'Jacob Nachinson',
     role: 'Co-Founder',
     org: "Overtime Men's Health",
     tag: "Men's Health",
     initials: 'JN',
+    img: '/images/speakers/jacob-nachinson.webp',
     bio: [
       'Rebuilding the modern man. Proving to the world what the human body is capable of and instilling confidence in others to do the same.',
     ],
