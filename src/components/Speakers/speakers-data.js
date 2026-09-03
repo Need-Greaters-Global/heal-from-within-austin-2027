@@ -787,12 +787,13 @@ export const SPEAKERS = [
     // photo he attached is an editorial shot (seated, in profile, holding an
     // hourglass), not a headshot: background removed with rembg, the arm and
     // hourglass masked out, head-and-shoulders re-framed to the grid crop.
+    // Sep 3 2026: photo pulled on the user's urgent ask — initials card
+    // until a proper headshot is cleared.
     name: 'Jacob Nachinson',
     role: 'Co-Founder',
     org: "Overtime Men's Health",
     tag: "Men's Health",
     initials: 'JN',
-    img: '/images/speakers/jacob-nachinson.webp',
     bio: [
       'Rebuilding the modern man. Proving to the world what the human body is capable of and instilling confidence in others to do the same.',
     ],
