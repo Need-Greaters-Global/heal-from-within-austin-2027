@@ -277,7 +277,10 @@ export const DAYS = [
         speakers: [{ name: 'Jim LaValle', org: 'Virtual session' }],
       },
       {
-        period: 'morning', time: '10:00 AM', title: 'Nutrients + Peptides', type: 'session',
+        // Sep 3 2026: real title from the live Day 2 run-of-show (row 7). The
+        // tracker appends "+ Q&A" with a note asking "Can we do 15 minute QA
+        // at the end" — a question, not a decision, so the Q&A is not shown.
+        period: 'morning', time: '10:00 AM', title: 'Peptides, Compounding, and the Law', type: 'session',
         speakers: [{ name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' }],
       },
       {
@@ -286,22 +289,29 @@ export const DAYS = [
         speakers: [{ name: 'Elizabeth F. Yurth, MD, ABPMR, ABAARM, FAARM' }],
       },
       {
-        period: 'afternoon', time: '12:30 PM', title: 'Case-Based Clinical Reviews', type: 'session', topic: 'Cardiology case series',
+        // Sep 3 2026: real title from the live Day 2 run-of-show (row 11,
+        // green) — replaces the "Case-Based Clinical Reviews" placeholder.
+        period: 'afternoon', time: '12:30 PM', title: 'Beyond Weight Loss', type: 'session',
+        topic: 'The Cardiovascular Revolution of GLP1 Therapy',
         speakers: [{ name: 'Abid Husain, MD, FACC, ABAARM, FSSRP' }],
       },
       {
         // Sep 1 2026: real title and roster from the live Day 2
         // run-of-show, prompted by Sara's ask to add Dr. Murphy ("he'll be
-        // speaking on Day 2"). The tracker seats two more here — Dr. Abud
-        // Bhakri and Dr. Reza Jazayeri, MD — but Sara's own email to Murphy
-        // calls Bhakri "(hopefully)", so both stay off until she confirms.
+        // speaking on Day 2"). Bhakri and Jazayeri were held back then
+        // because Sara's own email to Murphy called Bhakri "(hopefully)".
+        // Sep 3 2026: the row (12) is green/confirmed in the live tracker
+        // (user's screenshot), so both are seated; subtitle is the tracker's
+        // own ("The molecules clinicians keep coming back to"). Neither has
+        // a speaker card yet — no bio or headshot has been sent.
         period: 'afternoon', time: '1:30 PM', title: 'Peptides for Life', type: 'session',
-        topic: 'What peptides they use clinically, and why',
+        topic: 'The molecules clinicians keep coming back to',
         speakers: [
           { name: 'Dr. Pradeep Albert, MD', role: 'Moderator', org: 'AAPM Medical Advisory Board' },
           { name: 'Dr. Steven A.R. Murphy, MD', org: 'Concierge Medical Associates' },
+          { name: 'Dr. Abud Bhakri' },
+          { name: 'Dr. Reza Jazayeri, MD' },
         ],
-        tba: 'Additional panelists to be announced',
       },
       {
         // Sep 1 2026: real lecture title from Aria Sahota's (BioReset) email —
@@ -322,8 +332,16 @@ export const DAYS = [
         speakers: [{ name: 'Dr. Jesse Morse, MD', org: 'The Osteopathic Center' }],
       },
       {
-        period: 'afternoon', time: '4:30 PM', title: 'Clinical Session', type: 'session', topic: 'Topic to be announced',
+        // Sep 3 2026: title, subtitle and description from the live Day 2
+        // run-of-show (row 15) — Dr. Duque's own copy, verbatim. The tracker
+        // has the slot as 4:30–5:30.
+        period: 'afternoon', time: '4:30 PM', title: 'Beyond Collagen', type: 'session',
+        topic: 'Peptide Signaling and Extracellular Matrix Remodeling in Skin',
         speakers: [{ name: 'Dr. Marisol Duque, MD' }],
+        description: [
+          'This presentation explores the extracellular matrix as a dynamic signaling environment rather than simply a structural scaffold. It examines how peptides can influence cellular communication, fibroblast activity, collagen and elastin homeostasis, matrix organization, and tissue repair. At its core is a broader concept of regeneration: true regeneration is not simply the replacement of tissue, but the restoration of biological communication.',
+          'From this perspective, skin remodeling and healing cannot be understood as isolated events occurring only within the skin. They are systemic, interconnected biological processes, influenced by immune, inflammatory, metabolic, vascular, neuroendocrine, and cellular signaling networks. Moving beyond the traditional concept of “collagen stimulation,” this lecture explores how peptide signaling may help restore the communication and coordination necessary for effective extracellular matrix remodeling, tissue repair, and skin regeneration, while examining current evidence, clinical applications.',
+        ],
       },
     ],
   },
