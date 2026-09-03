@@ -326,6 +326,23 @@ export const DAYS = [
         speakers: [{ name: 'Elizabeth F. Yurth, MD, ABPMR, ABAARM, FAARM' }],
       },
       {
+        // Sep 3 2026: per Sara's text to the user ("we basically need to make
+        // a 30 min slot for keynote interview between Shaun Noorian and Emily
+        // Kaplan on day 2 ... with a 20 min break beforehand for lunch. I can
+        // update details in spreadsheet tomorrow AM"). Time is the tracker's
+        // 12:00–12:30 row (still yellow there — Sara's text is the
+        // confirmation). The 20-minute lunch break is NOT placed yet: Yurth
+        // runs to 12:00 and Husain starts 12:30, so there is no room until
+        // Sara reshuffles the sheet. Sponsor is Empower Pharmacy (her Sep 2
+        // tracker comment: "make sure empower logo is on here") — no logo
+        // asset has been sent, so no chip until one lands.
+        period: 'afternoon', time: '12:00 PM', title: 'Keynote Interview', type: 'keynote',
+        speakers: [
+          { name: 'Shaun Noorian', org: 'Founder & CEO, Empower Pharmacy' },
+          { name: 'Emily Kaplan', org: 'CEO & Co-Founder, MetFix' },
+        ],
+      },
+      {
         // Sep 3 2026: real title from the live Day 2 run-of-show (row 11,
         // green) — replaces the "Case-Based Clinical Reviews" placeholder.
         period: 'afternoon', time: '12:30 PM', title: 'Beyond Weight Loss', type: 'session',

@@ -683,8 +683,8 @@ export const SPEAKERS = [
   },
   {
     // Sep 2 2026: hidden — Sara's text pulled him off the compounding panel,
-    // his only session. Data kept so the card comes back with one flag.
-    hidden: true,
+    // his only session. Sep 3 2026: back — Sara's text seats him on the Day 2
+    // 12:00 PM keynote interview with Emily Kaplan (see program-data).
     name: 'Shaun Noorian',
     role: 'Founder & Chief Executive Officer',
     org: 'Empower Pharmacy',
