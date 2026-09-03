@@ -474,7 +474,9 @@ export const SPEAKERS = [
     ],
   },
   {
-    name: 'Dr. Jesse Morse, MD',
+    // Sep 3 2026: name form per Sara's Day 2 sheet and his own email
+    // signature ("Jesse A. Morse, MD, MBA, CAQSM").
+    name: 'Dr. Jesse A. Morse, MD, MBA, CAQSM',
     role: 'Sports Medicine & Regenerative Medicine Physician',
     org: 'The Osteopathic Center',
     tag: 'Sports Medicine',
@@ -653,8 +655,10 @@ export const SPEAKERS = [
     ],
   },
   {
-    name: 'Dr. Matt Cook, MD',
-    role: 'Founder & President',
+    // Sep 3 2026: credentials and title per Sara's Day 2 sheet ("Dr. Matt
+    // Cook MD, FAARM, ABAARM Founder of BioReset Medical").
+    name: 'Dr. Matt Cook, MD, FAARM, ABAARM',
+    role: 'Founder',
     org: 'BioReset Medical',
     tag: 'Longevity',
     initials: 'MC',

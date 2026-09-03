@@ -380,17 +380,40 @@ export const DAYS = [
         // Sara's Sep 3 text confirmed the seat; the tracker now titles it and
         // moves it to 12:30 behind the lunch break. Sponsor is Empower
         // Pharmacy (her Sep 2 tracker comment) — chip waits on a logo file.
+        // Sep 3 2026 (second xlsx export, "Day 2 is fully updated"): Sara's
+        // cell now reads "Shaun Noorian ... x interviewed by: Emily Kaplan",
+        // plus a description. Verbatim; the "What the conversation covers"
+        // bullets are split into their own lines.
         period: 'afternoon', time: '12:30 PM', title: 'Keynote Discussion', type: 'keynote',
         topic: 'Compounding Peptides for Millions: Quality Without Compromise',
         speakers: [
           { name: 'Shaun Noorian', org: 'Founder & CEO, Empower Pharmacy' },
-          { name: 'Emily Kaplan', org: 'CEO & Co-Founder, MetFix' },
+          { name: 'Emily Kaplan', role: 'Interviewer', org: 'CEO & Co-Founder, MetFix' },
+        ],
+        description: [
+          'Physician-supervised access to compounded peptides is expanding, and the question that follows is operational: what does quality control actually look like when compounding runs at national scale? In this 30-minute keynote conversation, Emily Kaplan interviews Shaun Noorian, founder and CEO of Empower Pharmacy, about what it takes to produce compounded medications for patients in all 50 states without loosening the standard. The discussion covers the difference between 503A and 503B pathways, sourcing and testing of active ingredients, facility and process controls, and where the real failure points sit in a compounding operation. Kaplan comes to the subject from Broken Science Initiative, an organization built around interrogating the strength of evidence claims in medicine, which makes for a direct line of questioning on what quality claims a pharmacy can actually substantiate.',
+          'What the conversation covers:',
+          '• What separates 503A and 503B, and what each pathway does and does not permit',
+          '• Sourcing, testing, and documentation for peptide active pharmaceutical ingredients',
+          '• Where quality actually breaks down in a compounding operation, and how it gets caught',
+          '• What providers and patients should be asking a compounding pharmacy before they prescribe',
         ],
       },
       {
+        // Description from the second Sep 3 xlsx export, verbatim; the
+        // "What attendees will take away" items are split into lines.
         period: 'afternoon', time: '1:00 PM', title: 'Beyond Weight Loss', type: 'session',
         topic: 'The Cardiovascular Revolution of GLP1 Therapy',
         speakers: [{ name: 'Abid Husain, MD, FACC, ABAARM, FSSRP' }],
+        description: [
+          "Incretin-based therapies are widely understood as glucose and weight agents. This session makes the case that they are better understood as cardiometabolic drugs, and that the cardiovascular benefit is not simply downstream of weight loss. Abid Husain, MD, FACC, opens with a mechanistic frame: how pharmacologic GLP-1 receptor agonism differs from the body's own transient, meal-coupled signal, and what happens to liver, adipose, muscle, and brain under sustained negative energy balance. He then moves through the cardiovascular outcome trials, including SUSTAIN-6 and SELECT, and the evidence in HFpEF, atherosclerosis, and atrial fibrillation. The second half covers dual GLP-1/GIP agonism and the SUMMIT results, then triple agonism with glucagon and the trials still reading out. It closes with a prescribing framework, cautions, and the heart rate question.",
+          'What attendees will take away:',
+          '• How pharmacologic GLP-1 signaling differs from native physiology, and why that distinction matters clinically',
+          '• The cardiovascular outcome trial evidence, including benefit in obesity without diabetes',
+          '• Where the evidence is established, where it is emerging, and where trials are still pending',
+          '• A framework for matching agent to patient across ASCVD, HFpEF, MASH, and kidney disease',
+          '• Heart rate elevation and other cautions, including which patients to approach carefully',
+        ],
       },
       {
         // 45-minute slot in the tracker (2:00–2:45). Bhakri and Jazayeri have
@@ -403,6 +426,17 @@ export const DAYS = [
           { name: 'Dr. Abud Bhakri' },
           { name: 'Dr. Reza Jazayeri, MD' },
         ],
+        // Description from the second Sep 3 xlsx export; the sheet's
+        // "Fourphysicians" typo is fixed, otherwise verbatim.
+        description: [
+          'Four physicians from internal medicine, longevity medicine, and orthopedic surgery compare the peptides they rely on, and how the same molecules serve very different clinical goals.',
+          'What the conversation covers:',
+          '• The molecules each panelist relies on, and what each is doing in that practice',
+          '• How the same peptide serves different goals across specialties',
+          '• Matching molecule to patient, indication, and stage of care',
+          '• Sourcing and quality as a prescribing decision, not just a supply question',
+          "• How each panelist's prescribing has evolved with experience",
+        ],
       },
       {
         // Title is Aria Sahota's "FINAL (APPROVED BY DR. COOK)". The summary
@@ -411,7 +445,7 @@ export const DAYS = [
         // is published from there. Replace if BioReset sends a final edit.
         period: 'afternoon', time: '3:00 PM', title: 'Peptide Biology and Clinical Applications', type: 'session',
         topic: '60-minute CME lecture',
-        speakers: [{ name: 'Dr. Matt Cook, MD', org: 'BioReset Medical' }],
+        speakers: [{ name: 'Dr. Matt Cook, MD, FAARM, ABAARM', org: 'Founder, BioReset Medical' }],
         description: [
           'This 60-minute CME lecture gives clinicians a practical, mechanism-forward framework for translating peptide biology into responsible clinical decision-making. It examines molecular identity, mechanism, human evidence, product quality, safety, and regulatory status across seven clinically discussed peptides—BPC-157, TB-500 (thymosin β4), KPV, MOTS-c, Semax, Epitalon, and emideltide/DSIP, while helping clinicians distinguish biological plausibility from established clinical evidence.',
           'Each peptide is presented through a consistent arc of identity, mechanism, clinical application, and measurement, with published evidence, mechanistic rationale, and clinical experience explicitly differentiated throughout. The lecture concludes by integrating these mechanisms into phenotype-directed peptide combinations for tissue repair, epithelial-barrier support, neuroregulation, and metabolic recovery, emphasizing rational peptide selection, product quality, therapeutic sequencing, objective monitoring, and clear criteria for continuation, modification, or discontinuation.',
@@ -421,7 +455,7 @@ export const DAYS = [
         // Description still owed — Dr. Morse told Dakota (Sep 2) it comes Sep 3.
         period: 'afternoon', time: '4:00 PM', title: 'Peptides & the Immune System', type: 'session',
         topic: 'Precision tools for immune optimization',
-        speakers: [{ name: 'Dr. Jesse Morse, MD', org: 'The Osteopathic Center' }],
+        speakers: [{ name: 'Dr. Jesse A. Morse, MD, MBA, CAQSM', org: 'The Osteopathic Center' }],
       },
       {
         period: 'afternoon', time: '5:00 PM', title: 'Beyond Collagen', type: 'session',
