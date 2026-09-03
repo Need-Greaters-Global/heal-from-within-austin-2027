@@ -672,27 +672,19 @@ export const SPEAKERS = [
     ],
   },
   {
+    // Sep 3 2026: headshot from Sara's "09/03 - website updates" email
+    // (user's transparent cutout; waist-up portrait cropped to the top
+    // 0.95×width, then the standard 26%-headroom 800x800 webp treatment).
+    // Sara's same email: keep him AWAY from Shaun Noorian in the grid —
+    // Noorian's card was moved to the end of the list for that reason.
     name: 'Nate Hill',
     role: 'Chief Executive Officer · AAPM Advisory Board',
     org: 'Strive Pharmacy',
     tag: 'Compounding',
     initials: 'NH',
+    img: '/images/speakers/nate-hill.webp',
     socials: {
       instagram: 'https://www.instagram.com/nitronate',
-    },
-  },
-  {
-    // Sep 2 2026: hidden — Sara's text pulled him off the compounding panel,
-    // his only session. Sep 3 2026: back — Sara's text seats him on the Day 2
-    // 12:00 PM keynote interview with Emily Kaplan (see program-data).
-    name: 'Shaun Noorian',
-    role: 'Founder & Chief Executive Officer',
-    org: 'Empower Pharmacy',
-    tag: 'Compounding',
-    initials: 'SN',
-    img: '/images/speakers/shaun-noorian.jpg',
-    socials: {
-      linkedin: 'https://www.linkedin.com/in/shaun-noorian',
     },
   },
   {
@@ -868,9 +860,11 @@ export const SPEAKERS = [
     // her when Sara says where. Headshot: the user's transparent cutout,
     // standard 26%-headroom 800x800 webp treatment (source was 577x695, so
     // it is upscaled slightly).
+    // Sep 3 2026 (Sara, "09/03 - website updates" email): "add that Emily
+    // Kaplan is also CEO and cofounder of the broken science initiative".
     name: 'Emily Kaplan',
     role: 'CEO & Co-Founder',
-    org: 'MetFix',
+    org: 'MetFix · The Broken Science Initiative',
     tag: 'Media & Outreach',
     initials: 'EK',
     img: '/images/speakers/emily-kaplan.webp',
@@ -882,6 +876,29 @@ export const SPEAKERS = [
       'Kaplan serves on the board of The More Life Company (CSE: MLCO; OTC: TMLCF), a human-health and agricultural technology company developing patented platforms that address persistent barriers in molecular formulation and delivery. Its Quicksol™ technology is designed to improve the aqueous solubility of difficult molecules, while Quicksome™ is a rapid-dissolve sublingual platform being advanced to support needle-free delivery of selected peptides and other bioactive compounds. The company’s portfolio also includes Agrarius™, a water-soluble foliar application designed to improve plant photosynthesis, nutrient efficiency, and stress tolerance across crops and climates.',
       'Previously, Kaplan produced for ABC News programs including 20/20, Primetime, and Good Morning America, and wrote for national newspapers and magazines. She is the author of two business-advice books published by HarperCollins Leadership.',
       'Kaplan studied Advanced Negotiation and Mediation at Harvard Law School, earned a Master of Science from Northwestern University, and holds a B.A. in History and Psychology from Smith College.',
+    ],
+  },
+  {
+    // Sep 2 2026: hidden — Sara's text pulled him off the compounding panel,
+    // his only session. Sep 3 2026: back — Sara's text seats him on the Day 2
+    // 12:00 PM keynote interview with Emily Kaplan (see program-data).
+    // Sep 3 2026 (Sara's email): "move him AWAY from nate hill. they should
+    // not be next to each other" — card moved from the compounding block to
+    // the end of the grid, just ahead of Sara's own card.
+    name: 'Shaun Noorian',
+    role: 'Founder & Chief Executive Officer',
+    org: 'Empower Pharmacy',
+    tag: 'Compounding',
+    initials: 'SN',
+    img: '/images/speakers/shaun-noorian.jpg',
+    socials: {
+      linkedin: 'https://www.linkedin.com/in/shaun-noorian',
+    },
+    // Bio verbatim from Sara's Jul 29 2026 "Re: Website Updates" email (the
+    // pepmed.org industry-board copy), added Sep 3 on her "need to add in
+    // shaun noorian's bio" ask.
+    bio: [
+      'Shaun Noorian is Founder and CEO of Empower Pharmacy, one of the premier 503A compounding pharmacies and 503B outsourcing facilities in the United States and a leading producer of compounded peptide therapies. He built Empower into a nationally licensed platform serving providers and patients across all 50 states, with a focus on affordable access to personalized medications. He is known for challenging traditional drug pricing and expanding patient access to peptide and other compounded treatments at scale.',
     ],
   },
   {
