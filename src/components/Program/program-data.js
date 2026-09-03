@@ -62,7 +62,8 @@ export const DAYS = [
     theme: 'Policy · Science · Practice · Public Trust',
     sessions: [
       { period: 'morning', time: '8:00 AM', title: 'Registration, Check-In & Breakfast', type: 'break' },
-      { period: 'morning', time: '8:30 AM', title: 'Pledge of Allegiance', type: 'remarks' },
+      // Sep 2 2026 (Sara, on the ticketing/website call): the Pledge of
+      // Allegiance is off — "I don't think Goldberg is going to do this."
       {
         period: 'morning', time: '8:40 AM', title: 'Welcome & Opening Remarks', type: 'remarks',
         speakers: [
@@ -213,12 +214,19 @@ export const DAYS = [
         // Aug 27 2026: Bryant removed as moderator — the live run-of-show has
         // him off this panel (he stays on Fifty States, confirmed by Sara's
         // text). The sheet's new moderator (Rich McCormick) and panelist
-        // (Matt Montes De Oca, Strive) are HELD per Sara: "Don't add
-        // McCormick or Matt yet — confirming today!" Add them when she does.
+        // (Matt Montes De Oca, Strive) were HELD per Sara: "Don't add
+        // McCormick or Matt yet — confirming today!"
+        // Sep 2 2026 (Sara, ticketing/website call, 01:12): "you can update
+        // the domestic manufacturing panel ... the people speaking. And Lily
+        // is going to speak, so you can add her." Row filled from the live
+        // tracker: McCormick moderating (she is chasing his headshot), Beach,
+        // Kupiec, Montes De Oca. Beach's spelling follows her own card.
         speakers: [
+          { name: 'Rep. Rich McCormick', role: 'Moderator', org: 'U.S. House of Representatives' },
+          { name: 'Lilly Beach', org: 'American Sciences' },
           { name: 'Tom Kupiec, PhD', org: 'ARL' },
+          { name: 'Matt Montes De Oca', org: 'Strive Pharmacy' },
         ],
-        tba: 'Moderator and additional speakers to be announced',
       },
       {
         // Sep 3 2026: title per the live run-of-show. Buhler (Ways2Well) is on
@@ -245,14 +253,18 @@ export const DAYS = [
         // (untagged — off until confirmed) with Robichaux as panelist 1, so
         // he is no longer shown as moderator. Sponsor column reads
         // "Metabolic Code" — no logo asset yet, chip not wired.
+        // Sep 2 2026 (Sara, same call): "we did get one more sitting
+        // representative that's going to be moderating a panel ... Eli Crane
+        // is going to be moderating the veteran panel" — that is the
+        // confirmation; the slot moved to 4:10 so he can be there.
         period: 'afternoon', time: '4:10 PM', title: 'Serving Those Who Served: Peptide Medicine and Veteran Health', type: 'session',
         speakers: [
+          { name: 'Rep. Eli Crane', role: 'Moderator', org: 'U.S. House of Representatives' },
           { name: 'Chad Robichaux', org: 'Mighty Oaks Foundation' },
           { name: 'Colton Hill', org: 'Core Medical Group' },
           { name: 'Nick Koumalatsos', org: 'Fmr. U.S. Marine Special Operations' },
           { name: 'Ray Care', org: 'Fmr. U.S. Navy SEAL' },
         ],
-        tba: 'Moderator to be announced',
       },
       {
         // Aug 25 2026: Kristen Gullott confirmed as moderator (tracker +
