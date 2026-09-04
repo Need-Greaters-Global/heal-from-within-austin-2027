@@ -751,9 +751,11 @@ export const SPEAKERS = [
     // that site: name as he spells it (Bakri — the tracker's "Bhakri" is a
     // typo), role/org from the bio section, bio assembled from the homepage
     // bio block and /bio.html (site copy, lightly joined; nothing added), and
-    // the hero portrait (assets/abud-portrait.png, 810x686) square-cropped on
-    // the face to the grid's 800x800 webp. Not a cutout, so no headroom
-    // treatment — the site's own greyscale studio background stays.
+    // the hero portrait (assets/abud-portrait.png, 810x686). First shipped as
+    // a square crop with the site's grey studio backdrop; the user flagged
+    // the background, so it was cut out with rembg (isnet-general-use, alpha
+    // matting) and given the standard 800x800 treatment — figure height 592,
+    // bottom-centred, 26% headroom — like every other cutout on the grid.
     name: 'Dr. Abud Bakri, MD',
     role: 'Medical Director',
     org: 'The Systems',
