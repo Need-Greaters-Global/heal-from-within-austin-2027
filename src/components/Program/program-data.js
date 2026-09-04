@@ -512,7 +512,7 @@ export const DAYS = [
       },
       {
         // 45-minute slot in the tracker (2:00–2:45). Bakri's card landed Sep 4
-        // (from his own site); Jazayeri still has none — no bio or headshot.
+        // (from his own site), Jazayeri's the same day (Grey Hunt's email).
         period: 'afternoon', time: '2:00 PM', title: 'Peptides for Life', type: 'session',
         topic: 'The molecules clinicians keep coming back to',
         speakers: [
@@ -522,7 +522,7 @@ export const DAYS = [
           // website for dr. Bhakri?" (abudbakri.com). His own site spells it
           // Bakri; the tracker's "Bhakri" is a typo.
           { name: 'Dr. Abud Bakri, MD', org: 'The Systems' },
-          { name: 'Dr. Reza Jazayeri, MD' },
+          { name: 'Dr. Reza Jazayeri, MD', org: 'DOCS Health' },
         ],
         // Description from the second Sep 3 xlsx export; the sheet's
         // "Fourphysicians" typo is fixed, otherwise verbatim.
