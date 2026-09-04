@@ -799,13 +799,14 @@ export const SPEAKERS = [
     // Sep 4 2026: Sara's forward of Grey Hunt's (xrscience.org) Sep 3 email
     // "please add to the conference website" — bio verbatim, split into
     // paragraphs at sentence breaks. Role/org from the bio's own credential
-    // line. The headshot was an attachment we cannot pull from Gmail; card
-    // renders his monogram until the user drops the file (img: TODO).
+    // line. Headshot: the user's transparent cutout of the emailed photo
+    // (638x514 source, upscaled ~1.4x), standard 800x800 26%-headroom frame.
     name: 'Dr. Reza Jazayeri, MD',
     role: 'Director of Longevity',
     org: 'DOCS Health',
     tag: 'Sports Medicine',
     initials: 'RJ',
+    img: '/images/speakers/reza-jazayeri.webp',
     bio: [
       'Reza Jazayeri, MD, is a double board certified orthopedic surgeon, sports medicine specialist, international speaker, and Director of Longevity at DOCS Health in Beverly Hills. With advanced training at NYU Hospital for Joint Diseases and Kerlan Jobe Orthopaedic Clinic, Dr. Jazayeri brings a uniquely systems based approach to musculoskeletal health, performance, and longevity.',
       'He is the co founder of Xcelerated Recovery®, a targeted nutritional supplementation platform focused on perioperative optimization, muscle preservation, and recovery. His clinical work integrates advanced orthopedic care with nutrition, metabolic health, body composition, regenerative strategies, and individualized performance optimization, with the goal of helping patients not only recover from injury, but preserve function and extend healthspan.',
