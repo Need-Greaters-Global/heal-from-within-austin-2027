@@ -303,9 +303,10 @@ export const DAYS = [
           { name: 'Kristen Gullott', role: 'Moderator', org: 'AAPM Government Advisory Board' },
           { name: 'Gov. Ricardo Rossello', org: 'Former Governor of Puerto Rico' },
           { name: 'Gov. Phil Bryant', org: 'Former Governor of Mississippi' },
-          // Sep 3 2026 (evening): green in the xlsx export. Perry and
-          // Tuberville on the same row are yellow — still held.
-          { name: 'Kellyanne Conway', org: 'Former Counselor to the President' },
+          // Kellyanne Conway went live Sep 3 (green in the xlsx export) and
+          // came off again Sep 4 — Sara by text: "Can you take Kellyanne
+          // conway off of here for now? she is not fully confirmed yet".
+          // Perry and Tuberville on the same row are yellow — still held.
         ],
         tba: 'Additional panelists to be announced',
       },
@@ -416,14 +417,17 @@ export const DAYS = [
         ],
       },
       {
-        // 45-minute slot in the tracker (2:00–2:45). Bhakri and Jazayeri have
-        // no speaker card yet — no bio or headshot has been sent.
+        // 45-minute slot in the tracker (2:00–2:45). Bakri's card landed Sep 4
+        // (from his own site); Jazayeri still has none — no bio or headshot.
         period: 'afternoon', time: '2:00 PM', title: 'Peptides for Life', type: 'session',
         topic: 'The molecules clinicians keep coming back to',
         speakers: [
           { name: 'Dr. Pradeep Albert, MD', role: 'Moderator', org: 'AAPM Medical Advisory Board' },
           { name: 'Dr. Steven A.R. Murphy, MD', org: 'Concierge Medical Associates' },
-          { name: 'Dr. Abud Bhakri' },
+          // Sep 4 2026: Sara by text — "Can you use photo and bio on this
+          // website for dr. Bhakri?" (abudbakri.com). His own site spells it
+          // Bakri; the tracker's "Bhakri" is a typo.
+          { name: 'Dr. Abud Bakri, MD', org: 'The Systems' },
           { name: 'Dr. Reza Jazayeri, MD' },
         ],
         // Description from the second Sep 3 xlsx export; the sheet's

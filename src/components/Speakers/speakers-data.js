@@ -746,6 +746,31 @@ export const SPEAKERS = [
     ],
   },
   {
+    // Sep 4 2026: Sara by text — "Can you use photo and bio on this website
+    // for dr. Bhakri?" with a link to abudbakri.com. Everything here is from
+    // that site: name as he spells it (Bakri — the tracker's "Bhakri" is a
+    // typo), role/org from the bio section, bio assembled from the homepage
+    // bio block and /bio.html (site copy, lightly joined; nothing added), and
+    // the hero portrait (assets/abud-portrait.png, 810x686) square-cropped on
+    // the face to the grid's 800x800 webp. Not a cutout, so no headroom
+    // treatment — the site's own greyscale studio background stays.
+    name: 'Dr. Abud Bakri, MD',
+    role: 'Medical Director',
+    org: 'The Systems',
+    tag: 'Longevity',
+    initials: 'AB',
+    img: '/images/speakers/abud-bakri.webp',
+    socials: {
+      instagram: 'https://www.instagram.com/Abud_Bakri',
+      x: 'https://x.com/AbudBakri',
+    },
+    bio: [
+      'Dr. Abud Bakri is a board-certified Internal Medicine physician and a graduate of the University of Colorado School of Medicine. He cares for complex, long-running cases, with a focus on cardiometabolic and hormonal health, and his work emphasizes diagnostic clarity, longitudinal care, and disciplined systems-based clinical decision-making.',
+      'His work lives in the parts of medicine most visits rush past: circadian timing and sleep, peptides, hormones, and metabolism. It has included peptide therapeutics, bioregulators, circadian biology, hormonal optimization, and advanced metabolic strategies, applied through a clinical framework that prioritizes sequencing, monitoring, and patient-specific context. He reads the whole picture — the day, the energy, the patterns — alongside the labs, and explains the mechanism behind every call.',
+      'He is Medical Director at The Systems, where he leads clinical governance and protocol architecture under a systems-based philosophy, and serves on the Enhanced Games Independent Medical Commission. He also co-founded Gxza Health, now Amana Telehealth, a nonprofit bringing free telehealth and medication to patients in Gaza. He was recently featured on the Huberman Lab podcast discussing the science, uses, and safety of peptides.',
+    ],
+  },
+  {
     // Sep 1 2026: added off the Boulder Longevity thread — Sandy Hollander sent
     // his headshot after Sara asked for it, and the same thread set his name
     // form (see program-data). No bio came with it, so the card is
