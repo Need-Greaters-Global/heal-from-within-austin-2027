@@ -77,7 +77,8 @@ export const DAYS = [
         // moderator there, tagged (CONFIRMED); Sara Totri is not on the row.
         // Buhler, Tatem and Fensky are also seated in the tracker but carry
         // no confirmation tag, so they stay off until Sara clears them.
-        period: 'morning', time: '8:55 AM', title: 'State of Play: What Happened at PCAC and What It Means', type: 'session',
+        period: 'morning', time: '8:55 AM', title: 'The Vote and What Follows', type: 'session',
+        topic: 'Peptide medicine after the July 2026 PCAC meeting',
         // Sep 3 2026 (evening): seats filled from the xlsx export of the live
         // tracker, which carries the cell colours the Drive export lost —
         // green = confirmed per Sara's legend.
@@ -88,9 +89,15 @@ export const DAYS = [
           { name: 'Dr. Alex Tatem, MD' },
           { name: 'Timothy D. Fensky, RPh, DPh, FACA', org: 'The Peptide Council' },
         ],
+        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+        // (Sara by text: "New titles, subtitles and descriptions").
+        description: [
+          'In July 2026, the FDA\'s Pharmacy Compounding Advisory Committee voted favorably on six of seven peptides nominated to the 503A bulks list. A committee recommendation is not a rule, and the distance between the two is where the next year of this field will be decided. The people who were in the room open the congress with a plain account of what the votes did and did not settle: which substances moved, what the agency does with a recommendation, what enforcement discretion still covers, and which questions the committee left open. The rest of the day proceeds from this.',
+        ],
       },
       {
-        period: 'morning', time: '9:30 AM', title: "Peptide Therapeutics in Women's Health", type: 'session',
+        period: 'morning', time: '9:30 AM', title: "The Evidence Gap: Hormones, Peptides, and Women's Health Across a Lifespan", type: 'session',
+        topic: 'Three clinicians on sequencing care when the research has not caught up',
         // Sep 3 2026: live run-of-show has Sara Totri (CONFIRMED) in the
         // moderator seat and Terri DeNeui (CONFIRMED) as a panelist — the
         // reverse of the Aug 25 sync.
@@ -104,21 +111,37 @@ export const DAYS = [
           // { name: 'Dr. Sara Szal, MD' },
         ],
         tba: 'Additional panelists to be announced',
+        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+        // (Sara by text: "New titles, subtitles and descriptions").
+        description: [
+          'Women make up half the patient population and a fraction of the research. The studies that exist skew postmenopausal, androgen therapy in women is largely unexamined, and patients do not wait for trials. Three clinicians who treat these women every day discuss what the exam room has taught them: that care has to be sequenced. Hormones as the foundation, metabolic health alongside, and peptide therapy layered onto a foundation that is already sound, an adjunct with real promise that the research has yet to catch up to. A conversation about women\'s health across a lifespan, and what closing that gap would take.',
+        ],
       },
       {
-        period: 'morning', time: '10:05 AM', title: 'The Future of American Healthcare', type: 'session',
+        period: 'morning', time: '10:05 AM', title: 'The Future of American Healthcare: From Argument to Agenda', type: 'session',
+        topic: 'What the reform agenda actually asks for, and who would have to act',
         speakers: [
           { name: 'Tony Lyons', role: 'Moderator', org: 'Skyhorse Publishing' },
           { name: 'Calley Means', org: 'Senior Adviser, Office of the Secretary, HHS' },
           { name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' },
+        ],
+        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+        // (Sara by text: "New titles, subtitles and descriptions").
+        description: [
+          'Chronic disease rates, the incentives inside the payer system, and the credibility of the agencies that regulate all of it are being argued in public with unusual intensity. This panel is less a forecast than a definition of terms. What specifically is being proposed, who would have to act, what a serious reform agenda costs, and where its advocates disagree with each other. A candid look at the political moment from people directly inside it, and at what it would mean for prescribing clinicians if any of it becomes policy.',
         ],
       },
       {
         // Sep 3 2026 (evening): Emily Kaplan's solo session, green in the
         // tracker's xlsx export (row 9). Title verbatim from the sheet.
         period: 'morning', time: '10:40 AM', title: 'Time for a Health Freedom Revolution', type: 'session',
-        topic: 'How Our Current Healthcare Marketplace is not Designed to Treat the End User',
+        topic: 'How our current healthcare marketplace is not designed to treat the end user',
         speakers: [{ name: 'Emily Kaplan', org: 'CEO & Co-Founder, MetFix' }],
+        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+        // (Sara by text: "New titles, subtitles and descriptions").
+        description: [
+          'A market works when the person receiving the product is the person choosing and paying for it. American healthcare is not built that way, and most of its familiar frustrations follow from that single structural fact. This session traces the consequences: pricing no one can see in advance, care decided by coverage rather than by indication, and an evidence apparatus whose incentives point away from the questions patients most want answered. A case for why access, transparency, and the right to choose a therapy belong in the same conversation as clinical evidence.',
+        ],
       },
       {
         // Sep 1 2026 (Sara, "Conference Website Updates" email): the telehealth
@@ -137,7 +160,8 @@ export const DAYS = [
         // "10:05 PM" typo is gone). Sponsor column says Ivim; their rep is
         // still "Confirming with Taylor Kantor", so no third seat yet.
         period: 'morning', time: '11:15 AM',
-        title: 'How to do peptides right: What are the northstars for digital health providers offering peptides?',
+        title: 'How to Do Peptides Right',
+        topic: 'The Northstar for digital health providers offering peptides',
         type: 'session',
         // Sponsor column reads Ivim (the lead sponsor). Chip uses the full
         // wordmark with its dark text swapped to white for the black chip.
@@ -145,8 +169,18 @@ export const DAYS = [
         speakers: [
           { name: 'Lee Rosebush, PharmD, JD', role: 'Moderator', org: 'Chairman, AAPM' },
           { name: 'Geoff Cook', org: 'CEO, Noom' },
+          // Sep 4 2026: Sara by text — "make sure to add the CEO of Ivim
+          // Health, Taylor Kantor to the telehealth panel". Title per the
+          // tracker row and his Ivím provider page (Co-Founder and Chief
+          // Medical Officer); Ivím's own site lists his brother Anthony as
+          // CEO, so Sara's "CEO" is not used.
+          { name: 'Dr. Taylor Kantor, MD', org: 'Co-Founder & Chief Medical Officer, Ivím Health' },
         ],
-        tba: 'Additional panelists to be announced',
+        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+        // (Sara by text: "New titles, subtitles and descriptions").
+        description: [
+          'When these peptides become widely accessible, the first and loudest explanation most patients receive will not come from a medical society, a journal, or their own physician. It will come from a telehealth platform. Digital health companies are positioned to be the largest single voice in this field, and the practices behind that reach currently range from careful to indefensible. This panel sets out what responsible looks like when the prescriber is remote and the volume is national: the intake and labs that should precede a prescription, what genuine physician oversight requires, how a platform should evaluate the pharmacy filling its scripts, what marketing claims the evidence will support, and what the state medical boards are watching. A working standard for the operators who will be judged as a category.',
+        ],
       },
       {
         // Sep 3 2026: 11:45 AM per the live run-of-show. Jacob Nachinson moves
@@ -160,7 +194,8 @@ export const DAYS = [
         // navy PNG recoloured to white for the black chip (same treatment as
         // MuseCell's white SVG); swap for Dylan Shrier's official white SVG
         // from the Sep 2 thread when it is pulled from the attachment.
-        period: 'morning', time: '11:45 AM', title: 'Human Performance and Recovery: Peptides in Athletic Populations', type: 'session',
+        period: 'morning', time: '11:45 AM', title: 'Human Performance and Recovery: What Practice Knows Before the Evidence Arrives', type: 'session',
+        topic: 'Athletes, clinicians, and the gap between what is used and what is proven',
         sponsor: { name: 'Enhanced Games', logo: '/images/sponsors/enhanced-games-white.png' },
         speakers: [
           { name: 'Jimmy St. Louis', role: 'Moderator', org: 'Agentis' },
@@ -168,6 +203,11 @@ export const DAYS = [
           { name: 'Jacob Nachinson', org: "Overtime Men's Health" },
         ],
         tba: 'Athlete panelists to be announced',
+        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+        // (Sara by text: "New titles, subtitles and descriptions").
+        description: [
+          'Elite sport has always adopted recovery interventions ahead of the evidence, and what athletes and their physicians learn under real conditions tends to reach general practice years later. This panel puts competitors alongside the clinicians who treat them to examine what is actually being used for injury recovery, sleep, tissue repair, and return to training, what the published record supports, and where practice has run ahead of it. A frank conversation about performance at the limit, and about what responsible translation to ordinary patients would require.',
+        ],
       },
       { period: 'morning', time: '12:15 PM', title: 'Lunch Break', type: 'break' },
       {
@@ -176,11 +216,18 @@ export const DAYS = [
         // Sep 3 2026 (evening): green in the xlsx export. The sheet spells her
         // "Diane Harshbarger"; the Congresswoman's name is Diana Harshbarger
         // (TN-1, a compounding pharmacist by trade), used here.
-        period: 'afternoon', time: '12:35 PM', title: 'Featured Keynote', type: 'keynote',
+        period: 'afternoon', time: '12:35 PM', title: 'Featured Keynote: A Pharmacist in Congress', type: 'keynote',
+        topic: 'The view from inside the legislative process',
         speakers: [{ name: 'Rep. Diana Harshbarger', org: 'U.S. House of Representatives' }],
+        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+        // (Sara by text: "New titles, subtitles and descriptions").
+        description: [
+          'Very few members of Congress have filled a prescription. Our keynote brings a licensed pharmacist\'s understanding of compounding to a legislative body that mostly lacks one. The address covers how peptide medicine reads from the Hill, what moves an agency and what does not, where the field\'s arguments land with members and where they fall flat, and what an organized profession can realistically ask of Congress in the coming session. Practical guidance on the mechanics of influence for a field new to using them.',
+        ],
       },
       {
-        period: 'afternoon', time: '1:05 PM', title: "Peptide Therapeutics in Men's Health", type: 'session',
+        period: 'afternoon', time: '1:05 PM', title: 'The Foundation Underneath', type: 'session',
+        topic: 'Hormones, metabolic health, and peptide therapeutics in men\'s health',
         // Aug 27 2026: Admiral Brian Christine added per Sara's call
         // ("we need to add him to the men's health panel as well").
         // Sep 3 2026 (evening): Jimmy St. Louis in the moderator seat, green
@@ -193,9 +240,15 @@ export const DAYS = [
           // Sep 3 2026: Jacob Nachinson moved to the 11:45 AM athletic panel,
           // where the live tracker actually seats him.
         ],
+        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+        // (Sara by text: "New titles, subtitles and descriptions").
+        description: [
+          'Men present late, often after years of symptoms attributed to age. The clinical pattern is familiar to everyone on this panel: metabolic dysfunction, declining hormone levels, and sleep and recovery problems arriving together, treated in isolation by different specialties. Urologists and prescribing clinicians discuss how they sequence care, where hormone optimization ends and peptide therapy has a role, what they monitor and how often, and which patient expectations they spend the most time correcting. Practical, evidence-anchored, and specific about where the data is thin.',
+        ],
       },
       {
-        period: 'afternoon', time: '1:40 PM', title: 'Reach and Responsibility: Communicating Peptide Medicine to the Public', type: 'session',
+        period: 'afternoon', time: '1:40 PM', title: 'Reach and Responsibility', type: 'session',
+        topic: 'What a field owes the public that is listening to it',
         // Aug 25 2026: Brecka + Greenfield added per Sara's text; the tracker
         // has Brecka moderating this panel, so Tatem moves to panelist.
         // Aug 25 2026 (evening): Brigham Buhler added per Sara's text
@@ -214,13 +267,19 @@ export const DAYS = [
           { name: 'Brigham Buhler', org: 'Ways2Well / ReviveRx' },
           { name: 'Gary Brecka', org: 'The Ultimate Human (virtual)' },
         ],
+        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+        // (Sara by text: "New titles, subtitles and descriptions").
+        description: [
+          'The people on this stage reach audiences larger than most medical journals will ever have. That reach has brought patients to legitimate care and, at the edges, carried claims further than the evidence supports. This is a working conversation about the obligation that comes with the microphone: how to convey a promising therapy without overselling it, how to qualify a mechanism honestly for a lay audience, what to do when a product relationship sits behind a recommendation, and how the field protects its credibility while it is still being formed.',
+        ],
       },
       {
         // Aug 25 2026: panel filled per the user's ask + the Aug 25 tracker
         // run-of-show (all five listed there). Tracker status is still
         // "Named - No Agreement" for these — user overrode the confirmed-only
         // rule. No moderator named in the run-of-show.
-        period: 'afternoon', time: '2:15 PM', title: "What's Next for Compounding and the Industry", type: 'session',
+        period: 'afternoon', time: '2:15 PM', title: "What's Next for Compounding: From Bulks List to Bench", type: 'session',
+        topic: 'What a favorable vote means for the pharmacies that have to make it',
         // Sep 3 2026 (evening): Hodges sits in the tracker's moderator column
         // (green), so he moderates.
         speakers: [
@@ -232,9 +291,15 @@ export const DAYS = [
           // — Noorian removed from this panel (he now sits on the Day 2
           // keynote discussion instead).
         ],
+        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+        // (Sara by text: "New titles, subtitles and descriptions").
+        description: [
+          'If the recommended peptides reach the 503A list, the work of actually making them falls to compounding pharmacies operating under standards written for a different set of molecules. Pharmacy owners and industry leaders discuss what changes in practice: sourcing and qualifying active ingredients, beyond-use dating without a monograph, sterility and potency testing, the 503A and 503B divide and what each pathway permits, and how buyers should evaluate a compounder. A concrete look at how a favorable vote becomes a defensible product.',
+        ],
       },
       {
-        period: 'afternoon', time: '3:00 PM', title: 'Domestic Manufacturing and the Peptide Supply Chain', type: 'session',
+        period: 'afternoon', time: '3:00 PM', title: 'Bringing the Molecule Home: Domestic Manufacturing and the Peptide Supply Chain', type: 'session',
+        topic: 'The manufacturers and laboratories committed to building it here',
         // Aug 27 2026: Bryant removed as moderator — the live run-of-show has
         // him off this panel (he stays on Fifty States, confirmed by Sara's
         // text). The sheet's new moderator (Rich McCormick) and panelist
@@ -251,11 +316,17 @@ export const DAYS = [
           { name: 'Tom Kupiec, PhD', org: 'ARL' },
           { name: 'Matt Montes De Oca', org: 'Strive Pharmacy' },
         ],
+        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+        // (Sara by text: "New titles, subtitles and descriptions").
+        description: [
+          'The overwhelming majority of peptide active pharmaceutical ingredient reaching American patients is synthesized overseas, and the largest share of it comes from China. That is a quality problem, because a purchaser cannot inspect the facility or verify the paperwork. It is also a strategic one, because a supply that concentrated is a supply that can be restricted. Every company on this stage has chosen to build the alternative here. American synthesis, American testing, and documentation a buyer can actually stand behind. Manufacturers, analytical laboratories, and policymakers on what domestic production costs today, what capacity already exists, what still has to be imported, and what would have to change for the United States to become a producer of these medicines rather than a customer for them.',
+        ],
       },
       {
         // Sep 3 2026: title per the live run-of-show. Buhler (Ways2Well) is on
         // the row untagged — held.
-        period: 'afternoon', time: '3:35 PM', title: 'Beyond the Headlines: The Future of Stem Cells in America', type: 'session',
+        period: 'afternoon', time: '3:35 PM', title: 'Beyond the Headlines: Can America Become the Stem Cell Capital of the World?', type: 'session',
+        topic: 'Regulatory clarity, domestic access, and what happens if patients keep leaving',
         // Panel sponsorship per Sara's Aug 21 forward of the MuseCell thread
         // ($20k panel inclusion). Logo is their white horizontal SVG — the
         // Program component renders it on a dark chip since the section
@@ -272,6 +343,11 @@ export const DAYS = [
           // Sep 3 2026 (evening): green in the xlsx export.
           { name: 'Brigham Buhler', org: 'Ways2Well / ReviveRx' },
         ],
+        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+        // (Sara by text: "New titles, subtitles and descriptions").
+        description: [
+          'The future of stem cells and regenerative medicine in the United States is no longer only a scientific conversation. It is a conversation about regulation, patient access, clinical responsibility, domestic innovation, and how emerging medicine is communicated to the American public. As interest grows, policymakers, clinicians, industry leaders, and the press are being asked to navigate a scientific and regulatory landscape that has become genuinely complex. This panel starts with the ground floor. What is a human stem cell, how are these therapies administered and applied, and how do clinicians incorporate them into practice, including a fact and fiction segment on the claims that follow this field around. It then turns to the central question: how can the United States ensure responsible domestic manufacturing for regenerative medicine within existing regulatory pathways, while empowering clinicians and patients with greater clarity. The ask is clarity itself, what is and is not permitted and what should and should not be. Rather than positioning regulation and access as opposing forces, the panel examines what a thriving domestic regenerative medicine ecosystem would take, and what is already at risk. Without clarity, responsible innovation, investment, and patient demand keep moving outside the domestic market, a gray market fills the space they leave, and the United States loses an international race it is still in a position to win.',
+        ],
       },
       {
         // Sep 3 2026: moved from 10:40 AM to 4:10 PM per the live Day 1
@@ -284,7 +360,8 @@ export const DAYS = [
         // is going to be moderating the veteran panel" — that is the
         // confirmation; the slot moved to 4:10 so he can be there. (His cell
         // is still yellow in the Sep 3 xlsx export — kept on her spoken word.)
-        period: 'afternoon', time: '4:10 PM', title: 'Serving Those Who Served: Peptide Medicine and Veteran Health', type: 'session',
+        period: 'afternoon', time: '4:10 PM', title: 'Serving Those Who Served', type: 'session',
+        topic: 'Peptide medicine, hormone therapy, and a year of federal movement on veteran access',
         speakers: [
           { name: 'Rep. Eli Crane', role: 'Moderator', org: 'U.S. House of Representatives' },
           { name: 'Chad Robichaux', org: 'Mighty Oaks Foundation' },
@@ -292,13 +369,19 @@ export const DAYS = [
           { name: 'Nick Koumalatsos', org: 'Fmr. U.S. Marine Special Operations' },
           { name: 'Ray Care', org: 'Fmr. U.S. Navy SEAL' },
         ],
+        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+        // (Sara by text: "New titles, subtitles and descriptions").
+        description: [
+          'Veterans carry a burden of traumatic brain injury, chronic pain, and treatment-resistant symptoms that conventional pathways have not resolved, and many pursue options outside the VA at their own expense. Two federal developments this year moved that conversation out of the margins. In July, Secretary Hegseth announced annual testosterone screening for service members 30 and older, with replacement therapy left to the individual\'s choice, a policy that raises an unanswered question about who carries that care once a service member separates and becomes a VA patient. On September 1, Rep. Nancy Mace introduced the PEPTIDES for Veterans Act, directing the VA to modernize its definitions, review the research, report to Congress within 180 days, and stand up a pilot program in VA facilities if the evidence supports one. The veterans on this stage have lived that gap. They take up what both moves imply from the receiving end: what veterans are actually using today and how they came to it, where the promise outruns the evidence, what the VA\'s own record on hormone therapy should teach the agency about doing this well, and what it would take to deliver these options inside federal care rather than around it.',
+        ],
       },
       {
         // Aug 25 2026: Kristen Gullott confirmed as moderator (tracker +
         // user's ask; spelling per her own LinkedIn/IG handles).
         // Sep 3 2026: 4:40 PM per the live run-of-show. Conway, Perry and
         // Tuberville are on the row, all untagged/"to confirm" — held.
-        period: 'afternoon', time: '4:40 PM', title: 'Fifty States, Fifty Rulebooks: State Regulation of Peptide Medicine', type: 'session',
+        period: 'afternoon', time: '4:40 PM', title: 'Fifty States, Fifty Rulebooks', type: 'session',
+        topic: 'State regulation, public opinion, and the politics of peptide access',
         speakers: [
           { name: 'Kristen Gullott', role: 'Moderator', org: 'AAPM Government Advisory Board' },
           { name: 'Gov. Ricardo Rossello', org: 'Former Governor of Puerto Rico' },
@@ -309,10 +392,16 @@ export const DAYS = [
           // Perry and Tuberville on the same row are yellow — still held.
         ],
         tba: 'Additional panelists to be announced',
+        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+        // (Sara by text: "New titles, subtitles and descriptions").
+        description: [
+          'Federal action sets the outer boundary. What a clinician may actually do is decided by a state medical board, a state pharmacy board, and a telehealth statute that stops at the state line, which leaves a national therapeutic field governed by fifty rulebooks, several of them in conflict. Former governors and state regulatory voices walk through how these rules actually get written, where the states are diverging fastest, what a multi-state practice has to track, and whether any workable convergence is possible. The panel then turns to the politics. National polling this summer found almost no organized opposition to prescription peptide access, alongside a very large share of the public with no opinion at all, the profile of an issue that is not yet polarized and is still available to be defined. A veteran pollster joins the panel to read those numbers: what an unformed electorate means for state legislators, for the coming cycle, and for how this field makes its case before someone else makes it for them.',
+        ],
       },
       {
         // Sep 3 2026: 5:15 PM per the live run-of-show.
-        period: 'afternoon', time: '5:15 PM', title: 'Where Do We Go From Here: The Post-PCAC Landscape', type: 'session',
+        period: 'afternoon', time: '5:15 PM', title: 'Where Do We Go From Here', type: 'session',
+        topic: 'The post-PCAC landscape, state board guardrails, and the field\'s next twelve months',
         // Sep 3 2026 (evening): Buhler in the moderator column, green. Al
         // Carter / NABP is yellow — held.
         speakers: [
@@ -320,6 +409,11 @@ export const DAYS = [
           { name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' },
         ],
         tba: 'Additional panelists to be announced',
+        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+        // (Sara by text: "New titles, subtitles and descriptions").
+        description: [
+          'The congress closes where it opened, with a recommendation that still has to become a rule. This session converts the day into a working agenda: what the agency is likely to do and on what timeline, what the states will do in the meantime, and which standards the field should set for itself before someone else sets them. A representative of the National Association of Boards of Pharmacy joins to describe the machinery that will actually carry this, because a federal listing decision reaches patients through fifty state boards. What reporting will pharmacies dispensing peptides be expected to produce, what guardrails are the boards likely to put in place, how fast does state adoption follow a federal change, and what draws a board\'s attention to a compounder in the first place. Specific, forward-looking, and intended to send the room home with assignments rather than impressions.',
+        ],
       },
       {
         period: 'afternoon', time: '5:45 PM', title: 'Day 1 Closing Remarks', type: 'remarks',
