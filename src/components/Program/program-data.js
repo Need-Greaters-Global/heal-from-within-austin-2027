@@ -550,10 +550,22 @@ export const DAYS = [
         ],
       },
       {
-        // Description still owed — Dr. Morse told Dakota (Sep 2) it comes Sep 3.
+        // Sep 4 2026: description landed — Sara's tracker comment on the row
+        // ("added here -- please update website!"). Verbatim; the learning
+        // objectives are split onto their own lines like the Day 2 bullets.
+        // Subtitle case follows the sheet's title.
         period: 'afternoon', time: '4:00 PM', title: 'Peptides & the Immune System', type: 'session',
-        topic: 'Precision tools for immune optimization',
+        topic: 'Precision Tools for Immune Optimization',
         speakers: [{ name: 'Dr. Jesse A. Morse, MD, MBA, CAQSM', org: 'The Osteopathic Center' }],
+        description: [
+          'Peptides are among the most precise tools we have for immune modulation — and among the most poorly understood. This session opens with a working overview of the immune system: innate versus adaptive defense, the cellular machinery of each, and how both branches decline with age while inflammation paradoxically rises.',
+          'From there, Dr. Morse examines the four peptides he relies on most after six years of clinical use: Thymosin Alpha-1, BPC-157, Thymosin Beta-4, and LL-37. For each, he covers mechanism of action, the clinical indications the literature actually supports, the human safety data, and the specific dosing protocols he uses in practice — including how these peptides interact when stacked, and where the evidence runs thinner than the enthusiasm.',
+          'Attendees will leave with a practical framework for matching peptide selection to the patient in front of them, documented protocols for each of the four, and a clear-eyed view of where each stands with the FDA following the July 2026 PCAC votes.',
+          'Learning objectives:',
+          '(1) Describe the innate and adaptive arms and how each is affected by immunosenescence and inflammaging.',
+          '(2) Compare mechanisms, evidence base, and safety profiles of Thymosin Alpha-1, BPC-157, Thymosin Beta-4, and LL-37.',
+          '(3) Apply documented dosing protocols for each, including combination strategies and the cautions specific to LL-37.',
+        ],
       },
       {
         period: 'afternoon', time: '5:00 PM', title: 'Beyond Collagen', type: 'session',
