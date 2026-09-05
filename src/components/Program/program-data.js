@@ -226,24 +226,29 @@ export const DAYS = [
         ],
       },
       {
-        period: 'afternoon', time: '1:05 PM', title: 'The Foundation Underneath', type: 'session',
-        topic: 'Hormones, metabolic health, and peptide therapeutics in men\'s health',
+        period: 'afternoon', time: '1:05 PM', title: 'When Patient Need Outgrows the Rulebook, Who Moves First?', type: 'session',
+        topic: 'Peptides, Testosterone, hCG, Stem Cells: Four Federal Fixes American Men Can\'t Wait For',
         // Aug 27 2026: Admiral Brian Christine added per Sara's call
         // ("we need to add him to the men's health panel as well").
         // Sep 3 2026 (evening): Jimmy St. Louis in the moderator seat, green
         // in the xlsx export. Sponsor column reads Bio Design — no logo yet.
+        // Sep 5 2026: title, subtitle, seating and description replaced with
+        // Alex Tatem's rewrite (his 2:58 PM email to Sara, forwarded with
+        // "@ali please update the conference website"). Tatem moderates
+        // again; St. Louis back to panelist; orgs as he listed them.
         speakers: [
-          { name: 'Jimmy St. Louis', role: 'Moderator', org: 'Agentis' },
-          { name: 'Admiral Brian Christine, M.D.', org: 'HHS' },
-          { name: 'Dan DeNeui', org: 'Farmakeio' },
-          { name: 'Dr. Alex Tatem, MD' },
+          { name: 'Dr. Alex Tatem, MD', role: 'Moderator', org: 'U.S. Urology Partners' },
+          { name: 'Admiral Brian Christine, M.D.', org: 'Assistant Secretary for Health, HHS' },
+          { name: 'Jimmy St. Louis', org: 'Agentis Longevity · Personalized Health Association' },
+          { name: 'Dan DeNeui', org: 'EVEXIAS Health Solutions · FarmaKeio' },
           // Sep 3 2026: Jacob Nachinson moved to the 11:45 AM athletic panel,
           // where the live tracker actually seats him.
         ],
-        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
-        // (Sara by text: "New titles, subtitles and descriptions").
+        // Sep 5 2026: description verbatim from Alex Tatem's email.
         description: [
-          'Men present late, often after years of symptoms attributed to age. The clinical pattern is familiar to everyone on this panel: metabolic dysfunction, declining hormone levels, and sleep and recovery problems arriving together, treated in isolation by different specialties. Urologists and prescribing clinicians discuss how they sequence care, where hormone optimization ends and peptide therapy has a role, what they monitor and how often, and which patient expectations they spend the most time correcting. Practical, evidence-anchored, and specific about where the data is thin.',
+          'The man in the exam room has changed. He arrives asking for a peptide by name, sometimes with a vial in his bag that he bought online. He needs that peptide to come from a pharmacist instead of a website. He needs testosterone for a deficiency his doctor can measure, and he needs to stay fertile while he takes it. He needs regenerative care from a physician he can drive to instead of a clinic he has to fly to. Wanting the latest thing is demand. A man who cannot stay fertile on his own essential therapy has a need, and need is the standard the law itself sets.',
+          'The rules governing what men can receive as treatment were written in 1990, 2009 and 2013. Six peptides won a federal advisory vote in July and still cannot be legally compounded. Testosterone is vital medicine, yet men who need it are often treated like drug seekers because a statute written in response to doping scandals put it in Schedule III. Compounded hCG and FSH vanished in 2020 because of a reclassification, not a safety problem. Three federal appeals courts have said a clinic-made stem cell product is a drug, and no practical pathway exists for a physician who wants to offer one and collect the data.',
+          'A practicing urologist, the Assistant Secretary for Health, a clinical platform CEO, and a compounding pharmacy leader take on these problems one at a time: the specific fix, who has the authority to sign it, and who moves first. The goal is to craft a framework that makes the United States the place the world comes to for men\'s health, not the place its patients leave.',
         ],
       },
       {
