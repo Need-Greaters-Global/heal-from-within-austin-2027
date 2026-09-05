@@ -688,6 +688,24 @@ export const SPEAKERS = [
     },
   },
   {
+    // Sep 6 2026: Sara's forward of Makenzie Marino's (Strive) Sep 3 email
+    // "Please add headshot and bio to website for conference". Bio verbatim,
+    // split at sentence breaks; role/org from its own credential line. Name
+    // follows his own spelling (lowercase "de"). Headshot: rembg cutout of
+    // the emailed portrait, chest-up crop (top 0.95×width like Nate Hill's),
+    // standard 800x800 26%-headroom webp.
+    name: 'Matt Montes de Oca, PharmD',
+    role: 'Chief Compliance and Clinical Officer',
+    org: 'Strive Pharmacy',
+    tag: 'Compounding',
+    initials: 'MM',
+    img: '/images/speakers/matt-montes-de-oca.webp',
+    bio: [
+      'Matthew Montes de Oca, PharmD, is Chief Compliance and Clinical Officer at Strive Pharmacy. With more than 10 years of pharmacy leadership experience and over four years at Strive, he oversees regulatory compliance, clinical operations, and production standards across the organization.',
+      'A PharmD graduate of Pacific University, Montes de Oca serves on the Alliance for Pharmacy Compounding Board of Directors and contributes to industry leadership and policy discussions focused on raising the bar for quality.',
+    ],
+  },
+  {
     name: 'Kristen Gullott',
     role: 'Government Advisory Board',
     org: 'AAPM',

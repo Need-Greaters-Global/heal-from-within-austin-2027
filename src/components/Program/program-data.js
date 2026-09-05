@@ -309,12 +309,13 @@ export const DAYS = [
         // the domestic manufacturing panel ... the people speaking. And Lily
         // is going to speak, so you can add her." Row filled from the live
         // tracker: McCormick moderating (she is chasing his headshot), Beach,
-        // Kupiec, Montes De Oca. Beach's spelling follows her own card.
+        // Kupiec, Montes De Oca. Beach's spelling follows her own card;
+        // Montes de Oca's (lowercase "de", PharmD) follows his Sep 3 bio.
         speakers: [
           { name: 'Rep. Rich McCormick', role: 'Moderator', org: 'U.S. House of Representatives' },
           { name: 'Lilly Beach', org: 'American Sciences' },
           { name: 'Tom Kupiec, PhD', org: 'ARL' },
-          { name: 'Matt Montes De Oca', org: 'Strive Pharmacy' },
+          { name: 'Matt Montes de Oca, PharmD', org: 'Strive Pharmacy' },
         ],
         // Sep 4 2026: description verbatim from the live Day 1 run-of-show
         // (Sara by text: "New titles, subtitles and descriptions").
