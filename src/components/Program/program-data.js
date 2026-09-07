@@ -216,6 +216,8 @@ export const DAYS = [
         // Sep 3 2026 (evening): green in the xlsx export. The sheet spells her
         // "Diane Harshbarger"; the Congresswoman's name is Diana Harshbarger
         // (TN-1, a compounding pharmacist by trade), used here.
+        // Sep 7 2026: her office (Max Mallhi, Sep 3) sent headshot + bio;
+        // her card now leads the speaker grid.
         period: 'afternoon', time: '12:35 PM', title: 'Featured Keynote: A Pharmacist in Congress', type: 'keynote',
         topic: 'The view from inside the legislative process',
         speakers: [{ name: 'Rep. Diana Harshbarger', org: 'U.S. House of Representatives' }],

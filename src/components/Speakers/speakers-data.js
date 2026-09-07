@@ -170,6 +170,31 @@
 
 export const SPEAKERS = [
   {
+    // Sep 7 2026: Rep. Diana Harshbarger added per Sara's forward ("please
+    // add to website ASAP") of Max Mallhi's (her Communications Director)
+    // Sep 3 email, which carried her headshot and official bio. Bio verbatim
+    // from that email. She is the Day 1 12:35 PM Featured Keynote (already in
+    // program-data), so she leads the grid. Socials from harshbarger.house.gov
+    // (X only — the site lists no Instagram). Headshot: rembg cutout of the
+    // emailed portrait (flag backdrop removed), chest-up crop, standard
+    // 800x800 26%-headroom webp.
+    name: 'Rep. Diana Harshbarger',
+    role: 'U.S. Representative, Tennessee\'s 1st District · Pharmacist',
+    org: 'U.S. House of Representatives',
+    tag: 'Keynote',
+    initials: 'DH',
+    img: '/images/speakers/diana-harshbarger.webp',
+    bio: [
+      'A native East Tennessean, Congresswoman Diana Harshbarger was born in Bloomingdale, a small community right outside of Kingsport, and was the first in her immediate family to graduate from high school and college. Although her parents did not have the opportunity to further their education, they taught Diana the value of hard work at a young age. She attended East Tennessee State University and graduated from Mercer University College of Pharmacy with a Doctor of Pharmacy degree. After graduation, she returned home to start a business and raise her family.',
+      'Diana has been a licensed pharmacist and a successful business owner for over three decades. She brings a no-nonsense, common-sense approach to Washington, D.C. Diana is dedicated to fighting for East Tennessee\'s priorities, including healthcare reform, economic development, combating the tragic opioid epidemic, and expanding broadband access for rural communities. She currently serves on the House Energy and Commerce Committee and is the Vice Chair of the Subcommittee on Health.',
+      'Diana is an active member of her Kingsport community, teaching Sunday school, helping with her church\'s mission work and other local non-profits. Further, she is a member of the local Chamber of Commerce and a former board member of the International Academy of Compounding Pharmacists.',
+      'Diana and her husband, Robert, currently reside in Kingsport when they are not at their farm in Unicoi. Diana has one son and two grandsons.',
+    ],
+    socials: {
+      x: 'https://x.com/RepHarshbarger',
+    },
+  },
+  {
     name: 'Ben Greenfield',
     role: 'Author · Biohacker · Podcaster · Athlete',
     org: 'Ben Greenfield Life',
