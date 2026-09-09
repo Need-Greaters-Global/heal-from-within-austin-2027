@@ -446,18 +446,25 @@ export const SPEAKERS = [
     ],
   },
   {
-    name: 'James LaValle, R.Ph., CCN',
+    // Sep 9 2026: credentials updated per Sara's forward of the LaValle team's
+    // ask ("James B. LaValle, B.S.Pharm, CCN, MT, DHM, DHPh"); the bio's own
+    // first line carries the same string. Headshot replaced with their new
+    // photo, per the "no AI adjustments" ask: the 400x500 transparent PNG the
+    // user supplied, framed to the grid's 800x800 with a plain crop/resize
+    // only (no rembg, no retouching). Their grey-background jpeg of the same
+    // shot (LaValle_Headshot.jpeg) is the untouched original if ever needed.
+    name: 'James B. LaValle, B.S.Pharm, CCN, MT, DHM, DHPh',
     role: 'Chair, Peptide Certification Program · Chair, International Peptide Society',
     org: 'A4M / IPS',
     tag: 'Peptide Education',
     initials: 'JL',
-    img: '/images/speakers/james-lavalle.jpg',
+    img: '/images/speakers/james-lavalle.webp',
     socials: {
       instagram: 'https://www.instagram.com/therealjimlavalle',
       linkedin: 'https://www.linkedin.com/in/james-lavalle-1a6b8858',
     },
     bio: [
-      'James B. LaValle, R.Ph., CCN, is a clinical pharmacist, author, and board-certified clinical nutritionist with more than 40 years of experience in metabolic and integrative medicine. He is founder and CEO of Metabolic Code Enterprises, clinical co-chair of the American Academy of Anti-Aging Medicine, chair of the International Peptide Society, and a scientific advisor to organizations across health, wellness, and performance.',
+      'James B. LaValle, B.S.Pharm, CCN, MT, DHM, DHPh, is a clinical pharmacist, author, and board-certified clinical nutritionist with more than 40 years of experience in metabolic and integrative medicine. He is founder and CEO of Metabolic Code Enterprises, clinical co-chair of the American Academy of Anti-Aging Medicine, chair of the International Peptide Society, and a scientific advisor to organizations across health, wellness, and performance.',
       "LaValle's work spans clinical care, professional education, health technology, elite performance, and healthy aging. He has worked with Olympians, professional sports organizations, military special operations forces, first responders, healthcare professionals, and individuals navigating complex health and performance challenges. Organizations that have drawn on his expertise include the Chicago Blackhawks, Anaheim Ducks, San Jose Sharks, Toronto Maple Leafs, Orlando Magic, Philadelphia Eagles, New England Patriots, Houston Astros, and St. Louis Cardinals. In 2019, he was appointed Integrative Medicine Program Director for the Pro Football Hall of Fame Health and Performance Program.",
       'A dedicated educator, LaValle taught for two decades at the University of Cincinnati College of Pharmacy and has held faculty roles at the University of Cincinnati College of Medicine, the New York College of Chiropractic and Oriental Medicine, and the George Washington University School of Medicine and Health Sciences. He has trained thousands of healthcare professionals in the practical application of integrative health programs, precision nutrition, metabolic assessment, and peptide therapeutics.',
       "LaValle has authored more than 26 books, including Your Blood Never Lies and the best-selling Cracking the Metabolic Code, as well as more than 200 articles. American Druggist named him one of the 50 Most Influential Pharmacists, and he previously served as a nutrition correspondent on ESPN2's top-rated BodyShaping fitness program.",

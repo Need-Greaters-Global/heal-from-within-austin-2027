@@ -465,7 +465,8 @@ export const DAYS = [
         description: [
           'Chronic low grade inflammation of metabolic origin, or metaflammation, links insulin resistance, cardiovascular risk, cognitive decline, and accelerated aging into a single clinical picture. In this session, James LaValle traces that pathway across five interconnected systems: glucose and lipid regulation, the HPA axis and allostatic load, gut barrier integrity and the microbiome, immune signaling, and mitochondrial function. For each, he reviews the published mechanism and the peptide and nutrient strategies being studied against it, including GLP-1 receptor agonists, BPC-157, KPV, larazotide, thymosin alpha-1, SS-31, and MOTS-c, alongside the clinical monitoring these approaches require. The session closes on mitochondrial protection as a recurring strategy for metabolic resilience, with a consistent emphasis on evidence informed, individualized care under licensed clinical judgment.',
         ],
-        speakers: [{ name: 'Jim LaValle', org: 'Virtual session' }],
+        // Sep 9 2026: credentials per the LaValle team's update.
+        speakers: [{ name: 'James B. LaValle, B.S.Pharm, CCN, MT, DHM, DHPh', org: 'Virtual session' }],
       },
       {
         // Tracker title carries "+ Q&A"; shown as the topic line.
