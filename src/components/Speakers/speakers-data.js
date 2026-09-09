@@ -774,6 +774,25 @@ export const SPEAKERS = [
     ],
   },
   {
+    // Sep 9 2026: Mark Mikhael added per Sara's forward ("please add mark to
+    // the conference website -- we need to add him as a speaker to the
+    // compounding panel as well") of his own Sep 8 "Pic and Bio" email. Bio
+    // verbatim, one paragraph as sent; role/org from its first sentence.
+    // Seated on the Day 1 2:15 PM What's Next for Compounding panel.
+    // Headshot: the user's Firefly transparent cutout of the emailed
+    // portrait (2333x3500), chest-up crop, standard 800x800 webp. No socials
+    // in the email — none added.
+    name: 'Mark Mikhael, PharmD',
+    role: 'Chief Executive Officer · Chair, Florida Board of Pharmacy',
+    org: 'Olympia Pharmaceuticals & Wesley Pharmaceuticals',
+    tag: 'Compounding',
+    initials: 'MM',
+    img: '/images/speakers/mark-mikhael.webp',
+    bio: [
+      'Mark Mikhael, PharmD, is the CEO of Olympia Pharmaceuticals and Wesley Pharmaceuticals and a nationally recognized leader in pharmacy, sterile compounding, and regulatory affairs. A 1999 graduate of Florida A&M University College of Pharmacy, Dr. Mikhael has more than 25 years of pharmacy leadership experience spanning home infusion, health-system pharmacy, sterile compounding, and FDA-regulated outsourcing facilities. He was originally appointed to the Florida Board of Pharmacy in 2013, serving as both Vice Chair and Chair, and in 2026 was reappointed to the Board by Governor Ron DeSantis. Dr. Mikhael was named the 2025 Florida Pharmacist of the Year and remains actively involved in advancing pharmacy practice and public policy at both the state and national levels. He is an active member of the National Association of Boards of Pharmacy (NABP) Blueprint State Committee and serves on the Board of the MAHA PAC. Beyond his professional and regulatory work, Dr. Mikhael is a founding member of the Give Hope Foundation, a Central Florida nonprofit that has raised more than $3 million to support children and families affected by pediatric cancer. He continues to work closely with pharmacy regulators, policymakers, and industry leaders to advance compounding quality, patient access, medication safety, and the future of pharmacy practice.',
+    ],
+  },
+  {
     name: 'Kristen Gullott',
     role: 'Government Advisory Board',
     org: 'AAPM',

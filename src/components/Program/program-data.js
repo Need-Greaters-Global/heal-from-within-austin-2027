@@ -299,6 +299,9 @@ export const DAYS = [
           { name: 'Timothy D. Fensky, RPh, DPh, FACA', org: 'The Peptide Council' },
           { name: 'Dr. Jay Bhaumik', org: 'Thesis Pharmacy' },
           { name: 'Nate Hill', org: 'Strive Pharmacy' },
+          // Sep 9 2026: Mikhael seated per Sara's forward of his Sep 8 bio
+          // email ("add him as a speaker to the compounding panel as well").
+          { name: 'Mark Mikhael, PharmD', org: 'Olympia Pharmaceuticals' },
           // Sep 2 2026 (Sara, text): "Please take shaun nooriqan off of here"
           // — Noorian removed from this panel (he now sits on the Day 2
           // keynote discussion instead).
