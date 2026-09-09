@@ -121,6 +121,8 @@ export const DAYS = [
         period: 'morning', time: '10:05 AM', title: 'The Future of American Healthcare: From Argument to Agenda', type: 'session',
         topic: 'What the reform agenda actually asks for, and who would have to act',
         speakers: [
+          // Sep 9 2026: Lyons's card (bio + headshot, via Cooper Deal / MAHA
+          // Action) is now in speakers-data; seat unchanged.
           { name: 'Tony Lyons', role: 'Moderator', org: 'Skyhorse Publishing' },
           { name: 'Calley Means', org: 'Senior Adviser, Office of the Secretary, HHS' },
           { name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' },

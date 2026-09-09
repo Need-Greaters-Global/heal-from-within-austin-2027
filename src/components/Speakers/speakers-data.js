@@ -318,6 +318,27 @@ export const SPEAKERS = [
     },
   },
   {
+    // Sep 9 2026: Tony Lyons added per Sara's forward ("please add this to
+    // the conference website as well") of Cooper Deal's (MAHA Action, Chief
+    // of Staff) Sep 4 "Bio and Headshot" reply in the "Tony Bio" thread. Bio
+    // verbatim, split at the email's line breaks. He already moderates the
+    // Day 1 10:05 AM Future of American Healthcare panel in program-data.
+    // Headshot: rembg cutout of the 1080x1350 emailed portrait (the user's
+    // remove.bg preview was only 290px), standard 800x800 26%-headroom webp.
+    // No socials in the email and no verified official handle — none added.
+    name: 'Tony Lyons',
+    role: 'President & Publisher, Skyhorse Publishing · President, MAHA Action',
+    org: 'MAHA Action',
+    tag: 'Policy',
+    initials: 'TL',
+    img: '/images/speakers/tony-lyons.webp',
+    bio: [
+      "Tony Lyons is a prominent American publisher and advocate, best known as the President and Publisher of Skyhorse Publishing, one of the nation's largest independent presses.",
+      'He has built his reputation on a staunch commitment to free speech, frequently publishing controversial authors and "cancelled" works, including Robert F. Kennedy Jr.\'s bestseller, The Real Anthony Fauci.',
+      'This focus on challenging established narratives is the driving force behind his role as President of MAHA Action, Inc., a nonprofit he founded to advocate for health freedom and transparency. In his capacity at MAHA, Lyons has recently spearheaded several key initiatives aimed at systemic reform, encouraging radical transparency, gold standard science and an end to the corruption of public health science.',
+    ],
+  },
+  {
     name: 'Governor Phil Bryant',
     role: 'Fmr. Governor of MS · Senior Advisor',
     org: 'America First Policy Institute',
