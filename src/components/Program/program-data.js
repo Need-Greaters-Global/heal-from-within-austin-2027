@@ -546,7 +546,7 @@ export const DAYS = [
           // Sep 4 2026: Sara by text — "Can you use photo and bio on this
           // website for dr. Bhakri?" (abudbakri.com). His own site spells it
           // Bakri; the tracker's "Bhakri" is a typo.
-          { name: 'Dr. Abud Bakri, MD', org: 'The Systems' },
+          { name: 'Dr. Abud Bakri, MD', org: 'The Systems · Enhanced Games Independent Medical Commission' },
           { name: 'Dr. Reza Jazayeri, MD', org: 'DOCS Health' },
         ],
         // Description from the second Sep 3 xlsx export; the sheet's

@@ -894,8 +894,11 @@ export const SPEAKERS = [
     // the background, so it was cut out with rembg (isnet-general-use, alpha
     // matting) and given the standard 800x800 treatment — figure height 592,
     // bottom-centred, 26% headroom — like every other cutout on the grid.
+    // Sep 9 2026: Sara by text — "add that dr. Bakri is enhanced games
+    // commission under his name". His bio already says he serves on the
+    // Enhanced Games Independent Medical Commission; now on the role line too.
     name: 'Dr. Abud Bakri, MD',
-    role: 'Medical Director',
+    role: 'Medical Director · Enhanced Games Independent Medical Commission',
     org: 'The Systems',
     tag: 'Longevity',
     initials: 'AB',
