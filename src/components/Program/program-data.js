@@ -286,34 +286,10 @@ export const DAYS = [
         ],
       },
       {
-        // Aug 25 2026: panel filled per the user's ask + the Aug 25 tracker
-        // run-of-show (all five listed there). Tracker status is still
-        // "Named - No Agreement" for these — user overrode the confirmed-only
-        // rule. No moderator named in the run-of-show.
-        period: 'afternoon', time: '2:15 PM', title: "What's Next for Compounding: From Bulks List to Bench", type: 'session',
-        topic: 'What a favorable vote means for the pharmacies that have to make it',
-        // Sep 3 2026 (evening): Hodges sits in the tracker's moderator column
-        // (green), so he moderates.
-        speakers: [
-          { name: 'Shawn Hodges, PharmD', role: 'Moderator', org: 'Revelation Pharma' },
-          { name: 'Timothy D. Fensky, RPh, DPh, FACA', org: 'The Peptide Council' },
-          { name: 'Dr. Jay Bhaumik', org: 'Thesis Pharmacy' },
-          { name: 'Nate Hill', org: 'Strive Pharmacy' },
-          // Sep 9 2026: Mikhael seated per Sara's forward of his Sep 8 bio
-          // email ("add him as a speaker to the compounding panel as well").
-          { name: 'Mark Mikhael, PharmD', org: 'Olympia Pharmaceuticals' },
-          // Sep 2 2026 (Sara, text): "Please take shaun nooriqan off of here"
-          // — Noorian removed from this panel (he now sits on the Day 2
-          // keynote discussion instead).
-        ],
-        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
-        // (Sara by text: "New titles, subtitles and descriptions").
-        description: [
-          'If the recommended peptides reach the 503A list, the work of actually making them falls to compounding pharmacies operating under standards written for a different set of molecules. Pharmacy owners and industry leaders discuss what changes in practice: sourcing and qualifying active ingredients, beyond-use dating without a monograph, sterility and potency testing, the 503A and 503B divide and what each pathway permits, and how buyers should evaluate a compounder. A concrete look at how a favorable vote becomes a defensible product.',
-        ],
-      },
-      {
-        period: 'afternoon', time: '3:00 PM', title: 'Bringing the Molecule Home: Domestic Manufacturing and the Peptide Supply Chain', type: 'session',
+        // Sep 9 2026: moved up to 2:15-2:45 PM per the live Day 1 run-of-show
+        // (swapped with What's Next for Compounding, now 3:00 PM). Planning
+        // call on the sheet: 09/14 at 2 PM EST.
+        period: 'afternoon', time: '2:15 PM', title: 'Bringing the Molecule Home: Domestic Manufacturing and the Peptide Supply Chain', type: 'session',
         topic: 'The manufacturers and laboratories committed to building it here',
         // Aug 27 2026: Bryant removed as moderator — the live run-of-show has
         // him off this panel (he stays on Fifty States, confirmed by Sara's
@@ -336,6 +312,37 @@ export const DAYS = [
         // (Sara by text: "New titles, subtitles and descriptions").
         description: [
           'The overwhelming majority of peptide active pharmaceutical ingredient reaching American patients is synthesized overseas, and the largest share of it comes from China. That is a quality problem, because a purchaser cannot inspect the facility or verify the paperwork. It is also a strategic one, because a supply that concentrated is a supply that can be restricted. Every company on this stage has chosen to build the alternative here. American synthesis, American testing, and documentation a buyer can actually stand behind. Manufacturers, analytical laboratories, and policymakers on what domestic production costs today, what capacity already exists, what still has to be imported, and what would have to change for the United States to become a producer of these medicines rather than a customer for them.',
+        ],
+      },
+      {
+        // Aug 25 2026: panel filled per the user's ask + the Aug 25 tracker
+        // run-of-show (all five listed there). Tracker status is still
+        // "Named - No Agreement" for these — user overrode the confirmed-only
+        // rule. No moderator named in the run-of-show.
+        // Sep 9 2026: the live Day 1 run-of-show now has this panel at
+        // 3:00-3:30 PM and Domestic Manufacturing at 2:15-2:45 PM (they
+        // were the other way round on Sep 4) — swapped to match. Planning
+        // call on the sheet: 09/11 at 11 AM.
+        period: 'afternoon', time: '3:00 PM', title: "What's Next for Compounding: From Bulks List to Bench", type: 'session',
+        topic: 'What a favorable vote means for the pharmacies that have to make it',
+        // Sep 3 2026 (evening): Hodges sits in the tracker's moderator column
+        // (green), so he moderates.
+        speakers: [
+          { name: 'Shawn Hodges, PharmD', role: 'Moderator', org: 'Revelation Pharma' },
+          { name: 'Timothy D. Fensky, RPh, DPh, FACA', org: 'The Peptide Council' },
+          { name: 'Dr. Jay Bhaumik', org: 'Thesis Pharmacy' },
+          { name: 'Nate Hill', org: 'Strive Pharmacy' },
+          // Sep 9 2026: Mikhael seated per Sara's forward of his Sep 8 bio
+          // email ("add him as a speaker to the compounding panel as well").
+          { name: 'Mark Mikhael, PharmD', org: 'Olympia Pharmaceuticals' },
+          // Sep 2 2026 (Sara, text): "Please take shaun nooriqan off of here"
+          // — Noorian removed from this panel (he now sits on the Day 2
+          // keynote discussion instead).
+        ],
+        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+        // (Sara by text: "New titles, subtitles and descriptions").
+        description: [
+          'If the recommended peptides reach the 503A list, the work of actually making them falls to compounding pharmacies operating under standards written for a different set of molecules. Pharmacy owners and industry leaders discuss what changes in practice: sourcing and qualifying active ingredients, beyond-use dating without a monograph, sterility and potency testing, the 503A and 503B divide and what each pathway permits, and how buyers should evaluate a compounder. A concrete look at how a favorable vote becomes a defensible product.',
         ],
       },
       {
