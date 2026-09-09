@@ -176,7 +176,8 @@ export const DAYS = [
           // tracker row and his Ivím provider page (Co-Founder and Chief
           // Medical Officer); Ivím's own site lists his brother Anthony as
           // CEO, so Sara's "CEO" is not used.
-          { name: 'Dr. Taylor Kantor, MD', org: 'Co-Founder & Chief Medical Officer, Ivím Health' },
+          // Sep 9 2026: CMO title removed per Sara's update list.
+          { name: 'Dr. Taylor Kantor, MD', org: 'Co-Founder, Ivím Health' },
         ],
         // Sep 4 2026: description verbatim from the live Day 1 run-of-show
         // (Sara by text: "New titles, subtitles and descriptions").

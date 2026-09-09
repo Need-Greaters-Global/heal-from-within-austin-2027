@@ -847,14 +847,17 @@ export const SPEAKERS = [
     // 200x200; the 690x720 team portrait from ivimhealth.com/about-us was
     // used instead — rounded-corner PNG on a beige ground, flattened, cut out
     // with rembg and given the standard 800x800 cutout treatment.
+    // Sep 9 2026: Sara's update list — "Take chief medical officer off of
+    // Taylor Kantor's biography". Title dropped from the role line, the bio's
+    // first sentence and his program seat; he is shown as Co-Founder only.
     name: 'Dr. Taylor Kantor, MD',
-    role: 'Co-Founder & Chief Medical Officer',
+    role: 'Co-Founder',
     org: 'Ivím Health',
     tag: 'Digital Health',
     initials: 'TK',
     img: '/images/speakers/taylor-kantor.webp',
     bio: [
-      'Dr. Taylor Kantor is the Co-Founder and Chief Medical Officer of Ivím Health, a pioneering telehealth platform specializing in personalized weight management and wellness programs through an Individualized, Virtual, Integrative Medicine (IVIM) approach, where he leads the advancement of clinical protocols, patient-focused health and wellness programs, and strategic partnerships that expand access to care.',
+      'Dr. Taylor Kantor is the Co-Founder of Ivím Health, a pioneering telehealth platform specializing in personalized weight management and wellness programs through an Individualized, Virtual, Integrative Medicine (IVIM) approach, where he leads the advancement of clinical protocols, patient-focused health and wellness programs, and strategic partnerships that expand access to care.',
       'Dr. Kantor’s background is in cardiac and thoracic surgery, where he managed patients dealing with complex cardiometabolic conditions. He has since transitioned his practice with a preventative focus, utilizing telehealth technology to reach more patients and increase access and affordability of holistic health and wellness programs to prevent chronic disease. A dedicated innovator, he drives Ivím’s mission to redefine healthcare through integrative, data-driven, and personalized solutions.',
       'He earned his MD at the University of Cincinnati College of Medicine, trained as a Cardiac & Thoracic Surgery House Officer at the University of Michigan, and completed a fellowship at the University of Michigan’s Center for Surgical Innovation. He holds a BS in Biology with Honors Distinction, magna cum laude, from The Ohio State University.',
     ],
