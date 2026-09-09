@@ -201,8 +201,11 @@ export const DAYS = [
           { name: 'Jimmy St. Louis', role: 'Moderator', org: 'Agentis' },
           { name: 'Brett Hawke', org: 'Head Swimming Coach, Enhanced Games' },
           { name: 'Jacob Nachinson', org: "Overtime Men's Health" },
+          // Sep 9 2026: Matadi seated — Sara asked Enhanced (Kristin Abraham)
+          // for his bio/headshot "for the conference website and programming".
+          { name: 'Emmanuel Matadi', org: 'Three-Time Olympian, Enhanced Games' },
         ],
-        tba: 'Athlete panelists to be announced',
+        tba: 'Additional athlete panelists to be announced',
         // Sep 4 2026: description verbatim from the live Day 1 run-of-show
         // (Sara by text: "New titles, subtitles and descriptions").
         description: [

@@ -514,6 +514,28 @@ export const SPEAKERS = [
     },
   },
   {
+    // Sep 9 2026: Emmanuel Matadi added per Kristin Abraham's (Enhanced,
+    // Director of Athlete Services) reply to Sara's ask for "Emmanuel's bio
+    // and headshot for the conference website and programming" — that ask
+    // lifts his hold (he was a yellow Human Performance name). Bio verbatim,
+    // one paragraph as sent. Role from the bio; org Enhanced Games like
+    // Hawke's. Headshot: rembg cutout of the emailed studio portrait,
+    // standard 800x800 26%-headroom webp. Instagram is his own account
+    // (@matadi, "3X OLYMPIAN/ LIBERIA" in the profile), not from the email.
+    name: 'Emmanuel Matadi',
+    role: 'Three-Time Olympian · Liberian 100m National Record Holder',
+    org: 'Enhanced Games',
+    tag: 'Athletic Performance',
+    initials: 'EM',
+    img: '/images/speakers/emmanuel-matadi.webp',
+    bio: [
+      "Emmanuel Matadi is an elite Liberian sprinter and three-time Olympian (Rio 2016, Tokyo 2020, Paris 2024) who holds Liberia's national record in the 100m at 9.91 seconds. He served as Liberia's flag bearer at the 2016 Rio Olympics and again as co-flag bearer at the 2024 Paris Games, where he advanced to the 100m semifinals for the first time in his Olympic career. He won bronze in the 200m at the 2016 African Championships in Durban and helped Liberia claim bronze in the 4x100m relay at the 2023 African Games in Accra. A former NCAA Division II national champion in the 100m and 200m, he also holds Liberian national records in the indoor 60m (6.52) and the 4x100m relay (38.65). After announcing his retirement in 2024, Matadi returned to the track two years later to compete at the inaugural Enhanced Games in May 2026, finishing second in the 100m with a time of 10.05.",
+    ],
+    socials: {
+      instagram: 'https://www.instagram.com/matadi',
+    },
+  },
+  {
     name: 'Brett Hawke',
     role: 'Head Swimming Coach · Two-Time Olympian · Founder, Sprint Revolution',
     org: 'Enhanced Games',
