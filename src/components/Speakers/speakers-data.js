@@ -758,6 +758,11 @@ export const SPEAKERS = [
     tag: 'Compounding',
     initials: 'NH',
     img: '/images/speakers/nate-hill.webp',
+    // Sep 10 2026: bio verbatim from Sara's "09/10 Congress Website Updates"
+    // email (second message, "We also need to add Nate Hill's Bio").
+    bio: [
+      'Nate Hill is the CEO of Strive Pharmacy, one of the largest and most reputable compounding pharmacies in the industry known for its brand, mission, quality, compliance, and innovation. Nate ensures Strive not only compounds quality medications, but that it\'s also a positive force in the personalized wellness industry.',
+    ],
     socials: {
       instagram: 'https://www.instagram.com/nitronate',
     },

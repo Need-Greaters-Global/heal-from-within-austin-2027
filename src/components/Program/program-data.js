@@ -61,40 +61,52 @@ export const DAYS = [
     date: 'Thursday, September 17',
     theme: 'Policy · Science · Practice · Public Trust',
     sessions: [
-      { period: 'morning', time: '8:00 AM', title: 'Registration, Check-In & Breakfast', type: 'break' },
+      // Sep 10 2026 (Sara, "09/10 Congress Website Updates" email): the first
+      // part of the day is now an open press window. Her three lines verbatim
+      // (her "8-8:30 PM" is the AM slot; the tracker's merged row reads
+      // 8:00-9:20 "Registration - Open Press Window"). Welcome moved 8:40 →
+      // 9:20 per the same tracker copy.
+      { period: 'morning', time: '8:00 AM', title: 'Press Registration', type: 'break' },
+      { period: 'morning', time: '8:30 AM', title: 'Open Press / Media Hour', type: 'session' },
+      { period: 'morning', time: '8:30 AM', title: 'General Ticket Holder Registration', type: 'break' },
       // Sep 2 2026 (Sara, on the ticketing/website call): the Pledge of
       // Allegiance is off — "I don't think Goldberg is going to do this."
       {
-        period: 'morning', time: '8:40 AM', title: 'Welcome & Opening Remarks', type: 'remarks',
+        period: 'morning', time: '9:20 AM', title: 'Welcome & Opening Remarks', type: 'remarks',
         speakers: [
           { name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' },
           { name: 'Sara Totri', org: 'COO, AAPM' },
           { name: 'Dr. Pradeep Albert, MD', org: 'AAPM Medical Advisory Board' },
         ],
       },
-      {
-        // Sep 3 2026: re-synced to the live Day 1 run-of-show. Rosebush is the
-        // moderator there, tagged (CONFIRMED); Sara Totri is not on the row.
-        // Buhler, Tatem and Fensky are also seated in the tracker but carry
-        // no confirmation tag, so they stay off until Sara clears them.
-        period: 'morning', time: '8:55 AM', title: 'The Vote and What Follows', type: 'session',
-        topic: 'Peptide medicine after the July 2026 PCAC meeting',
-        // Sep 3 2026 (evening): seats filled from the xlsx export of the live
-        // tracker, which carries the cell colours the Drive export lost —
-        // green = confirmed per Sara's legend.
-        speakers: [
-          { name: 'Lee Rosebush, PharmD, JD', role: 'Moderator', org: 'Chairman, AAPM' },
-          { name: 'Brigham Buhler', org: 'Ways2Well / ReviveRx' },
-          { name: 'Michael Boes', org: 'AAPM Government Advisory Board' },
-          { name: 'Dr. Alex Tatem, MD' },
-          { name: 'Timothy D. Fensky, RPh, DPh, FACA', org: 'The Peptide Council' },
-        ],
-        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
-        // (Sara by text: "New titles, subtitles and descriptions").
-        description: [
-          'In July 2026, the FDA\'s Pharmacy Compounding Advisory Committee voted favorably on six of seven peptides nominated to the 503A bulks list. A committee recommendation is not a rule, and the distance between the two is where the next year of this field will be decided. The people who were in the room open the congress with a plain account of what the votes did and did not settle: which substances moved, what the agency does with a recommendation, what enforcement discretion still covers, and which questions the committee left open. The rest of the day proceeds from this.',
-        ],
-      },
+      // Sep 10 2026: "The Vote and What Follows" (8:55 AM) is OFF the page. The
+      // open press window now runs 8:00-9:20 and Welcome sits at 9:20, so the
+      // slot no longer exists; the live tracker has dropped the session row
+      // too (its old seats now hang off the merged press-window row). Kept
+      // here commented out in case Sara re-slots it — do not delete.
+      // {
+      //   // Sep 3 2026: re-synced to the live Day 1 run-of-show. Rosebush is the
+      //   // moderator there, tagged (CONFIRMED); Sara Totri is not on the row.
+      //   // Buhler, Tatem and Fensky are also seated in the tracker but carry
+      //   // no confirmation tag, so they stay off until Sara clears them.
+      //   period: 'morning', time: '8:55 AM', title: 'The Vote and What Follows', type: 'session',
+      //   topic: 'Peptide medicine after the July 2026 PCAC meeting',
+      //   // Sep 3 2026 (evening): seats filled from the xlsx export of the live
+      //   // tracker, which carries the cell colours the Drive export lost —
+      //   // green = confirmed per Sara's legend.
+      //   speakers: [
+      //     { name: 'Lee Rosebush, PharmD, JD', role: 'Moderator', org: 'Chairman, AAPM' },
+      //     { name: 'Brigham Buhler', org: 'Ways2Well / ReviveRx' },
+      //     { name: 'Michael Boes', org: 'AAPM Government Advisory Board' },
+      //     { name: 'Dr. Alex Tatem, MD' },
+      //     { name: 'Timothy D. Fensky, RPh, DPh, FACA', org: 'The Peptide Council' },
+      //   ],
+      //   // Sep 4 2026: description verbatim from the live Day 1 run-of-show
+      //   // (Sara by text: "New titles, subtitles and descriptions").
+      //   description: [
+      //     'In July 2026, the FDA\'s Pharmacy Compounding Advisory Committee voted favorably on six of seven peptides nominated to the 503A bulks list. A committee recommendation is not a rule, and the distance between the two is where the next year of this field will be decided. The people who were in the room open the congress with a plain account of what the votes did and did not settle: which substances moved, what the agency does with a recommendation, what enforcement discretion still covers, and which questions the committee left open. The rest of the day proceeds from this.',
+      //   ],
+      // },
       {
         period: 'morning', time: '9:30 AM', title: "The Evidence Gap: Hormones, Peptides, and Women's Health Across a Lifespan", type: 'session',
         topic: 'Three clinicians on sequencing care when the research has not caught up',
@@ -123,14 +135,19 @@ export const DAYS = [
         speakers: [
           // Sep 9 2026: Lyons's card (bio + headshot, via Cooper Deal / MAHA
           // Action) is now in speakers-data; seat unchanged.
-          { name: 'Tony Lyons', role: 'Moderator', org: 'Skyhorse Publishing' },
+          // Sep 10 2026 (Sara, "09/10 Congress Website Updates" email): "Lee
+          // Rosebush is the moderator" — Lyons drops to panelist. NOTE the live
+          // tracker row no longer lists Lyons at all (Moderator: Rosebush,
+          // Panelist 1: Means, Panelist 3: Michael Boes, unconfirmed); Sara
+          // did not ask to remove him, so he stays until she does.
+          { name: 'Lee Rosebush, PharmD, JD', role: 'Moderator', org: 'Chairman, AAPM' },
           { name: 'Calley Means', org: 'Senior Adviser, Office of the Secretary, HHS' },
-          { name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' },
+          { name: 'Tony Lyons', org: 'Skyhorse Publishing' },
         ],
-        // Sep 4 2026: description verbatim from the live Day 1 run-of-show
-        // (Sara by text: "New titles, subtitles and descriptions").
+        // Sep 10 2026: description replaced verbatim per Sara's "09/10
+        // Congress Website Updates" email (matches the live tracker cell).
         description: [
-          'Chronic disease rates, the incentives inside the payer system, and the credibility of the agencies that regulate all of it are being argued in public with unusual intensity. This panel is less a forecast than a definition of terms. What specifically is being proposed, who would have to act, what a serious reform agenda costs, and where its advocates disagree with each other. A candid look at the political moment from people directly inside it, and at what it would mean for prescribing clinicians if any of it becomes policy.',
+          'Most Americans know the system is broken. The current model patents drugs, keeps people on them for life, and gives them short appointments. The model people want is preventive and personal: real food, movement, and therapies like peptides, chosen with a doctor who has time for them. That argument has been won. This panel is about the agenda: what has to change in government, industry and the supply chain to get that care to everyone, and who has to act.',
         ],
       },
       {
