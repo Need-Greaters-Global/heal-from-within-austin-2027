@@ -475,10 +475,10 @@ export const DAYS = [
     // the Lake Erie College of Osteopathic Medicine (LECOM). With the LECOM
     // logo at the top". LECOM was named the accrediting institution in her
     // Aug 20 "Day 2 Logistics/ CME Accreditation" email (Dr. James Lin, DO).
-    // The white lockup is LECOM's own site asset, shown on a dark chip like
-    // the other white-on-transparent partner logos.
+    // The logo is Sara's own file ("LECOM logo.png", Jul 27 2026 "Website
+    // Updates" email): blue lockup with the seal, on transparent.
     note: 'An accredited continuing medical education day. AOA credit is sponsored by the Lake Erie College of Osteopathic Medicine (LECOM).',
-    accreditation: { logo: '/images/sponsors/lecom-white.svg', name: 'Lake Erie College of Osteopathic Medicine' },
+    accreditation: { logo: '/images/sponsors/lecom.png', name: 'Lake Erie College of Osteopathic Medicine' },
     sessions: [
       // Sep 3 2026 (afternoon): Day 2 rebuilt from the live tracker after
       // Sara's text ("I'm updating the schedule and details on day 2 right

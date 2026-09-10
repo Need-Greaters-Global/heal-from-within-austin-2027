@@ -126,17 +126,14 @@
   color: var(--color-text-light);
 }
 
-/* Day 2's accrediting institution, above the theme. The LECOM lockup is
-   white-on-transparent, so it sits on a dark chip like the sponsor logos. */
+/* Day 2's accrediting institution, above the theme. LECOM's blue lockup
+   with the seal, on transparent, so it sits straight on the page. */
 .program__accreditation-logo {
   display: block;
   align-self: flex-start;
-  height: 64px;
+  height: 72px;
   width: auto;
-  padding: 12px 18px;
-  box-sizing: border-box;
-  margin-bottom: 10px;
-  background: var(--color-black);
+  margin-bottom: 12px;
 }
 
 /* Schedule */
