@@ -30,6 +30,13 @@ export default function Program() {
         </div>
 
         <div className="program__theme">
+          {day.accreditation && (
+            <img
+              className="program__accreditation-logo"
+              src={day.accreditation.logo}
+              alt={day.accreditation.name}
+            />
+          )}
           <div className="program__theme-row">
             <span className="program__theme-text">{day.theme}</span>
             <span className="program__status">In Development · Subject to Change</span>
@@ -112,8 +119,8 @@ export default function Program() {
 
         <p className="program__disclaimer">
           Tentative program. Sessions and times are subject to change, and additional speakers
-          will be announced as they are confirmed. Continuing education credit is not yet
-          available and is pending accreditation.
+          will be announced as they are confirmed.
+          {!day.accreditation && ' Continuing education credit is not yet available and is pending accreditation.'}
         </p>
 
       </div>
