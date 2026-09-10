@@ -63,6 +63,12 @@ export default async function PepCheckPage() {
                 <p>{body}</p>
               </section>
             ))}
+            <section className="legal__section">
+              <h2>Privacy</h2>
+              <p>
+                What the app collects and how to delete it: <a href="/pepcheck/privacy">PepCheck privacy policy</a>.
+              </p>
+            </section>
           </div>
         </div>
       </div>
