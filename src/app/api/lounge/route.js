@@ -5,10 +5,12 @@ import { createLoungeBooking, BOOKING_RESULT } from '@/lib/lounge-bookings'
 import { sendLoungeConfirmation, notifyLoungeBooking } from '@/lib/emails/lounge'
 import { prisma } from '@/lib/prisma'
 import { validateWaiver, waiverRecord } from '@/lib/lounge-waiver'
+import { registrationQuery, eligibilityError } from '@/lib/lounge-eligibility'
 
-// Books one Wellness Lounge appointment. Open to anyone holding the link —
-// there is no ticket check, because Devon's team distributes the link to the
-// attendee list themselves and the lounge is complimentary.
+// Books one Wellness Lounge appointment. The page is reachable by link, but
+// the booking email must belong to a settled conference registration (see
+// src/lib/lounge-eligibility.js): the lounge is complimentary and Sara wants
+// it limited to attendees.
 
 const MAX = { name: 120, email: 320, phone: 40, organization: 200, notes: 1000 }
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -44,6 +46,12 @@ export async function POST(request) {
     }
     if (!EMAIL.test(email)) {
       return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 })
+    }
+
+    const registration = await prisma.registration.findFirst(registrationQuery(email))
+    const notRegistered = eligibilityError(registration)
+    if (notRegistered) {
+      return NextResponse.json({ error: notRegistered, code: 'unregistered' }, { status: 403 })
     }
 
     // The waiver is part of the booking, not a follow-up: Sara's Sep 3 scope
