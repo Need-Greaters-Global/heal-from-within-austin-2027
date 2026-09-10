@@ -10,7 +10,7 @@ export default function PrivacyPage() {
       <div className="legal">
         <div className="legal__inner">
           <h1 className="legal__title">Privacy Policy</h1>
-          <p className="legal__updated">Last updated: March 2026</p>
+          <p className="legal__updated">Last updated: September 2026</p>
 
           <div className="legal__content">
             <section className="legal__section">
@@ -72,18 +72,32 @@ export default function PrivacyPage() {
               <p>To exercise any of these rights, contact us at <a href="mailto:conference@pepmed.org">conference@pepmed.org</a>.</p>
             </section>
 
+            <section className="legal__section" id="app">
+              <h2>7. Mobile App</h2>
+              <p>The AAPM Congress 2026 app for iOS and Android is a companion to this website. This section describes what the app collects on top of the website registration data above.</p>
+              <ul>
+                <li><strong>Sign-in account.</strong> To show your entry ticket, the app asks you to sign in with the email address you registered with. A one-time code is sent to that address; no password is stored. Sign-in accounts are managed by our authentication provider, Clerk.</li>
+                <li><strong>Ticket QR code.</strong> Your QR ticket is generated from your registration record and shown only after you sign in. It is not stored on the device beyond the app session.</li>
+                <li><strong>Check-in records.</strong> When congress staff scan your ticket at the entrance or at a session, we record the time of the scan. Session check-ins are used to produce continuing medical education (CME) attendance reports.</li>
+                <li><strong>Push notifications.</strong> If you allow notifications, the app registers a device push token so we can send you congress announcements. The token is linked to your email only if you are signed in. You can turn notifications off at any time in your device settings.</li>
+                <li><strong>Camera.</strong> The camera is used only by congress staff to scan attendee QR codes at check-in. The app does not take photos, record video or audio, or access your photo library.</li>
+              </ul>
+              <p>The app contains no advertising and no third-party analytics or tracking SDKs. It does not collect your location or contacts.</p>
+              <p><strong>Deleting your account.</strong> You can delete your sign-in account from inside the app at any time: open the Ticket tab, sign in, and choose <em>Delete account</em>. This permanently removes your sign-in account and its data from our authentication provider. Your congress registration is a separate record held under section 1 and is not affected; to have it deleted as well, contact us at <a href="mailto:conference@pepmed.org">conference@pepmed.org</a>.</p>
+            </section>
+
             <section className="legal__section">
-              <h2>7. Data Retention</h2>
+              <h2>8. Data Retention</h2>
               <p>We retain your personal information for as long as necessary to fulfill the purposes outlined in this policy, comply with legal obligations, and resolve disputes. Registration data is retained for up to 3 years following the event for record-keeping purposes.</p>
             </section>
 
             <section className="legal__section">
-              <h2>8. Changes to This Policy</h2>
+              <h2>9. Changes to This Policy</h2>
               <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated revision date. Continued use of the website after changes constitutes acceptance of the revised policy.</p>
             </section>
 
             <section className="legal__section">
-              <h2>9. Contact</h2>
+              <h2>10. Contact</h2>
               <p>For privacy-related inquiries, please contact us at <a href="mailto:conference@pepmed.org">conference@pepmed.org</a>.</p>
             </section>
           </div>
