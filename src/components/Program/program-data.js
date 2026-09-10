@@ -470,7 +470,15 @@ export const DAYS = [
     label: 'Day 2',
     date: 'Friday, September 18',
     theme: 'Clinical Education & Practice',
-    note: 'Continuing education programming.',
+    // Sep 10 2026, Sara's text: "Can you add this to day 2 programming: An
+    // accredited continuing medical education day. AOA credit is sponsored by
+    // the Lake Erie College of Osteopathic Medicine (LECOM). With the LECOM
+    // logo at the top". LECOM was named the accrediting institution in her
+    // Aug 20 "Day 2 Logistics/ CME Accreditation" email (Dr. James Lin, DO).
+    // The white lockup is LECOM's own site asset, shown on a dark chip like
+    // the other white-on-transparent partner logos.
+    note: 'An accredited continuing medical education day. AOA credit is sponsored by the Lake Erie College of Osteopathic Medicine (LECOM).',
+    accreditation: { logo: '/images/sponsors/lecom-white.svg', name: 'Lake Erie College of Osteopathic Medicine' },
     sessions: [
       // Sep 3 2026 (afternoon): Day 2 rebuilt from the live tracker after
       // Sara's text ("I'm updating the schedule and details on day 2 right
