@@ -1,6 +1,11 @@
-const requests = new Map()
-
+// Each limiter keeps its own buckets. They used to share one module-level
+// Map keyed by IP, so every limited endpoint drew down every other limiter's
+// allowance for that address: a dozen bad team-portal passwords locked the
+// admin login, and three mixed requests in five minutes tripped the contact
+// form's 3-per-5-minute limit. Found Sep 11 2026 by the browser suite.
 export function rateLimit({ interval = 60000, limit = 10 } = {}) {
+  const requests = new Map()
+
   return function check(ip) {
     const now = Date.now()
     const key = ip || 'unknown'
