@@ -1,21 +1,17 @@
-// Where the congress companion app lives in each store, and whether it is
-// actually downloadable there yet.
+// Where the congress companion app lives, and whether it is actually
+// downloadable there yet. The app ships for iPhone only; there is no Google
+// Play listing, so Android visitors are pointed at the website instead.
 //
 // The printed QR codes (print/app-qr.svg) point at /app, never at a store,
 // so the same code keeps working while the app is still in review and after
-// it ships on both platforms. Flip the `live` flags when a store listing goes
-// public; nothing printed needs to change.
+// it ships. Flip `live` when the App Store listing goes public; nothing
+// printed needs to change.
 export const APP_STORE_ID = '6798294978'
 
 export const STORES = {
   ios: {
     label: 'App Store',
     url: `https://apps.apple.com/app/id${APP_STORE_ID}`,
-    live: false,
-  },
-  android: {
-    label: 'Google Play',
-    url: 'https://play.google.com/store/apps/details?id=org.aapm.congress',
     live: false,
   },
 }
@@ -31,7 +27,7 @@ export function platformFromUserAgent(userAgent = '') {
 }
 
 // The store URL a scanner should be sent straight to, or null when the page
-// itself should be shown (desktop, or a store that is not live yet).
+// itself should be shown (desktop, Android, or a store that is not live yet).
 export function redirectTargetFor(userAgent) {
   const platform = platformFromUserAgent(userAgent)
   const store = platform ? STORES[platform] : null

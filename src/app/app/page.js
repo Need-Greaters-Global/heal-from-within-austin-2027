@@ -6,9 +6,11 @@ import { STORES, platformFromUserAgent, redirectTargetFor } from '@/lib/app-link
 import '../terms/legal.css'
 import './app.css'
 
-// The landing page behind the printed "download the app" QR codes. A phone
-// whose store listing is live is sent straight there; everyone else gets the
-// page with both badges, so the QR keeps working before launch and on desktop.
+// The landing page behind the printed "download the app" QR codes. An iPhone
+// is sent straight to the App Store once the listing is live; everyone else
+// gets this page, so the QR keeps working before launch, on desktop, and on
+// Android (where there is no app: the website carries the program and the
+// ticket arrives by email).
 export const dynamic = 'force-dynamic'
 
 const FEATURES = [
@@ -41,8 +43,7 @@ export default async function AppPage() {
   const target = redirectTargetFor(userAgent)
   if (target) redirect(target)
 
-  const platform = platformFromUserAgent(userAgent)
-  const ordered = platform === 'android' ? ['android', 'ios'] : ['ios', 'android']
+  const isAndroid = platformFromUserAgent(userAgent) === 'android'
 
   return (
     <>
@@ -53,20 +54,20 @@ export default async function AppPage() {
           <p className="legal__updated">AAPM Congress 2026 · September 17–18 · Washington, DC</p>
           <h1 className="legal__title">Get the congress app</h1>
           <p className="app-page__lede">
-            The official companion app puts the program, your ticket and every announcement in your pocket.
+            The official companion app for iPhone puts the program, your ticket and every announcement in your pocket.
             Free for all attendees.
           </p>
 
           <div className="app-badges">
-            {ordered.map((key) => (
-              <StoreBadge key={key} store={STORES[key]} />
-            ))}
+            <StoreBadge store={STORES.ios} />
           </div>
 
           <p className="app-page__hint">
-            {STORES.ios.live || STORES.android.live
-              ? 'Scanned this from a poster? Your phone should already be in the store; if not, tap a badge above.'
-              : 'The app is in store review. Keep this page bookmarked: the badges turn into download links the moment it is approved.'}
+            {isAndroid
+              ? 'The app is available for iPhone only. On Android, the full program is on this website and your ticket QR code arrives by email.'
+              : STORES.ios.live
+                ? 'Scanned this from a poster? Your iPhone should already be in the App Store; if not, tap the badge above.'
+                : 'The app is in App Store review. Keep this page bookmarked: the badge turns into a download link the moment it is approved.'}
           </p>
 
           <div className="legal__content">
