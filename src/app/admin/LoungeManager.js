@@ -5,6 +5,7 @@ import { downloadCsv } from '@/lib/csv'
 import {
   LOUNGE_DAYS, LOUNGE_SLOTS, getLoungeDay, getLoungeService, formatSlot, formatAddons,
 } from '@/lib/lounge'
+import { isWaiverSigned } from '@/lib/lounge-waiver'
 
 // Wellness Lounge bookings. Agentis charts from this list before the event,
 // so the export carries everything they asked for on Sep 2 2026 (contact
@@ -66,11 +67,12 @@ export default function LoungeManager({ secret }) {
     downloadCsv(
       `pepmed-wellness-lounge${filterDay === 'all' ? '' : `-${filterDay}`}.csv`,
       ['Day', 'Date', 'Time (ET)', 'Service', 'Add-on interest', 'First Name', 'Last Name',
-        'Email', 'Phone', 'Organization', 'Notes', 'Booked (ET)', 'Confirmation sent'],
+        'Email', 'Phone', 'Organization', 'Notes', 'Waiver signed', 'Signed by', 'Booked (ET)', 'Confirmation sent'],
       rows.map((b) => [
         getLoungeDay(b.day)?.label || b.day, getLoungeDay(b.day)?.date || '', formatSlot(b.slot),
         serviceLabel(b.service), formatAddons(b.addons), b.firstName, b.lastName, b.email, b.phone,
-        b.organization || '', b.notes || '', booked(b.createdAt), b.confirmationSentAt ? 'yes' : 'no',
+        b.organization || '', b.notes || '', isWaiverSigned(b) ? 'yes' : 'no', b.waiverSignature || '',
+        booked(b.createdAt), b.confirmationSentAt ? 'yes' : 'no',
       ]),
     )
   }
@@ -132,6 +134,7 @@ export default function LoungeManager({ secret }) {
                 <th>Email</th>
                 <th>Phone</th>
                 <th>Organization</th>
+                <th>Waiver</th>
                 <th>Booked</th>
                 <th></th>
               </tr>
@@ -147,6 +150,11 @@ export default function LoungeManager({ secret }) {
                   <td>{b.email}</td>
                   <td>{b.phone}</td>
                   <td>{b.organization || '—'}</td>
+                  <td title={b.waiverSignature ? `Signed by ${b.waiverSignature} (${b.waiverVersion})` : ''}>
+                    <span className={`admin__status admin__status--${isWaiverSigned(b) ? 'paid' : 'pending'}`}>
+                      {isWaiverSigned(b) ? 'signed' : 'unsigned'}
+                    </span>
+                  </td>
                   <td>{booked(b.createdAt)}{!b.confirmationSentAt && ' · unsent'}</td>
                   <td>
                     <button

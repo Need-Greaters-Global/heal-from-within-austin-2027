@@ -283,8 +283,73 @@ model LoungeBooking {
   organization       String?
   notes              String?
   confirmationSentAt DateTime?
+
+  // The liability waiver, captured at sign-up (Sara's Sep 3 2026 scope:
+  // "Waiver is captured at sign-up and stored against the booking"). The
+  // signature is the attendee's typed full name; the version pins which text
+  // they agreed to, so a later Baker rewrite does not retroactively rewrite
+  // what earlier bookings accepted. Null on rows booked before the waiver
+  // existed — the team's list shows those as unsigned.
+  waiverAcceptedAt DateTime?
+  waiverVersion    String?
+  waiverSignature  String?
+
   createdAt          DateTime  @default(now())
 
   @@unique([email, day, slot])
   @@index([day, slot])
+}
+
+// A merchandise order from the pop-up shop (Kendall Lach / DH Events, Sep 7
+// 2026): the attendee pays online, receives a pickup code, and shows it at the
+// shop to collect. Same Stripe shape as Registration — a PaymentIntent is
+// minted at checkout, the row is written pending, and the browser callback or
+// the webhook flips it to paid and sends the confirmation exactly once.
+//
+// Stock is not a column: the catalog in src/lib/merch.js says how many of each
+// item exist, and what is left is that number minus paid orders minus
+// pending orders young enough to still be at the card form.
+model MerchOrder {
+  id              String  @id @default(cuid())
+  // Six characters from an unambiguous alphabet, unique — what the attendee
+  // reads out at the shop. The order id is a cuid and unreadable aloud.
+  pickupCode      String  @unique
+  firstName       String
+  lastName        String
+  email           String
+  phone           String?
+  amount          Int
+  currency        String  @default("usd")
+  stripeSessionId String? @unique
+  paymentStatus   String  @default("pending")
+
+  // Same compare-and-swap stamp as Registration.confirmationSentAt.
+  confirmationSentAt DateTime?
+  // Stamped by the shop when the attendee collects, so a code cannot be
+  // presented twice.
+  pickedUpAt DateTime?
+
+  items MerchOrderItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@index([paymentStatus, createdAt])
+}
+
+model MerchOrderItem {
+  id         String     @id @default(cuid())
+  orderId    String
+  order      MerchOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId  String
+  // Null for one-size items (hats).
+  size       String?
+  quantity   Int
+  // Price per unit at the time of the order, in cents — the catalog can move
+  // without rewriting history.
+  unitAmount Int
+
+  @@index([orderId])
+  @@index([productId, size])
 }

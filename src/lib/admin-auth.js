@@ -1,6 +1,6 @@
 import crypto from 'crypto'
 
-function safeEqual(a, b) {
+export function safeEqual(a, b) {
   const ab = Buffer.from(String(a))
   const bb = Buffer.from(String(b))
   return ab.length === bb.length && crypto.timingSafeEqual(ab, bb)

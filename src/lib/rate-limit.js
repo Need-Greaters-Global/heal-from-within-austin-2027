@@ -59,3 +59,13 @@ export const contactIpLimiter = rateLimit({ interval: 300000, limit: 60 })
 // Wellness Lounge bookings: one attendee books once or twice, but a venue
 // full of phones shares an address — same reasoning as compRegisterLimiter.
 export const loungeLimiter = rateLimit({ interval: 60000, limit: 30 })
+
+// Pop-up shop checkout: one buyer pays once, but the conference app puts the
+// whole hall behind one NAT address — same reasoning as checkoutLimiter.
+export const merchLimiter = rateLimit({ interval: 60000, limit: 30 })
+
+// Wrong passwords on the Wellness Lounge team list. Its own bucket, separate
+// from authLimiter: that one is spent by every /api/admin load, and the whole
+// clinical team sits behind the venue's one address — one clinician's typo
+// must not lock the organisers out of the dashboard, or the reverse.
+export const loungeTeamLimiter = rateLimit({ interval: 60000, limit: 10 })

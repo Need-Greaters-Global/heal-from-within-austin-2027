@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import { sendEmail, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
 import { confirmPaidRegistration } from '@/lib/confirm-registration'
 import { confirmExhibitSponsorship } from '@/lib/confirm-exhibit'
+import { confirmPaidMerchOrder } from '@/lib/confirm-merch'
 
 export async function POST(request) {
   const body = await request.text()
@@ -62,6 +63,8 @@ export async function POST(request) {
       await confirmExhibitSponsorship(pi)
     } else if (pi.metadata?.registrationId) {
       await confirmPaidRegistration(pi.id)
+    } else if (pi.metadata?.merchOrderId) {
+      await confirmPaidMerchOrder(pi.id)
     }
   }
 

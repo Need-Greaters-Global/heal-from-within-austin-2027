@@ -5,6 +5,7 @@ import {
   LOUNGE_DAYS, LOUNGE_SLOTS, LOUNGE_SERVICES, LOUNGE_ADDONS, SLOT_CAPACITY,
   getLoungeDay, getLoungeService, formatSlot,
 } from '@/lib/lounge'
+import { WAIVER_TITLE, WAIVER_PARAGRAPHS, validateWaiver } from '@/lib/lounge-waiver'
 
 // The booking form: pick a day, a time with seats left, a service, then
 // leave contact details. Availability is fetched live so a slot that filled
@@ -23,6 +24,8 @@ const EMPTY = {
   phone: '',
   organization: '',
   notes: '',
+  waiverAccepted: false,
+  waiverSignature: '',
 }
 
 export default function LoungeBooking() {
@@ -74,6 +77,16 @@ export default function LoungeBooking() {
     }
     if (!form.firstName.trim() || !form.lastName.trim() || !form.email.trim() || !form.phone.trim()) {
       setError('Please fill in your name, email and phone number.')
+      return
+    }
+    const waiver = validateWaiver({
+      accepted: form.waiverAccepted,
+      signature: form.waiverSignature,
+      firstName: form.firstName,
+      lastName: form.lastName,
+    })
+    if (!waiver.ok) {
+      setError(waiver.error)
       return
     }
 
@@ -247,6 +260,40 @@ export default function LoungeBooking() {
           <div className="wl-form__field">
             <label className="wl-form__label" htmlFor="wl-notes">Anything the team should know?</label>
             <textarea id="wl-notes" className="wl-form__input wl-form__textarea" name="notes" rows={3} value={form.notes} onChange={onChange} />
+          </div>
+        </div>
+
+        <div className="wl-step">
+          <h2 className="wl-step__title"><span>05</span> Consent and release</h2>
+          <p className="wl-step__note">
+            Required before the clinical team can see you. Read it, tick the box, and type your full
+            name as entered above to sign.
+          </p>
+          <div className="wl-waiver" tabIndex={0} aria-label={WAIVER_TITLE}>
+            <p className="wl-waiver__title">{WAIVER_TITLE}</p>
+            {WAIVER_PARAGRAPHS.map((text, i) => <p key={i}>{text}</p>)}
+          </div>
+          <label className="wl-addon wl-waiver__accept">
+            <input
+              type="checkbox"
+              name="waiverAccepted"
+              checked={form.waiverAccepted}
+              onChange={(e) => set('waiverAccepted', e.target.checked)}
+            />
+            <span>I have read and agree to the consent and release above.</span>
+          </label>
+          <div className="wl-form__field">
+            <label className="wl-form__label" htmlFor="wl-waiverSignature">Type your full name to sign *</label>
+            <input
+              id="wl-waiverSignature"
+              className="wl-form__input wl-waiver__signature"
+              name="waiverSignature"
+              value={form.waiverSignature}
+              onChange={onChange}
+              autoComplete="off"
+              placeholder={`${form.firstName} ${form.lastName}`.trim() || 'Your full name'}
+              required
+            />
           </div>
         </div>
 

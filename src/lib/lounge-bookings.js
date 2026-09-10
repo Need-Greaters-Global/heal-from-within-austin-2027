@@ -9,7 +9,7 @@
 // bookings for the same slot are serialized, and the second one sees the
 // first one's row when it counts.
 
-import { prisma } from '@/lib/prisma'
+import { prisma, TRANSACTION_OPTIONS } from '@/lib/prisma'
 import { LOUNGE_DAYS, LOUNGE_SLOTS, SLOT_CAPACITY } from '@/lib/lounge'
 
 export const BOOKING_RESULT = {
@@ -65,5 +65,5 @@ export async function createLoungeBooking(data) {
 
     const booking = await tx.loungeBooking.create({ data })
     return { result: BOOKING_RESULT.OK, booking }
-  })
+  }, TRANSACTION_OPTIONS)
 }

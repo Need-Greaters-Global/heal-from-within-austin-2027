@@ -56,6 +56,7 @@ export async function sendLoungeConfirmation(booking) {
           ${line('Service', escapeHtml(d.service))}
           ${addonsLine}
           ${line('Where', 'Wellness Lounge, Four Seasons Hotel Washington, DC')}
+          ${booking.waiverAcceptedAt ? line('Consent and release', `signed by ${escapeHtml(booking.waiverSignature)}`) : ''}
         </div>
         <div style="background: #F6F8FA; padding: 24px; margin-bottom: 24px;">
           <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #7A8B9C; margin: 0 0 12px;">Booked for</p>
@@ -65,7 +66,7 @@ export async function sendLoungeConfirmation(booking) {
           ${booking.organization ? `<p style="font-size: 15px; color: #1A2B3C; margin: 0;">${escapeHtml(booking.organization)}</p>` : ''}
         </div>
         <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px;">
-          Please arrive a few minutes early. The Agentis team will have a short intake form for you on site.
+          Please arrive a few minutes early and bring photo ID matching this booking. The Agentis team will confirm your details on site.
         </p>
         <p style="font-size: 13px; color: #7A8B9C; line-height: 1.6;">
           Need to change or cancel? Email <a href="mailto:conference@pepmed.org" style="color: #5B9EA5;">conference@pepmed.org</a>

@@ -4,6 +4,7 @@ import { getLoungeDay, getLoungeService, isLoungeSlot, normalizeAddons, formatSl
 import { createLoungeBooking, BOOKING_RESULT } from '@/lib/lounge-bookings'
 import { sendLoungeConfirmation, notifyLoungeBooking } from '@/lib/emails/lounge'
 import { prisma } from '@/lib/prisma'
+import { validateWaiver, waiverRecord } from '@/lib/lounge-waiver'
 
 // Books one Wellness Lounge appointment. Open to anyone holding the link —
 // there is no ticket check, because Devon's team distributes the link to the
@@ -45,6 +46,18 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 })
     }
 
+    // The waiver is part of the booking, not a follow-up: Sara's Sep 3 scope
+    // has it captured at sign-up and stored against the reservation.
+    const waiver = validateWaiver({
+      accepted: body.waiverAccepted,
+      signature: body.waiverSignature,
+      firstName,
+      lastName,
+    })
+    if (!waiver.ok) {
+      return NextResponse.json({ error: waiver.error }, { status: 400 })
+    }
+
     const { result, booking } = await createLoungeBooking({
       day: day.id,
       slot,
@@ -56,6 +69,7 @@ export async function POST(request) {
       phone,
       organization,
       notes,
+      ...waiverRecord(body.waiverSignature),
     })
 
     if (result === BOOKING_RESULT.FULL) {
