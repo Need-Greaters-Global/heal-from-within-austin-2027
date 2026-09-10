@@ -6,7 +6,7 @@ import '../lounge.css'
 // from /admin so the provider never holds the organisers' credentials.
 // Unlisted; the URL and password go to Agentis directly.
 export const metadata = {
-  title: 'Wellness Lounge Team | PepMed 2026',
+  title: 'Wellness Lounge Team',
   robots: { index: false, follow: false, nocache: true },
 }
 

@@ -14,7 +14,7 @@ import './store.css'
 // only makes sense to someone attending. Flip `robots` when Sara wants it
 // public.
 export const metadata = {
-  title: 'Pop-Up Shop | PepMed 2026',
+  title: 'Pop-Up Shop',
   description:
     'Order exclusive PEPMED merchandise online and collect it at the PepMed 2026 pop-up shop, September 17–18 in Washington, DC.',
   robots: { index: false, follow: false, nocache: true },

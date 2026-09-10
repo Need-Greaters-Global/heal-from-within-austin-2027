@@ -13,7 +13,7 @@ import './lounge.css'
 // a page the public site advertises, and it holds a free clinic slot, so it
 // stays out of search.
 export const metadata = {
-  title: 'Wellness Lounge | PepMed 2026',
+  title: 'Wellness Lounge',
   description:
     'Book a complimentary Wellness IV or Longevity Quotient appointment with Agentis Longevity at PepMed 2026, September 17–18 in Washington, DC.',
   robots: { index: false, follow: false, nocache: true },
