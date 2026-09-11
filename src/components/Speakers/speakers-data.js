@@ -355,6 +355,26 @@ export const SPEAKERS = [
     ],
   },
   {
+    // Sep 11 2026: added per Sara's email ("We also need to add Kellyanne
+    // Conway to the website -- please put her on the Fifty States, Fifty
+    // Regulations panel"), lifting the Sep 4 hold. Bio verbatim from her
+    // attached "KAC Bio 9_2026.pdf" (two paragraphs, incl. its own
+    // "sesquicentennial" for America250); role/org from the bio. Headshot is
+    // her attached 450x600 studio portrait — background removed with rembg,
+    // standard head-and-shoulders 800x800 webp treatment. Sits next to the
+    // two governors she shares the panel with.
+    name: 'Kellyanne Conway',
+    role: 'Former Senior Counselor to the President',
+    org: 'KAConsulting LLC',
+    tag: 'Policy',
+    initials: 'KC',
+    img: '/images/speakers/kellyanne-conway.webp',
+    bio: [
+      'Kellyanne Conway is an internationally recognized strategist, business advisor, and political leader who made history as Campaign Manager of the come-from-behind Trump-Pence 2016 victory, becoming the first woman in U.S. history to successfully helm a winning presidential campaign. She served nearly four years in the White House as Assistant to the President and Senior Counselor to the President, advising on major domestic and international policy initiatives spanning trade, energy, technology, workforce development, national security, drug interdiction, healthcare, education and the economy.',
+      'Her firm, KAConsulting LLC, provides strategic counsel, survey research, data analytics, and executive advisory services to global corporations, investment firms, trade associations, family offices and nonprofit leaders navigating complex regulatory, legislative, geopolitical, communications and reputational environments. Prior to her White House tenure, Kellyanne was for 22 years the sole proprietor of the polling company, Inc./WomanTrend (1995-2017), and sat on numerous boards. She has been licensed to practice law in four states, has appeared on every major network and cable stations, and is currently a Fox News Contributor. She is a Member of the Board of the Atlantic Council and is a Commissioner on America250, the bicameral, bipartisan congressional body managing the USA’s sesquicentennial. Her memoir, Here’s the Deal, was an instant #1 New York Times bestseller. Kellyanne is the blessed mother of a son and three daughters.',
+    ],
+  },
+  {
     name: 'Lee Rosebush',
     role: 'Government Advisory Board',
     org: 'AAPM',
