@@ -392,6 +392,25 @@ export const SPEAKERS = [
     ],
   },
   {
+    // Sep 11 2026: added per Sara's ask ("add Al Carter to the 'Where do we
+    // go from here?' panel at 5:15 PM, reflect his name and title as on the
+    // bio"), lifting the Sep 3 yellow hold. Name, title and bio verbatim
+    // from NABP's "Current Lemrey Al Carter bio with photo_updated 7.7.26"
+    // PDF (two paragraphs; the ® marks after NABP are dropped). Headshot is
+    // the 2000x2000 AlCarterHeadshot.jpg — grey studio background removed
+    // with rembg, standard head-and-shoulders 800x800 webp treatment.
+    name: 'Lemrey “Al” Carter, PharmD, MS, RPh',
+    role: 'Executive Director/Secretary',
+    org: 'National Association of Boards of Pharmacy (NABP)',
+    tag: 'Policy',
+    initials: 'AC',
+    img: '/images/speakers/al-carter.webp',
+    bio: [
+      "Dr. Carter is the Executive Director of the National Association of Boards of Pharmacy (NABP) and the Secretary of the Association’s Executive Committee. NABP is an international organization whose membership includes the state boards of pharmacy in all 50 United States, the District of Columbia, Guam, Puerto Rico, the Virgin Islands, and all 10 provincial pharmacy regulatory agencies in Canada.",
+      'Dr. Carter has over 18 years of experience in regulatory affairs and community pharmacy practice and currently serves as a Governor of the Pharmacy Technician Certification Board (PTCB) Board of Directors, and the USP Council of the Convention. Dr. Carter is a former member of the AHRQ National Advisory Council and previous member and chair of the Illinois Department of Financial and Professional Regulation, Division of Professional Regulation – State Board of Pharmacy. Dr. Carter graduated from Xavier University of Louisiana, College of Pharmacy, with a Doctor of Pharmacy, and he received his Master of Science degree with studies focused on pharmacy regulation and policy from the University of Florida.',
+    ],
+  },
+  {
     name: 'Dr. Pradeep Albert, MD',
     role: 'Medical Advisory Board',
     org: 'AAPM',
