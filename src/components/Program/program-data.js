@@ -585,6 +585,11 @@ export const DAYS = [
           // Bakri; the tracker's "Bhakri" is a typo.
           { name: 'Dr. Abud Bakri, MD', org: 'The Systems · Enhanced Games Independent Medical Commission' },
           { name: 'Dr. Reza Jazayeri, MD', org: 'DOCS Health' },
+          // Sep 11 2026: Sara's email — "add Danese Rexroad ... to the list of
+          // people speaking on the Peptides For Life panel". Not on the
+          // tracker row yet; the description's "Four physicians" is Sara's
+          // copy and left as is.
+          { name: 'Danese Rexroad, MSN, FNP', org: 'Ways2Well' },
         ],
         // Description from the second Sep 3 xlsx export; the sheet's
         // "Fourphysicians" typo is fixed, otherwise verbatim.
@@ -599,16 +604,13 @@ export const DAYS = [
         ],
       },
       {
-        // Title is Aria Sahota's "FINAL (APPROVED BY DR. COOK)". The summary
-        // she sent Sep 1 was marked a draft; Sara has since placed it in the
-        // tracker's description column and asked for the site to match, so it
-        // is published from there. Replace if BioReset sends a final edit.
-        period: 'afternoon', time: '3:00 PM', title: 'Peptide Biology and Clinical Applications', type: 'session',
-        topic: '60-minute CME lecture',
-        speakers: [{ name: 'Dr. Matt Cook, MD, FAARM, ABAARM', org: 'Founder, BioReset Medical' }],
+        // Sep 11 2026: 5:00 → 3:00 PM (Cook takes the closing slot).
+        period: 'afternoon', time: '3:00 PM', title: 'Beyond Collagen', type: 'session',
+        topic: 'Peptide Signaling and Extracellular Matrix Remodeling in Skin',
+        speakers: [{ name: 'Dr. Marisol Duque, MD' }],
         description: [
-          'This 60-minute CME lecture gives clinicians a practical, mechanism-forward framework for translating peptide biology into responsible clinical decision-making. It examines molecular identity, mechanism, human evidence, product quality, safety, and regulatory status across seven clinically discussed peptides—BPC-157, TB-500 (thymosin β4), KPV, MOTS-c, Semax, Epitalon, and emideltide/DSIP, while helping clinicians distinguish biological plausibility from established clinical evidence.',
-          'Each peptide is presented through a consistent arc of identity, mechanism, clinical application, and measurement, with published evidence, mechanistic rationale, and clinical experience explicitly differentiated throughout. The lecture concludes by integrating these mechanisms into phenotype-directed peptide combinations for tissue repair, epithelial-barrier support, neuroregulation, and metabolic recovery, emphasizing rational peptide selection, product quality, therapeutic sequencing, objective monitoring, and clear criteria for continuation, modification, or discontinuation.',
+          'This presentation explores the extracellular matrix as a dynamic signaling environment rather than simply a structural scaffold. It examines how peptides can influence cellular communication, fibroblast activity, collagen and elastin homeostasis, matrix organization, and tissue repair. At its core is a broader concept of regeneration: true regeneration is not simply the replacement of tissue, but the restoration of biological communication.',
+          'From this perspective, skin remodeling and healing cannot be understood as isolated events occurring only within the skin. They are systemic, interconnected biological processes, influenced by immune, inflammatory, metabolic, vascular, neuroendocrine, and cellular signaling networks. Moving beyond the traditional concept of “collagen stimulation,” this lecture explores how peptide signaling may help restore the communication and coordination necessary for effective extracellular matrix remodeling, tissue repair, and skin regeneration, while examining current evidence, clinical applications.',
         ],
       },
       {
@@ -630,12 +632,19 @@ export const DAYS = [
         ],
       },
       {
-        period: 'afternoon', time: '5:00 PM', title: 'Beyond Collagen', type: 'session',
-        topic: 'Peptide Signaling and Extracellular Matrix Remodeling in Skin',
-        speakers: [{ name: 'Dr. Marisol Duque, MD' }],
+        // Sep 11 2026: moved 3:00 → 5:00 PM, Sara's email "adjust Matt Cook
+        // to be the last lecturer on day 2"; tracker now reads Duque 3:00,
+        // Morse 4:00, Cook 5:00.
+        // Title is Aria Sahota's "FINAL (APPROVED BY DR. COOK)". The summary
+        // she sent Sep 1 was marked a draft; Sara has since placed it in the
+        // tracker's description column and asked for the site to match, so it
+        // is published from there. Replace if BioReset sends a final edit.
+        period: 'afternoon', time: '5:00 PM', title: 'Peptide Biology and Clinical Applications', type: 'session',
+        topic: '60-minute CME lecture',
+        speakers: [{ name: 'Dr. Matt Cook, MD, FAARM, ABAARM', org: 'Founder, BioReset Medical' }],
         description: [
-          'This presentation explores the extracellular matrix as a dynamic signaling environment rather than simply a structural scaffold. It examines how peptides can influence cellular communication, fibroblast activity, collagen and elastin homeostasis, matrix organization, and tissue repair. At its core is a broader concept of regeneration: true regeneration is not simply the replacement of tissue, but the restoration of biological communication.',
-          'From this perspective, skin remodeling and healing cannot be understood as isolated events occurring only within the skin. They are systemic, interconnected biological processes, influenced by immune, inflammatory, metabolic, vascular, neuroendocrine, and cellular signaling networks. Moving beyond the traditional concept of “collagen stimulation,” this lecture explores how peptide signaling may help restore the communication and coordination necessary for effective extracellular matrix remodeling, tissue repair, and skin regeneration, while examining current evidence, clinical applications.',
+          'This 60-minute CME lecture gives clinicians a practical, mechanism-forward framework for translating peptide biology into responsible clinical decision-making. It examines molecular identity, mechanism, human evidence, product quality, safety, and regulatory status across seven clinically discussed peptides—BPC-157, TB-500 (thymosin β4), KPV, MOTS-c, Semax, Epitalon, and emideltide/DSIP, while helping clinicians distinguish biological plausibility from established clinical evidence.',
+          'Each peptide is presented through a consistent arc of identity, mechanism, clinical application, and measurement, with published evidence, mechanistic rationale, and clinical experience explicitly differentiated throughout. The lecture concludes by integrating these mechanisms into phenotype-directed peptide combinations for tissue repair, epithelial-barrier support, neuroregulation, and metabolic recovery, emphasizing rational peptide selection, product quality, therapeutic sequencing, objective monitoring, and clear criteria for continuation, modification, or discontinuation.',
         ],
       },
     ],

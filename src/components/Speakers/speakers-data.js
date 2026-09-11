@@ -976,6 +976,24 @@ export const SPEAKERS = [
     ],
   },
   {
+    // Sep 11 2026: added per Sara's email ("add Danese Rexroad ... to the
+    // speakers list and to the list of people speaking on the Peptides For
+    // Life panel"), with her info pulled from pepmed.org/advisory-board as
+    // she asked — name, title and bio verbatim from the Medical Advisory
+    // Board card there. (She was on the Jul 31 removed list; Sara put her
+    // back herself.) Headshot is the board's 800x608 composite, background
+    // removed with rembg and re-framed to the grid's 800x800 webp.
+    name: 'Danese Rexroad, MSN, FNP',
+    role: 'Family Nurse Practitioner',
+    org: 'Ways2Well',
+    tag: 'Medical',
+    initials: 'DR',
+    img: '/images/speakers/danese-rexroad.webp',
+    bio: [
+      'A native Texan who graduated nursing school from Lamar University in 2001, where she was one of two students selected for the Nurse Apprenticeship program in the Emergency and Trauma department. After several years in emergency medicine she moved into surgical services, then returned to school for her MSN as a Family Nurse Practitioner and added a Functional Medicine certification. She practices at Ways2Well, using laboratory data and genetic testing to design a treatment pathway tailored to each patient.',
+    ],
+  },
+  {
     // Sep 1 2026: added off the Boulder Longevity thread — Sandy Hollander sent
     // his headshot after Sara asked for it, and the same thread set his name
     // form (see program-data). No bio came with it, so the card is
