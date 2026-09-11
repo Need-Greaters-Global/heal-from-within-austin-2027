@@ -7,8 +7,10 @@
 // (items and inventory) and Sep 9 2026 (unit costs, "we recommend setting each
 // item at twice its unit cost"). Retail is that recommendation until Sara
 // confirms otherwise — change RETAIL_MARKUP, not the individual prices.
-// Product renders are still owed by Kendall; `image` is null until they land
-// and the card shows the colour swatch instead.
+// Product images are cut from the supplier proofs Kendall sent on Sep 11 2026
+// (order sheets 45598 to 45604): `image` is the front, `imageBack` the back
+// where the garment has a back print. A product with no `image` falls back to
+// its colour swatch on the card.
 
 export const RETAIL_MARKUP = 2
 
@@ -37,7 +39,7 @@ export const MERCH_PRODUCTS = [
     sizes: null,
     stock: { 'one-size': 20 },
     swatch: '#6B7A4B',
-    image: null,
+    image: '/images/store/olive-club-hat-front.webp',
   },
   {
     id: 'ivory-trucker-hat',
@@ -48,7 +50,7 @@ export const MERCH_PRODUCTS = [
     sizes: null,
     stock: { 'one-size': 20 },
     swatch: '#EFE9DC',
-    image: null,
+    image: '/images/store/ivory-trucker-hat-front.webp',
   },
   {
     id: 'future-tee',
@@ -59,7 +61,8 @@ export const MERCH_PRODUCTS = [
     sizes: APPAREL_SIZES,
     stock: perSize(10),
     swatch: '#EDE5D0',
-    image: null,
+    image: '/images/store/future-tee-front.webp',
+    imageBack: '/images/store/future-tee-back.webp',
   },
   {
     id: 'peptide-graphic-tee',
@@ -70,7 +73,8 @@ export const MERCH_PRODUCTS = [
     sizes: APPAREL_SIZES,
     stock: perSize(10),
     swatch: '#FFFFFF',
-    image: null,
+    image: '/images/store/peptide-graphic-tee-front.webp',
+    imageBack: '/images/store/peptide-graphic-tee-back.webp',
   },
   {
     id: 'physicians-tee',
@@ -81,7 +85,8 @@ export const MERCH_PRODUCTS = [
     sizes: APPAREL_SIZES,
     stock: perSize(10),
     swatch: '#1E2A44',
-    image: null,
+    image: '/images/store/physicians-tee-front.webp',
+    imageBack: '/images/store/physicians-tee-back.webp',
   },
   {
     id: 'peptides-doc-crewneck',
@@ -92,7 +97,8 @@ export const MERCH_PRODUCTS = [
     sizes: APPAREL_SIZES,
     stock: perSize(10),
     swatch: '#1E2A44',
-    image: null,
+    image: '/images/store/peptides-doc-crewneck-front.webp',
+    imageBack: '/images/store/peptides-doc-crewneck-back.webp',
   },
   {
     id: 'club-crewneck',
@@ -103,7 +109,7 @@ export const MERCH_PRODUCTS = [
     sizes: APPAREL_SIZES,
     stock: perSize(10),
     swatch: '#A9ADB2',
-    image: null,
+    image: '/images/store/club-crewneck-front.webp',
   },
 ]
 

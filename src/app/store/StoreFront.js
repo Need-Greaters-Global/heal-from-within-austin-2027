@@ -173,12 +173,33 @@ function ProductCard({ product, left, inBag, onAdd }) {
   const chosenLeft = size ? available(size) : null
   const canAdd = Boolean(size) && chosenLeft != null && chosenLeft > 0 && inBag(size) < MAX_PER_LINE
 
+  // Garments with a back print carry a second image; the card starts on the
+  // front and the small toggle flips it, so the back graphic is never hidden
+  // behind a hover a phone cannot make.
+  const [side, setSide] = useState('front')
+  const art = side === 'back' && product.imageBack ? product.imageBack : product.image
+
   return (
     <article className={`sh-product ${soldOut ? 'sh-product--out' : ''}`}>
-      <div className="sh-product__art" style={{ background: product.image ? undefined : product.swatch }}>
-        {product.image
-          ? <img src={product.image} alt={`${product.label} in ${product.colour}`} />
+      <div className="sh-product__art" style={{ background: art ? undefined : product.swatch }}>
+        {art
+          ? <img src={art} alt={`${product.label} in ${product.colour}, ${side}`} />
           : <span className="sh-product__art-label">{product.colour}</span>}
+        {product.imageBack && (
+          <div className="sh-product__sides" role="group" aria-label="View">
+            {['front', 'back'].map((s) => (
+              <button
+                key={s}
+                type="button"
+                className={`sh-product__side ${side === s ? 'sh-product__side--on' : ''}`}
+                aria-pressed={side === s}
+                onClick={() => setSide(s)}
+              >
+                {s === 'front' ? 'Front' : 'Back'}
+              </button>
+            ))}
+          </div>
+        )}
         {soldOut && <span className="sh-product__badge">Sold out</span>}
       </div>
       <span className="sh-product__category">{product.category}</span>

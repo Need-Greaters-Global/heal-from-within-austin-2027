@@ -87,6 +87,34 @@
   object-fit: cover;
 }
 
+.sh-product__sides {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--color-border);
+}
+
+.sh-product__side {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: rgba(15, 25, 35, 0.6);
+  cursor: pointer;
+}
+
+.sh-product__side--on {
+  background: var(--color-primary, #1e3a5f);
+  color: #fff;
+}
+
 .sh-product__art-label {
   font-family: var(--font-mono);
   font-size: 0.7rem;
