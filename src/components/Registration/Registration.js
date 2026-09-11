@@ -32,7 +32,7 @@ export default function Registration() {
                   <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </a>
-              <span className="reg__fine">Registration opens Summer 2026</span>
+              <span className="reg__fine">Registration is open</span>
             </div>
           </div>
         </div>
