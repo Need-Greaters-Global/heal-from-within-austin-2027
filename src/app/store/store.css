@@ -64,6 +64,9 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  /* A grid item's default min-width is its content's, and the 1200px product
+     image would otherwise hold a phone-width column open past the screen. */
+  min-width: 0;
 }
 
 .sh-product--out {
@@ -84,6 +87,7 @@
 .sh-product__art img {
   width: 100%;
   height: 100%;
+  min-width: 0;
   object-fit: cover;
 }
 
@@ -524,7 +528,7 @@
   }
 
   .sh-main__inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 48px;
   }
 
@@ -535,7 +539,7 @@
 
 @media (max-width: 480px) {
   .sh-products {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sh-form__row {
