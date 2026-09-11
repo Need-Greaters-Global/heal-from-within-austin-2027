@@ -448,10 +448,13 @@ export const DAYS = [
         period: 'afternoon', time: '5:15 PM', title: 'Where Do We Go From Here', type: 'session',
         topic: 'The post-PCAC landscape, state board guardrails, and the field\'s next twelve months',
         // Sep 3 2026 (evening): Buhler in the moderator column, green. Al
-        // Carter / NABP is yellow — held.
+        // Carter / NABP was yellow — held until Sep 11 2026, when Sara asked
+        // for him by name ("reflect his name and title as on the bio"); name
+        // and title are NABP's own, see his card in speakers-data.
         speakers: [
           { name: 'Brigham Buhler', role: 'Moderator', org: 'Ways2Well / ReviveRx' },
           { name: 'Lee Rosebush, PharmD, JD', org: 'Chairman, AAPM' },
+          { name: 'Lemrey “Al” Carter, PharmD, MS, RPh', org: 'Executive Director/Secretary, NABP' },
         ],
         tba: 'Additional panelists to be announced',
         // Sep 4 2026: description verbatim from the live Day 1 run-of-show
