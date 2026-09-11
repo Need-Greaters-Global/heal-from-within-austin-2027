@@ -948,6 +948,13 @@ export const SPEAKERS = [
     // the top of the head at ~25% down and the head at ~1/3 of the frame
     // width, so his was scaled to that and centred, or he'd read as a
     // close-up next to the rest of the row.
+    // Sep 11 2026: bio added per Sara's email ("Please update Abid Husain's
+    // bio to what is shown here"), verbatim from his A4M provider listing
+    // (a4m.com/abid-husain-boulder-longevity-institute-boulder-co.html),
+    // two paragraphs; only a doubled article ("the all his") and stray
+    // double spaces were cleaned. That listing styles him "MD, FACC, ABAARM,
+    // FAAMFM" — the card keeps the FSSRP form Sara set on Sep 1 until she
+    // says otherwise.
     name: 'Abid Husain, MD, FACC, ABAARM, FSSRP',
     role: 'Cardiologist',
     org: 'Boulder Longevity Institute',
@@ -957,6 +964,10 @@ export const SPEAKERS = [
     socials: {
       linkedin: 'https://www.linkedin.com/in/abid-husain-md-facc-abaarm-00874419',
     },
+    bio: [
+      'Dr Husain is among the revolutionary few who are changing the way cardiovascular disease is addressed. As an established cardiologist in the conventional healthcare system, he realized the limitations of this system first hand. Because of this, he began seeking a way to provide highly impactful, preventative care. After dedicating years to advanced education in functional medicine, bio-identical hormone replacement therapy and anti-aging biotechnologies, he found it unified in cellular medicine. His education of fundamental cellular processes was spearheaded by the A4M peptide certification course. Since then he has developed expertise in cellular medicine to become teaching faculty at various organizations. Today, Dr. Husain combines all his training applying individualized therapies from all fields of medicine to provide unique and comprehensive cardiovascular care. Through lab testing and non-invasive imaging, he is able to identify patients who are at risk for heart disease as well as treat any existing, subtle and specific cardiac issues.',
+      'Aside from being a dedicated, triple board certified physician, Dr Husain is also an accomplished painter, outdoorsman and athlete. He believes that a balanced life complete with a diverse set of interests and a sense of humor, is the most healthy way to navigate an increasingly stressful and toxic world. Let’s live long, live well and have fun doing it!',
+    ],
   },
   {
     // Sep 2 2026: added per Sara's Aug 27 email — "please add travis's bio and
@@ -1090,6 +1101,27 @@ export const SPEAKERS = [
     // shaun noorian's bio" ask.
     bio: [
       'Shaun Noorian is Founder and CEO of Empower Pharmacy, one of the premier 503A compounding pharmacies and 503B outsourcing facilities in the United States and a leading producer of compounded peptide therapies. He built Empower into a nationally licensed platform serving providers and patients across all 50 states, with a focus on affordable access to personalized medications. He is known for challenging traditional drug pricing and expanding patient access to peptide and other compounded treatments at scale.',
+    ],
+  },
+  {
+    // Sep 11 2026: added per Sara's email ("we need to add Dr. Lin to the
+    // Welcome and opening remarks on Day 2 — please pull his bio and headshot
+    // from here"), i.e. lecomhealth.com/physician/james-y-lin-do/. He is the
+    // LECOM contact behind Day 2's AOA accreditation (Sara's Aug 20 "Day 2
+    // Logistics/ CME Accreditation" email). Bio is the page's Overview
+    // paragraph verbatim; role/org from its first sentence; the site writes
+    // "D.O.", normalised to "DO" like Travis Smith's card. Headshot is the
+    // page's own 290x369 jpg (Lin_J_NEW2026_WEB.jpg — the only size LECOM
+    // serves), background removed with rembg and upscaled to the grid's
+    // standard 800x800 webp, so it is softer than the rest of the row.
+    name: 'James Y. Lin, DO',
+    role: 'President',
+    org: 'LECOM Institute for Successful Living',
+    tag: 'Medical',
+    initials: 'JL',
+    img: '/images/speakers/james-lin.webp',
+    bio: [
+      'Dr. James Lin is a Geriatric Medicine Specialist and President of LECOM Institute for Successful Living. He is also a Clinical Professor of Geriatric Medicine at the Lake Erie College of Osteopathic Medicine. Dr. Lin was awarded the American Geriatrics Society Clinician of the Year in 2020, an honor that recognizes exceptional health professionals who deliver outstanding care to older adults.',
     ],
   },
   {
