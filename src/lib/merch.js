@@ -10,7 +10,9 @@
 // Product images are cut from the supplier proofs Kendall sent on Sep 11 2026
 // (order sheets 45598 to 45604): `image` is the front, `imageBack` the back
 // where the garment has a back print. A product with no `image` falls back to
-// its colour swatch on the card.
+// its colour swatch on the card. The `-v2` suffix is a cache buster: the
+// files were re-cut once after going live and stale copies kept being served
+// under the old names, so any re-cut must bump the suffix.
 
 export const RETAIL_MARKUP = 2
 
@@ -39,7 +41,7 @@ export const MERCH_PRODUCTS = [
     sizes: null,
     stock: { 'one-size': 20 },
     swatch: '#6B7A4B',
-    image: '/images/store/olive-club-hat-front.webp',
+    image: '/images/store/olive-club-hat-front-v2.webp',
   },
   {
     id: 'ivory-trucker-hat',
@@ -50,7 +52,7 @@ export const MERCH_PRODUCTS = [
     sizes: null,
     stock: { 'one-size': 20 },
     swatch: '#EFE9DC',
-    image: '/images/store/ivory-trucker-hat-front.webp',
+    image: '/images/store/ivory-trucker-hat-front-v2.webp',
   },
   {
     id: 'future-tee',
@@ -61,8 +63,8 @@ export const MERCH_PRODUCTS = [
     sizes: APPAREL_SIZES,
     stock: perSize(10),
     swatch: '#EDE5D0',
-    image: '/images/store/future-tee-front.webp',
-    imageBack: '/images/store/future-tee-back.webp',
+    image: '/images/store/future-tee-front-v2.webp',
+    imageBack: '/images/store/future-tee-back-v2.webp',
   },
   {
     id: 'peptide-graphic-tee',
@@ -73,8 +75,8 @@ export const MERCH_PRODUCTS = [
     sizes: APPAREL_SIZES,
     stock: perSize(10),
     swatch: '#FFFFFF',
-    image: '/images/store/peptide-graphic-tee-front.webp',
-    imageBack: '/images/store/peptide-graphic-tee-back.webp',
+    image: '/images/store/peptide-graphic-tee-front-v2.webp',
+    imageBack: '/images/store/peptide-graphic-tee-back-v2.webp',
   },
   {
     id: 'physicians-tee',
@@ -85,8 +87,8 @@ export const MERCH_PRODUCTS = [
     sizes: APPAREL_SIZES,
     stock: perSize(10),
     swatch: '#1E2A44',
-    image: '/images/store/physicians-tee-front.webp',
-    imageBack: '/images/store/physicians-tee-back.webp',
+    image: '/images/store/physicians-tee-front-v2.webp',
+    imageBack: '/images/store/physicians-tee-back-v2.webp',
   },
   {
     id: 'peptides-doc-crewneck',
@@ -97,8 +99,8 @@ export const MERCH_PRODUCTS = [
     sizes: APPAREL_SIZES,
     stock: perSize(10),
     swatch: '#1E2A44',
-    image: '/images/store/peptides-doc-crewneck-front.webp',
-    imageBack: '/images/store/peptides-doc-crewneck-back.webp',
+    image: '/images/store/peptides-doc-crewneck-front-v2.webp',
+    imageBack: '/images/store/peptides-doc-crewneck-back-v2.webp',
   },
   {
     id: 'club-crewneck',
@@ -109,7 +111,7 @@ export const MERCH_PRODUCTS = [
     sizes: APPAREL_SIZES,
     stock: perSize(10),
     swatch: '#A9ADB2',
-    image: '/images/store/club-crewneck-front.webp',
+    image: '/images/store/club-crewneck-front-v2.webp',
   },
 ]
 
