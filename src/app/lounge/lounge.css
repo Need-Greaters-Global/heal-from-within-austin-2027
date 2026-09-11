@@ -13,6 +13,19 @@
   max-width: 800px;
 }
 
+.wl-hero__presenter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.wl-hero__logo {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+
 .wl-hero__label {
   display: block;
   font-family: var(--font-mono);
@@ -21,7 +34,6 @@
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--color-primary);
-  margin-bottom: 24px;
 }
 
 .wl-hero__title {

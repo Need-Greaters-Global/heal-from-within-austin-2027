@@ -42,20 +42,30 @@ function buildSlots() {
 // "08:30" … "17:00", 30 minutes apart, 1:00 PM left out — 17 slots a day.
 export const LOUNGE_SLOTS = buildSlots()
 
+// Who the Lounge is branded for. The clinic is staffed by Agentis Longevity but
+// presented under their Arete wellness brand (Lana Brindley, Sep 10 2026).
+// `logo` is a path under /public; set it to null to fall back to the name in text.
+export const LOUNGE_PRESENTER = {
+  name: 'Arete',
+  logo: '/images/sponsors/arete.png',
+  logoWidth: 1418,
+  logoHeight: 432,
+}
+
 export const LOUNGE_SERVICES = [
   {
     id: 'wellness-iv',
     label: 'Wellness IV',
     tagline: 'Complimentary · $189 value',
     description:
-      'B-complex, B12, vitamin C, magnesium, calcium and zinc, administered by the Agentis clinical team.',
+      'B-complex, B12, vitamin C, magnesium, calcium and zinc, administered by the Arete clinical team.',
   },
   {
     id: 'longevity-quotient',
     label: 'Longevity Quotient',
     tagline: 'Complimentary · 30 minutes on site',
     description:
-      'How fast are you actually aging? Your Longevity Quotient (LQ) is a science-backed score that shows how your body is aging across five biological systems, and what you can do about it. On site this includes body composition, cognition and strength testing. Bloodwork is completed through a partner lab, and a complimentary follow-up appointment with an Agentis clinician is included to walk you through your results.',
+      'How fast are you actually aging? Your Longevity Quotient (LQ) is a science-backed score that shows how your body is aging across five biological systems, and what you can do about it. On site this includes body composition, cognition and strength testing. Bloodwork is completed through a partner lab, and a complimentary follow-up appointment with an Arete clinician is included to walk you through your results.',
   },
 ]
 

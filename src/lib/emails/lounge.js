@@ -47,7 +47,7 @@ export async function sendLoungeConfirmation(booking) {
           Dear ${escapeHtml(booking.firstName)},
         </p>
         <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px;">
-          Your appointment at the <strong>Wellness Lounge by Agentis Longevity</strong> during the
+          Your appointment at the <strong>Wellness Lounge presented by Arete</strong> during the
           PepMed 2026 Regenerative Health World Congress is confirmed.
         </p>
         <div style="background: #F6F8FA; padding: 24px; margin-bottom: 24px;">
@@ -66,7 +66,7 @@ export async function sendLoungeConfirmation(booking) {
           ${booking.organization ? `<p style="font-size: 15px; color: #1A2B3C; margin: 0;">${escapeHtml(booking.organization)}</p>` : ''}
         </div>
         <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px;">
-          Please arrive a few minutes early and bring photo ID matching this booking. The Agentis team will confirm your details on site.
+          Please arrive a few minutes early and bring photo ID matching this booking. The Arete team will confirm your details on site.
         </p>
         <p style="font-size: 13px; color: #7A8B9C; line-height: 1.6;">
           Need to change or cancel? Email <a href="mailto:conference@pepmed.org" style="color: #5B9EA5;">conference@pepmed.org</a>
