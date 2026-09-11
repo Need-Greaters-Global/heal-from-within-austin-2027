@@ -218,7 +218,7 @@ export default function LoungeBooking() {
         <div className="wl-step">
           <h2 className="wl-step__title"><span>04</span> Your details</h2>
           <p className="wl-step__note">
-            Shared with the Agentis clinical team so they can prepare your chart before you arrive.
+            Shared with the Arete clinical team so they can prepare your chart before you arrive.
           </p>
           <div className="wl-form__row">
             <div className="wl-form__field">
