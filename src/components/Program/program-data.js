@@ -431,9 +431,8 @@ export const DAYS = [
           // came off again Sep 4 — Sara by text: "Can you take Kellyanne
           // conway off of here for now? she is not fully confirmed yet".
           // Sep 11 2026: back on, per Sara's email ("please put her on the
-          // Fifty States, Fifty Regulations panel"). Her card in
-          // speakers-data waits on the headshot + "KAC Bio 9_2026.pdf" she
-          // attached to that email.
+          // Fifty States, Fifty Regulations panel"); card in speakers-data
+          // from the headshot + "KAC Bio 9_2026.pdf" she attached.
           // Perry and Tuberville on the same row are yellow — still held.
           { name: 'Kellyanne Conway', org: 'Former Counselor to the President' },
         ],
