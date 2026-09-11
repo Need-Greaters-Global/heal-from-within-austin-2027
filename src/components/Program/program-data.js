@@ -430,7 +430,12 @@ export const DAYS = [
           // Kellyanne Conway went live Sep 3 (green in the xlsx export) and
           // came off again Sep 4 — Sara by text: "Can you take Kellyanne
           // conway off of here for now? she is not fully confirmed yet".
+          // Sep 11 2026: back on, per Sara's email ("please put her on the
+          // Fifty States, Fifty Regulations panel"). Her card in
+          // speakers-data waits on the headshot + "KAC Bio 9_2026.pdf" she
+          // attached to that email.
           // Perry and Tuberville on the same row are yellow — still held.
+          { name: 'Kellyanne Conway', org: 'Former Counselor to the President' },
         ],
         tba: 'Additional panelists to be announced',
         // Sep 4 2026: description verbatim from the live Day 1 run-of-show
@@ -487,8 +492,13 @@ export const DAYS = [
       // verbatim, only split into paragraphs.
       { period: 'morning', time: '8:00 AM', title: 'Registration, Check-In & Breakfast', type: 'break' },
       {
+        // Sep 11 2026: Dr. Lin (LECOM, the Day 2 accreditor) joins the
+        // opening per Sara's email — see his card in speakers-data.
         period: 'morning', time: '8:40 AM', title: 'Welcome & Opening Remarks', type: 'remarks',
-        speakers: [{ name: 'Dr. Pradeep Albert, MD', org: 'AAPM Medical Advisory Board' }],
+        speakers: [
+          { name: 'Dr. Pradeep Albert, MD', org: 'AAPM Medical Advisory Board' },
+          { name: 'James Y. Lin, DO', org: 'LECOM Institute for Successful Living' },
+        ],
       },
       {
         // Description is the tracker's (Sara's) — it replaces the "Signal,
