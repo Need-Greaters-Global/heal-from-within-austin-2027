@@ -9,6 +9,15 @@ import './CookieConsent.css'
 // be decoration. Guarded because the tag only renders when NEXT_PUBLIC_GA_ID is
 // set, so on a preview deployment there is nothing to talk to.
 function syncConsent(prefs) {
+  // The LinkedIn Insight Tag is not loaded at all until marketing consent
+  // exists, so unlike GA4 it cannot be told after the fact — it has to be
+  // mounted. This is what tells it to. Broadcast first and unconditionally:
+  // gtag is absent whenever NEXT_PUBLIC_GA_ID is unset, and an early return
+  // below would silently take LinkedIn down with it.
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('aapm-consent-change', { detail: prefs }))
+  }
+
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return
   window.gtag('consent', 'update', {
     analytics_storage: prefs.analytics ? 'granted' : 'denied',

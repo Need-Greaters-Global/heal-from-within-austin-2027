@@ -1,6 +1,7 @@
 import './globals.css'
 import CookieConsent from '@/components/CookieConsent/CookieConsent'
 import GoogleAnalytics from '@/components/Analytics/GoogleAnalytics'
+import LinkedInInsight from '@/components/Analytics/LinkedInInsight'
 import { SITE_URL } from '@/lib/site'
 
 export const metadata = {
@@ -78,6 +79,7 @@ export default function RootLayout({ children }) {
         {children}
         <CookieConsent />
         <GoogleAnalytics />
+        <LinkedInInsight />
       </body>
     </html>
   )
