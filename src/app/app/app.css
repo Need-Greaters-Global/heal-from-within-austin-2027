@@ -1,0 +1,82 @@
+/* ===========================
+   Get the App (/app)
+   =========================== */
+
+
+.app-page__lede {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  max-width: 52ch;
+  margin-bottom: 32px;
+}
+
+.app-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.app-badge {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 180px;
+  min-height: 56px;
+  padding: 8px 18px;
+  border-radius: 10px;
+  background: var(--color-black);
+  color: var(--color-white);
+  text-decoration: none;
+  line-height: 1.15;
+}
+
+.app-badge:hover,
+.app-badge:focus-visible {
+  background: var(--color-text);
+  outline: none;
+}
+
+.app-badge:focus-visible {
+  box-shadow: 0 0 0 3px var(--color-accent);
+}
+
+.app-badge__label {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.app-badge__store {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.app-badge--soon {
+  background: var(--color-bg-muted);
+  color: var(--color-text-secondary);
+  border: 1px dashed var(--color-border);
+  cursor: default;
+}
+
+.app-badge--soon .app-badge__label {
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 1;
+}
+
+.app-badge__note {
+  font-size: 0.75rem;
+}
+
+.app-page__hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text-light);
+  margin-bottom: 40px;
+}
