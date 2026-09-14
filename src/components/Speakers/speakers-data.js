@@ -147,6 +147,14 @@
 // in Speakers.js only carries instagram/x/tiktok/linkedin, and no speaker's
 // card links a personal site (Morse's and Care's were used as sources only).
 // Adding one would mean a new globe icon for the whole grid — ask first.
+// Sep 14 2026 ("Missing Bios" thread — Dakota Rosebush 16:47 UTC, Sara's
+// replies 17:05 + 19:38 UTC): bios added for Greenfield (Sara's longer
+// version supersedes Dakota's), Brecka, Means (Dakota used A4M's — she asked
+// whether a different one is wanted), Rosselló (Dakota's text, links dropped,
+// surname spelling normalised to the accented form on the card), Beach
+// (verbatim, first person as sent), Morse, Care. Fensky still held ("Sara has
+// it"). Kristen Gullott removed, Katie Bryant Snell in her place — see her
+// entry below.
 // Sep 1 2026 (Sara, "Conference Website Updates" email): Geoff Cook added as
 // a PLACEHOLDER card — name/role/org only, no headshot or bio yet ("they are
 // sending me a headshot and bio now"), so the card is non-clickable initials.
@@ -205,6 +213,15 @@ export const SPEAKERS = [
       instagram: 'https://www.instagram.com/bengreenfieldfitness',
       x: 'https://x.com/bengreenfield',
     },
+    bio: [
+      'Ben Greenfield is a global leader in health, fitness, and human performance, whose mission is to help others become boundless—free from the constraints of time, energy, and knowledge. A New York Times Bestselling author, Ben’s work reaches millions of people every month through a powerful combination of podcasting, writing, speaking, and coaching. His books, such as “Boundless” and “Beyond Training,” have become essential guides for anyone looking to optimize their energy levels and achieve a life of boundless vitality.',
+      'Ben’s journey into the world of health began with an insatiable drive to understand how the human body and mind can operate without limits. Armed with a degree in Sports Science and certifications in personal training, strength and conditioning, and sports nutrition, Ben quickly rose to prominence as a leader in the field. Over the past two decades, he has competed in 13 Ironman triathlons and worked with countless individuals—including executives, entrepreneurs, and athletes—to help them break free from the shackles of exhaustion, burnout, and lack of motivation.',
+      'Ben’s approach to health and wellness is designed to empower people to live boundless lives—where energy is abundant, motivation is constant, and limits are nonexistent. His expertise has been sought by top media outlets, and his insights have been featured in Men’s Health, Fox News, CBS, The New York Times, and Outside Magazine. But what truly sets Ben apart is his ability to translate complex scientific concepts into practical, actionable advice that enables anyone to achieve boundless energy and peak performance.',
+      'In addition to his content creation and coaching, Ben is the co-founder of Kion, a company dedicated to advancing human health through high-quality supplements and wellness products. Kion embodies Ben’s commitment to helping people achieve more than they ever thought possible, providing the tools needed to live a boundless life.',
+      'Ben is also the co-founder of LIFE OS, a health operating system unifying labs, wearables, and clinician care in one platform.',
+      'Ben serves as an advisor and board member for multiple respected companies in the global wellness space, including the luxurious St. Haven Clubs by Gurner Group, Next Health, Agentis Longevity, Muse Cell Innovations, and Vesalius.',
+      'Whether through his books, his podcast, or his coaching, Ben Greenfield doesn’t just teach you how to be healthier—he shows you how to become boundless. He is the guide you’ve been looking for, the mentor who will help you shatter your limits, and the inspiration you need to live a life of extraordinary energy, clarity, and purpose. Connect with Ben, and embark on your journey to becoming boundless—where your energy knows no bounds and your potential is limitless.',
+    ],
   },
   {
     name: 'Gary Brecka',
@@ -216,6 +233,11 @@ export const SPEAKERS = [
       instagram: 'https://www.instagram.com/garybrecka',
       x: 'https://x.com/thegarybrecka',
     },
+    bio: [
+      'With more than two decades of experience analyzing blood and genetic markers, Gary spent years as a mortality expert for the life insurance industry – predicting death within precise windows of time using medical data alone. But that work ignited a bigger mission: helping people live better, longer, using science to save lives before they’re lost.',
+      'As the founder of The Ultimate Human, Gary teaches people how to take control of their biology with simple, powerful protocols that correct deficiencies and restore balance in the body. His philosophy is rooted in measurable results – not trends.',
+      'He’s helped world-class athletes, entrepreneurs, celebrities, and everyday people take their health to the next level.',
+    ],
   },
   {
     name: 'Brigham Buhler',
@@ -267,6 +289,10 @@ export const SPEAKERS = [
       x: 'https://x.com/calleymeans',
       linkedin: 'https://www.linkedin.com/in/calley-means-a29b5512',
     },
+    bio: [
+      'Calley is the co-author with his sister, Dr. Casey Means, of Good Energy: The Surprising Connection Between Metabolism and Limitless Health, which debuted at #1 on the NYTimes and Amazon lists. He is the founder of TrueMed, a company that enables tax-free spending on food and exercise. He recently started an advocacy coalition with leading health and wellness companies called End Chronic Disease to lobby for change.',
+      'Calley is an informal advisor to Robert Kennedy and the Trump administration on health policy, and helped the endorsement between the two men. He is a graduate of Stanford and Harvard Business School. He has appeared on podcasts such as Joe Rogan, Skinny Confidential, Bari Weiss, and Tucker Carlson.',
+    ],
   },
   {
     name: 'Admiral Brian Christine, M.D.',
@@ -316,6 +342,10 @@ export const SPEAKERS = [
       x: 'https://x.com/ricardorossello',
       linkedin: 'https://www.linkedin.com/in/ricardorossello',
     },
+    bio: [
+      'Dr. Ricardo Rosselló is a public servant, accomplished scientist, entrepreneur, author, former Governor of Puerto Rico and Neurobiologist. He currently serves as a U.S. Congressional Delegate for Puerto Rico, elected through an unprecedented write-in campaign. His unique blend of expertise and experience across several disciplines includes a BA in chemical and biomedical engineering.',
+      'He received a Ph.D. from Michigan, followed by post-doc research at Duke, where he focused on reprogramming stem cells. Dr. Rosselló is currently the CVO of The Regenerative Medicine Institute (RMI Health), one of the world’s leading longevity research institutions and is the co-founder of Beijing Prosperous Biopharm, a medical research company focused on cancer, neurodegeneration problems, diabetes, and HIV. Rosselló worked on various drug development research projects. Rosselló is currently an adjunct professor at George Mason University. He is the author of The Reformer’s Dilemma and the Need for a Radical Middle.',
+    ],
   },
   {
     // Sep 9 2026: Tony Lyons added per Sara's forward ("please add this to
@@ -546,6 +576,13 @@ export const SPEAKERS = [
     socials: {
       linkedin: 'https://www.linkedin.com/in/lilly-beach-49ab953a5',
     },
+    bio: [
+      'I am Lilly Beach, Founder & CEO of American Sciences, a USA based biotechnology and nutraceutical company focused on science-backed wellness, natural compounds, and responsible product development.',
+      'I started American Sciences with a simple belief: people deserve clearer, more trustworthy access to the science behind the products they use. Too often, important research stays buried in academic journals or gets translated into wellness trends without enough context, testing, or transparency. I want to help close that gap.',
+      'Our work is currently centered around peptide science, natural therapeutics, and research-driven formulations designed to support recovery, skin health, and whole-body wellness. As we build, my goal is to create a company that values scientific integrity, responsible sourcing, clear education, and products people can genuinely understand.',
+      'I’m new to sharing this journey publicly, but I’m excited to use this space to connect with others in health sciences, wellness, entrepreneurship, product development, and innovation.',
+      'This is just the beginning for American Sciences, and I’m grateful to be building something with purpose.',
+    ],
   },
   {
     // Hidden per Sara's Aug 25 text: "she is still being confirmed. It will
@@ -579,6 +616,9 @@ export const SPEAKERS = [
       x: 'https://x.com/drjessemorse',
       linkedin: 'https://www.linkedin.com/in/jesse-a-morse-m-d-3a42a721',
     },
+    bio: [
+      'Dr. Jesse Morse is a board-certified Family and Sports Medicine physician with over a decade of experience specializing in non-surgical orthopedics and regenerative medicine. Passionate about helping athletes and active individuals recover from injuries and optimize their performance, he focuses on cutting-edge treatments such as Platelet-Rich Plasma (PRP) therapy, stem cell therapy, and functional health solutions. Dr. Morse is one of the top stem cell doctors in the United States, with very few physicians performing as many stem cell procedures as him each year. He has performed tens of thousands of injections in his career, making him a leader in regenerative medicine and non-surgical treatment options.',
+    ],
   },
   {
     // Sep 9 2026: Emmanuel Matadi added per Kristin Abraham's (Enhanced,
@@ -655,6 +695,11 @@ export const SPEAKERS = [
       x: 'https://x.com/navysealraycare',
       linkedin: 'https://www.linkedin.com/in/ray-cash-care-aaa75326',
     },
+    bio: [
+      'Ray “Cash” Care is a Navy SEAL veteran. During his combat zone tours in Iraq and Afghanistan he provided both high- and low-profile security protection for various United States government agencies, including the CIA.',
+      'Upon retirement from the military, Ray focused his passion, SEAL Team experience, and SEAL training to self-improvement and team building.',
+      'Ray Care is a sought-after keynote speaker who delivers high-energy, high-impact talks to organizations across the United States on leadership, organizational transformation, building high-functioning teams, and fitness.',
+    ],
   },
   {
     name: 'Dr. Terri DeNeui, DNP, APRN',
@@ -844,15 +889,22 @@ export const SPEAKERS = [
     ],
   },
   {
-    name: 'Kristen Gullott',
-    role: 'Government Advisory Board',
-    org: 'AAPM',
+    // Sep 14 2026 (Sara, "Missing Bios" thread): "kristen will be taken off --
+    // we are going to put katie bryant in her place". Kristen Gullott's card
+    // removed; Katie Bryant Snell takes her slot here and her Fifty States
+    // moderator seat in program-data. Bio verbatim from Katie's own Sep 14
+    // "Bio and Headshot" email (forwarded by Sara); role wording is hers.
+    // Headshot is the Cropped.jpg from that email (624x586 studio shot on a
+    // dark ground), rembg'd and framed to the grid's standard 800x800 cutout.
+    name: 'Katie Bryant Snell',
+    role: 'Founding Partner & Managing Partner',
+    org: 'BSS Global',
     tag: 'Policy',
-    initials: 'KG',
-    img: '/images/speakers/kristen-gullott.jpg',
-    socials: {
-      instagram: 'https://www.instagram.com/kpgullott',
-    },
+    initials: 'KS',
+    img: '/images/speakers/katie-bryant-snell.webp',
+    bio: [
+      'Katie Bryant Snell is a founding partner and managing partner of BSS Global, a national government relations and business development firm whose partnership includes former Mississippi Governor Phil Bryant. Katie leads client strategy across healthcare, energy, and technology, helping national companies enter new markets, secure federal and state funding, and navigate governmental and regulatory challenges. Her healthcare work includes guiding clients through rural health funding opportunities, health technology partnerships, and engagement with state and federal regulators, and she has led national advocacy campaigns for industry-leading companies.',
+    ],
   },
   {
     // Sep 1 2026 (user): headshot and bio landed for the digital-health panel.

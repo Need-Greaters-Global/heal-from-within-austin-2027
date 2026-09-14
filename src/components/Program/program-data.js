@@ -424,7 +424,9 @@ export const DAYS = [
         period: 'afternoon', time: '4:40 PM', title: 'Fifty States, Fifty Rulebooks', type: 'session',
         topic: 'State regulation, public opinion, and the politics of peptide access',
         speakers: [
-          { name: 'Kristen Gullott', role: 'Moderator', org: 'AAPM Government Advisory Board' },
+          // Sep 14 2026 (Sara, "Missing Bios" thread): Gullott off, Katie
+          // Bryant Snell (BSS Global) in her place — takes the moderator seat.
+          { name: 'Katie Bryant Snell', role: 'Moderator', org: 'BSS Global' },
           { name: 'Gov. Ricardo Rossello', org: 'Former Governor of Puerto Rico' },
           { name: 'Gov. Phil Bryant', org: 'Former Governor of Mississippi' },
           // Kellyanne Conway went live Sep 3 (green in the xlsx export) and
