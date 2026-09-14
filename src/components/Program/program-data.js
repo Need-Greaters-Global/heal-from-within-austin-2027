@@ -228,6 +228,11 @@ export const DAYS = [
           // Sep 9 2026: Matadi seated — Sara asked Enhanced (Kristin Abraham)
           // for his bio/headshot "for the conference website and programming".
           { name: 'Emmanuel Matadi', org: 'Three-Time Olympian, Enhanced Games' },
+          // Sep 15 2026 (Sara by text, screenshot of this panel): "Can we add
+          // Dr. Abud Bakri to this panel discussion?" — he was already on the
+          // tracker's Human Performance row; hold lifted. Same name/org as his
+          // Day 2 Peptides for Life seat.
+          { name: 'Dr. Abud Bakri, MD', org: 'The Systems · Enhanced Games Independent Medical Commission' },
         ],
         tba: 'Additional athlete panelists to be announced',
         // Sep 4 2026: description verbatim from the live Day 1 run-of-show
