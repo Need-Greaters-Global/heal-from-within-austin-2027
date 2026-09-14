@@ -66,9 +66,13 @@ export const DAYS = [
       // (her "8-8:30 PM" is the AM slot; the tracker's merged row reads
       // 8:00-9:20 "Registration - Open Press Window"). Welcome moved 8:40 →
       // 9:20 per the same tracker copy.
+      // Sep 15 2026 (user, from Sara): general registration opens 8:00 with
+      // press registration; the open media session runs 8:20-9:15, then the
+      // press is closed out 9:15-9:20 ahead of the 9:20 Welcome.
       { period: 'morning', time: '8:00 AM', title: 'Press Registration', type: 'break' },
-      { period: 'morning', time: '8:30 AM', title: 'Open Press / Media Hour', type: 'session' },
-      { period: 'morning', time: '8:30 AM', title: 'General Ticket Holder Registration', type: 'break' },
+      { period: 'morning', time: '8:00 AM', title: 'General Ticket Holder Registration', type: 'break' },
+      { period: 'morning', time: '8:20 AM', title: 'Open Press / Media Hour', type: 'session' },
+      { period: 'morning', time: '9:15 AM', title: 'Closed Press', type: 'break' },
       // Sep 2 2026 (Sara, on the ticketing/website call): the Pledge of
       // Allegiance is off — "I don't think Goldberg is going to do this."
       {
