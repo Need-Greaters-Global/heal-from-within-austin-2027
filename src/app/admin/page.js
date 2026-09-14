@@ -364,8 +364,16 @@ export default function AdminDashboard() {
                     <span>${(stats.sponsorRevenue / 100).toLocaleString()}</span>
                   </div>
                   <div className="admin__revenue-row">
-                    <span>Paid Registrations</span>
-                    <span>{stats.paidRegistrations}</span>
+                    <span>Paying Registrations</span>
+                    <span>{stats.payingRegistrations}</span>
+                  </div>
+                  <div className="admin__revenue-row">
+                    <span>Comped</span>
+                    <span>{stats.compedRegistrations}</span>
+                  </div>
+                  <div className="admin__revenue-row">
+                    <span>Awaiting Payment</span>
+                    <span>{stats.pendingRegistrations}</span>
                   </div>
                   <div className="admin__revenue-row">
                     <span>Paid Sponsors</span>

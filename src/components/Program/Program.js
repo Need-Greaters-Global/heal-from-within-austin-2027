@@ -120,7 +120,6 @@ export default function Program() {
         <p className="program__disclaimer">
           Tentative program. Sessions and times are subject to change, and additional speakers
           will be announced as they are confirmed.
-          {!day.accreditation && ' Continuing education credit is not yet available and is pending accreditation.'}
         </p>
 
       </div>
