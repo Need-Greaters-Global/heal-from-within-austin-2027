@@ -270,7 +270,8 @@ export const DAYS = [
           { name: 'Dr. Alex Tatem, MD', role: 'Moderator', org: 'U.S. Urology Partners' },
           { name: 'Admiral Brian Christine, M.D.', org: 'Assistant Secretary for Health, HHS' },
           { name: 'Jimmy St. Louis', org: 'Agentis Longevity · Personalized Health Association' },
-          { name: 'Dan DeNeui', org: 'EVEXIAS Health Solutions · FarmaKeio' },
+          // Sep 15 2026 (Sara by text): listed as CEO of EVEXIAS Life Sciences.
+          { name: 'Dan DeNeui', org: 'CEO, EVEXIAS Life Sciences' },
           // Sep 3 2026: Jacob Nachinson moved to the 11:45 AM athletic panel,
           // where the live tracker actually seats him.
         ],

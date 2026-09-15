@@ -720,8 +720,11 @@ export const SPEAKERS = [
   },
   {
     name: 'Dan DeNeui',
-    role: 'Founding Member & Chief Executive Officer, EVEXIAS Health Solutions',
-    org: 'Farmakeio',
+    // Sep 15 2026 (Sara by text): "dan DeNeui needs to be listed as CEO of
+    // EVEXIAS Life Sciences" — was "Founding Member & CEO, EVEXIAS Health
+    // Solutions" with org Farmakeio (tracker). Bio text left as he wrote it.
+    role: 'Chief Executive Officer',
+    org: 'EVEXIAS Life Sciences',
     tag: "Men's Health",
     initials: 'DD',
     img: '/images/speakers/dan-deneui.webp',
