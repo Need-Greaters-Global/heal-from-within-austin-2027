@@ -69,8 +69,9 @@ export const DAYS = [
       // Sep 15 2026 (user, from Sara): general registration opens 8:00 with
       // press registration; the open media session runs 8:20-9:15, then the
       // press is closed out 9:15-9:20 ahead of the 9:20 Welcome.
-      { period: 'morning', time: '8:00 AM', title: 'Press Registration', type: 'break' },
-      { period: 'morning', time: '8:00 AM', title: 'General Ticket Holder Registration', type: 'break' },
+      // Sep 15 2026 (Sara by text): "we dont need to separate registration by
+      // Press and general. We can just do 1 line item" — her wording verbatim.
+      { period: 'morning', time: '8:00 AM', title: 'Registration: Press & General', type: 'break' },
       { period: 'morning', time: '8:20 AM', title: 'Open Press / Media Hour', type: 'session' },
       { period: 'morning', time: '9:15 AM', title: 'Closed Press', type: 'break' },
       // Sep 2 2026 (Sara, on the ticketing/website call): the Pledge of
@@ -171,43 +172,34 @@ export const DAYS = [
         ],
       },
       {
-        // Sep 1 2026 (Sara, "Conference Website Updates" email): the telehealth
-        // panel finally has a title — hers verbatim — so it goes on the page.
-        // Its tracker slot is still broken ("10:05-10:35 PM" is a copy of the
-        // 10:05 AM Future of American Healthcare row), so the time stays TBA;
-        // run-of-show order puts it between the 10:40 veteran panel and 11:35
-        // Human Performance, which is where it sits. ASK SARA FOR THE SLOT —
-        // this is the second time of asking (first: Aug 27 SMS).
-        // Geoff Cook is not marked confirmed in the tracker, but Sara asked for
-        // him on the site by name; the third seat there ("Ivim — confirming
-        // with Taylor Kantor") is still open. The tracker also designates Ivim
-        // as this session's sponsor — no sponsor logo added here, since Ivim
-        // asked on Aug 31 to dial their branding back on the site.
-        // Sep 3 2026: slot is 11:15–11:45 AM in the live run-of-show (the
-        // "10:05 PM" typo is gone). Sponsor column says Ivim; their rep is
-        // still "Confirming with Taylor Kantor", so no third seat yet.
-        period: 'morning', time: '11:15 AM',
-        title: 'How to Do Peptides Right',
-        topic: 'The Northstar for digital health providers offering peptides',
-        type: 'session',
-        // Sponsor column reads Ivim (the lead sponsor). Chip uses the full
-        // wordmark with its dark text swapped to white for the black chip.
-        sponsor: { name: 'Ivim Health', logo: '/images/sponsors/ivim-full-white.svg' },
+        // Sep 15 2026 (Sara by text, 20:12): "we need to switch the veteran
+        // health panel (serving those who served) with the 'How to do peptide
+        // right' panel at 11:15 AM" — moved here from 4:10 PM. NOTE: the 4:10
+        // slot was chosen on Sep 2 so Rep. Crane could attend; asked Sara to
+        // confirm 11:15 works for him.
+        // Sep 3 2026: moved from 10:40 AM to 4:10 PM per the live Day 1
+        // run-of-show. The tracker's moderator seat is Rep. Eli Crane
+        // (untagged — off until confirmed) with Robichaux as panelist 1, so
+        // he is no longer shown as moderator. Sponsor column reads
+        // "Metabolic Code" — no logo asset yet, chip not wired.
+        // Sep 2 2026 (Sara, same call): "we did get one more sitting
+        // representative that's going to be moderating a panel ... Eli Crane
+        // is going to be moderating the veteran panel" — that is the
+        // confirmation; the slot moved to 4:10 so he can be there. (His cell
+        // is still yellow in the Sep 3 xlsx export — kept on her spoken word.)
+        period: 'morning', time: '11:15 AM', title: 'Serving Those Who Served', type: 'session',
+        topic: 'Peptide medicine, hormone therapy, and a year of federal movement on veteran access',
         speakers: [
-          { name: 'Lee Rosebush, PharmD, JD', role: 'Moderator', org: 'Chairman, AAPM' },
-          { name: 'Geoff Cook', org: 'CEO, Noom' },
-          // Sep 4 2026: Sara by text — "make sure to add the CEO of Ivim
-          // Health, Taylor Kantor to the telehealth panel". Title per the
-          // tracker row and his Ivím provider page (Co-Founder and Chief
-          // Medical Officer); Ivím's own site lists his brother Anthony as
-          // CEO, so Sara's "CEO" is not used.
-          // Sep 9 2026: CMO title removed per Sara's update list.
-          { name: 'Dr. Taylor Kantor, MD', org: 'Co-Founder, Ivím Health' },
+          { name: 'Rep. Eli Crane', role: 'Moderator', org: 'U.S. House of Representatives' },
+          { name: 'Chad Robichaux', org: 'Mighty Oaks Foundation' },
+          { name: 'Colton Hill', org: 'Core Medical Group' },
+          { name: 'Nick Koumalatsos', org: 'Fmr. U.S. Marine Special Operations' },
+          { name: 'Ray Care', org: 'Fmr. U.S. Navy SEAL' },
         ],
         // Sep 4 2026: description verbatim from the live Day 1 run-of-show
         // (Sara by text: "New titles, subtitles and descriptions").
         description: [
-          'When these peptides become widely accessible, the first and loudest explanation most patients receive will not come from a medical society, a journal, or their own physician. It will come from a telehealth platform. Digital health companies are positioned to be the largest single voice in this field, and the practices behind that reach currently range from careful to indefensible. This panel sets out what responsible looks like when the prescriber is remote and the volume is national: the intake and labs that should precede a prescription, what genuine physician oversight requires, how a platform should evaluate the pharmacy filling its scripts, what marketing claims the evidence will support, and what the state medical boards are watching. A working standard for the operators who will be judged as a category.',
+          'Veterans carry a burden of traumatic brain injury, chronic pain, and treatment-resistant symptoms that conventional pathways have not resolved, and many pursue options outside the VA at their own expense. Two federal developments this year moved that conversation out of the margins. In July, Secretary Hegseth announced annual testosterone screening for service members 30 and older, with replacement therapy left to the individual\'s choice, a policy that raises an unanswered question about who carries that care once a service member separates and becomes a VA patient. On September 1, Rep. Nancy Mace introduced the PEPTIDES for Veterans Act, directing the VA to modernize its definitions, review the research, report to Congress within 180 days, and stand up a pilot program in VA facilities if the evidence supports one. The veterans on this stage have lived that gap. They take up what both moves imply from the receiving end: what veterans are actually using today and how they came to it, where the promise outruns the evidence, what the VA\'s own record on hormone therapy should teach the agency about doing this well, and what it would take to deliver these options inside federal care rather than around it.',
         ],
       },
       {
@@ -404,29 +396,45 @@ export const DAYS = [
         ],
       },
       {
-        // Sep 3 2026: moved from 10:40 AM to 4:10 PM per the live Day 1
-        // run-of-show. The tracker's moderator seat is Rep. Eli Crane
-        // (untagged — off until confirmed) with Robichaux as panelist 1, so
-        // he is no longer shown as moderator. Sponsor column reads
-        // "Metabolic Code" — no logo asset yet, chip not wired.
-        // Sep 2 2026 (Sara, same call): "we did get one more sitting
-        // representative that's going to be moderating a panel ... Eli Crane
-        // is going to be moderating the veteran panel" — that is the
-        // confirmation; the slot moved to 4:10 so he can be there. (His cell
-        // is still yellow in the Sep 3 xlsx export — kept on her spoken word.)
-        period: 'afternoon', time: '4:10 PM', title: 'Serving Those Who Served', type: 'session',
-        topic: 'Peptide medicine, hormone therapy, and a year of federal movement on veteran access',
+        // Sep 15 2026 (Sara by text, 20:12): swapped with Serving Those Who
+        // Served — this panel now sits in the veteran panel's old 4:10 PM slot.
+        // Sep 1 2026 (Sara, "Conference Website Updates" email): the telehealth
+        // panel finally has a title — hers verbatim — so it goes on the page.
+        // Its tracker slot is still broken ("10:05-10:35 PM" is a copy of the
+        // 10:05 AM Future of American Healthcare row), so the time stays TBA;
+        // run-of-show order puts it between the 10:40 veteran panel and 11:35
+        // Human Performance, which is where it sits. ASK SARA FOR THE SLOT —
+        // this is the second time of asking (first: Aug 27 SMS).
+        // Geoff Cook is not marked confirmed in the tracker, but Sara asked for
+        // him on the site by name; the third seat there ("Ivim — confirming
+        // with Taylor Kantor") is still open. The tracker also designates Ivim
+        // as this session's sponsor — no sponsor logo added here, since Ivim
+        // asked on Aug 31 to dial their branding back on the site.
+        // Sep 3 2026: slot is 11:15–11:45 AM in the live run-of-show (the
+        // "10:05 PM" typo is gone). Sponsor column says Ivim; their rep is
+        // still "Confirming with Taylor Kantor", so no third seat yet.
+        period: 'afternoon', time: '4:10 PM',
+        title: 'How to Do Peptides Right',
+        topic: 'The Northstar for digital health providers offering peptides',
+        type: 'session',
+        // Sponsor column reads Ivim (the lead sponsor). Chip uses the full
+        // wordmark with its dark text swapped to white for the black chip.
+        sponsor: { name: 'Ivim Health', logo: '/images/sponsors/ivim-full-white.svg' },
         speakers: [
-          { name: 'Rep. Eli Crane', role: 'Moderator', org: 'U.S. House of Representatives' },
-          { name: 'Chad Robichaux', org: 'Mighty Oaks Foundation' },
-          { name: 'Colton Hill', org: 'Core Medical Group' },
-          { name: 'Nick Koumalatsos', org: 'Fmr. U.S. Marine Special Operations' },
-          { name: 'Ray Care', org: 'Fmr. U.S. Navy SEAL' },
+          { name: 'Lee Rosebush, PharmD, JD', role: 'Moderator', org: 'Chairman, AAPM' },
+          { name: 'Geoff Cook', org: 'CEO, Noom' },
+          // Sep 4 2026: Sara by text — "make sure to add the CEO of Ivim
+          // Health, Taylor Kantor to the telehealth panel". Title per the
+          // tracker row and his Ivím provider page (Co-Founder and Chief
+          // Medical Officer); Ivím's own site lists his brother Anthony as
+          // CEO, so Sara's "CEO" is not used.
+          // Sep 9 2026: CMO title removed per Sara's update list.
+          { name: 'Dr. Taylor Kantor, MD', org: 'Co-Founder, Ivím Health' },
         ],
         // Sep 4 2026: description verbatim from the live Day 1 run-of-show
         // (Sara by text: "New titles, subtitles and descriptions").
         description: [
-          'Veterans carry a burden of traumatic brain injury, chronic pain, and treatment-resistant symptoms that conventional pathways have not resolved, and many pursue options outside the VA at their own expense. Two federal developments this year moved that conversation out of the margins. In July, Secretary Hegseth announced annual testosterone screening for service members 30 and older, with replacement therapy left to the individual\'s choice, a policy that raises an unanswered question about who carries that care once a service member separates and becomes a VA patient. On September 1, Rep. Nancy Mace introduced the PEPTIDES for Veterans Act, directing the VA to modernize its definitions, review the research, report to Congress within 180 days, and stand up a pilot program in VA facilities if the evidence supports one. The veterans on this stage have lived that gap. They take up what both moves imply from the receiving end: what veterans are actually using today and how they came to it, where the promise outruns the evidence, what the VA\'s own record on hormone therapy should teach the agency about doing this well, and what it would take to deliver these options inside federal care rather than around it.',
+          'When these peptides become widely accessible, the first and loudest explanation most patients receive will not come from a medical society, a journal, or their own physician. It will come from a telehealth platform. Digital health companies are positioned to be the largest single voice in this field, and the practices behind that reach currently range from careful to indefensible. This panel sets out what responsible looks like when the prescriber is remote and the volume is national: the intake and labs that should precede a prescription, what genuine physician oversight requires, how a platform should evaluate the pharmacy filling its scripts, what marketing claims the evidence will support, and what the state medical boards are watching. A working standard for the operators who will be judged as a category.',
         ],
       },
       {
