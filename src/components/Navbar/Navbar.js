@@ -7,6 +7,8 @@ const NAV_LINKS = [
   { label: 'Program', href: '/#program' },
   { label: 'Speakers', href: '/#speakers' },
   { label: 'Venue', href: '/#venue' },
+  // Sep 15 2026: Sara asked where the shop is; the pop-up shop goes public.
+  { label: 'Shop', href: '/store' },
   { label: 'Contact', href: '/contact' },
 ]
 

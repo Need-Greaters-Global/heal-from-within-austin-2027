@@ -10,14 +10,12 @@ import './store.css'
 // ability for people to purchase these through the conference site."
 // Catalog, prices and stock live in src/lib/merch.js.
 //
-// Unlisted like /lounge: the app and the campaign emails link here, and it
-// only makes sense to someone attending. Flip `robots` when Sara wants it
-// public.
+// Was unlisted like /lounge until Sep 15 2026, when Sara asked where the shop
+// is and the user made it public: it is in the navbar and the sitemap now.
 export const metadata = {
   title: 'Pop-Up Shop',
   description:
     'Order exclusive PEPMED merchandise online and collect it at the PepMed 2026 pop-up shop, September 17–18 in Washington, DC.',
-  robots: { index: false, follow: false, nocache: true },
 }
 
 export default function StorePage() {

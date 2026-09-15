@@ -24,6 +24,7 @@ const ROUTES = [
   { path: '/contact', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/app', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/pepcheck', changeFrequency: 'monthly', priority: 0.6 },
+  { path: '/store', changeFrequency: 'weekly', priority: 0.6 },
   { path: '/privacy', changeFrequency: 'yearly', priority: 0.2 },
   { path: '/terms', changeFrequency: 'yearly', priority: 0.2 },
 ];
