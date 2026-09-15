@@ -789,6 +789,9 @@ export const SPEAKERS = [
     // Sep 3 call ("Council iyidir"); his Pharmacy Insights title rides in
     // the role line so both show. Headshot: his transparent cutout,
     // standard 26%-headroom 800x800 webp treatment.
+    // Sep 14 2026 (Sara, "Tim Fensky Bio" email, Timothy_Fensky_Speaker_Bios_1
+    // _rev1.docx): his rewrite landed — hold lifted. The docx carries short /
+    // medium / long versions; the MEDIUM one is used here, verbatim.
     name: 'Timothy D. Fensky, RPh, DPh, FACA',
     role: 'Founder & Principal Consultant, Pharmacy Insights',
     org: 'The Peptide Council',
@@ -798,6 +801,12 @@ export const SPEAKERS = [
     socials: {
       linkedin: 'https://www.linkedin.com/in/timothy-fensky-6086663b',
     },
+    bio: [
+      'Timothy D. Fensky, RPh, DPh, FACA, is the founder and principal consultant of Pharmacy Insights and a senior associate at Gates Healthcare Associates, bringing more than 30 years in the pharmacy industry to clients navigating compounding compliance. At Gates Healthcare Associates, he advises community, hospital, specialty, and compounding pharmacies nationwide on USP <795>, <797>, and <800> and 503A/503B standards, performing readiness and mock inspections, building gap analyses against state and federal requirements, and authoring the policies, procedures, and quality programs that support successful surveys.',
+      'His compounding roots run deep into his own operational career. As Chief Pharmacy Officer of Sullivan’s Health Care and, before that, Pharmacy Manager for Institutional Services at Sullivan’s Pharmacy, he expanded a pharmacy’s compounding services from veterinary use into human hormone-replacement therapy.',
+      'That operational experience carried directly into regulatory leadership. Fensky served six years on the Massachusetts Board of Registration in Pharmacy’s Sterile Compounding seat (2015–2021), rising from President-Elect (2016) to President (2017), and later served as the Board’s advisory-committee expert on USP General Chapter <71> (2020–2025); he currently sits on the Massachusetts Board as an Independent Pharmacist member (2025–present). At the national level, he rose through the National Association of Boards of Pharmacy (NABP) Executive Committee — District 1 member, Treasurer, President-Elect, and ultimately President (2020–2021) and Chairperson (2021–2022) — and continues to represent NABP on the FDA’s Pharmacy Compounding Advisory Committee, a seat he has held since 2018.',
+      'He is a frequent speaker on sterile and non-sterile compounding and hazardous-drug handling, with presentations for the Massachusetts Pharmacists Association, Northeastern University’s continuing pharmacy education program, the New England Pharmacist Convention, and NABP’s national forums.',
+    ],
   },
   {
     name: 'Dr. Jay Bhaumik',
