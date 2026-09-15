@@ -147,6 +147,10 @@ export const DAYS = [
           { name: 'Lee Rosebush, PharmD, JD', role: 'Moderator', org: 'Chairman, AAPM' },
           { name: 'Calley Means', org: 'Senior Adviser, Office of the Secretary, HHS' },
           { name: 'Tony Lyons', org: 'Skyhorse Publishing' },
+          // Sep 15 2026 (Sara by text, screenshot of this panel): "we need to
+          // add Michael Boes to this panel" — the tracker's Panelist 3 seat,
+          // now confirmed. Org matches his card.
+          { name: 'Michael Boes', org: "Chief MAHA Officer, Steak 'n Shake" },
         ],
         // Sep 10 2026: description replaced verbatim per Sara's "09/10
         // Congress Website Updates" email (matches the live tracker cell).
