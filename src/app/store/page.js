@@ -30,6 +30,14 @@ export default function StorePage() {
             Exclusive PEPMED merchandise, in limited runs. Order here, then show your pickup
             code at the shop during the congress to collect.
           </p>
+          {/* Sep 12 2026 (Sara, "AAPM App Apparel Storefront" thread): "can we
+              add a line in the site that says proceeds support American
+              Academy of peptide medicine and our mission to establish safe,
+              regulated access to peptide therapies." */}
+          <p className="sh-hero__proceeds">
+            Proceeds support the American Academy of Peptide Medicine and our mission to
+            establish safe, regulated access to peptide therapies.
+          </p>
         </div>
       </div>
 

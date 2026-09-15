@@ -41,6 +41,14 @@
   color: var(--color-text-secondary);
 }
 
+.sh-hero__proceeds {
+  margin-top: 14px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  opacity: 0.85;
+}
+
 /* Layout */
 .sh-main {
   padding: 60px 48px 100px;
