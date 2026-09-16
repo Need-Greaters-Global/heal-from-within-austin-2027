@@ -12,7 +12,9 @@ export const STORES = {
   ios: {
     label: 'App Store',
     url: `https://apps.apple.com/app/id${APP_STORE_ID}`,
-    live: false,
+    // Sep 16 2026: 0.1.1 is on the App Store ("Ready for Distribution"), so
+    // scanners go straight there. The attendee emails' QR points at /app.
+    live: true,
   },
 }
 
