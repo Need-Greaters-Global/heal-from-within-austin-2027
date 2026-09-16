@@ -461,8 +461,11 @@ export const SPEAKERS = [
     ],
   },
   {
-    name: 'Chuck Meeker, Ph.D., Esq.',
-    role: 'Founder · Attorney & Scientist',
+    // Sep 17 2026: name and role follow Sara's wording for his panel line
+    // ("President & Founder, Hyagen Medical | Regenerative Medicine &
+    // Regulatory Compliance Expert"), split across the card's role/org rows.
+    name: 'Charles “Chuck” Meeker, Ph.D., Esq.',
+    role: 'President & Founder · Regenerative Medicine & Regulatory Compliance Expert',
     org: 'Hyagen Medical',
     tag: 'Legal',
     initials: 'CM',

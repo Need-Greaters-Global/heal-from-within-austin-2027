@@ -383,7 +383,10 @@ export const DAYS = [
         // email ("he is the moderator for the stem cell panel").
         speakers: [
           { name: 'Travis Smith, DO, FACEP', role: 'Moderator', org: 'HHS / OASH' },
-          { name: 'Chuck Meeker, PhD, JD', org: 'AAPM Medical Advisory Board' },
+          // Sep 17 2026: credentials reworded per Sara's text ("can we make an
+          // adjustment to Chuck's credentials on the panel?"), her longer option
+          // verbatim — it names Hyagen, which the old advisory-board line didn't.
+          { name: 'Charles “Chuck” Meeker, Ph.D., Esq.', org: 'President & Founder, Hyagen Medical | Regenerative Medicine & Regulatory Compliance Expert' },
           { name: 'Jimmy St. Louis', org: 'Agentis' },
           // Sep 2 2026: the sponsor's own seat — see his card in speakers-data.
           { name: 'Dominik Duscher, MD, PhD', org: 'MuseCell Innovations' },
