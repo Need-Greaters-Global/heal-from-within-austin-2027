@@ -657,11 +657,94 @@
 
 .wl-team__row {
   display: grid;
-  grid-template-columns: 1.3fr 1fr auto;
+  grid-template-columns: 1.3fr 1fr auto auto;
   gap: 20px;
   align-items: center;
   padding: 16px 20px;
+}
+
+.wl-team__entry {
   border-bottom: 1px solid var(--color-border);
+}
+
+.wl-team__entry--open {
+  background: var(--color-bg-soft);
+}
+
+.wl-team__btn--small {
+  padding: 8px 14px;
+  font-size: 0.6rem;
+}
+
+.wl-team__has-note {
+  color: var(--color-black);
+  font-weight: 600;
+}
+
+/* The per-person form the Arete team asked for on day one (Sep 17 2026). */
+.wl-team__form {
+  padding: 4px 20px 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.wl-team__form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.wl-team__form-grid > div {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  font-size: 0.9rem;
+}
+
+.wl-team__form-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 4px;
+}
+
+.wl-team__form-notes {
+  margin: 0;
+  white-space: pre-wrap;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+}
+
+.wl-team__form-unsigned {
+  color: #b42318;
+}
+
+.wl-team__form-text summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.wl-team__form-text h3 {
+  font-size: 1rem;
+  margin: 12px 0 8px;
+}
+
+.wl-team__form-text p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+@media (max-width: 900px) {
+  .wl-team__form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .wl-team__row:last-child {

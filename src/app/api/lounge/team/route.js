@@ -7,7 +7,13 @@ import { isWaiverSigned } from '@/lib/lounge-waiver'
 // The clinical team's day-of list: who is booked, for what, when, and whether
 // the waiver is signed — the full field list from Sara's Sep 3 2026 scope
 // ("that is the full field list unless the provider asks for more"). Phone
-// and email are included so the team can reach a no-show; notes are not.
+// and email are included so the team can reach a no-show.
+//
+// Sep 17 2026 (Sara by text, day one): the provider asked for more — "they
+// actually would like to look at the intake forms", the list only said
+// "completed". So each row now also carries what the attendee actually
+// submitted: the free-text note, organization, and which consent text was
+// signed (version), so the page can show the signed form itself.
 export const dynamic = 'force-dynamic'
 
 export async function GET(request) {
@@ -27,8 +33,8 @@ export async function GET(request) {
       orderBy: [{ day: 'asc' }, { slot: 'asc' }, { lastName: 'asc' }],
       select: {
         id: true, day: true, slot: true, service: true, addons: true,
-        firstName: true, lastName: true, email: true, phone: true,
-        waiverAcceptedAt: true, waiverSignature: true,
+        firstName: true, lastName: true, email: true, phone: true, organization: true, notes: true,
+        waiverAcceptedAt: true, waiverSignature: true, waiverVersion: true,
       },
     })
     const bookings = rows.map((b) => ({ ...b, waiverSigned: isWaiverSigned(b) }))

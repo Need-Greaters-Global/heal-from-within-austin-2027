@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { LOUNGE_DAYS, LOUNGE_SLOTS, getLoungeDay, getLoungeService, formatSlot, formatAddons } from '@/lib/lounge'
 import { downloadCsv } from '@/lib/csv'
+import { WAIVER_TITLE, WAIVER_PARAGRAPHS, WAIVER_VERSION } from '@/lib/lounge-waiver'
 
 // Day-of list for the clinical team. Password in, list out, refreshed every
 // minute so a booking made from the hall shows up without a reload. The
@@ -11,6 +12,65 @@ import { downloadCsv } from '@/lib/csv'
 
 const STORAGE_KEY = 'pepmed-lounge-team'
 const REFRESH_MS = 60 * 1000
+
+// When the consent was signed, in the venue's time zone.
+function formatSignedAt(value) {
+  if (!value) return ''
+  return `${new Date(value).toLocaleString('en-US', {
+    timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short',
+  })} ET`
+}
+
+// Sep 17 2026 (Sara by text, day one): the Arete team asked to "look at the
+// intake forms" — the list only said signed. The form an attendee fills in is
+// the booking itself: service, add-on interest, the free-text note to the
+// team, and the consent and release they signed. This is that record, laid
+// out per person. There is no medical questionnaire in the booking; the
+// on-site health screening is the provider's own step.
+function BookingForm({ booking: b }) {
+  const signed = b.waiverSigned
+  const sameText = !b.waiverVersion || b.waiverVersion === WAIVER_VERSION
+  return (
+    <div className="wl-team__form" id={`form-${b.id}`}>
+      <div className="wl-team__form-grid">
+        <div>
+          <span className="wl-team__form-label">Attendee</span>
+          <strong>{b.firstName} {b.lastName}</strong>
+          <span>{b.email}</span>
+          <span>{b.phone}</span>
+          {b.organization && <span>{b.organization}</span>}
+        </div>
+        <div>
+          <span className="wl-team__form-label">Booked</span>
+          <strong>{getLoungeService(b.service)?.label || b.service}</strong>
+          <span>{getLoungeDay(b.day)?.short} · {formatSlot(b.slot)}</span>
+          <span>Add-on interest: {formatAddons(b.addons) || 'none'}</span>
+        </div>
+        <div>
+          <span className="wl-team__form-label">Anything the team should know?</span>
+          {b.notes ? <p className="wl-team__form-notes">{b.notes}</p> : <span>Nothing entered.</span>}
+        </div>
+        <div>
+          <span className="wl-team__form-label">Consent and release</span>
+          {signed ? (
+            <>
+              <strong>Signed by {b.waiverSignature}</strong>
+              <span>{formatSignedAt(b.waiverAcceptedAt)}</span>
+              <span>Form version {b.waiverVersion || WAIVER_VERSION}</span>
+            </>
+          ) : (
+            <strong className="wl-team__form-unsigned">NOT signed. Sign on paper before treatment.</strong>
+          )}
+        </div>
+      </div>
+      <details className="wl-team__form-text">
+        <summary>{signed ? 'The text they signed' : 'The consent text'}{sameText ? '' : ' (current wording; an earlier version was signed)'}</summary>
+        <h3>{WAIVER_TITLE}</h3>
+        {WAIVER_PARAGRAPHS.map((paragraph) => <p key={paragraph.slice(0, 40)}>{paragraph}</p>)}
+      </details>
+    </div>
+  )
+}
 
 // Today's day id when the congress is on, otherwise Day 1.
 function defaultDay() {
@@ -25,6 +85,7 @@ export default function LoungeTeam() {
   const [error, setError] = useState('')
   const [day, setDay] = useState('day1')
   const [search, setSearch] = useState('')
+  const [openId, setOpenId] = useState(null)
 
   const load = useCallback(async (secret) => {
     const res = await fetch('/api/lounge/team', { headers: { Authorization: `Bearer ${secret}` }, cache: 'no-store' })
@@ -107,10 +168,11 @@ export default function LoungeTeam() {
   function exportCsv() {
     downloadCsv(
       `pepmed-lounge-${day}.csv`,
-      ['Time (ET)', 'First Name', 'Last Name', 'Service', 'Add-on interest', 'Waiver', 'Signed by', 'Email', 'Phone'],
+      ['Time (ET)', 'First Name', 'Last Name', 'Service', 'Add-on interest', 'Waiver', 'Signed by', 'Signed at', 'Email', 'Phone', 'Organization', 'Notes to the team'],
       rows.map((b) => [
         formatSlot(b.slot), b.firstName, b.lastName, getLoungeService(b.service)?.label || b.service,
-        formatAddons(b.addons), b.waiverSigned ? 'signed' : 'NOT signed', b.waiverSignature || '', b.email, b.phone,
+        formatAddons(b.addons), b.waiverSigned ? 'signed' : 'NOT signed', b.waiverSignature || '', formatSignedAt(b.waiverAcceptedAt),
+        b.email, b.phone, b.organization || '', b.notes || '',
       ]),
     )
   }
@@ -158,18 +220,31 @@ export default function LoungeTeam() {
           <h2 className="wl-team__slot-time">{formatSlot(group.slot)}</h2>
           <div className="wl-team__rows">
             {group.bookings.map((b) => (
-              <div key={b.id} className="wl-team__row">
-                <div className="wl-team__who">
-                  <strong>{b.firstName} {b.lastName}</strong>
-                  <span>{b.email} · {b.phone}</span>
+              <div key={b.id} className={`wl-team__entry ${openId === b.id ? 'wl-team__entry--open' : ''}`}>
+                <div className="wl-team__row">
+                  <div className="wl-team__who">
+                    <strong>{b.firstName} {b.lastName}</strong>
+                    <span>{b.email} · {b.phone}</span>
+                  </div>
+                  <div className="wl-team__what">
+                    <strong>{getLoungeService(b.service)?.label || b.service}</strong>
+                    {formatAddons(b.addons) && <span>Interested in: {formatAddons(b.addons)}</span>}
+                    {b.notes && <span className="wl-team__has-note">Has a note for the team</span>}
+                  </div>
+                  <span className={`wl-team__waiver ${b.waiverSigned ? 'wl-team__waiver--ok' : 'wl-team__waiver--no'}`}>
+                    {b.waiverSigned ? 'Waiver signed' : 'Waiver NOT signed'}
+                  </span>
+                  <button
+                    type="button"
+                    className="wl-team__btn wl-team__btn--quiet wl-team__btn--small"
+                    aria-expanded={openId === b.id}
+                    aria-controls={`form-${b.id}`}
+                    onClick={() => setOpenId(openId === b.id ? null : b.id)}
+                  >
+                    {openId === b.id ? 'Hide form' : 'View form'}
+                  </button>
                 </div>
-                <div className="wl-team__what">
-                  <strong>{getLoungeService(b.service)?.label || b.service}</strong>
-                  {formatAddons(b.addons) && <span>Interested in: {formatAddons(b.addons)}</span>}
-                </div>
-                <span className={`wl-team__waiver ${b.waiverSigned ? 'wl-team__waiver--ok' : 'wl-team__waiver--no'}`}>
-                  {b.waiverSigned ? 'Waiver signed' : 'Waiver NOT signed'}
-                </span>
+                {openId === b.id && <BookingForm booking={b} />}
               </div>
             ))}
           </div>
