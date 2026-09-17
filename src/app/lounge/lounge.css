@@ -801,3 +801,100 @@
     gap: 8px;
   }
 }
+
+/* Printable waivers (Lana, Sep 17 2026). Hidden on screen; when the team
+   prints, everything else on the page hides and each attendee's form fills
+   one sheet. Print → Save as PDF gives one file for the whole day. */
+.wl-print {
+  display: none;
+}
+
+@media print {
+  .wl-team > *:not(.wl-print) {
+    display: none !important;
+  }
+
+  .wl-print {
+    display: block;
+  }
+
+  .wl-print__doc {
+    page-break-after: always;
+    break-after: page;
+    font-size: 10.5pt;
+    line-height: 1.4;
+    color: #000;
+  }
+
+  .wl-print__head span {
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .wl-print__head h1 {
+    font-size: 13pt;
+    margin: 4pt 0 10pt;
+  }
+
+  .wl-print__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4pt 16pt;
+    margin: 0 0 10pt;
+    padding: 8pt 10pt;
+    border: 1px solid #000;
+  }
+
+  .wl-print__sign-fields {
+    margin: 0;
+    display: grid;
+    gap: 3pt;
+  }
+
+  .wl-print__meta div,
+  .wl-print__sign-fields div {
+    display: grid;
+    grid-template-columns: 110pt 1fr;
+  }
+
+  .wl-print__meta dt,
+  .wl-print__sign dt {
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .wl-print__meta dd,
+  .wl-print__sign dd {
+    margin: 0;
+  }
+
+  .wl-print__text p {
+    font-size: 8.5pt;
+    line-height: 1.35;
+    margin: 0 0 5pt;
+  }
+
+  .wl-print__sign {
+    margin-top: 10pt;
+    padding-top: 8pt;
+    border-top: 1px solid #000;
+    display: grid;
+    gap: 3pt;
+  }
+
+  .wl-print__signature {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 14pt;
+  }
+
+  .wl-print__note,
+  .wl-print__unsigned {
+    font-size: 8pt;
+    margin: 6pt 0 0;
+  }
+}

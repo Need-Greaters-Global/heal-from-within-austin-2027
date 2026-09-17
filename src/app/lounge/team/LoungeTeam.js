@@ -27,7 +27,7 @@ function formatSignedAt(value) {
 // team, and the consent and release they signed. This is that record, laid
 // out per person. There is no medical questionnaire in the booking; the
 // on-site health screening is the provider's own step.
-function BookingForm({ booking: b }) {
+function BookingForm({ booking: b, onPrint }) {
   const signed = b.waiverSigned
   const sameText = !b.waiverVersion || b.waiverVersion === WAIVER_VERSION
   return (
@@ -63,12 +63,59 @@ function BookingForm({ booking: b }) {
           )}
         </div>
       </div>
+      <div>
+        <button type="button" className="wl-team__btn wl-team__btn--quiet wl-team__btn--small" onClick={onPrint}>
+          Print this form
+        </button>
+      </div>
       <details className="wl-team__form-text">
         <summary>{signed ? 'The text they signed' : 'The consent text'}{sameText ? '' : ' (current wording; an earlier version was signed)'}</summary>
         <h3>{WAIVER_TITLE}</h3>
         {WAIVER_PARAGRAPHS.map((paragraph) => <p key={paragraph.slice(0, 40)}>{paragraph}</p>)}
       </details>
     </div>
+  )
+}
+
+// One signed form as a printable document, one per page. Lana (Agentis) on
+// day one: "We need to download all those waivers if possible" — the browser's
+// Print → Save as PDF turns the set below into a single PDF, one attendee per
+// page, with the exact consent text, the typed signature and the timestamp.
+function WaiverDocument({ booking: b }) {
+  return (
+    <article className="wl-print__doc">
+      <header className="wl-print__head">
+        <span>PepMed 2026 · Wellness Lounge · Presented by Arete</span>
+        <h1>{WAIVER_TITLE}</h1>
+      </header>
+      <dl className="wl-print__meta">
+        <div><dt>Attendee</dt><dd>{b.firstName} {b.lastName}</dd></div>
+        <div><dt>Email</dt><dd>{b.email}</dd></div>
+        <div><dt>Phone</dt><dd>{b.phone}</dd></div>
+        {b.organization && <div><dt>Organization</dt><dd>{b.organization}</dd></div>}
+        <div><dt>Service</dt><dd>{getLoungeService(b.service)?.label || b.service}</dd></div>
+        <div><dt>Appointment</dt><dd>{getLoungeDay(b.day)?.short} · {formatSlot(b.slot)}</dd></div>
+        <div><dt>Add-on interest</dt><dd>{formatAddons(b.addons) || 'none'}</dd></div>
+        <div><dt>Note to the team</dt><dd>{b.notes || 'none'}</dd></div>
+      </dl>
+      <section className="wl-print__text">
+        {WAIVER_PARAGRAPHS.map((paragraph) => <p key={paragraph.slice(0, 40)}>{paragraph}</p>)}
+      </section>
+      <footer className="wl-print__sign">
+        {b.waiverSigned ? (
+          <>
+            <dl className="wl-print__sign-fields">
+              <div><dt>Signature (typed)</dt><dd className="wl-print__signature">{b.waiverSignature}</dd></div>
+              <div><dt>Signed</dt><dd>{formatSignedAt(b.waiverAcceptedAt)}</dd></div>
+              <div><dt>Form version</dt><dd>{b.waiverVersion || WAIVER_VERSION}</dd></div>
+            </dl>
+            <p className="wl-print__note">Signed electronically on the PepMed 2026 booking form (congress2026.pepmed.org/lounge) by typing the full name above, which the form requires to match the name on the booking.</p>
+          </>
+        ) : (
+          <p className="wl-print__unsigned">NOT signed online. Signature: ______________________________ Date: ______________</p>
+        )}
+      </footer>
+    </article>
   )
 }
 
@@ -86,6 +133,17 @@ export default function LoungeTeam() {
   const [day, setDay] = useState('day1')
   const [search, setSearch] = useState('')
   const [openId, setOpenId] = useState(null)
+  // Bookings queued for printing. Set → the print section renders → the print
+  // dialog opens → cleared when it closes, so the screen never shows it.
+  const [printSet, setPrintSet] = useState(null)
+
+  useEffect(() => {
+    if (!printSet) return undefined
+    const done = () => setPrintSet(null)
+    window.addEventListener('afterprint', done)
+    const timer = setTimeout(() => window.print(), 50)
+    return () => { clearTimeout(timer); window.removeEventListener('afterprint', done) }
+  }, [printSet])
 
   const load = useCallback(async (secret) => {
     const res = await fetch('/api/lounge/team', { headers: { Authorization: `Bearer ${secret}` }, cache: 'no-store' })
@@ -186,6 +244,15 @@ export default function LoungeTeam() {
         </div>
         <div className="wl-team__tools">
           <button type="button" className="wl-team__btn" onClick={exportCsv} disabled={!rows.length}>Export CSV</button>
+          <button
+            type="button"
+            className="wl-team__btn"
+            onClick={() => setPrintSet(rows.filter((b) => b.waiverSigned))}
+            disabled={!rows.some((b) => b.waiverSigned)}
+            title="Opens the print dialog; choose Save as PDF for one file with one attendee per page"
+          >
+            Print all waivers
+          </button>
           <button type="button" className="wl-team__btn wl-team__btn--quiet" onClick={logout}>Log out</button>
         </div>
       </header>
@@ -214,6 +281,12 @@ export default function LoungeTeam() {
 
       {!bookings && <p className="wl-step__note">Loading…</p>}
       {bookings && !bySlot.length && <p className="wl-step__note">No appointments{needle ? ' match' : ' yet'}.</p>}
+
+      {printSet && (
+        <div className="wl-print" aria-hidden="true">
+          {printSet.map((b) => <WaiverDocument key={b.id} booking={b} />)}
+        </div>
+      )}
 
       {bySlot.map((group) => (
         <section key={group.slot} className="wl-team__slot">
@@ -244,7 +317,7 @@ export default function LoungeTeam() {
                     {openId === b.id ? 'Hide form' : 'View form'}
                   </button>
                 </div>
-                {openId === b.id && <BookingForm booking={b} />}
+                {openId === b.id && <BookingForm booking={b} onPrint={() => setPrintSet([b])} />}
               </div>
             ))}
           </div>
