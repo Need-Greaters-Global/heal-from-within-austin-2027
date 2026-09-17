@@ -82,10 +82,20 @@ export async function sendMerchConfirmation(order) {
   })
 }
 
+// Who hears about each paid order. Sep 17 2026 (Sara, day one): the booth
+// needs "the notifications of who has purchased things", so the shop has its
+// own list — SHOP_NOTIFY_EMAIL, comma-separated — falling back to the
+// organisers' ADMIN_TO. Kept separate so booth staff are not copied on every
+// registration and contact-form mail as well.
+export const SHOP_NOTIFY_TO = (process.env.SHOP_NOTIFY_EMAIL || '')
+  .split(',')
+  .map((address) => address.trim())
+  .filter(Boolean)
+
 export async function notifyMerchOrder(order) {
   await notifyAdmins({
     from: FROM,
-    to: ADMIN_TO,
+    to: SHOP_NOTIFY_TO.length ? SHOP_NOTIFY_TO : ADMIN_TO,
     subject: `Shop order ${order.pickupCode}: ${order.firstName} ${order.lastName} — ${formatMerchPrice(order.amount)}`,
     html: `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; padding: 20px;">

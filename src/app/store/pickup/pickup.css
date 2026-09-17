@@ -1,0 +1,51 @@
+/* Pop-Up Shop booth list. Builds on the Wellness Lounge team page's wl-team
+   classes; only what differs is here. Booth staff read this on a phone
+   held in one hand, so the code is big and the button is thumb-sized. */
+
+.shop-pickup__filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.shop-pickup__search {
+  text-transform: uppercase;
+}
+
+.shop-pickup__row {
+  display: grid;
+  grid-template-columns: auto 1.2fr 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.shop-pickup__row--done {
+  background: var(--color-bg-soft);
+  color: var(--color-text-secondary);
+}
+
+.shop-pickup__code {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.shop-pickup__row .wl-team__what strong {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .shop-pickup__row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .shop-pickup__row .wl-team__btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 0.85rem;
+  }
+}
