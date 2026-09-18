@@ -662,16 +662,24 @@ export const DAYS = [
         // Sep 11 2026: moved 3:00 → 5:00 PM, Sara's email "adjust Matt Cook
         // to be the last lecturer on day 2"; tracker now reads Duque 3:00,
         // Morse 4:00, Cook 5:00.
-        // Title is Aria Sahota's "FINAL (APPROVED BY DR. COOK)". The summary
-        // she sent Sep 1 was marked a draft; Sara has since placed it in the
-        // tracker's description column and asked for the site to match, so it
-        // is published from there. Replace if BioReset sends a final edit.
+        // Title is Aria Sahota's "FINAL (APPROVED BY DR. COOK)".
+        // Sep 18 2026: description replaced with BioReset's revised lecture
+        // summary ("REVISED - PepMed 2026 - Lecture Summary.pdf", dated
+        // Sep 17, Aria Sahota's "URGENT | Submission" email). Overview and
+        // learning objectives are verbatim from that PDF; it supersedes the
+        // Sep 1 draft that had been published from the tracker.
         period: 'afternoon', time: '5:00 PM', title: 'Peptide Biology and Clinical Applications', type: 'session',
         topic: '60-minute CME lecture',
         speakers: [{ name: 'Dr. Matt Cook, MD, FAARM, ABAARM', org: 'Founder, BioReset Medical' }],
         description: [
-          'This 60-minute CME lecture gives clinicians a practical, mechanism-forward framework for translating peptide biology into responsible clinical decision-making. It examines molecular identity, mechanism, human evidence, product quality, safety, and regulatory status across seven clinically discussed peptides—BPC-157, TB-500 (thymosin β4), KPV, MOTS-c, Semax, Epitalon, and emideltide/DSIP, while helping clinicians distinguish biological plausibility from established clinical evidence.',
-          'Each peptide is presented through a consistent arc of identity, mechanism, clinical application, and measurement, with published evidence, mechanistic rationale, and clinical experience explicitly differentiated throughout. The lecture concludes by integrating these mechanisms into phenotype-directed peptide combinations for tissue repair, epithelial-barrier support, neuroregulation, and metabolic recovery, emphasizing rational peptide selection, product quality, therapeutic sequencing, objective monitoring, and clear criteria for continuation, modification, or discontinuation.',
+          'This lecture gives clinicians a practical, mechanism-forward framework for translating peptide biology into responsible clinical decisions. Its centerpiece is a complete mechanism inventory for the two repair peptides that dominate current practice — twelve proposed mechanisms for BPC-157 and ten for thymosin β4 / TB-500 — organized as a single repair program: protect the cells, perfuse the tissue, move the repair cells in and keep them alive, rebuild the matrix, and quiet inflammation and pain.',
+          'The lecture then shows that program at work in ultrasound-guided musculoskeletal practice through de-identified chart cases and two procedure videos, extends the same biology to regenerative aesthetics, and closes with a compressed survey of the remaining PCAC-reviewed peptides — KPV, Semax, Epitalon, MOTS-c, and DSIP. Throughout, the audience is helped to separate biological plausibility from established clinical evidence and to apply structured reasoning to patient selection, consent, dosing, monitoring, outcome measurement, and discontinuation.',
+          'Learning objectives:',
+          '(1) Explain how peptide identity and structure shape biological signaling — including why TB-500 (the 17–23 fragment) and full-length thymosin β4 are related but not interchangeable.',
+          '(2) Describe the twelve proposed mechanisms of BPC-157 and the ten of thymosin β4 / TB-500, and how they converge on migration, perfusion, matrix repair, and inflammation control.',
+          '(3) Apply mechanism-based reasoning to select single peptides and complementary combinations, including ultrasound-guided local delivery to a defined tissue target.',
+          '(4) Design monitoring, cycling, outcome measures, and discontinuation criteria for a therapeutic trial of one.',
+          '(5) Differentiate published evidence, mechanistic rationale, and clinical experience — and label each when presenting real-world cases.',
         ],
       },
     ],
