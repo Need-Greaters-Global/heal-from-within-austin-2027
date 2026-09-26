@@ -7,8 +7,8 @@ const NAV_LINKS = [
   { label: 'Program', href: '/#program' },
   { label: 'Speakers', href: '/#speakers' },
   { label: 'Venue', href: '/#venue' },
-  // Sep 15 2026: Sara asked where the shop is; the pop-up shop goes public.
-  { label: 'Shop', href: '/store' },
+  // Shop removed Sep 2026: the pop-up shop was pickup-only at the congress,
+  // and /store now redirects home (next.config.mjs).
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -53,7 +53,7 @@ export default function Navbar({ dark = true }) {
           ))}
         </nav>
 
-        <a href="/register" className="nav__cta">Get Tickets</a>
+        <a href="/#notify" className="nav__cta">Get Notified</a>
 
         <button
           className={`nav__hamburger ${mobileOpen ? 'nav__hamburger--open' : ''}`}
@@ -71,8 +71,8 @@ export default function Navbar({ dark = true }) {
             {label}
           </a>
         ))}
-        <a href="/register" className="nav__mobile-cta" onClick={() => setMobileOpen(false)}>
-          Get Tickets
+        <a href="/#notify" className="nav__mobile-cta" onClick={() => setMobileOpen(false)}>
+          Get Notified
         </a>
       </div>
     </header>

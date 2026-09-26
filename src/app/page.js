@@ -6,12 +6,8 @@ import ImageBreak from '@/components/ImageBreak/ImageBreak'
 import Speakers from '@/components/Speakers/Speakers'
 import Program from '@/components/Program/Program'
 import Venue from '@/components/Venue/Venue'
-import Registration from '@/components/Registration/Registration'
+import NextCongress from '@/components/NextCongress/NextCongress'
 import Footer from '@/components/Footer/Footer'
-
-// The registration block prints live prices, so the prerendered HTML must not
-// outlive the Aug 10 step-up. Hourly ISR fixes it without a manual redeploy.
-export const revalidate = 3600
 
 export default function Home() {
   return (
@@ -32,7 +28,7 @@ export default function Home() {
         <Venue />
       </ScrollReveal>
       <ScrollReveal>
-        <Registration />
+        <NextCongress />
       </ScrollReveal>
       <Footer />
     </>

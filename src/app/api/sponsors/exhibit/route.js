@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { SALES_CLOSED, salesClosedResponse } from '@/lib/sales'
 import { stripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
 import { checkoutLimiter } from '@/lib/rate-limit'
@@ -16,6 +17,9 @@ import { identityWhere, normalizeEmail, normalizeName } from '@/lib/registrant-i
 // registration ids ride in the intent metadata so the webhook and the browser
 // callback can confirm all three rows from the payment alone.
 export async function POST(request) {
+  // PepMed 2026 is over: nothing is for sale. See src/lib/sales.js.
+  if (SALES_CLOSED) return salesClosedResponse()
+
   const ip = request.headers.get('x-forwarded-for') || 'unknown'
   const { success } = checkoutLimiter(ip)
   if (!success) {

@@ -74,3 +74,8 @@ export const merchLimiter = rateLimit({ interval: 60000, limit: 30 })
 // clinical team sits behind the venue's one address — one clinician's typo
 // must not lock the organisers out of the dashboard, or the reverse.
 export const loungeTeamLimiter = rateLimit({ interval: 60000, limit: 10 })
+
+// "Get notified" signups for the next congress. Its own bucket so it cannot
+// spend the contact form's allowance; generous because a signup is one row and
+// a clinic or hospital shares one address.
+export const notifyLimiter = rateLimit({ interval: 300000, limit: 20 })

@@ -40,12 +40,11 @@ export default function Hero() {
 
         <div className="hero__bottom">
           <p className="hero__description">
-            Advancing the Science, Policy, and Practice
-            of Peptide Therapeutics — where physicians,
-            researchers, and legislators converge.
+            Thank you to everyone who joined us in Washington.
+            The next PepMed Congress will be announced soon.
           </p>
-          <a href="#register" className="hero__cta">
-            GET TICKETS
+          <a href="#notify" className="hero__cta">
+            GET NOTIFIED
             <svg className="hero__cta-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>

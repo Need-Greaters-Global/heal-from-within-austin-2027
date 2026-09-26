@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { SALES_CLOSED, salesClosedResponse } from '@/lib/sales'
 import { stripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
 import { checkoutLimiter } from '@/lib/rate-limit'
@@ -20,6 +21,9 @@ import { readAttribution } from '@/lib/attribution'
 // minute returned 429 and the page showed "Unable to start checkout". It also
 // left an abandoned intent in Stripe for every click (89 of the first 96).
 export async function POST(request) {
+  // PepMed 2026 is over: nothing is for sale. See src/lib/sales.js.
+  if (SALES_CLOSED) return salesClosedResponse()
+
   const ip = request.headers.get('x-forwarded-for') || 'unknown'
   const { success } = checkoutLimiter(ip)
   if (!success) {

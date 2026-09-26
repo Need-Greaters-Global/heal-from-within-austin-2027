@@ -1,0 +1,196 @@
+/* ===========================
+   Next Congress: "Get notified"
+   Same frame as the old Register block it replaced.
+   Text and control colours are picked for WCAG AA on white:
+   labels and fine print #4A5B6C (7:1), input borders #7A8B9C (3.4:1),
+   error #B3261E (6:1).
+   =========================== */
+
+.nc {
+  padding: 80px 0;
+  background: var(--color-bg);
+  scroll-margin-top: 80px;
+}
+
+.nc__inner {
+  width: 100%;
+  padding: 0 48px;
+}
+
+.nc__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nc__left {
+  display: flex;
+  align-items: flex-start;
+  padding: 40px 48px 40px 0;
+  border-right: 1px solid var(--color-border);
+}
+
+.nc__title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(3rem, 8vw, 7rem);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--color-black);
+}
+
+.nc__right {
+  padding: 40px 0 40px 48px;
+  display: flex;
+  align-items: center;
+}
+
+.nc__info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.nc__lead {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.nc__text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.nc__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nc__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.nc__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nc__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.nc__input {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-text-light);
+  border-radius: 0;
+  padding: 12px 14px;
+}
+
+.nc__input:focus-visible,
+.nc__submit:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
+.nc__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.nc__error {
+  font-size: 0.85rem;
+  color: #B3261E;
+}
+
+.nc__submit {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  background: var(--color-black);
+  padding: 18px 36px;
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.nc__submit:hover {
+  background: var(--color-text);
+}
+
+.nc__submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.nc__fine {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.03em;
+}
+
+.nc__done {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  padding: 16px 20px;
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-bg-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc__submit {
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .nc__inner {
+    padding: 0 20px;
+  }
+
+  .nc__content {
+    grid-template-columns: 1fr;
+  }
+
+  .nc__left {
+    border-right: none;
+    padding: 40px 0 24px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .nc__right {
+    padding: 32px 0;
+  }
+
+  .nc__row {
+    grid-template-columns: 1fr;
+  }
+}

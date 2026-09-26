@@ -27,7 +27,7 @@ export const AUDIENCES = [
   {
     id: 'waitlist',
     label: 'Waitlist',
-    description: 'Coming-soon signups who have not unsubscribed.',
+    description: 'Coming-soon and "Get notified" signups who have not unsubscribed.',
   },
   {
     id: 'contacts',

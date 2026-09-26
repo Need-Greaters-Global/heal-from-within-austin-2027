@@ -8,6 +8,8 @@ import { SITE_URL } from '@/lib/site';
 //   /sponsors           307s to / while sponsorship is off the public site
 //                       (see the redirect in next.config.mjs); put it back here
 //                       when that redirect is removed
+//   /register, /store   307 to / since PepMed 2026 ended (same file); so do
+//   /exhibit, /lounge   /exhibit, /lounge and /invite/*
 //   /sponsors/thank-you  post-transaction confirmation
 //   /register/success    post-checkout confirmation, needs a Stripe session id
 //   /invite/*            personal invitations; the path IS the credential, so
@@ -20,11 +22,9 @@ import { SITE_URL } from '@/lib/site';
 // distrust. Omitting it is better than inventing it.
 const ROUTES = [
   { path: '/', changeFrequency: 'weekly', priority: 1.0 },
-  { path: '/register', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/contact', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/app', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/pepcheck', changeFrequency: 'monthly', priority: 0.6 },
-  { path: '/store', changeFrequency: 'weekly', priority: 0.6 },
   { path: '/privacy', changeFrequency: 'yearly', priority: 0.2 },
   { path: '/terms', changeFrequency: 'yearly', priority: 0.2 },
 ];

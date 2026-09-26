@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { SALES_CLOSED, salesClosedResponse } from '@/lib/sales'
 import { prisma } from '@/lib/prisma'
 import { compRegisterLimiter } from '@/lib/rate-limit'
 import { redeemInviteCode, releaseInviteCode, inviteMessage, INVITE_TICKET_ID } from '@/lib/invite'
@@ -21,6 +22,9 @@ import { readAttribution } from '@/lib/attribution'
 // they meet here rather than in a second route that would have to repeat all
 // three.
 export async function POST(request) {
+  // PepMed 2026 is over: nothing is for sale. See src/lib/sales.js.
+  if (SALES_CLOSED) return salesClosedResponse()
+
   const ip = request.headers.get('x-forwarded-for') || 'unknown'
   const { success } = compRegisterLimiter(ip)
   if (!success) {

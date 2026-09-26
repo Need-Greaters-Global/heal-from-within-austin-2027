@@ -10,9 +10,9 @@ const NAV_COLS = [
     ],
   },
   {
-    title: 'Attend',
+    title: 'Stay in Touch',
     links: [
-      { label: 'Register', href: '/register' },
+      { label: 'Get Notified', href: '/#notify' },
       { label: 'Contact', href: '/contact' },
     ],
   },

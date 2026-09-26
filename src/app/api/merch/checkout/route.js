@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { SALES_CLOSED, salesClosedResponse } from '@/lib/sales'
 import { stripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
 import { merchLimiter } from '@/lib/rate-limit'
@@ -16,6 +17,9 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const clean = (value, max) => String(value ?? '').trim().slice(0, max)
 
 export async function POST(request) {
+  // PepMed 2026 is over: nothing is for sale. See src/lib/sales.js.
+  if (SALES_CLOSED) return salesClosedResponse()
+
   const ip = request.headers.get('x-forwarded-for') || 'unknown'
   const { success } = merchLimiter(ip)
   if (!success) {
