@@ -20,7 +20,6 @@ const NAV_COLS = [
     title: 'Organization',
     links: [
       { label: 'PepMed.org', href: 'https://pepmed.org' },
-      { label: 'Pepipedia.com', href: 'https://pepipedia.com' },
       { label: '503bs.org', href: 'https://503bs.org' },
     ],
   },
