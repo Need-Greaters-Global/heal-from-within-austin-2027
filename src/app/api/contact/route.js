@@ -2,10 +2,14 @@ import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { notifyAdmins, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
 import { contactLimiter, contactIpLimiter } from '@/lib/rate-limit'
+import { clientIp } from '@/lib/client-ip'
+import { spamReason } from '@/lib/spam-guard'
 
 // Server-side gate for what lands in Postgres and the notification email;
 // the website form and the conference app both cap client-side too.
 const MAX = { name: 200, email: 320, organization: 300, message: 5000 }
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 function escapeHtml(value) {
   return String(value).replace(
@@ -15,7 +19,9 @@ function escapeHtml(value) {
 }
 
 export async function POST(request) {
-  const ip = request.headers.get('x-forwarded-for') || 'unknown'
+  // Not the raw x-forwarded-for header: that is caller-supplied, so keying the
+  // limiters on it let one sender mint a fresh bucket per request.
+  const ip = clientIp(request.headers)
 
   try {
     const body = await request.json()
@@ -38,6 +44,27 @@ export async function POST(request) {
         { error: 'Message is too long' },
         { status: 400 }
       )
+    }
+
+    // The form has always checked this in the browser, and nothing checked it
+    // here, so anything at all could be stored as a reply-to address.
+    if (!EMAIL_RE.test(String(email).trim())) {
+      return NextResponse.json(
+        { error: 'Please enter a valid email address.' },
+        { status: 400 }
+      )
+    }
+
+    // Checked before the rate limiters so a bot cannot spend the allowance of
+    // whichever address it is sharing.
+    //
+    // Answered with the same 200 a real sender gets, and nothing is stored or
+    // emailed. Telling a bot it was caught is telling its author which field
+    // to change; silence costs a campaign weeks before anyone notices.
+    const spam = spamReason(body)
+    if (spam) {
+      console.warn(`Contact submission dropped as spam (${spam}).`)
+      return NextResponse.json({ success: true })
     }
 
     // Per-sender bucket (ip+email) so a venue full of attendees behind one
@@ -77,6 +104,8 @@ export async function POST(request) {
 
     return NextResponse.json({ success: true })
   } catch (error) {
+    // Was swallowed silently, which is how a broken contact form stays broken.
+    console.error('Contact form submission failed:', error)
     return NextResponse.json(
       { error: 'Something went wrong. Please try again.' },
       { status: 500 }

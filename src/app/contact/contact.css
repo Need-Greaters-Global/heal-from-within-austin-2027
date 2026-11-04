@@ -222,3 +222,13 @@ a.ct-main__info-value:hover {
     padding: calc(var(--header-height) + 40px) 20px 60px;
   }
 }
+
+/* Honeypot. Moved out of sight rather than `display: none`, because some bots
+   skip fields that are hidden outright but fill anything still in the DOM. */
+.ct-form__hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

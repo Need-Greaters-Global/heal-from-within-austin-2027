@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Navbar from '@/components/Navbar/Navbar'
 import Footer from '@/components/Footer/Footer'
 import './contact.css'
@@ -15,6 +15,20 @@ export default function ContactPage() {
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState('')
+
+  // Two bot guards, neither of which a real sender ever notices.
+  //
+  // `hpField` is a honeypot: positioned off-screen and hidden from assistive
+  // technology, so only something filling in every input it can find will
+  // touch it. `startedAt` is when this page became interactive, and the gap to
+  // submit goes up with the request; a request sent straight at the API, with
+  // no page behind it, carries no plausible gap.
+  //
+  // The clock starts on mount rather than on the first keystroke on purpose: a
+  // browser that autofills name and email may not fire React's change event,
+  // and a visitor who never "typed" would otherwise look instant.
+  const [hpField, setHpField] = useState('')
+  const startedAt = useRef(Date.now())
 
   function handleChange(e) {
     setFormData({ ...formData, [e.target.name]: e.target.value })
@@ -40,7 +54,11 @@ export default function ContactPage() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          hp_field: hpField,
+          elapsedMs: Date.now() - startedAt.current,
+        }),
       })
 
       if (!res.ok) {
@@ -161,6 +179,22 @@ export default function ContactPage() {
                   rows={4}
                   value={formData.message}
                   onChange={handleChange}
+                />
+              </div>
+
+              {/* Honeypot. Hidden from people and from screen readers, and
+                  left out of the tab order, so anything that fills it in is
+                  not a visitor. */}
+              <div className="ct-form__hp" aria-hidden="true">
+                <label htmlFor="website">Website</label>
+                <input
+                  id="website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={hpField}
+                  onChange={(e) => setHpField(e.target.value)}
                 />
               </div>
 
