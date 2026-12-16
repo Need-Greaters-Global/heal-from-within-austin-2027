@@ -16,13 +16,17 @@ import { SITE_URL } from '@/lib/site';
 //                        it is kept out of here and marked noindex on the page
 //                        rather than named in robots.txt, which would publish
 //                        the very address it is meant to protect
+//   /contact            now the Heal From Within page and marked noindex until
+//                       the conference is announced; a noindex page named in a
+//                       sitemap is a contradiction, so it comes out and goes
+//                       back when Austin goes public
+//   /coming-soon        the Austin poster, also noindex for the same reason
 //
 // No <lastmod> is emitted. Nothing here tracks a real per-page modified date,
 // and stamping every URL with the build time would be a value Google is told to
 // distrust. Omitting it is better than inventing it.
 const ROUTES = [
   { path: '/', changeFrequency: 'weekly', priority: 1.0 },
-  { path: '/contact', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/app', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/pepcheck', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/privacy', changeFrequency: 'yearly', priority: 0.2 },

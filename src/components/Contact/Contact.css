@@ -1,0 +1,371 @@
+/* ==========================================================================
+   Contact — Heal From Within, Austin 2027
+
+   The poster's language applied to a page that has to hold a form: the same
+   navy ground, the same masthead, hairline rules at the same weight, the
+   display face for the one title. The left column says what this page is for,
+   the right one takes the message.
+
+   Everything is scoped under .cn so the inherited PepMed rules in globals.css,
+   which colour every h1 black and set it in Playfair, do not reach in. The
+   old contact page's own styles (.ct-*) are gone with it.
+   ========================================================================== */
+
+.cn {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background-color: var(--hfw-navy);
+  font-family: var(--hfw-font);
+}
+
+/* --------------------------------------------------------------------------
+   The ground
+
+   The pattern, not the poster's film: that film is the poster's one gesture
+   and weighs 3.5 MB. Same three marks, same few percent of white over navy.
+   -------------------------------------------------------------------------- */
+
+.cn__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cn__pattern {
+  position: absolute;
+  inset: -10%;
+  background-image:
+    url('/brand/logo/png/hfw-austin-2027-h-one-ink-white.png'),
+    url('/brand/logo/png/hfw-austin-2027-lectern-one-ink-white.png'),
+    url('/brand/logo/png/hfw-austin-2027-helix-one-ink-white.png');
+  background-size: 116px 116px;
+  background-position: 0 0, 58px 66px, 30px 128px;
+  background-repeat: repeat;
+  /* Quieter than the poster's. There the pattern only ever showed with no film
+     behind it; here it is what the whole page sits on, and at 0.035 the marks
+     started reading as a picture rather than as texture. */
+  opacity: 0.024;
+}
+
+/* Holds the foot and the right-hand column down so the form's hairlines read
+   against something settled rather than against the texture. */
+.cn__wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      120% 90% at 30% 20%,
+      rgba(11, 42, 74, 0) 0%,
+      rgba(9, 34, 60, 0.45) 60%,
+      rgba(6, 24, 43, 0.85) 100%
+    ),
+    linear-gradient(to bottom, rgba(6, 24, 43, 0.55) 0%, rgba(6, 24, 43, 0) 42%);
+}
+
+/* --------------------------------------------------------------------------
+   Composition — the poster's padding, so the two routes line up at the edges
+   -------------------------------------------------------------------------- */
+
+.cn__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: clamp(12px, 1.6vw, 24px) clamp(20px, 3.2vw, 46px) clamp(20px, 3.2vw, 46px);
+  gap: clamp(28px, 5vh, 64px);
+}
+
+.cn__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cn__home {
+  display: block;
+  line-height: 0;
+}
+
+/* Smaller than the poster's: here the mark is a way back, not the subject. */
+.cn__logo {
+  display: block;
+  width: min(24vw, 320px);
+  height: auto;
+}
+
+.cn__nav {
+  display: flex;
+  gap: 22px;
+  padding-top: 6px;
+}
+
+.cn__navlink {
+  color: var(--hfw-white);
+  font-size: var(--hfw-size-label);
+  font-weight: var(--hfw-weight-semibold);
+  letter-spacing: var(--hfw-tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.cn__navlink:hover,
+.cn__navlink:focus-visible {
+  opacity: 1;
+}
+
+.cn__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 96px);
+  margin-top: auto;
+  margin-bottom: auto;
+  padding: clamp(16px, 4vh, 48px) 0;
+}
+
+/* --------------------------------------------------------------------------
+   The left column
+   -------------------------------------------------------------------------- */
+
+/* Capitals in the display face, set the way the poster's statement is: normal
+   weight, leading closed right up under the cap height. Ranged left here
+   rather than centred, because a column of running text sits under it. */
+.cn__title {
+  margin: 0 0 clamp(20px, 3vh, 36px);
+  max-width: 12ch;
+  font-family: var(--ch-display);
+  font-size: clamp(34px, 5vw, 76px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: var(--hfw-white);
+}
+
+.cn__notes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 46ch;
+}
+
+.cn__note {
+  margin: 0;
+  color: var(--hfw-mist);
+  font-size: var(--hfw-size-body);
+  font-weight: var(--hfw-weight-regular);
+  line-height: var(--hfw-leading-body);
+}
+
+.cn__mail,
+.cn__back {
+  color: var(--hfw-white);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  transition: border-color 0.2s ease;
+}
+
+.cn__mail:hover,
+.cn__mail:focus-visible,
+.cn__back:hover,
+.cn__back:focus-visible {
+  border-bottom-color: var(--hfw-white);
+}
+
+.cn__back {
+  font-size: var(--hfw-size-label);
+  font-weight: var(--hfw-weight-semibold);
+  letter-spacing: var(--hfw-tracking-label);
+  text-transform: uppercase;
+  padding-bottom: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   The form
+
+   Underlined fields rather than boxes: the same hairline the box of facts and
+   the links are drawn with, so the page holds one rule weight throughout.
+   -------------------------------------------------------------------------- */
+
+.cn__form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.4vh, 28px);
+}
+
+.cn__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(18px, 2vw, 28px);
+}
+
+.cn__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cn__label {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: var(--hfw-size-label);
+  font-weight: var(--hfw-weight-semibold);
+  letter-spacing: var(--hfw-tracking-label);
+  text-transform: uppercase;
+}
+
+.cn__input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 0;
+  padding: 8px 0;
+  background: transparent;
+  color: var(--hfw-white);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: var(--hfw-weight-regular);
+  line-height: 1.4;
+  transition: border-color 0.2s ease;
+}
+
+.cn__input:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.7);
+}
+
+.cn__input:focus {
+  outline: none;
+  border-bottom-color: var(--hfw-white);
+}
+
+.cn__textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.cn__honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+/* The poster's button, unchanged: white pill, display face, capitals. Sized to
+   its words here instead of the column. */
+.cn__cta {
+  align-self: flex-start;
+  border: 1px solid var(--hfw-white);
+  border-radius: 999px;
+  padding: 13px 30px;
+  background: var(--hfw-white);
+  color: var(--hfw-navy);
+  font-family: var(--ch-display);
+  font-size: clamp(14px, 1.1vw, 17px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cn__cta:hover:not(:disabled),
+.cn__cta:focus-visible {
+  background: var(--hfw-mist);
+}
+
+.cn__cta:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.cn__error {
+  margin: 0;
+  color: var(--hfw-red-on-navy);
+  font-size: var(--hfw-size-small);
+}
+
+/* Replaces the form in place once a message is away, so the column does not
+   jump and nothing invites a second send. */
+.cn__done {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 2px solid rgba(255, 255, 255, 0.82);
+  padding-top: clamp(20px, 3vh, 32px);
+  max-width: 44ch;
+}
+
+.cn__donetitle {
+  margin: 0;
+  font-family: var(--ch-display);
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--hfw-white);
+}
+
+/* --------------------------------------------------------------------------
+   The foot: the two facts the poster states in its box, as one quiet line
+   -------------------------------------------------------------------------- */
+
+.cn__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(20px, 3vw, 44px);
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  padding-top: clamp(14px, 2vh, 22px);
+}
+
+.cn__facts {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: var(--hfw-size-label);
+  font-weight: var(--hfw-weight-semibold);
+  letter-spacing: var(--hfw-tracking-label);
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Narrow screens: one column, the title above the form
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .cn__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(28px, 5vh, 44px);
+  }
+}
+
+@media (max-width: 640px) {
+  .cn__logo {
+    width: 54%;
+  }
+
+  .cn__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cn__cta {
+    align-self: stretch;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cn__navlink,
+  .cn__input,
+  .cn__cta,
+  .cn__mail,
+  .cn__back {
+    transition: none;
+  }
+}
