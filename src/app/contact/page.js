@@ -19,16 +19,32 @@ const cinzel = Cinzel({
   variable: '--font-cinzel',
 })
 
+const DESCRIPTION = `Write to the organizers of Heal From Within, ${CONFERENCE.dateline}, ${CONFERENCE.venue.join(', ')}.`
+
 export const metadata = {
-  // Absolute, because the root layout still carries the first conference's
-  // title template ("%s | PepMed 2026"). Until that layout is rewritten for
-  // Austin, every page that states its own title has to opt out of it: the
-  // naming rule allows no "Heal From Within ... PepMed" construction anywhere.
-  title: { absolute: 'Contact | Heal From Within 2027' },
-  description: `Write to the organizers of Heal From Within, ${CONFERENCE.dateline}, ${CONFERENCE.venue.join(', ')}.`,
-  // The site is not announced yet, and this page states nothing a search
-  // result should carry while the front page is still a coming-soon poster.
-  robots: { index: false, follow: false },
+  // The root layout's template makes this "Contact | Heal From Within 2027".
+  title: 'Contact',
+  description: DESCRIPTION,
+  alternates: { canonical: '/contact' },
+  // Repeated rather than inherited: a page's openGraph replaces the root
+  // layout's whole object, image included.
+  openGraph: {
+    title: 'Contact',
+    description: DESCRIPTION,
+    url: '/contact',
+    siteName: 'Heal From Within 2027',
+    type: 'website',
+    locale: 'en_US',
+    images: [
+      {
+        url: '/home/og-heal-from-within-2027.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Heal From Within. April 19 and 20, 2027, Four Seasons Hotel, Austin, Texas.',
+      },
+    ],
+  },
+  // Inherited from the root layout: noindex until the conference is announced.
 }
 
 export default function ContactPage() {

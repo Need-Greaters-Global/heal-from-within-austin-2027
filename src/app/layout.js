@@ -5,42 +5,61 @@ import GoogleAnalytics from '@/components/Analytics/GoogleAnalytics'
 import LinkedInInsight from '@/components/Analytics/LinkedInInsight'
 import { SITE_URL } from '@/lib/site'
 
+const DESCRIPTION =
+  'Heal From Within. Two days on medical freedom, price transparency and the supply chain. ' +
+  'April 19 and 20, 2027, Four Seasons Hotel, Austin, Texas.'
+
 export const metadata = {
   // Resolves the relative Open Graph and Twitter image paths below, and any
   // canonical URL, against the real domain instead of localhost.
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'PepMed 2026 | Regenerative Health World Congress',
-    template: '%s | PepMed 2026',
+    default: 'Heal From Within 2027',
+    template: '%s | Heal From Within 2027',
   },
-  description: 'PepMed 2026 — the Regenerative Health World Congress, hosted by the American Academy of Peptide Medicine. Advancing the Science, Policy, and Practice of Peptide Therapeutics. September 17–18, 2026, Washington, DC.',
-  keywords: ['PepMed', 'PepMed 2026', 'Regenerative Health World Congress', 'regenerative health', 'peptide medicine', 'AAPM', 'medical conference', 'Washington DC', 'peptide therapeutics', 'congress 2026'],
-  authors: [{ name: 'American Academy of Peptide Medicine' }],
+  description: DESCRIPTION,
+  keywords: [
+    'Heal From Within',
+    'Heal From Within 2027',
+    'medical freedom conference',
+    'price transparency',
+    'peptide supply chain',
+    'key starting material',
+    'domestic manufacturing',
+    'outsourcing facility',
+    '503B',
+    'Austin conference 2027',
+    'Four Seasons Austin',
+  ],
+  authors: [{ name: 'Heal From Within' }],
+  applicationName: 'Heal From Within 2027',
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'PepMed 2026 | Regenerative Health World Congress',
-    description: 'PepMed 2026 — the Regenerative Health World Congress, hosted by the American Academy of Peptide Medicine. 2 days, 20+ sessions. September 17–18, 2026.',
+    title: 'Heal From Within 2027',
+    description: DESCRIPTION,
     type: 'website',
     locale: 'en_US',
-    siteName: 'PepMed 2026',
+    siteName: 'Heal From Within 2027',
+    url: '/',
     images: [
       {
-        url: '/home/DC_panorama.png',
+        url: '/home/og-heal-from-within-2027.jpg',
         width: 1200,
         height: 630,
-        alt: 'PepMed 2026 — Regenerative Health World Congress, Washington, DC',
+        alt: 'Heal From Within. April 19 and 20, 2027, Four Seasons Hotel, Austin, Texas.',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PepMed 2026 | Regenerative Health World Congress',
-    description: 'PepMed 2026 — the Regenerative Health World Congress. September 17–18, 2026, Washington, DC.',
-    images: ['/home/DC_panorama.png'],
+    title: 'Heal From Within 2027',
+    description: DESCRIPTION,
+    images: ['/home/og-heal-from-within-2027.jpg'],
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  // The site is not announced. robots.js says the same thing to crawlers at
+  // the door; this says it again per page, which is the half a crawler that
+  // ignores robots.txt still honours. Both flip together on announcement.
+  robots: { index: false, follow: false },
   // Search Console's HTML-tag verification method. Set
   // NEXT_PUBLIC_GSC_VERIFICATION to the token from the meta tag Google offers
   // and it renders itself; leave it unset and nothing is emitted. Only needed
@@ -55,7 +74,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/favicon.ico" />
         <link
           rel="preconnect"
           href="https://fonts.googleapis.com"
@@ -68,12 +86,6 @@ export default function RootLayout({ children }) {
         <link
           href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
           rel="stylesheet"
-        />
-        <link
-          rel="preload"
-          href="/home/hero_montage.mp4"
-          as="video"
-          type="video/mp4"
         />
       </head>
       <body>
