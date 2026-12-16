@@ -158,17 +158,22 @@ export const SCATTER = {
 // program-data.js (plus 2 keynotes and 3 remarks), across two days. Its own
 // copy said "20+ sessions", which agrees.
 //
-// Attendance is deliberately absent. The register page records that the
-// "limited to 300 attendees" cap was dropped, and the "300+ physicians" line
-// elsewhere is a sponsor-facing reach claim, not a headcount. Nobody should
-// put a number on the room until Sara gives the real one.
+// The attendance figure is Sara's, given on 2026-12-16: "Around 400 people
+// attended". It is the only number here that is not countable from the first
+// conference's own site, so it is written as she gave it, with the "around"
+// kept. The site's other two numbers for the room are not usable and are not
+// used: the register page's "limited to 300 attendees" cap was dropped before
+// the event, and "300+ physicians" was a sponsor-facing reach claim.
+//
+// It replaces "Bench to bedside.", which was the one caption in the stack that
+// stated nothing. Five prints, five facts.
 export const PRINTS = {
   bleed: '/offsite/bleed.jpg',
   steps: [
     { src: '/offsite/p1.jpg', caption: 'Two days.' },
     { src: '/offsite/p2.jpg', caption: '55 speakers.' },
     { src: '/offsite/p3.jpg', caption: '23 sessions.' },
-    { src: '/offsite/p4.jpg', caption: 'Bench to bedside.' },
+    { src: '/offsite/p4.jpg', caption: 'Around 400 in the room.' },
     { src: '/offsite/p5.jpg', caption: 'Austin, April 2027.' },
   ],
 }

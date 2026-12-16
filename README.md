@@ -13,9 +13,11 @@ Read this before using anything in the repository as if it were settled.
   arrangements re-set from the delivered artwork in `public/brand/`. No letter
   was redrawn, but the kit has no horizontal form and these are a proposal.
   They need the designer's sign-off.
-- **The display typeface.** The poster and the contact page are set in Cinzel,
-  standing in for Forvm Roman, which is commercial and not licensed here. The
-  brand guidelines allow one typeface; a second one is an open question.
+- **One typeface.** The poster and the contact page are set in the brand sans
+  throughout. Cinzel stood in for Forvm Roman here until 2026-12-16, when Sara
+  said she did not like it; the second face was dropped rather than swapped,
+  which is also what the brand guidelines ask for. There is no open question
+  about a display serif any more.
 - **Messina Sans is not licensed for the web.** `--hfw-font` falls through to
   the system stack, so the pages are drawn at the right weights and sizes but
   not yet in the right letterforms.
@@ -25,8 +27,8 @@ Read this before using anything in the repository as if it were settled.
   on the backdrop and on the stage screen, so each one is a decision about what
   the new conference is seen standing on, not a free slot.
 - **The figures.** 55 speakers, 23 sessions, two days: counted from the first
-  conference's own site. No attendance number is stated anywhere, because
-  nobody has given us the real one.
+  conference's own site. The attendance figure, around 400, is Sara's, given
+  on 2026-12-16; it is the only one nobody can check against a page.
 
 Two rules carry over from the first event and hold everywhere in this
 repository: **no CE or CME accreditation claims**, and no long dashes in
