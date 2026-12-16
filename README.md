@@ -20,9 +20,10 @@ Read this before using anything in the repository as if it were settled.
   the system stack, so the pages are drawn at the right weights and sizes but
   not yet in the right letterforms.
 - **The photographs.** Every picture under `public/offsite/` is from the first
-  conference in Washington, September 2026. Their use on a Heal From Within
-  page has not been approved by the client, and the photographer's delivery
-  marks them confidential. They are placeholders for a design review.
+  conference in Washington, September 2026. The client approved their use on
+  this site on 2026-12-16. They still carry the first event's name on lanyards,
+  on the backdrop and on the stage screen, so each one is a decision about what
+  the new conference is seen standing on, not a free slot.
 - **The figures.** 55 speakers, 23 sessions, two days: counted from the first
   conference's own site. No attendance number is stated anywhere, because
   nobody has given us the real one.

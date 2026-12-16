@@ -8,9 +8,13 @@ import MANIFEST from './photo-manifest.json'
 //
 // The first 16 are the reception and the hallways and carry no old branding.
 // The rest are the stage, where the PEPMED 2026 backdrop fills the frame.
-// `clean` in the manifest says which is which. Ali's call to use the branded
-// ones while the design is judged; Sara has still not approved any of them for
-// a Heal From Within page. See PROJECT.md on the naming rule.
+// `clean` in the manifest says which is which, and the field opens on the
+// clean ones.
+//
+// Sara approved using these on the Heal From Within site on 2026-12-16. That
+// settles permission, not judgement: a frame with the old name legible across
+// the backdrop still shows this conference standing on the last one, which is
+// the separation the naming decision was made to draw. See PROJECT.md.
 //
 // photo-manifest.json carries each file's real pixel size, so the scatter uses
 // the shapes the camera actually produced rather than invented ones.

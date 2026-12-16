@@ -3,9 +3,9 @@ import { SITE_URL } from '@/lib/site';
 // Heal From Within has not been announced. Until it is, nothing here should be
 // in a search index, for two reasons:
 //
-//   1. The Austin pages are drafts. The wordmark lockup, the display face and
-//      every photograph on them are proposals waiting on approval, and a
-//      search result is a publication.
+//   1. The Austin pages are drafts. The wordmark lockup and the display face
+//      are still proposals waiting on approval, and a search result is a
+//      publication.
 //   2. Most of the routes are still the first conference's. Letting those be
 //      indexed at this address would put PepMed 2026's pages under the Heal
 //      From Within name, which is exactly the separation the naming decision
