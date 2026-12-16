@@ -85,5 +85,19 @@ export const CONFERENCE = {
   // sits, and across the foot, where the display line and the button sit. The
   // wash over it is already tuned for white type on a dark image. The pattern
   // steps aside when this is set: texture under a picture is mud.
+  //
+  // It is downtown Austin at dusk, from the licensed stock cut for the sizzle
+  // reel (04-sizzle-reel/stock-austin). It replaced a close-up of vials on
+  // 2026-12-17: Sara asked for the city on the page and Elias said the old
+  // ground could be better, and a poster for a conference in Austin that
+  // showed no Austin was the weaker half of both notes. Dusk rather than day,
+  // because white type needs the dark, and it is a third of the file size the
+  // vials were.
+  //
+  // NOT the Four Seasons' own photographs. Those are in the sizzle reel's
+  // four-seasons-austin folder and they are the hotel's copyright: Michael's
+  // note of 2026-11-24 allows them in an internal reel and requires written
+  // permission from the hotel before any public release. This site is that
+  // release.
   media: { src: '/home/ground.mp4', poster: '/home/ground.jpg' },
 }
