@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import './ScatterGallery.css'
-import { PHOTOS, COVER_TARGET, SCATTER, DESIGN_WIDTH, FIELD } from './offsite-data'
+import { PHOTOS, COVER_TARGET, COVER_INDEX, SCATTER, DESIGN_WIDTH, FIELD } from './offsite-data'
 import { useTrackProgress, span, easeOut, lerp } from './use-track-progress'
 import Lightbox from './Lightbox'
 
@@ -64,8 +64,14 @@ export default function ScatterGallery() {
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`
 
       // Staggered entrance: the ones nearest the middle arrive first.
+      //
+      // It used to start at 0.14 and the outermost pictures did not finish
+      // until 0.46, past REVEAL_END. Scrolling off the poster you met a white
+      // screen with a paragraph on it for several hundred pixels and the
+      // field looked like it had failed to load. It now opens almost at once
+      // and the last one lands at 0.28, before the scene is called revealed.
       const d = Math.hypot(ph.x, ph.y) / Math.hypot(FIELD.w / 2, FIELD.h / 2)
-      const t = easeOut(span(p, 0.14 + d * 0.16, 0.3 + d * 0.16))
+      const t = easeOut(span(p, 0.03 + d * 0.13, 0.15 + d * 0.13))
       el.style.opacity = String(t)
 
       // The white copy inside each photo is pushed to sit exactly over the
@@ -88,13 +94,39 @@ export default function ScatterGallery() {
     const scale = lerp(1, tw / cw0, t)
     const cx = lerp(sw / 2, tx, t)
     const cy = lerp(sh / 2, ty, t)
-    cover.style.transform = `translate3d(${(cx - cw0 / 2).toFixed(1)}px, ${(cy - ch0 / 2).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`
+    // transform-origin is 0 0, so the scale grows the box down and to the
+    // right from wherever the translate puts its top left corner. Centring it
+    // therefore means subtracting half the SCALED size, not half the original:
+    // with the original the cover came to rest 393px left and 262px above the
+    // photo it is supposed to turn into, and only the opacity cut hid it.
+    const left = cx - (cw0 * scale) / 2
+    const top = cy - (ch0 * scale) / 2
+    cover.style.transform = `translate3d(${left.toFixed(1)}px, ${top.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`
 
     // Crop the 3:2 cover down to the target's shape as it lands.
-    const shown = ch0 * scale
-    const inset = shown > th ? ((shown - th) / 2 / shown) * 100 * t : 0
-    cover.style.clipPath = `inset(${inset.toFixed(2)}% 0%)`
+    //
+    // The crop is the FINAL fraction, eased in. It used to be recomputed each
+    // frame as "how much to cut so the shown height is exactly th pixels",
+    // which asks for a far bigger cut while the picture is still large: the
+    // crop climbed to 21% halfway through and fell back to 8%, so the cover
+    // pinched into a letterbox band and then opened out again. Against the
+    // frame it lands on now, both being 3:2, this is zero throughout.
+    const coverAspect = 3 / 2
+    const targetAspect = th > 0 ? tw / th : coverAspect
+    const crop = targetAspect > coverAspect ? (1 - coverAspect / targetAspect) / 2 : 0
+    cover.style.clipPath = `inset(${(crop * 100 * t).toFixed(2)}% 0%)`
     cover.style.opacity = t >= 1 ? '0' : '1'
+
+    // Hand the picture over at the instant the cover disappears.
+    //
+    // The photo under the cover is hidden by data-covered so the same picture
+    // is never drawn twice, and that attribute only cleared at REVEAL_END.
+    // The cover fades out at 0.22, so for the whole stretch between the two
+    // there was a blank grey rectangle sitting in the middle of the field
+    // where the picture should be, which read as an image that had failed to
+    // load. Now the two swap on the same frame.
+    const landedOn = photoRefs.current[COVER_INDEX]?.firstElementChild
+    if (landedOn) landedOn.style.opacity = t >= 1 ? '1' : '0'
 
     const done = p >= REVEAL_END
     if (done !== revealed) setRevealed(done)

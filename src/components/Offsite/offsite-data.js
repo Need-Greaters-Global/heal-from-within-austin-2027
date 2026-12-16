@@ -50,14 +50,50 @@ const CLEAR = { w: 150, h: 110 }
 // a smaller field than ninety-six did, so each one is drawn bigger.
 const WIDTHS = [230, 280, 330, 380, 440]
 
+// The one frame the cover flies into. /offsite/cover.jpg IS this picture at a
+// larger size, so the big image and the one it lands on are the same
+// photograph: the flight is truthful rather than a swap.
+//
+// It is placed by hand rather than left to the generator, because the
+// generator cannot know where the viewport will be. The field drifts while the
+// section is pinned, so "nearest the centre of the field" is not "in front of
+// the reader": with 44 pictures over a field twice the viewport's size, the
+// nearest one sat 636 design px above centre and the cover flew clean off the
+// top of the screen every time.
+const COVER_FRAME = '6611'
+
+// Up and left of the statement, clear of the words but inside the frame at
+// every width. In design px from the centre of the field.
+const COVER_SLOT = { x: -300, y: -150, w: 440 }
+
 function build() {
   const r = rng(SEED)
   const placed = []
   let guard = 0
   let i = 0
 
+  // The cover's landing spot goes down first, so everything else arranges
+  // itself around it and it is the one picture guaranteed to be where the
+  // reader is looking.
+  const coverIndex = MANIFEST.findIndex((m) => m.frame === COVER_FRAME)
+  if (coverIndex >= 0) {
+    const photo = MANIFEST[coverIndex]
+    placed.push({
+      id: coverIndex + 1,
+      src: photo.src,
+      w: COVER_SLOT.w,
+      h: Math.round((COVER_SLOT.w * photo.h) / photo.w),
+      x: COVER_SLOT.x,
+      y: COVER_SLOT.y,
+    })
+  }
+
   while (i < MANIFEST.length && guard < MANIFEST.length * 400) {
     guard += 1
+    if (i === coverIndex) {
+      i += 1
+      continue
+    }
     const photo = MANIFEST[i]
     const w = WIDTHS[Math.floor(r() * WIDTHS.length)]
     const h = Math.round((w * photo.h) / photo.w)
@@ -87,11 +123,16 @@ function build() {
 
 export const PHOTOS = build()
 
-// The photo the cover flies into when the scene pins. Picking one near the
-// middle keeps the flight short and readable.
-export const COVER_TARGET = PHOTOS.reduce((best, p) =>
-  Math.hypot(p.x, p.y) < Math.hypot(best.x, best.y) ? p : best,
-)
+// The photo the cover flies into, placed above in COVER_SLOT. Falling back to
+// the one nearest the centre keeps the section working if the frame is ever
+// dropped from the manifest.
+export const COVER_TARGET =
+  PHOTOS.find((p) => p.x === COVER_SLOT.x && p.y === COVER_SLOT.y) ||
+  PHOTOS.reduce((best, p) => (Math.hypot(p.x, p.y) < Math.hypot(best.x, best.y) ? p : best))
+
+// Where that photo sits in PHOTOS, so the animation loop can hand the picture
+// over to it the moment the cover finishes landing.
+export const COVER_INDEX = PHOTOS.findIndex((p) => p.id === COVER_TARGET.id)
 
 export const SCATTER = {
   cover: '/offsite/cover.jpg',
