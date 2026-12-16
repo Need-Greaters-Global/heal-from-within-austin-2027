@@ -187,15 +187,20 @@ export const SCATTER = {
 //
 // These five are different scenes at different distances, in that order:
 // frame 6641, two people talking under the welcome wall as the days begin;
-// 0201, one speaker alone; 9304, two of them mid-exchange; 6646, a room with
-// no space left in it; 6567, the group still arguing on the way out. Three
-// are the warm side of the hotel and two are the blue of the stage, so the
-// stack changes light as well as subject.
+// 4851, a lecture in progress with the slide still on the screen behind the
+// speaker; 9304, two of them mid-exchange; 7899, the ballroom with several
+// hundred people in it; 6567, the group still arguing on the way out.
 //
-// All five are cut from the full-size originals in
-// project_files/dc-2026-photos. The first attempt re-cropped two of the old
-// prints instead, which put the same photograph back on the page under a new
-// name; none of these five was in the stack before.
+// 4851 and 7899 arrived on 2026-12-16 in DH Events' own delivery, which is a
+// separate forty-four frames from the thirty-five chosen off Blake Belcher's
+// gallery, and they are the two pictures that set is missing. Nothing in the
+// first thirty-five shows anyone presenting, and nothing in it shows the room
+// full: every frame there is a seated panel, a reception or an empty lounge.
+// A caption about speakers over a lecture, and a caption about the number of
+// people over a full ballroom, are the two the stack could not state before.
+//
+// Sources: 6641, 9304 and 6567 from project_files/dc-2026-photos; 4851 and
+// 7899 from project_files/dc-2026-dh-events, retouched versions.
 export const PRINTS = {
   bleed: '/offsite/bleed.jpg',
   steps: [
