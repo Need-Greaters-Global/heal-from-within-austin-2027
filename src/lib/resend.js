@@ -40,8 +40,14 @@ export const resend = new Proxy(
 export const EMAIL_FROM = process.env.EMAIL_FROM || 'PepMed 2026 <noreply@pepmed.org>'
 
 // Internal notifications (new registration, contact form, sponsor inquiry) go
-// to the whole organizing side. Override with a comma-separated ADMIN_EMAIL.
-export const ADMIN_TO = (process.env.ADMIN_EMAIL || 'alifiratcobanoglu@gmail.com,sara@right-hand-co.com')
+// to the whole organizing side. Comma-separated, from ADMIN_EMAIL.
+//
+// The two real addresses used to sit here as a literal fallback. They came out
+// when this repository was made public: one of them is a client's own work
+// address, and a mailbox printed in a public repository is a mailbox that gets
+// harvested. Unset, this is empty and notifyAdmins logs instead of sending,
+// which is what already happens wherever RESEND_API_KEY is missing.
+export const ADMIN_TO = (process.env.ADMIN_EMAIL || '')
   .split(',')
   .map((address) => address.trim())
   .filter(Boolean)
