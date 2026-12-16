@@ -43,6 +43,11 @@ export default function NextCongress() {
 
     setStatus('sending')
     try {
+      // DEAD. /api/notify now requires an `audience`, which this form does not
+      // ask for and will not: it belongs to the first conference's home page,
+      // which redirects to /coming-soon. The sign-up that works is the one on
+      // the poster and the one at the foot of that page. This component goes
+      // when the old home page does.
       const res = await fetch('/api/notify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

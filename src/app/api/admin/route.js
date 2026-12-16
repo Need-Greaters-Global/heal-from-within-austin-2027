@@ -93,7 +93,7 @@ export async function GET(request) {
   let waitlist = []
   try {
     waitlist = await prisma.$queryRaw`
-      SELECT id, name, email, source, created_at AS "createdAt"
+      SELECT id, name, email, source, audience, created_at AS "createdAt"
       FROM waitlist_subscribers
       WHERE unsubscribed_at IS NULL
       ORDER BY created_at DESC`

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import './Notify.css'
+import { CONFERENCE } from '@/components/ComingSoon/conference'
 
 // The sign-up at the foot of the page, built the way the first conference's
 // coming-soon built it: a heading holding one side, the form the other, two
@@ -20,7 +21,7 @@ const IDLE = 'idle'
 const SENDING = 'sending'
 const DONE = 'done'
 
-const EMPTY = { name: '', email: '', website: '' }
+const EMPTY = { name: '', email: '', audience: '', website: '' }
 
 export default function Notify() {
   const [fields, setFields] = useState(EMPTY)
@@ -42,6 +43,10 @@ export default function Notify() {
       setError('Please enter your name and email.')
       return
     }
+    if (!fields.audience) {
+      setError(`${CONFERENCE.audienceLabel} Please choose one.`)
+      return
+    }
 
     setStatus(SENDING)
 
@@ -49,7 +54,12 @@ export default function Notify() {
       const response = await fetch('/api/notify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, website: fields.website }),
+        body: JSON.stringify({
+          name,
+          email,
+          audience: fields.audience,
+          website: fields.website,
+        }),
       })
       const result = await response.json().catch(() => ({}))
 
@@ -118,6 +128,28 @@ export default function Notify() {
                     maxLength={320}
                     required
                   />
+                </label>
+
+                {/* Its own row: the option labels are long enough that a
+                    third of the grid would cut them off. */}
+                <label className="nt__field nt__field--wide">
+                  <span className="nt__label">{CONFERENCE.audienceLabel}</span>
+                  <select
+                    className="nt__select"
+                    name="audience"
+                    value={fields.audience}
+                    onChange={change('audience')}
+                    required
+                  >
+                    <option value="" disabled>
+                      {CONFERENCE.audiencePlaceholder}
+                    </option>
+                    {CONFERENCE.audiences.map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {a.label}
+                      </option>
+                    ))}
+                  </select>
                 </label>
               </div>
 

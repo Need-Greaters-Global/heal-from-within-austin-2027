@@ -11,7 +11,7 @@ import { CONFERENCE } from './conference'
 // (see src/app/api/notify/route.js). `website` is that endpoint's honeypot: a
 // field people never see and bots fill in.
 
-const EMPTY = { name: '', email: '', website: '' }
+const EMPTY = { name: '', email: '', audience: '', website: '' }
 
 export default function WaitlistForm() {
   const [fields, setFields] = useState(EMPTY)
@@ -34,6 +34,10 @@ export default function WaitlistForm() {
       setError('Please enter your name and email.')
       return
     }
+    if (!fields.audience) {
+      setError(`${CONFERENCE.audienceLabel} Please choose one.`)
+      return
+    }
 
     setStatus('sending')
 
@@ -41,7 +45,12 @@ export default function WaitlistForm() {
       const response = await fetch('/api/notify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, website: fields.website }),
+        body: JSON.stringify({
+          name,
+          email,
+          audience: fields.audience,
+          website: fields.website,
+        }),
       })
 
       const result = await response.json().catch(() => ({}))
@@ -107,6 +116,28 @@ export default function WaitlistForm() {
             onChange={change('email')}
             required
           />
+        </label>
+
+        {/* The menu is as wide as the row on its own line: the option labels
+            run long and a third of a row truncates them to nothing useful. */}
+        <label className="ch__field ch__field--wide">
+          <span className="ch__sr">{CONFERENCE.audienceLabel}</span>
+          <select
+            className="ch__input ch__select"
+            name="audience"
+            value={fields.audience}
+            onChange={change('audience')}
+            required
+          >
+            <option value="" disabled>
+              {CONFERENCE.audienceLabel}
+            </option>
+            {CONFERENCE.audiences.map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.label}
+              </option>
+            ))}
+          </select>
         </label>
 
         {/* Honeypot. Hidden from people, left for bots. */}

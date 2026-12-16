@@ -161,6 +161,12 @@ model WaitlistSubscriber {
   name           String
   email          String    @unique
   source         String    @default("coming-soon")
+  // One of the ids in CONFERENCE.audiences (src/components/ComingSoon/conference.js):
+  // physician, pharmacy, industry, advocacy, policy, researcher, press, other.
+  // Asked on both Austin sign-up forms and refused by /api/notify if it is not
+  // on that list. Optional because every row written before Austin was built
+  // predates the question.
+  audience       String?
   createdAt      DateTime  @default(now()) @map("created_at")
   unsubscribedAt DateTime? @map("unsubscribed_at")
 

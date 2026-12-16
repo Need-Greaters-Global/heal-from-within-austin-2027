@@ -45,6 +45,33 @@ export const CONFERENCE = {
   // than selling a ticket.
   cta: 'Join the waitlist',
 
+  // Who is joining the list, asked on both sign-up forms.
+  //
+  // Sara wants the drug industry and advocacy groups separated out: this
+  // conference argues about the supply chain and about price, and who somebody
+  // is arguing from changes what they should be sent. The rest of the list is
+  // the first conference's roles carried over, with its "Pharmacist" widened to
+  // the outsourcing facilities the Austin programme is built around.
+  //
+  // The id is what the database stores and must never be reworded; the label
+  // is what the visitor reads and may be. Nothing here is a claim about who is
+  // invited: every option simply joins the same one list.
+  audiences: [
+    { id: 'physician', label: 'Physician or clinician' },
+    { id: 'pharmacy', label: 'Pharmacy or outsourcing facility (503B)' },
+    { id: 'industry', label: 'Drug industry' },
+    { id: 'advocacy', label: 'Advocacy group' },
+    { id: 'policy', label: 'Policy or government' },
+    { id: 'researcher', label: 'Researcher' },
+    { id: 'press', label: 'Press' },
+    { id: 'other', label: 'Other' },
+  ],
+
+  // The instruction over the list. A question rather than a label, because a
+  // bare "Audience" makes nobody reach for the menu.
+  audienceLabel: 'Who are you coming as?',
+  audiencePlaceholder: 'Select one',
+
   // Shown once someone is on the list.
   confirmation: 'You are on the list. We will write when registration opens.',
 

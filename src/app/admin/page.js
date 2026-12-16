@@ -11,7 +11,17 @@ import LoungeManager from './LoungeManager'
 import MerchManager from './MerchManager'
 import { downloadCsv } from '@/lib/csv'
 import { getTicket } from '@/lib/tickets'
+import { CONFERENCE } from '@/components/ComingSoon/conference'
 import './admin.css'
+
+// What the waitlist's `audience` column means, read from the same list the
+// sign-up forms offer. Rows written before the question was asked have none,
+// and an unknown id is shown as it was stored rather than hidden: a value this
+// page cannot name is something to notice, not something to swallow.
+function audienceLabel(id) {
+  if (!id) return 'not asked'
+  return CONFERENCE.audiences.find((a) => a.id === id)?.label || id
+}
 
 const ROLE_LABELS = {
   physician: 'Physician',
@@ -485,9 +495,15 @@ export default function AdminDashboard() {
               <button
                 className="admin__export"
                 onClick={() => downloadCsv(
-                  'pepmed-waitlist.csv',
-                  ['Name', 'Email', 'Source', 'Date'],
-                  waitlist.map((w) => [w.name, w.email, w.source, new Date(w.createdAt).toISOString()])
+                  'heal-from-within-waitlist.csv',
+                  ['Name', 'Email', 'Coming as', 'Source', 'Date'],
+                  waitlist.map((w) => [
+                    w.name,
+                    w.email,
+                    audienceLabel(w.audience),
+                    w.source,
+                    new Date(w.createdAt).toISOString(),
+                  ])
                 )}
                 disabled={waitlist.length === 0}
               >
@@ -503,6 +519,7 @@ export default function AdminDashboard() {
                     <tr>
                       <th>Name</th>
                       <th>Email</th>
+                      <th>Coming as</th>
                       <th>Source</th>
                       <th>Date</th>
                     </tr>
@@ -512,6 +529,7 @@ export default function AdminDashboard() {
                       <tr key={w.id}>
                         <td>{w.name}</td>
                         <td>{w.email}</td>
+                        <td>{audienceLabel(w.audience)}</td>
                         <td>{w.source}</td>
                         <td>{new Date(w.createdAt).toLocaleDateString()}</td>
                       </tr>
