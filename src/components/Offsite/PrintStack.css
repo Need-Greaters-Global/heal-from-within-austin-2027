@@ -143,11 +143,23 @@
    The lines and the progress dots
    -------------------------------------------------------------------------- */
 
+/* Elias asked for this on 2026-12-16: the line is hard to read wherever the
+   print behind it is bright or busy, and the prints change under a line that
+   does not. A bed of the brand navy under the words, fading out well before
+   the edges of the sheet, so it darkens the picture only where the type sits
+   rather than greying the whole print. It rides with the captions layer, so
+   it is there for every print and costs nothing per frame. */
 .ps__captions {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
+  background: radial-gradient(
+    46% 30% at 50% 50%,
+    rgba(5, 20, 36, 0.66) 0%,
+    rgba(5, 20, 36, 0.4) 52%,
+    rgba(5, 20, 36, 0) 100%
+  );
   pointer-events: none;
 }
 
