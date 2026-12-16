@@ -1,0 +1,274 @@
+/* ==========================================================================
+   Scatter gallery — the field of pictures that assembles while pinned
+
+   The track is tall and the stage inside it is sticky, so the page scrolls for
+   about three and a half screens while the scene stays still and scroll
+   position drives the animation instead.
+
+   --s is set from JavaScript on the stage: one scale factor that CSS and the
+   animation loop both use, so a photo's drawn size and its computed position
+   can never drift apart.
+   ========================================================================== */
+
+.sg {
+  position: relative;
+  height: 360lvh;
+  background: var(--hfw-white, #fff);
+}
+
+.sg__stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: hidden;
+  touch-action: pan-y; /* the page must still scroll on a phone */
+}
+
+.sg__field {
+  position: absolute;
+  inset: 0;
+  /* Above the statement. The paragraph has to be the thing underneath, or a
+     picture crossing it changes nothing and the knockout never shows. */
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   The pictures
+   -------------------------------------------------------------------------- */
+
+.sg__photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--w) * var(--s, 1) * 1px);
+  height: calc(var(--h) * var(--s, 1) * 1px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  /* Clips the knockout copy to the picture. Without this the white words and
+     their dark halo spill onto the page and the whole effect inverts. */
+  overflow: hidden;
+  background: #e9edf2;
+  opacity: 0;
+  cursor: default;
+  will-change: transform, opacity;
+}
+
+.sg__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease-out;
+}
+
+/* Hidden until the cover has landed on it, so the two are never both visible. */
+.sg__photo[data-covered] img {
+  opacity: 0;
+}
+
+.sg__stage[data-revealed] .sg__photo {
+  cursor: zoom-in;
+}
+
+.sg__stage[data-revealed] {
+  cursor: grab;
+}
+
+.sg__stage[data-revealed]:active {
+  cursor: grabbing;
+}
+
+@media (pointer: fine) {
+  .sg__stage[data-revealed] .sg__photo:hover img {
+    transform: scale(1.04);
+  }
+}
+
+.sg__photo:focus-visible {
+  outline: 2px solid var(--hfw-navy, #0b2a4a);
+  outline-offset: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   The statement, and the knockout copies that invert it
+
+   The paragraph sits behind everything. Each photo carries its own white copy
+   of the same words, pushed by JavaScript to land exactly on top of the real
+   one, so wherever a picture crosses the text the words turn white on the
+   picture instead of dark on the page.
+   -------------------------------------------------------------------------- */
+
+.sg__copy {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: min(30rem, 100% - 4rem);
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.sg__copy p,
+.sg__knockout {
+  margin: 0;
+  font-family: var(--hfw-font, system-ui, sans-serif);
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.sg__copy p {
+  color: var(--hfw-navy, #0b2a4a);
+}
+
+.sg__knockout {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* content-box, so the padding below grows the halo outwards instead of
+     eating into the width. The copy and its knockouts have to wrap on exactly
+     the same measure or the white words land between the dark ones. */
+  box-sizing: content-box;
+  /* Set from JS to the paragraph's measured width: inside a photo, a
+     percentage would resolve against the photo, not the stage. */
+  width: var(--copyw, 30rem);
+  /* The halo is the element's own background rather than a pseudo-element:
+     a background paints behind the element's text and nothing else, which is
+     exactly what is wanted and needs no z-index to arrange. */
+  padding: 2.5rem 3.5rem;
+  margin: -2.5rem -3.5rem;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), transparent);
+  color: rgba(255, 255, 255, 0.94);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   The cover that flies into the field
+   -------------------------------------------------------------------------- */
+
+.sg__cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: min(80%, 135svh);
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transform-origin: 0 0;
+  will-change: transform, clip-path;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Lightbox
+   -------------------------------------------------------------------------- */
+
+.sg__stage[data-focused] .sg__field,
+.sg__stage[data-focused] .sg__copy {
+  opacity: 0.08;
+}
+
+.sg__lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px 24px;
+  background: rgba(10, 14, 20, 0.92);
+  cursor: zoom-out;
+}
+
+.sg__frame {
+  margin: 0;
+  width: min(100%, 72rem);
+  max-height: calc(100svh - 12rem);
+  cursor: default;
+}
+
+.sg__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sg__close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  padding: 9px 20px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.sg__hint {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion: no pinning, no flight. The pictures become an ordinary
+   grid under the statement and the section is the height of its content.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .sg {
+    height: auto;
+  }
+
+  .sg__stage {
+    position: static;
+    height: auto;
+    padding: 64px 24px;
+  }
+
+  .sg__field {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 14px;
+  }
+
+  .sg__photo {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--w) / var(--h);
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .sg__photo[data-covered] img {
+    opacity: 1;
+  }
+
+  .sg__knockout,
+  .sg__cover {
+    display: none;
+  }
+
+  .sg__copy {
+    position: static;
+    width: auto;
+    max-width: 34rem;
+    margin: 0 auto 40px;
+    transform: none;
+  }
+}

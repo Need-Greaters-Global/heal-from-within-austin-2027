@@ -1,0 +1,439 @@
+/* ==========================================================================
+   Coming-soon poster — Heal From Within, Austin 2027
+
+   One screen, no scroll. Structure follows offforum.com: a dark full-bleed
+   ground, the logo placed large at the top left, a hairline table of the
+   facts under it, one centred display line at the foot, one button.
+
+   Two deliberate departures from the reference:
+
+   1. The reference sets its display line in a high-contrast serif. The brand
+      allows one typeface, Messina Sans, for the logo, the titles and the body
+      alike. So the display line is Messina Bold in capitals. The page reads
+      more Swiss and less fashion-editorial than the reference, which suits
+      "clinical and credible".
+   2. Messina Sans is not licensed for the web yet, so --hfw-font still falls
+      through to the system stack. The page is drawn at the right weights and
+      sizes; the letterforms arrive with the licence.
+
+   Everything is scoped under .ch so the old PepMed styles in globals.css,
+   which colour every h1 black and set it in Playfair, do not reach in.
+   ========================================================================== */
+
+.ch {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background-color: var(--hfw-navy);
+  font-family: var(--hfw-font);
+}
+
+/* --------------------------------------------------------------------------
+   The ground
+
+   The picture or film goes in through CONFERENCE.media in conference.js, one
+   line. While that is null this is the brand pattern on navy, which needs
+   nobody's permission.
+
+   The wash above it is already tuned to hold white type over a dark image.
+   Whatever goes in has to be dark, cool and calm in the top left, where the
+   logo sits: the brand forbids the logo on a busy picture.
+   -------------------------------------------------------------------------- */
+
+.ch__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ch__shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The three graphic marks repeating as texture, in a navy one step lighter
+   than the ground: white artwork at a few percent over navy. Never red, never
+   loud enough to read as a picture. */
+.ch__pattern {
+  position: absolute;
+  inset: -10%;
+  background-image:
+    url('/brand/logo/png/hfw-austin-2027-h-one-ink-white.png'),
+    url('/brand/logo/png/hfw-austin-2027-lectern-one-ink-white.png'),
+    url('/brand/logo/png/hfw-austin-2027-helix-one-ink-white.png');
+  background-size: 116px 116px;
+  background-position: 0 0, 58px 66px, 30px 128px;
+  background-repeat: repeat;
+  opacity: 0.035;
+}
+
+/* Darkens the edges and the foot so the type holds, and keeps the middle
+   calm for the logo. */
+.ch__wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      125% 95% at 46% 34%,
+      rgba(11, 42, 74, 0) 0%,
+      rgba(9, 34, 60, 0.5) 62%,
+      rgba(6, 24, 43, 0.9) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(6, 24, 43, 0.72) 0%,
+      rgba(6, 24, 43, 0.22) 30%,
+      rgba(6, 24, 43, 0) 48%,
+      rgba(6, 24, 43, 0.85) 100%
+    ),
+    /* The masthead and the box of facts live on the left, so that side is
+       held down whatever the film is doing behind them. */
+    linear-gradient(
+      to right,
+      rgba(6, 24, 43, 0.58) 0%,
+      rgba(6, 24, 43, 0.18) 32%,
+      rgba(6, 24, 43, 0) 52%
+    );
+}
+
+/* --------------------------------------------------------------------------
+   Composition
+   -------------------------------------------------------------------------- */
+
+.ch__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  /* Less at the top than at the sides and foot: the wordmark's viewBox starts
+     at the cap top with no bearing, so it sits close to the edge the way the
+     reference's does. */
+  padding: clamp(12px, 1.6vw, 24px) clamp(20px, 3.2vw, 46px) clamp(20px, 3.2vw, 46px);
+  gap: clamp(18px, 2.4vh, 34px);
+}
+
+.ch__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* The wordmark spans the top as a band, the table of facts sits under it:
+   the reference's arrangement, available now that the mark is one line. */
+.ch__mast {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(18px, 2.6vh, 34px);
+}
+
+/* The two-line wordmark is 3.43:1: wide enough to read across the top, compact
+   enough that it does not have to span the page to stay legible. Comfortably
+   above the 100px minimum width the guidelines set for the words alone. */
+.ch__logo {
+  display: block;
+  width: min(34vw, 480px);
+  height: auto;
+}
+
+.ch__nav {
+  display: flex;
+  gap: 22px;
+  padding-top: 6px;
+}
+
+.ch__navlink {
+  color: var(--hfw-white);
+  font-size: var(--hfw-size-label);
+  font-weight: var(--hfw-weight-semibold);
+  letter-spacing: var(--hfw-tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.ch__navlink:hover,
+.ch__navlink:focus-visible {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   The box of facts
+
+   Drawn the way the reference draws it: one outer rule and one vertical rule,
+   and nothing between the rows or between a label and its date. The columns
+   are held by the grid, not by cell borders.
+
+   The setting is the reference's too: one weight throughout, no tracking on
+   the capitals, leading just under the cap height. That departs from the
+   guidelines' label style, which is 13px SemiBold spaced capitals.
+   -------------------------------------------------------------------------- */
+
+.ch__facts {
+  display: flex;
+  align-self: flex-start;
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  color: var(--hfw-white);
+}
+
+.ch__dates {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: clamp(30px, 4.4vw, 76px);
+  row-gap: clamp(18px, 1.8vw, 28px);
+  margin: 0;
+  padding: clamp(18px, 1.9vw, 28px);
+}
+
+/* Drops each day/date pair straight into the grid as two cells. */
+.ch__date {
+  display: contents;
+}
+
+.ch__venue {
+  margin: 0;
+  padding: clamp(18px, 1.9vw, 28px);
+  border-left: 2px solid rgba(255, 255, 255, 0.82);
+}
+
+.ch__facts dt,
+.ch__facts dd,
+.ch__venue {
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: var(--hfw-weight-bold);
+  line-height: 1.06;
+}
+
+.ch__factlabel {
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+.ch__factdate {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Each line of the address keeps its own line, so the cell is sized by the
+   address rather than breaking it across four. */
+.ch__venue span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   The display line and the one button
+   -------------------------------------------------------------------------- */
+
+.ch__bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 2.6vh, 34px);
+  padding-bottom: clamp(8px, 2vh, 28px);
+}
+
+/* Capitals, as in the logo and as in the reference. Set in the display face at
+   a normal weight, not bold: the contrast in the letterforms carries the
+   weight, and the leading closes right up under the cap height. */
+.ch__statement {
+  margin: 0;
+  max-width: min(960px, 88vw);
+  font-family: var(--ch-display);
+  font-size: clamp(24px, 3.5vw, 50px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--hfw-white);
+}
+
+.ch__cta {
+  display: inline-block;
+  border: 1px solid var(--hfw-white);
+  border-radius: 999px;
+  padding: 13px 30px;
+  background: var(--hfw-white);
+  color: var(--hfw-navy);
+  /* The reference sets its button in the display face too. */
+  font-family: var(--ch-display);
+  font-size: clamp(14px, 1.1vw, 17px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ch__cta:hover:not(:disabled),
+.ch__cta:focus-visible {
+  background: var(--hfw-mist);
+}
+
+.ch__cta:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+/* --------------------------------------------------------------------------
+   The waitlist form, which replaces the button in place
+   -------------------------------------------------------------------------- */
+
+.ch__form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(620px, 92vw);
+}
+
+.ch__fields {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.ch__field {
+  flex: 1 1 180px;
+}
+
+.ch__input {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  padding: 12px 20px;
+  background: transparent;
+  color: var(--hfw-white);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: var(--hfw-weight-regular);
+}
+
+.ch__input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ch__input:focus {
+  outline: none;
+  border-color: var(--hfw-white);
+}
+
+.ch__honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.ch__error {
+  margin: 0;
+  color: var(--hfw-red-on-navy);
+  font-size: var(--hfw-size-small);
+}
+
+.ch__done {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--hfw-mist);
+  font-size: var(--hfw-size-body);
+  line-height: var(--hfw-leading-body);
+  text-align: center;
+}
+
+.ch__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Narrow screens: the poster keeps its order, everything gets smaller.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  /* Full width here: at 350px the two lines still carry a 42px cap height, so
+     the star holds. The menu word is lifted out of the flow so the table under
+     it can run full width and keep the address on two lines instead of four. */
+  /* Narrow enough to leave the menu word its corner, so the mark can sit at
+     the top edge here too instead of being pushed below it. */
+  .ch__logo {
+    width: 72%;
+  }
+
+  /* The masthead takes the row, so the menu word is lifted out of the flow and
+     pinned to its corner beside the logo rather than being pushed off-screen. */
+  .ch__top {
+    position: relative;
+    gap: 12px;
+  }
+
+  .ch__nav {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+
+  .ch__mast,
+  .ch__facts {
+    width: 100%;
+  }
+
+  /* Side by side, the address runs past the right rule at this width, so the
+     box turns: dates above, the single rule horizontal, the address below. */
+  .ch__facts {
+    flex-direction: column;
+  }
+
+  .ch__venue {
+    border-left: 0;
+    border-top: 2px solid rgba(255, 255, 255, 0.82);
+  }
+
+  .ch__dates,
+  .ch__venue {
+    padding: 15px 14px;
+  }
+
+  .ch__dates {
+    column-gap: 26px;
+    row-gap: 14px;
+  }
+
+  .ch__field {
+    flex: 1 1 100%;
+  }
+
+  .ch__cta {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch__navlink,
+  .ch__cta {
+    transition: none;
+  }
+
+  /* The still underneath carries the ground instead. */
+  .ch__shot--film {
+    display: none;
+  }
+}

@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Heal From Within 2027 — brand tokens
+   Source: conference brand guidelines, 2026-12-04 (see docs/web-build-spec.md)
+
+   Additive only. The old PepMed 2026 tokens in globals.css are untouched, so
+   nothing changes visually until a component is moved onto these variables.
+   Rebrand by swapping --color-* usages over to --hfw-*, not by editing these.
+   ========================================================================== */
+
+:root {
+  /* Palette. Hex is authoritative for screen; Pantone equivalents are in the spec. */
+  --hfw-navy: #0B2A4A;        /* the hero: words, titles, body text, dark grounds */
+  --hfw-red: #B22234;         /* the star, accent rule, at most one key word */
+  --hfw-red-on-navy: #E2535D; /* the star only, when it sits on navy */
+  --hfw-slate: #526274;       /* labels, captions, notes. Never long text */
+  --hfw-mist: #E6EBF1;        /* pale panels, calm ground for navy text */
+  --hfw-white: #FFFFFF;       /* the ground for everything */
+
+  /* Type. Messina Sans by Luzi Type: the webfont licence is NOT bought yet,
+     so the stack below still falls through to system fonts on purpose.
+     Do not substitute another display face as a stand-in. */
+  --hfw-font: 'Messina Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --hfw-weight-bold: 700;     /* titles and display lines */
+  --hfw-weight-semibold: 600; /* subheads, labels, buttons, the logo letters */
+  --hfw-weight-regular: 400;  /* body, captions, notes */
+
+  /* Type scale, screen sizes from the guidelines. */
+  --hfw-size-display: 56px;   /* capitals allowed */
+  --hfw-size-title: 38px;     /* sentence case, no final period */
+  --hfw-size-subhead: 26px;
+  --hfw-size-label: 13px;     /* spaced capitals */
+  --hfw-size-body: 16px;      /* leading 1.6, set in navy */
+  --hfw-size-small: 13px;
+  --hfw-leading-body: 1.6;
+  --hfw-tracking-label: 0.08em;
+
+  /* Logo minimum widths on screen. Below the date line, drop to the words;
+     below the words, drop to the H. */
+  --hfw-logo-min-event: 200px;
+  --hfw-logo-min-words: 100px;
+  --hfw-logo-min-h: 24px;
+  --hfw-logo-min-mark: 40px;  /* lectern and helix */
+}

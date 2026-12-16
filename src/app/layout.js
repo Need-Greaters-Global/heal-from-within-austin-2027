@@ -1,3 +1,4 @@
+import '@/styles/hfw-brand.css'
 import './globals.css'
 import CookieConsent from '@/components/CookieConsent/CookieConsent'
 import GoogleAnalytics from '@/components/Analytics/GoogleAnalytics'

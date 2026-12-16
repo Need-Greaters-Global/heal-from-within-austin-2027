@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Print stack — the numbers section that slides over the gallery
+
+   margin-top: -100lvh is the whole trick. The section starts one screen higher
+   than it otherwise would, so while the gallery above is still pinned, this
+   black stage scrolls up and covers it. No code runs for that transition.
+   ========================================================================== */
+
+.ps {
+  position: relative;
+  z-index: 2;
+  height: 340lvh;
+  margin-top: -100lvh;
+}
+
+.ps__stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: hidden;
+  background: #000;
+}
+
+.ps__bleed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+
+/* A grain pass over everything, so the prints and the ground share a surface. */
+.ps__film {
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  mix-blend-mode: screen;
+  background-image: repeating-conic-gradient(
+    rgba(255, 255, 255, 0.05) 0% 25%,
+    rgba(0, 0, 0, 0.05) 0% 50%
+  );
+  background-size: 3px 3px;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   The prints
+   -------------------------------------------------------------------------- */
+
+.ps__layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+}
+
+.ps__print {
+  position: relative;
+  margin: 0;
+  width: min(81.25vw, 120svh);
+  aspect-ratio: 1404 / 908;
+  isolation: isolate;
+}
+
+/* Four shadows, near to far: the edge, the lift, the spread, the ground. */
+.ps__contact {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.22),
+    0 4px 10px -2px rgba(0, 0, 0, 0.2),
+    0 18px 36px -14px rgba(0, 0, 0, 0.28);
+}
+
+.ps__paper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  isolation: isolate;
+}
+
+.ps__paper img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Light falling across the sheet, corner to corner. */
+.ps__paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    transparent 35%,
+    transparent 65%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+}
+
+/* The same grain, turned differently per print so it never looks tiled. */
+.ps__film--print[data-variant='1'] {
+  transform: rotate(180deg) scale(1.48);
+  transform-origin: bottom right;
+}
+
+.ps__film--print[data-variant='2'] {
+  transform: scaleX(-1) scale(1.3);
+  transform-origin: top left;
+}
+
+.ps__gloss {
+  position: absolute;
+  inset: 0 -30%;
+  mix-blend-mode: screen;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.07) 42%,
+    rgba(255, 255, 255, 0.13) 47%,
+    rgba(255, 255, 255, 0.07) 52%,
+    transparent 64%
+  );
+  pointer-events: none;
+}
+
+.ps__veil {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   The lines and the progress dots
+   -------------------------------------------------------------------------- */
+
+.ps__captions {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.ps__caption {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: 0 24px;
+  color: #fff;
+  font-family: var(--hfw-font, system-ui, sans-serif);
+  font-size: clamp(34px, 6vw, 92px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-align: center;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.ps__tally {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 999px;
+  background: #fff;
+  transform: translateX(-50%);
+}
+
+.ps__dot {
+  position: relative;
+  width: 5px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.ps__fill {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  transform: translate3d(-100%, 0, 0);
+}
+
+.ps__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion: the prints stop sliding and simply stack down the page,
+   each with its line under it.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ps {
+    height: auto;
+    margin-top: 0;
+  }
+
+  .ps__stage {
+    position: static;
+    height: auto;
+    padding: 56px 24px;
+  }
+
+  .ps__layer {
+    position: static;
+    margin-bottom: 40px;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .ps__bleed,
+  .ps__gloss,
+  .ps__veil {
+    display: none;
+  }
+
+  .ps__captions {
+    position: static;
+    display: block;
+  }
+
+  .ps__caption {
+    opacity: 1 !important;
+    margin-bottom: 18px;
+    transform: none !important;
+    font-size: clamp(28px, 5vw, 56px);
+  }
+
+  .ps__tally {
+    display: none;
+  }
+}

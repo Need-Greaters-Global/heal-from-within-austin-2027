@@ -1,0 +1,67 @@
+/* The frame around the two sections: an opening screen, and a closing one so
+   the second section has somewhere to finish scrolling into. */
+
+.od {
+  background: var(--hfw-white, #fff);
+  font-family: var(--hfw-font, system-ui, sans-serif);
+}
+
+.od__intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 70svh;
+  max-width: 44rem;
+  padding: 0 clamp(20px, 4vw, 56px) clamp(40px, 6vh, 80px);
+}
+
+.od__label {
+  margin: 0 0 14px;
+  color: var(--hfw-slate, #526274);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.od__title {
+  margin: 0 0 18px;
+  color: var(--hfw-navy, #0b2a4a);
+  font-family: inherit;
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.od__note {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--hfw-slate, #526274);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.od__outro {
+  display: grid;
+  place-items: center;
+  min-height: 60svh;
+  color: var(--hfw-slate, #526274);
+  font-size: 14px;
+}
+
+/* Lenis keeps native scrolling, so it needs the document to size normally. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+/* The inherited globals set `overflow-x: hidden` on body. When one axis is not
+   `visible` the other computes to `auto`, which turns body into a scroll
+   container: position:sticky then sticks to body's scrollport rather than the
+   viewport, and wheel events can land on a different scroller than the one
+   being animated. `clip` cuts the overflow without any of that. Scoped to this
+   route so the old pages keep whatever behaviour they were built against. */
+body {
+  overflow-x: clip;
+}
