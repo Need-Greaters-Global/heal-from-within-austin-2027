@@ -12,6 +12,10 @@ import MANIFEST from './photo-manifest.json'
 // names and frame numbers, and DH Events is the production company, not a
 // second camera.
 //
+// Five frames were added on 2026-12-17: 6529 and 6659 (Sara with the
+// microphone), 6958 (the lectern), 7947 and 9485. They are the first pictures
+// here chosen for who is in them rather than for how the field looks.
+//
 // Nine frames pulled from the b-roll video were in this field until
 // 2026-12-16 and are gone. They were stills from three clips, so three
 // near-identical pictures of one pair and four of another, flat and soft next
@@ -186,20 +190,19 @@ export const SCATTER = {
 // stack changed its words five times and its picture barely at all.
 //
 // These five are different scenes at different distances, in that order:
-// frame 6641, two people talking under the welcome wall as the days begin;
-// 4851, a lecture in progress with the slide still on the screen behind the
-// speaker; 9304, two of them mid-exchange; 7899, the ballroom with several
-// hundred people in it; 6567, the group still arguing on the way out.
+// frame 6659, Sara on her feet with the microphone as the days open; 6958, a
+// speaker at the lectern mid-sentence; 4851, a lecture in progress with the
+// slide still on the screen behind it; 7899, the ballroom with several hundred
+// people in it; 6567, the group still arguing on the way out.
 //
-// 4851 and 7899 arrived on 2026-12-16 in DH Events' own delivery, which is a
-// separate forty-four frames from the thirty-five chosen off Blake Belcher's
-// gallery, and they are the two pictures that set is missing. Nothing in the
-// first thirty-five shows anyone presenting, and nothing in it shows the room
-// full: every frame there is a seated panel, a reception or an empty lounge.
-// A caption about speakers over a lecture, and a caption about the number of
-// people over a full ballroom, are the two the stack could not state before.
+// The stack could not say any of this a day ago. The thirty-five frames first
+// pulled off Blake Belcher's gallery contain nobody presenting and no shot of
+// the room full: every one of them is a seated panel, a reception or an empty
+// lounge. 4851 and 7899 came from DH Events' separate delivery on 2026-12-16;
+// 6659 and 6958 were pulled from Blake's gallery the next day, once it was
+// clear what the first selection was missing.
 //
-// Sources: 6641, 9304 and 6567 from project_files/dc-2026-photos; 4851 and
+// Sources: 6659, 6958 and 6567 from project_files/dc-2026-photos; 4851 and
 // 7899 from project_files/dc-2026-dh-events, retouched versions.
 export const PRINTS = {
   bleed: '/offsite/bleed.jpg',

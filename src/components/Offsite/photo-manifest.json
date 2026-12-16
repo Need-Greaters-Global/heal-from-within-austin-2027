@@ -243,5 +243,40 @@
     "h": 800,
     "frame": "9915",
     "clean": false
+  },
+  {
+    "src": "/offsite/g36.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6529",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g37.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6659",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g38.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6958",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g39.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "7947",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g40.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "9485",
+    "clean": false
   }
 ]
