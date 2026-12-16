@@ -1,84 +1,74 @@
-# AAPM Congress 2026
+# Heal From Within, Austin 2027
 
-**First Annual Congress of the American Academy of Peptide Medicine**
-September 17–18, 2026 · Washington, DC
+April 19 and 20, 2027 · Four Seasons Hotel, Austin, Texas
 
-## Tech Stack
+A work in progress. The site is not announced, nothing in it is approved, and
+the pages that are finished are marked `noindex` until it is.
 
-- **Framework**: Next.js 16 (App Router)
-- **Language**: JavaScript
-- **Styling**: Vanilla CSS
-- **Fonts**: Inter, Playfair Display, JetBrains Mono
+## Nothing here is approved
 
-## Pages
+Read this before using anything in the repository as if it were settled.
 
-| Route | Description |
-|-------|-------------|
-| `/` | Landing page — hero, about, speakers, program, venue, sponsors, registration |
-| `/sponsors` | Sponsorship packages (Platinum / Gold / Silver) |
-| `/register` | Registration form |
-| `/contact` | Contact form |
-| `/terms` | Terms of Service |
-| `/privacy` | Privacy Policy |
+- **The wordmark lockup.** `public/brand-proposed/` holds two horizontal
+  arrangements re-set from the delivered artwork in `public/brand/`. No letter
+  was redrawn, but the kit has no horizontal form and these are a proposal.
+  They need the designer's sign-off.
+- **The display typeface.** The poster and the contact page are set in Cinzel,
+  standing in for Forvm Roman, which is commercial and not licensed here. The
+  brand guidelines allow one typeface; a second one is an open question.
+- **Messina Sans is not licensed for the web.** `--hfw-font` falls through to
+  the system stack, so the pages are drawn at the right weights and sizes but
+  not yet in the right letterforms.
+- **The photographs.** Every picture under `public/offsite/` is from the first
+  conference in Washington, September 2026. Their use on a Heal From Within
+  page has not been approved by the client, and the photographer's delivery
+  marks them confidential. They are placeholders for a design review.
+- **The figures.** 55 speakers, 23 sessions, two days: counted from the first
+  conference's own site. No attendance number is stated anywhere, because
+  nobody has given us the real one.
 
-## Getting Started
+Two rules carry over from the first event and hold everywhere in this
+repository: **no CE or CME accreditation claims**, and no long dashes in
+outward-facing copy. The conference is "Heal From Within", every word
+capitalised, and it is never written with another organisation's name
+appended.
+
+## What is built
+
+| Route | What it is |
+|---|---|
+| `/` | 307 to `/coming-soon`. The poster becomes the root when it is approved. |
+| `/coming-soon` | The poster, a scattering field of photographs, a stack of prints, and the announcement sign-up. |
+| `/contact` | Write to the organizers. |
+
+Everything else in `src/app` is the first conference's site, inherited with
+the codebase and still running: `/admin`, `/register`, `/sponsors`, `/store`,
+`/lounge`, `/app` and the API routes behind them. The routes that sold
+something redirect to the poster's sign-up. They come out when Austin's own
+pages replace them.
+
+## Neither form stores anything yet
+
+The poster's waitlist and the contact form both post to endpoints that work
+(`/api/notify`, `/api/contact`), but the site has no database of its own, so
+every submission fails. Austin needs a **new** Postgres database: the
+`DATABASE_URL` inherited in `prisma/schema.prisma`'s warning belongs to the
+first conference and holds its registrations.
+
+## Running it
 
 ```bash
 npm install
+cp .env.example .env     # DATABASE_URL at minimum; the rest as you need it
+npx prisma generate
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+The site builds and serves its pages with nothing configured: the Stripe and
+Resend clients are built on first use, so a missing key fails inside the
+request that needs it rather than at import.
 
-## Build
+## Stack
 
-```bash
-npm run build
-npm start
-```
-
-## Project Structure
-
-```
-src/
-├── app/
-│   ├── page.js              # Landing page
-│   ├── layout.js            # Root layout
-│   ├── globals.css           # Global styles & CSS variables
-│   ├── contact/             # Contact page
-│   ├── register/            # Registration page
-│   ├── sponsors/            # Sponsors page
-│   ├── terms/               # Terms of Service
-│   └── privacy/             # Privacy Policy
-├── components/
-│   ├── Navbar/              # Responsive navbar (dark/light)
-│   ├── Hero/                # Video hero section
-│   ├── About/               # Why attend section
-│   ├── ImageBreak/          # Full-width image divider
-│   ├── Speakers/            # Speaker grid
-│   ├── Program/             # Interactive schedule with modal
-│   ├── Venue/               # Venue info + image
-│   ├── Sponsors/            # Sponsors teaser (landing)
-│   ├── Registration/        # Registration teaser (landing)
-│   ├── Footer/              # Site footer
-│   └── CookieConsent/       # Cookie consent banner
-public/
-├── favicon.ico
-├── home/
-│   ├── hero_bg_compressed.mp4
-│   ├── DC_panorama.png
-│   └── venue.png
-└── images/
-    └── Logo/
-```
-
-## Upcoming
-
-- [ ] Stripe payment integration
-- [ ] Prisma + PostgreSQL backend
-- [ ] Resend email integration
-- [ ] Real speaker data and photos
-- [ ] Venue confirmation
-- [ ] SEO / Open Graph meta tags
-- [ ] Scroll animations
-- [ ] Vercel deployment
+Next.js 16 (App Router, Turbopack) · React 19 · JavaScript, not TypeScript ·
+plain co-located CSS files · Prisma 7 over Postgres · Stripe · Resend · Lenis
