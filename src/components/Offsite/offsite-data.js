@@ -175,11 +175,19 @@ export const SCATTER = {
 //
 // The five pictures were re-chosen on 2026-12-16. They had been five wide
 // shots of a panel, taken from the same seat at the same distance, so the
-// stack changed its words five times and its picture barely at all. These are
-// five different distances and five different subjects: the room, one person,
-// two people, the crowd, and the hallway afterwards. Cut from the full-size
-// originals in project_files/dc-2026-photos rather than resized from the old
-// prints.
+// stack changed its words five times and its picture barely at all.
+//
+// These five are different scenes at different distances, in that order:
+// frame 6641, two people talking under the welcome wall as the days begin;
+// 0201, one speaker alone; 9304, two of them mid-exchange; 6646, a room with
+// no space left in it; 6567, the group still arguing on the way out. Three
+// are the warm side of the hotel and two are the blue of the stage, so the
+// stack changes light as well as subject.
+//
+// All five are cut from the full-size originals in
+// project_files/dc-2026-photos. The first attempt re-cropped two of the old
+// prints instead, which put the same photograph back on the page under a new
+// name; none of these five was in the stack before.
 export const PRINTS = {
   bleed: '/offsite/bleed.jpg',
   steps: [
