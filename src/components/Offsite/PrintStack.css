@@ -84,7 +84,11 @@
   isolation: isolate;
 }
 
-.ps__paper img {
+/* A step may carry a video instead of a photograph; it fills the sheet the
+   same way, so the paper, the shadows and the grain do not know the
+   difference. */
+.ps__paper img,
+.ps__paper video {
   display: block;
   width: 100%;
   height: 100%;

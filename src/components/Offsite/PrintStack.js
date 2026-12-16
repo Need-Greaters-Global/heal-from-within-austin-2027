@@ -73,7 +73,13 @@ export default function PrintStack() {
             <figure className="ps__print">
               <span className="ps__contact" aria-hidden="true" />
               <span className="ps__paper">
-                <img src={step.src} alt="" />
+                {/* A step may carry a video instead of a photograph. `src` is
+                    its poster, so the sheet is never blank while it loads. */}
+                {step.video ? (
+                  <video src={step.video} poster={step.src} autoPlay muted loop playsInline />
+                ) : (
+                  <img src={step.src} alt="" />
+                )}
               </span>
               <span className="ps__film ps__film--print" data-variant={i % 3} aria-hidden="true" />
               <span className="ps__gloss" aria-hidden="true" />

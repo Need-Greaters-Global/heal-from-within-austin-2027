@@ -195,7 +195,8 @@ export const SCATTER = {
 // frame 6659, Sara on her feet with the microphone as the days open; 6958, a
 // speaker at the lectern mid-sentence; 4851, a lecture in progress with the
 // slide still on the screen behind it; 7899, the ballroom with several hundred
-// people in it; 6567, the group still arguing on the way out.
+// people in it; and then Austin from the air, the only one of the five that is
+// not the last conference.
 //
 // The stack could not say any of this a day ago. The thirty-five frames first
 // pulled off Blake Belcher's gallery contain nobody presenting and no shot of
@@ -204,8 +205,13 @@ export const SCATTER = {
 // 6659 and 6958 were pulled from Blake's gallery the next day, once it was
 // clear what the first selection was missing.
 //
-// Sources: 6659, 6958 and 6567 from project_files/dc-2026-photos; 4851 and
-// 7899 from project_files/dc-2026-dh-events, retouched versions.
+// Sources: 6659 and 6958 from project_files/dc-2026-photos; 4851 and 7899
+// from project_files/dc-2026-dh-events, retouched versions; the Austin move
+// generated from the Four Seasons aerial, AUS_1696.
+//
+// 6567, the group in the hallway, held the last slot until 2026-12-17. It is
+// a good photograph and it was in the wrong place: the line over it reads
+// "Austin, April 2027" and it is a corridor in Washington.
 export const PRINTS = {
   bleed: '/offsite/bleed.jpg',
   steps: [
@@ -213,6 +219,11 @@ export const PRINTS = {
     { src: '/offsite/p2.jpg', caption: '55 speakers.' },
     { src: '/offsite/p3.jpg', caption: '23 sessions.' },
     { src: '/offsite/p4.jpg', caption: 'Around 400 in the room.' },
-    { src: '/offsite/p5.jpg', caption: 'Austin, April 2027.' },
+    // The one step that is not Washington. A still here would have to be a
+    // photograph of the hotel, which is the hotel's copyright; this is the
+    // drone move generated from their aerial, cleared by Sara on 2026-12-17.
+    // `video` is optional on a step: give a step one and the paper plays it,
+    // with `src` as the frame that holds until it has loaded.
+    { src: '/offsite/p5.jpg', video: '/offsite/p5.mp4', caption: 'Austin, April 2027.' },
   ],
 }
