@@ -1,10 +1,20 @@
 /* ===========================
-   Cookie Consent — Top Left Card
+   Cookie Consent — Bottom Left Card
+   ===========================
+
+   It used to sit at the top left, offset by --header-height so it cleared the
+   congress site's fixed header. The Austin pages have no fixed header and put
+   the logo in exactly that corner, so on first visit the card landed on the
+   wordmark: the first thing a visitor saw was a consent box over the brand.
+
+   Bottom left clears the masthead on every page and still clears the congress
+   header, and it is where a consent card is conventionally looked for. Narrow
+   screens already did this; now the two agree.
    =========================== */
 
 .cookie {
   position: fixed;
-  top: calc(var(--header-height) + 16px);
+  bottom: 16px;
   left: 48px;
   z-index: 900;
   animation: cookieIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -13,7 +23,7 @@
 @keyframes cookieIn {
   from {
     opacity: 0;
-    transform: translateY(-12px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -140,8 +150,6 @@
 /* Responsive */
 @media (max-width: 900px) {
   .cookie {
-    top: auto;
-    bottom: 16px;
     left: 16px;
     right: 16px;
   }
