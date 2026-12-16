@@ -132,17 +132,17 @@
    The left column
    -------------------------------------------------------------------------- */
 
-/* Capitals in the display face, set the way the poster's statement is: normal
-   weight, leading closed right up under the cap height. Ranged left here
-   rather than centred, because a column of running text sits under it. */
+/* Capitals in the display face, set the way the poster's statement is. Ranged
+   left here rather than centred, because a column of running text sits under
+   it. */
 .cn__title {
   margin: 0 0 clamp(20px, 3vh, 36px);
   max-width: 12ch;
   font-family: var(--ch-display);
   font-size: clamp(34px, 5vw, 76px);
-  font-weight: 400;
-  line-height: 0.96;
-  letter-spacing: 0.005em;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
   color: var(--hfw-white);
 }
@@ -269,8 +269,8 @@
   color: var(--hfw-navy);
   font-family: var(--ch-display);
   font-size: clamp(14px, 1.1vw, 17px);
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
   transition: background 0.2s ease;
@@ -307,8 +307,9 @@
   margin: 0;
   font-family: var(--ch-display);
   font-size: clamp(22px, 2.4vw, 32px);
-  font-weight: 400;
-  line-height: 1.05;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--hfw-white);
 }

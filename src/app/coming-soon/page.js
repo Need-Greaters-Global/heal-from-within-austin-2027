@@ -1,4 +1,3 @@
-import { Cinzel } from 'next/font/google'
 import ComingSoon from '@/components/ComingSoon/ComingSoon'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
 import { absoluteUrl } from '@/lib/site'
@@ -19,27 +18,22 @@ import './coming-soon.css'
 // components on their own, which is the quicker place to tune their timing
 // without scrolling past the poster every time.
 
-// STAND-INS, not the real thing. The display line, the buttons and the
-// sign-up heading want Forvm Roman (Coppers and Brasses, Étienne Aubert Bonn),
-// which is the face on offforum.com. It is commercial and unlicensed here, so
-// these two open-licence faces hold its place while the aesthetic is judged:
+// ONE TYPEFACE. The display line, the buttons and the sign-up heading are set
+// in the brand sans, the same face as everything else on the page.
 //
-//   Cinzel  Roman inscriptional capitals, the same ancestry as Forvm. The
-//           display lines are set in capitals, so this is the closest
-//           legitimate stand-in.
+// This page was built against offforum.com, whose display face is Forvm Roman
+// (Coppers and Brasses, Etienne Aubert Bonn). Forvm is commercial and
+// unlicensed here, so Cinzel stood in for it: Roman inscriptional capitals,
+// the same ancestry, an open licence. Sara saw it on 2026-12-16 and did not
+// like it, and she was right to. The logo is a sans with flat, geometric
+// capitals; a chiselled Roman serif underneath it is a second voice with no
+// relation to the first, and the eye reads the mismatch before it reads the
+// words. The brand guidelines allow one typeface for exactly this reason.
 //
-// Cormorant Garamond was loaded alongside it as a second option and is gone
-// again: nothing ever pointed --ch-display at it, and `next build` could not
-// resolve its weights through next/font/google, which failed the build.
-//
-// Cinzel, and Forvm itself, break the guidelines' one-typeface rule. Nothing
-// here ships until Elias and Sara have said yes to a second face.
-const cinzel = Cinzel({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  display: 'swap',
-  variable: '--font-cinzel',
-})
+// So the second face is gone rather than swapped: no Forvm question for Elias,
+// one less webfont on the page, and the poster upgrades by itself the day the
+// Messina Sans licence is bought. The weights and the tracking of the display
+// lines were reset for a sans at the same time; a serif needed neither.
 
 // The share card: the poster, drawn at 1200 x 630.
 const OG_IMAGE = {
@@ -77,7 +71,8 @@ export const metadata = {
 // Deliberately absent: an organizer, because the conference is kept separate
 // from the Academy and the Alliance's name is not the conference's, so naming
 // one would be a guess; an offers block, because nothing is on sale; and any
-// attendance figure, because nobody has given us the real one.
+// attendance figure, because the one Sara gave is the first conference's
+// headcount and this listing is about the second.
 const EVENT_LD = {
   '@context': 'https://schema.org',
   '@type': 'Event',
@@ -103,7 +98,7 @@ const EVENT_LD = {
 
 export default function ComingSoonPage() {
   return (
-    <main className={cinzel.variable}>
+    <main>
       <script
         type="application/ld+json"
         // The object is ours, built above from CONFERENCE; nothing a visitor

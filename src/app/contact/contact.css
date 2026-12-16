@@ -3,8 +3,8 @@
 
    The display face is declared here the same way the coming-soon route
    declares it, so the title and the button on this page are set in whatever
-   the poster is set in. A stand-in for Forvm Roman until it is licensed; see
-   the note in src/app/coming-soon/page.js. */
+   the poster is set in. It is the brand sans; see the note in
+   src/app/coming-soon/coming-soon.css for why there is no second face. */
 main {
-  --ch-display: var(--font-cinzel), 'Times New Roman', serif;
+  --ch-display: var(--hfw-font);
 }

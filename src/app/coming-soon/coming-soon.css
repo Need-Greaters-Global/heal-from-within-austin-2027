@@ -3,10 +3,17 @@
    in its component. */
 
 /* The display face, declared once for the whole page so the poster's statement,
-   the print-stack captions and the sign-up heading cannot drift apart. A
-   stand-in for Forvm Roman until it is licensed; see the note in page.js. */
+   the print-stack captions and the sign-up heading cannot drift apart.
+
+   It is the brand sans, which is to say there is no second typeface. Cinzel
+   stood here as a stand-in for Forvm Roman and is gone: the logo is a sans and
+   a Roman inscriptional serif under it read as two unrelated voices, which is
+   what the client saw. The guidelines allow one typeface, so this is also the
+   rule rather than an exception to it. The token stays because it marks which
+   lines are display lines; point it at a licensed face and they all move
+   together. */
 main {
-  --ch-display: var(--font-cinzel), 'Times New Roman', serif;
+  --ch-display: var(--hfw-font);
 }
 
 /* The inherited globals set `overflow-x: hidden` on body. When one axis is not

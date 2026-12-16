@@ -241,17 +241,19 @@
   padding-bottom: clamp(8px, 2vh, 28px);
 }
 
-/* Capitals, as in the logo and as in the reference. Set in the display face at
-   a normal weight, not bold: the contrast in the letterforms carries the
-   weight, and the leading closes right up under the cap height. */
+/* Capitals, as in the logo. Set in the brand sans a step below the logo's own
+   weight, so the line reads as the logo's sentence rather than competing with
+   it. Capitals in a sans need the tracking opened and the leading let out a
+   little; a serif needed neither, which is why these numbers changed with the
+   face. */
 .ch__statement {
   margin: 0;
   max-width: min(960px, 88vw);
   font-family: var(--ch-display);
-  font-size: clamp(24px, 3.5vw, 50px);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.005em;
+  font-size: clamp(22px, 3.35vw, 48px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   text-align: center;
   text-wrap: balance;
@@ -265,11 +267,12 @@
   padding: 13px 30px;
   background: var(--hfw-white);
   color: var(--hfw-navy);
-  /* The reference sets its button in the display face too. */
+  /* The button is a display line too, so it follows the same face. Small
+     capitals need more tracking than large ones. */
   font-family: var(--ch-display);
   font-size: clamp(14px, 1.1vw, 17px);
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;

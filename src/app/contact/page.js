@@ -1,4 +1,3 @@
-import { Cinzel } from 'next/font/google'
 import Contact from '@/components/Contact/Contact'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
 import './contact.css'
@@ -8,16 +7,8 @@ import './contact.css'
 // mailbox at pepmed.org, and which was built out of that site's Navbar and
 // Footer. Nothing of that is reused: the page is the poster's language.
 //
-// Same stand-in display face as the poster, and the same caveat. Forvm Roman
-// is the face on offforum.com, is commercial, and is not licensed here; Cinzel
-// holds its place while the aesthetic is judged. Nothing ships until Elias and
-// Sara have said yes to a second typeface.
-const cinzel = Cinzel({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  display: 'swap',
-  variable: '--font-cinzel',
-})
+// Set in the brand sans throughout, like the poster. See
+// src/app/coming-soon/coming-soon.css for why there is no second typeface.
 
 const DESCRIPTION = `Write to the organizers of Heal From Within, ${CONFERENCE.dateline}, ${CONFERENCE.venue.join(', ')}.`
 
@@ -49,7 +40,7 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <main className={cinzel.variable}>
+    <main>
       <Contact />
     </main>
   )
