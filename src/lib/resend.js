@@ -1,6 +1,38 @@
 import { Resend } from 'resend'
 
-export const resend = new Resend(process.env.RESEND_API_KEY)
+// Built on first use, not at import.
+//
+// `new Resend(undefined)` throws, and this module is imported at the top of
+// /api/contact and every other route that sends mail. With no RESEND_API_KEY
+// in the environment the throw happened while the route module was being
+// loaded, before any of its own code ran: the route answered an HTML 500 crash
+// page instead of its JSON, its try/catch never saw it, and the log said
+// "Missing API key" with no mention of which request died. That is the state
+// the Austin site is in right now, because it has no .env yet.
+//
+// Deferring the construction puts the failure inside the request, where
+// notifyAdmins already catches it and the contact message is stored anyway.
+let client = null
+
+function getClient() {
+  if (!client) {
+    const key = process.env.RESEND_API_KEY
+    if (!key) throw new Error('RESEND_API_KEY is not set, so no email can be sent.')
+    client = new Resend(key)
+  }
+  return client
+}
+
+// Kept as a value export because callers reach into it (resend.emails.send,
+// resend.batch.send). Each property read builds the client if it has to.
+export const resend = new Proxy(
+  {},
+  {
+    get(_target, property) {
+      return getClient()[property]
+    },
+  },
+)
 
 // Sender for every transactional email. `pepmed.org` is verified in Resend, so
 // this reaches real attendees — the old `onboarding@resend.dev` sandbox address
