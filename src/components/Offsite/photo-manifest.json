@@ -278,5 +278,12 @@
     "h": 800,
     "frame": "9485",
     "clean": false
+  },
+  {
+    "src": "/offsite/g41.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "7868",
+    "clean": false
   }
 ]

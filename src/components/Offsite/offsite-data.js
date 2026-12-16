@@ -73,13 +73,15 @@ const WIDTHS = [230, 280, 330, 380, 440]
 // larger size, so the big image and the one it lands on are the same
 // photograph: the flight is truthful rather than a swap.
 //
-// Changed from 6611 on 2026-12-16. 6611 was a handshake in front of the
-// welcome wall and it was the largest picture on the page, so it was the one
-// that answered "what is this conference" before any of the others. A
-// handshake says a party happened. This frame is a moderator and two
-// speakers with one of them mid-sentence and mid-gesture, which is the thing
-// the section's own line promises: the people, the rooms and the
-// conversations.
+// Two frames stood here before and both were wrong in the same way. 6611 was
+// a handshake at the welcome wall; 1233 was a moderator and two speakers in
+// their chairs. Each is a few people talking, and at the size this picture is
+// drawn that reads as a gathering of some kind rather than as this one.
+//
+// 7868 is the ballroom from the back: the lit stage, the chandelier, and
+// several hundred people between the camera and it. The cover is the largest
+// photograph on the site and the first one anybody sees, so its job is the
+// question none of the others answer, which is how big this is.
 //
 // It is placed by hand rather than left to the generator, because the
 // generator cannot know where the viewport will be. The field drifts while the
@@ -87,7 +89,7 @@ const WIDTHS = [230, 280, 330, 380, 440]
 // the reader": with 44 pictures over a field twice the viewport's size, the
 // nearest one sat 636 design px above centre and the cover flew clean off the
 // top of the screen every time.
-const COVER_FRAME = '1233'
+const COVER_FRAME = '7868'
 
 // Up and left of the statement, clear of the words but inside the frame at
 // every width. In design px from the centre of the field.
