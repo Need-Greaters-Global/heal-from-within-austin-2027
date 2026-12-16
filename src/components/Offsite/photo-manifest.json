@@ -1,310 +1,247 @@
 [
- {
-  "src": "/offsite/b01.jpg",
-  "w": 1200,
-  "h": 675,
-  "frame": "broll-C140-2s",
-  "clean": true
- },
- {
-  "src": "/offsite/b02.jpg",
-  "w": 1200,
-  "h": 675,
-  "frame": "broll-C140-5s",
-  "clean": true
- },
- {
-  "src": "/offsite/b03.jpg",
-  "w": 1200,
-  "h": 675,
-  "frame": "broll-C140-8s",
-  "clean": true
- },
- {
-  "src": "/offsite/b04.jpg",
-  "w": 1200,
-  "h": 675,
-  "frame": "broll-C143-3s",
-  "clean": true
- },
- {
-  "src": "/offsite/b05.jpg",
-  "w": 1200,
-  "h": 675,
-  "frame": "broll-C143-6s",
-  "clean": true
- },
- {
-  "src": "/offsite/b06.jpg",
-  "w": 1200,
-  "h": 675,
-  "frame": "broll-C156-11s",
-  "clean": true
- },
- {
-  "src": "/offsite/b07.jpg",
-  "w": 1200,
-  "h": 675,
-  "frame": "broll-C156-15s",
-  "clean": true
- },
- {
-  "src": "/offsite/b08.jpg",
-  "w": 1200,
-  "h": 675,
-  "frame": "broll-C156-3s",
-  "clean": true
- },
- {
-  "src": "/offsite/b09.jpg",
-  "w": 1200,
-  "h": 675,
-  "frame": "broll-C156-7s",
-  "clean": true
- },
- {
-  "src": "/offsite/g01.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "6503",
-  "clean": true
- },
- {
-  "src": "/offsite/g02.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "6563",
-  "clean": true
- },
- {
-  "src": "/offsite/g03.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "6567",
-  "clean": true
- },
- {
-  "src": "/offsite/g04.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "6580",
-  "clean": true
- },
- {
-  "src": "/offsite/g05.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "6589",
-  "clean": true
- },
- {
-  "src": "/offsite/g06.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "6593",
-  "clean": true
- },
- {
-  "src": "/offsite/g07.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "6602",
-  "clean": true
- },
- {
-  "src": "/offsite/g08.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "6611",
-  "clean": true
- },
- {
-  "src": "/offsite/g09.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "6618",
-  "clean": true
- },
- {
-  "src": "/offsite/g10.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "6624",
-  "clean": true
- },
- {
-  "src": "/offsite/g11.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "6626",
-  "clean": true
- },
- {
-  "src": "/offsite/g12.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "6641",
-  "clean": true
- },
- {
-  "src": "/offsite/g13.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "6646",
-  "clean": true
- },
- {
-  "src": "/offsite/g14.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "6647",
-  "clean": true
- },
- {
-  "src": "/offsite/g15.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "7711",
-  "clean": true
- },
- {
-  "src": "/offsite/g16.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "7827",
-  "clean": true
- },
- {
-  "src": "/offsite/g17.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "0201",
-  "clean": false
- },
- {
-  "src": "/offsite/g18.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "0256",
-  "clean": false
- },
- {
-  "src": "/offsite/g19.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "0821",
-  "clean": false
- },
- {
-  "src": "/offsite/g20.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "0977",
-  "clean": false
- },
- {
-  "src": "/offsite/g21.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "1000",
-  "clean": false
- },
- {
-  "src": "/offsite/g22.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "1233",
-  "clean": false
- },
- {
-  "src": "/offsite/g23.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "1383",
-  "clean": false
- },
- {
-  "src": "/offsite/g24.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "1452",
-  "clean": false
- },
- {
-  "src": "/offsite/g25.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "1705",
-  "clean": false
- },
- {
-  "src": "/offsite/g26.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "1725",
-  "clean": false
- },
- {
-  "src": "/offsite/g27.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "1793",
-  "clean": false
- },
- {
-  "src": "/offsite/g28.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "1898",
-  "clean": false
- },
- {
-  "src": "/offsite/g29.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "7556",
-  "clean": false
- },
- {
-  "src": "/offsite/g30.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "9304",
-  "clean": false
- },
- {
-  "src": "/offsite/g31.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "9458",
-  "clean": false
- },
- {
-  "src": "/offsite/g32.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "9466",
-  "clean": false
- },
- {
-  "src": "/offsite/g33.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "9506",
-  "clean": false
- },
- {
-  "src": "/offsite/g34.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "9776",
-  "clean": false
- },
- {
-  "src": "/offsite/g35.jpg",
-  "w": 1200,
-  "h": 800,
-  "frame": "9915",
-  "clean": false
- }
+  {
+    "src": "/offsite/g01.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6503",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g02.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6563",
+    "clean": true
+  },
+  {
+    "src": "/offsite/g03.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6567",
+    "clean": true
+  },
+  {
+    "src": "/offsite/g04.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6580",
+    "clean": true
+  },
+  {
+    "src": "/offsite/g05.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6589",
+    "clean": true
+  },
+  {
+    "src": "/offsite/g06.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6593",
+    "clean": true
+  },
+  {
+    "src": "/offsite/g07.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6602",
+    "clean": true
+  },
+  {
+    "src": "/offsite/g08.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6611",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g09.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6618",
+    "clean": true
+  },
+  {
+    "src": "/offsite/g10.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6624",
+    "clean": true
+  },
+  {
+    "src": "/offsite/g11.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6626",
+    "clean": true
+  },
+  {
+    "src": "/offsite/g12.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6641",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g13.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6646",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g14.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "6647",
+    "clean": true
+  },
+  {
+    "src": "/offsite/g15.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "7711",
+    "clean": true
+  },
+  {
+    "src": "/offsite/g16.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "7827",
+    "clean": true
+  },
+  {
+    "src": "/offsite/g17.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "0201",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g18.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "0256",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g19.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "0821",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g20.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "0977",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g21.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "1000",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g22.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "1233",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g23.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "1383",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g24.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "1452",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g25.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "1705",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g26.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "1725",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g27.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "1793",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g28.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "1898",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g29.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "7556",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g30.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "9304",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g31.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "9458",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g32.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "9466",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g33.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "9506",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g34.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "9776",
+    "clean": false
+  },
+  {
+    "src": "/offsite/g35.jpg",
+    "w": 1200,
+    "h": 800,
+    "frame": "9915",
+    "clean": false
+  }
 ]

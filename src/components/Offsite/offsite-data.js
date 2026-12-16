@@ -12,10 +12,15 @@ import MANIFEST from './photo-manifest.json'
 // names and frame numbers, and DH Events is the production company, not a
 // second camera.
 //
-// The first 16 are the reception and the hallways and carry no old branding.
-// The rest are the stage, where the PEPMED 2026 backdrop fills the frame.
-// `clean` in the manifest says which is which, and the field opens on the
-// clean ones.
+// Nine frames pulled from the b-roll video were in this field until
+// 2026-12-16 and are gone. They were stills from three clips, so three
+// near-identical pictures of one pair and four of another, flat and soft next
+// to the photographs, and because they sorted first they were what the field
+// opened on. That is what "the photos are badly chosen" meant.
+//
+// `clean` records whether a frame carries the first conference's branding.
+// Nothing reads it; the order on screen is the order of the manifest. It is
+// kept because it is a true fact about each frame and the question comes up.
 //
 // Sara approved using these on the Heal From Within site on 2026-12-16. That
 // settles permission, not judgement: a frame with the old name legible across
@@ -167,6 +172,14 @@ export const SCATTER = {
 //
 // It replaces "Bench to bedside.", which was the one caption in the stack that
 // stated nothing. Five prints, five facts.
+//
+// The five pictures were re-chosen on 2026-12-16. They had been five wide
+// shots of a panel, taken from the same seat at the same distance, so the
+// stack changed its words five times and its picture barely at all. These are
+// five different distances and five different subjects: the room, one person,
+// two people, the crowd, and the hallway afterwards. Cut from the full-size
+// originals in project_files/dc-2026-photos rather than resized from the old
+// prints.
 export const PRINTS = {
   bleed: '/offsite/bleed.jpg',
   steps: [
