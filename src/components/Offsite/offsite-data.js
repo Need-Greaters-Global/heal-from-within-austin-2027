@@ -69,13 +69,21 @@ const WIDTHS = [230, 280, 330, 380, 440]
 // larger size, so the big image and the one it lands on are the same
 // photograph: the flight is truthful rather than a swap.
 //
+// Changed from 6611 on 2026-12-16. 6611 was a handshake in front of the
+// welcome wall and it was the largest picture on the page, so it was the one
+// that answered "what is this conference" before any of the others. A
+// handshake says a party happened. This frame is a moderator and two
+// speakers with one of them mid-sentence and mid-gesture, which is the thing
+// the section's own line promises: the people, the rooms and the
+// conversations.
+//
 // It is placed by hand rather than left to the generator, because the
 // generator cannot know where the viewport will be. The field drifts while the
 // section is pinned, so "nearest the centre of the field" is not "in front of
 // the reader": with 44 pictures over a field twice the viewport's size, the
 // nearest one sat 636 design px above centre and the cover flew clean off the
 // top of the screen every time.
-const COVER_FRAME = '6611'
+const COVER_FRAME = '1233'
 
 // Up and left of the statement, clear of the words but inside the frame at
 // every width. In design px from the centre of the field.
