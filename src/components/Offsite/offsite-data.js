@@ -2,9 +2,15 @@ import MANIFEST from './photo-manifest.json'
 
 // Content and layout for the two scroll sections.
 //
-// The pictures are the 35 frames chosen from Blake Belcher's set and delivered
-// full size and without his proof watermark. The originals live outside the web
-// root in project_files/dc-2026-photos; these are resized copies.
+// The pictures are the 35 frames chosen from Blake Belcher's gallery and
+// delivered full size and without his proof watermark. The originals live
+// outside the web root in project_files/dc-2026-photos; these are resized
+// copies.
+//
+// There is one photographer and one take, whatever the two delivery routes
+// suggest: the copies Devon shared from DH Events carry the identical file
+// names and frame numbers, and DH Events is the production company, not a
+// second camera.
 //
 // The first 16 are the reception and the hallways and carry no old branding.
 // The rest are the stage, where the PEPMED 2026 backdrop fills the frame.
