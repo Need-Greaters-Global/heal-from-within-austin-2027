@@ -77,13 +77,20 @@
   margin: 0;
 }
 
+/* The box that does the wiping. The radius lives here rather than on the
+   picture, so the clip and the corner are the same shape. */
+.vn__frame {
+  display: block;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
 .vn__lead img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 2px;
 }
 
 .vn__grid {
@@ -105,7 +112,6 @@
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 2px;
 }
 
 /* Captions are notes, not copy: slate on navy is too dark to read, so this is
@@ -126,6 +132,119 @@
   font-size: var(--hfw-size-small, 13px);
   letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   The arrival
+
+   Two states, both set from Venue.js. `vn--armed` is the only thing that
+   hides anything, and it is added by script, so the markup that leaves the
+   server is visible and stays visible if the script never runs. `vn--in` is
+   added once and never taken away: scrolling back up does not rewind this,
+   because a section that re-animates every time it is passed is a section
+   that never settles.
+
+   The lines rise. The pictures open downward, the way a reader going down
+   the page is already moving, and the picture inside each one eases out of a
+   small over-scale so it looks like it is settling into its frame rather than
+   switching on. Transform and clip-path only: nothing here moves a layout.
+   -------------------------------------------------------------------------- */
+
+.vn--armed [data-rise] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+.vn--armed .vn__frame {
+  clip-path: inset(0 0 100% 0);
+}
+
+.vn--armed .vn__frame img {
+  transform: scale(1.06);
+}
+
+.vn--armed figcaption {
+  opacity: 0;
+}
+
+.vn--armed [data-rise],
+.vn--armed .vn__frame,
+.vn--armed .vn__frame img,
+.vn--armed figcaption {
+  /* The same curve everywhere: fast off the mark, long tail. */
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-duration: 760ms;
+  transition-property: opacity, transform, clip-path;
+}
+
+.vn--armed .vn__frame img {
+  transition-duration: 1100ms;
+}
+
+/* On for two frames while the hidden state is set, so nothing animates into
+   being hidden. */
+.vn--cut,
+.vn--cut * {
+  transition: none !important;
+}
+
+.vn--in [data-rise] {
+  opacity: 1;
+  transform: none;
+}
+
+.vn--in .vn__frame {
+  clip-path: inset(0 0 0 0);
+}
+
+.vn--in .vn__frame img {
+  transform: none;
+}
+
+.vn--in figcaption {
+  opacity: 1;
+}
+
+/* The order someone reads it in. The head goes first and close together, the
+   lead picture lands under it, then the three across, left to right. */
+.vn--armed [data-rise='1'] { transition-delay: 0ms; }
+.vn--armed [data-rise='2'] { transition-delay: 60ms; }
+.vn--armed [data-rise='3'] { transition-delay: 120ms; }
+.vn--armed [data-rise='4'] { transition-delay: 170ms; }
+
+.vn--armed [data-reveal='1'] .vn__frame,
+.vn--armed [data-reveal='1'] .vn__frame img { transition-delay: 150ms; }
+.vn--armed [data-reveal='2'] .vn__frame,
+.vn--armed [data-reveal='2'] .vn__frame img { transition-delay: 330ms; }
+.vn--armed [data-reveal='3'] .vn__frame,
+.vn--armed [data-reveal='3'] .vn__frame img { transition-delay: 400ms; }
+.vn--armed [data-reveal='4'] .vn__frame,
+.vn--armed [data-reveal='4'] .vn__frame img { transition-delay: 470ms; }
+
+/* Each caption follows its own picture rather than the clock. */
+.vn--armed [data-reveal='1'] figcaption { transition-delay: 480ms; }
+.vn--armed [data-reveal='2'] figcaption { transition-delay: 640ms; }
+.vn--armed [data-reveal='3'] figcaption { transition-delay: 710ms; }
+.vn--armed [data-reveal='4'] figcaption { transition-delay: 780ms; }
+
+.vn--armed [data-rise='5'] { transition-delay: 840ms; }
+
+/* The script does not arm itself when reduced motion is asked for, so this is
+   the belt to that braces: if the class is ever there anyway, nothing hides. */
+@media (prefers-reduced-motion: reduce) {
+  .vn--armed [data-rise],
+  .vn--armed figcaption {
+    opacity: 1;
+    transform: none;
+  }
+
+  .vn--armed .vn__frame {
+    clip-path: none;
+  }
+
+  .vn--armed .vn__frame img {
+    transform: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
