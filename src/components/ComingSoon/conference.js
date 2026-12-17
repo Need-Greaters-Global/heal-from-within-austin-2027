@@ -39,7 +39,20 @@ export const CONFERENCE = {
   // directly above states both days and the address in full. Repeating them
   // ran the line to four lines and made it the loudest thing on the page.
   // Set in capitals, like the logo.
-  statement: 'Two days on medical freedom, price transparency and the supply chain',
+  //
+  // PLACEHOLDER, 2026-12-17. Sara asked for the subject to be named as well
+  // as the argument: the conference is about peptides and stem cells, and the
+  // line said neither. She is writing the real sentence; this is here so the
+  // poster is not wrong while that is written, and it is additive, so nothing
+  // the line already said has been dropped. Replace it whole when her copy
+  // lands: the page description, the share card and the search listing are
+  // all built from this one string, so there is nothing else to change on the
+  // poster's side.
+  //
+  // It runs to four lines where the old one ran to three. That was checked
+  // against the poster at 1440 and it still clears the button.
+  statement:
+    'Two days on peptides and stem cells: medical freedom, price transparency and the supply chain',
 
   // Nothing is on sale yet, so the one button collects the waitlist rather
   // than selling a ticket.

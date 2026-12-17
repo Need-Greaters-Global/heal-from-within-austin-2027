@@ -5,9 +5,14 @@ import GoogleAnalytics from '@/components/Analytics/GoogleAnalytics'
 import LinkedInInsight from '@/components/Analytics/LinkedInInsight'
 import { SITE_URL } from '@/lib/site'
 
+// Carries the same claim as CONFERENCE.statement and is written out rather
+// than imported, because this is the site-wide description and the poster's
+// line is the poster's. They are meant to agree: change one and read the
+// other.
 const DESCRIPTION =
-  'Heal From Within. Two days on medical freedom, price transparency and the supply chain. ' +
-  'April 19 and 20, 2027, Four Seasons Hotel, Austin, Texas.'
+  'Heal From Within. Two days on peptides and stem cells: medical freedom, ' +
+  'price transparency and the supply chain. April 19 and 20, 2027, ' +
+  'Four Seasons Hotel, Austin, Texas.'
 
 export const metadata = {
   // Resolves the relative Open Graph and Twitter image paths below, and any
@@ -21,6 +26,9 @@ export const metadata = {
   keywords: [
     'Heal From Within',
     'Heal From Within 2027',
+    'peptide conference',
+    'stem cell conference',
+    'regenerative medicine',
     'medical freedom conference',
     'price transparency',
     'peptide supply chain',
