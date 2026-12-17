@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Venue — the one still section on the page
+
+   The two above it are pinned tracks that move on every frame. This one does
+   nothing: no transforms, no observers, no scroll maths. It is the breath
+   between the last conference and the sign-up for the next one.
+   ========================================================================== */
+
+.vn {
+  position: relative;
+  z-index: 2;
+  background: var(--hfw-navy, #0b2a4a);
+  color: var(--hfw-white, #fff);
+  padding: clamp(72px, 12vh, 140px) 0 clamp(64px, 10vh, 120px);
+}
+
+.vn__inner {
+  width: min(1180px, 88vw);
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   The head
+   -------------------------------------------------------------------------- */
+
+.vn__head {
+  max-width: 44ch;
+  margin-bottom: clamp(28px, 5vh, 56px);
+}
+
+.vn__label {
+  margin: 0 0 clamp(14px, 2vh, 22px);
+  font-family: var(--hfw-font, system-ui, sans-serif);
+  font-size: var(--hfw-size-label, 13px);
+  font-weight: 600;
+  letter-spacing: var(--hfw-tracking-label, 0.08em);
+  text-transform: uppercase;
+  color: var(--hfw-red-on-navy, #e2535d);
+}
+
+/* Capitals in the display face, set the way the poster's statement is.
+   The colour is stated rather than inherited: the inherited globals set a
+   black on every h1-h6, which on this ground is navy on navy. */
+.vn__title {
+  margin: 0;
+  color: var(--hfw-white, #fff);
+  font-family: var(--ch-display, var(--hfw-font, system-ui, sans-serif));
+  font-size: clamp(28px, 4vw, 54px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.vn__note {
+  margin: clamp(12px, 2vh, 20px) 0 0;
+  font-family: var(--hfw-font, system-ui, sans-serif);
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: var(--hfw-leading-body, 1.6);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.vn__when {
+  margin: 6px 0 0;
+  font-family: var(--hfw-font, system-ui, sans-serif);
+  font-size: var(--hfw-size-small, 13px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+/* --------------------------------------------------------------------------
+   The pictures
+   -------------------------------------------------------------------------- */
+
+.vn__lead {
+  margin: 0;
+}
+
+.vn__lead img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.vn__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 1.6vw, 22px);
+  margin: clamp(12px, 1.6vw, 22px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vn__cell figure {
+  margin: 0;
+}
+
+.vn__cell img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* Captions are notes, not copy: slate on navy is too dark to read, so this is
+   the same idea at white's low end. */
+.vn figcaption {
+  margin-top: 10px;
+  font-family: var(--hfw-font, system-ui, sans-serif);
+  font-size: var(--hfw-size-small, 13px);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.vn__credit {
+  margin: clamp(28px, 5vh, 52px) 0 0;
+  padding-top: clamp(16px, 2.5vh, 26px);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--hfw-font, system-ui, sans-serif);
+  font-size: var(--hfw-size-small, 13px);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   Narrow
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  /* Three across becomes unreadable thumbnails well before the text wraps. */
+  .vn__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vn__lead img {
+    aspect-ratio: 3 / 2;
+  }
+
+  .vn__cell img {
+    aspect-ratio: 16 / 9;
+  }
+}
