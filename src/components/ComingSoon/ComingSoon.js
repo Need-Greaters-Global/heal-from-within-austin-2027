@@ -61,9 +61,17 @@ export default function ComingSoon() {
                 film loads and what stays when the viewer has asked for
                 reduced motion. */}
             <img className="ch__shot" src={CONFERENCE.media.poster} alt="" />
+            {/* It does not start itself. On autoplay the browser fetches it
+                the moment the page is parsed, which is the moment the opening
+                is holding everything back and waiting for the logo: two
+                megabytes of film and one of logo over the same connection,
+                and the film already seconds in by the time anyone sees it.
+                Opening.js starts it instead, when the poster is uncovered.
+                The still above carries the ground until then, and goes on
+                carrying it for a visitor with no JavaScript. */}
             <video
               className="ch__shot ch__shot--film"
-              autoPlay
+              preload="none"
               muted
               loop
               playsInline

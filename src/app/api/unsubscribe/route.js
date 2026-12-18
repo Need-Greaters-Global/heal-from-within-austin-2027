@@ -21,11 +21,11 @@ function page(title, message) {
   </head>
   <body style="margin: 0; background: #F6F8FA; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
     <div style="max-width: 520px; margin: 80px auto; padding: 40px; background: #FFFFFF; border: 1px solid #E2E8F0;">
-      <p style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: #5B9EA5; margin: 0 0 24px;">PepMed 2026</p>
+      <p style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: #0b2a4a; margin: 0 0 24px;">PepMed 2026</p>
       <h1 style="font-size: 20px; color: #1A2B3C; margin: 0 0 16px;">${title}</h1>
       <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin: 0 0 24px;">${message}</p>
       <p style="font-size: 13px; color: #7A8B9C; line-height: 1.6; margin: 0;">
-        Questions? Write to <a href="mailto:conference@pepmed.org" style="color: #5B9EA5;">conference@pepmed.org</a>.
+        Questions? Write to <a href="mailto:conference@pepmed.org" style="color: #0b2a4a;">conference@pepmed.org</a>.
       </p>
     </div>
   </body>

@@ -46,7 +46,7 @@ export async function PATCH(request) {
               <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px; white-space: pre-wrap;">${message}</p>
               <p style="font-size: 13px; color: #7A8B9C; line-height: 1.6; margin-top: 24px;">
                 Best regards,<br />PepMed 2026 Team<br />
-                <a href="mailto:conference@pepmed.org" style="color: #5B9EA5;">conference@pepmed.org</a>
+                <a href="mailto:conference@pepmed.org" style="color: #0b2a4a;">conference@pepmed.org</a>
               </p>
               <hr style="border: none; border-top: 1px solid #E2E8F0; margin: 32px 0;" />
               <p style="font-size: 11px; color: #7A8B9C;">

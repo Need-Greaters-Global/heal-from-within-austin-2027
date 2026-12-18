@@ -44,7 +44,7 @@ const STRIPE_APPEARANCE = {
   theme: 'flat',
   variables: {
     fontFamily: 'Inter, sans-serif',
-    colorPrimary: '#5B9EA5',
+    colorPrimary: '#0b2a4a',
     colorBackground: '#FFFFFF',
     colorText: '#1A2B3C',
     colorTextSecondary: '#7A8B9C',
@@ -53,7 +53,7 @@ const STRIPE_APPEARANCE = {
   },
   rules: {
     '.Input': { borderColor: '#E2E8F0', boxShadow: 'none', padding: '12px' },
-    '.Input:focus': { borderColor: '#5B9EA5', boxShadow: 'none' },
+    '.Input:focus': { borderColor: '#0b2a4a', boxShadow: 'none' },
     '.Label': {
       fontFamily: '"JetBrains Mono", monospace',
       fontSize: '0.65rem',

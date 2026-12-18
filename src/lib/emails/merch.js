@@ -70,7 +70,7 @@ export async function sendMerchConfirmation(order) {
           <p style="font-size: 15px; color: #1A2B3C; margin: 0;">Ordered by ${escapeHtml(order.firstName)} ${escapeHtml(order.lastName)}</p>
         </div>
         <p style="font-size: 13px; color: #7A8B9C; line-height: 1.6;">
-          Questions about your order? Email <a href="mailto:conference@pepmed.org" style="color: #5B9EA5;">conference@pepmed.org</a>
+          Questions about your order? Email <a href="mailto:conference@pepmed.org" style="color: #0b2a4a;">conference@pepmed.org</a>
         </p>
         <hr style="border: none; border-top: 1px solid #E2E8F0; margin: 32px 0;" />
         <p style="font-size: 11px; color: #7A8B9C;">

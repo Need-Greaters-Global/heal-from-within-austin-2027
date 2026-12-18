@@ -19,7 +19,7 @@ const STRIPE_APPEARANCE = {
   theme: 'flat',
   variables: {
     fontFamily: 'Inter, sans-serif',
-    colorPrimary: '#5B9EA5',
+    colorPrimary: '#0b2a4a',
     colorBackground: '#FFFFFF',
     colorText: '#1A2B3C',
     colorTextSecondary: '#7A8B9C',
@@ -28,7 +28,7 @@ const STRIPE_APPEARANCE = {
   },
   rules: {
     '.Input': { borderColor: '#E2E8F0', boxShadow: 'none', padding: '12px' },
-    '.Input:focus': { borderColor: '#5B9EA5', boxShadow: 'none' },
+    '.Input:focus': { borderColor: '#0b2a4a', boxShadow: 'none' },
     '.Label': {
       fontFamily: '"JetBrains Mono", monospace',
       fontSize: '0.65rem',
@@ -371,8 +371,8 @@ function OrderDone({ order, onAgain }) {
   return (
     <section className="sh-done">
       <svg className="sh-done__icon" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="32" cy="32" r="31" stroke="#5B9EA5" strokeWidth="2" />
-        <path d="M20 33l8 8 16-18" stroke="#5B9EA5" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="32" cy="32" r="31" stroke="#0b2a4a" strokeWidth="2" />
+        <path d="M20 33l8 8 16-18" stroke="#0b2a4a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <h2 className="sh-done__title">YOU&apos;RE ALL SET.</h2>
       <p className="sh-done__text">Show this code at the pop-up shop to collect your order.</p>

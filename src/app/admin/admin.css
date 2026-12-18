@@ -2,28 +2,6 @@
    Admin Dashboard
    =========================== */
 
-/* The palette this dashboard was built in belongs to the first conference: a
-   teal primary and a gold accent, both set in globals.css and still used by
-   the rest of this app. Rather than change them underneath those pages, the
-   brand's own colours are bound to the tokens here, so only this dashboard
-   moves. The values are the ones in the brand guidelines: navy carries
-   everything, slate is for small words, mist is for lines and panels, and the
-   flag red is kept for the one thing that needs attention.
-
-   When the rest of the site is taken off the first conference's palette, this
-   block is what is deleted, not rewritten. */
-.admin,
-.admin-login {
-  --color-primary: #0b2a4a;
-  --color-primary-dark: #061c33;
-  --color-primary-light: #526274;
-  --color-accent: #b22234;
-  --color-accent-dark: #8e1b29;
-  --color-black: #0b2a4a;
-  --color-text-light: #526274;
-  --color-border: #e6ebf1;
-}
-
 /* Login */
 .admin-login {
   min-height: 100vh;
@@ -1074,7 +1052,7 @@
 }
 
 .admin__invite-create {
-  background: var(--color-primary, #5B9EA5);
+  background: var(--color-primary, #0b2a4a);
   color: #fff;
   border: none;
   padding: 11px 20px;
@@ -1192,8 +1170,8 @@
 }
 
 .admin__invite-toggle:hover {
-  border-color: var(--color-primary, #5B9EA5);
-  color: var(--color-primary, #5B9EA5);
+  border-color: var(--color-primary, #0b2a4a);
+  color: var(--color-primary, #0b2a4a);
 }
 
 /* ===========================
@@ -1326,7 +1304,7 @@
 }
 
 .admin__input:focus {
-  border-color: var(--color-primary, #5B9EA5);
+  border-color: var(--color-primary, #0b2a4a);
 }
 
 .admin__input:disabled {
@@ -1360,8 +1338,8 @@
 }
 
 .admin__chip:hover {
-  border-color: var(--color-primary, #5B9EA5);
-  color: var(--color-primary, #5B9EA5);
+  border-color: var(--color-primary, #0b2a4a);
+  color: var(--color-primary, #0b2a4a);
 }
 
 .admin__chip--on {
@@ -1668,7 +1646,7 @@
 
 .admin__edit-input:focus {
   outline: none;
-  border-color: var(--color-primary, #5B9EA5);
+  border-color: var(--color-primary, #0b2a4a);
 }
 
 .admin__edit-input--wide {
@@ -1720,14 +1698,14 @@
 }
 
 .admin__chip--accent {
-  border-color: var(--color-primary, #5B9EA5);
-  color: var(--color-primary, #5B9EA5);
+  border-color: var(--color-primary, #0b2a4a);
+  color: var(--color-primary, #0b2a4a);
 }
 
 .admin__invited-via code {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
-  color: var(--color-primary, #5B9EA5);
+  color: var(--color-primary, #0b2a4a);
   word-break: break-all;
 }
 

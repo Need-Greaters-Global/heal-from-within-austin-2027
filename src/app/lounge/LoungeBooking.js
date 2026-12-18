@@ -120,8 +120,8 @@ export default function LoungeBooking() {
     return (
       <section className="wl-success">
         <svg className="wl-success__icon" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <circle cx="32" cy="32" r="31" stroke="#5B9EA5" strokeWidth="2" />
-          <path d="M20 33l8 8 16-18" stroke="#5B9EA5" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="32" cy="32" r="31" stroke="#0b2a4a" strokeWidth="2" />
+          <path d="M20 33l8 8 16-18" stroke="#0b2a4a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <h2 className="wl-success__title">YOU&apos;RE BOOKED.</h2>
         <p className="wl-success__text">

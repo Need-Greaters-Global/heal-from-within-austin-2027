@@ -1,27 +1,41 @@
 /* ===========================
-   PepMed 2026 — Global Styles
+   Heal From Within — Global Styles
    =========================== */
 
-:root {
-  --color-primary: #5B9EA5;
-  --color-primary-dark: #478990;
-  --color-primary-light: #7BB8BE;
-  --color-accent: #D4A853;
-  --color-accent-dark: #B8903A;
+/* The colours are the brand's, bound to the token names this app was built
+   with. It arrived carrying the first conference's palette -- a teal primary
+   and a gold accent -- and every page read it through these names, so the
+   names stay and the values move. The authority is the brand guidelines:
+   navy carries text, titles and dark grounds; slate carries small words;
+   mist is for lines and pale panels; the flag red is for one thing at a time
+   and never for long text.
 
-  --color-text: #1A2B3C;
-  --color-text-secondary: #4A5B6C;
-  --color-text-light: #7A8B9C;
+   Two values are not in the guidelines and are not meant to be. The dark and
+   light primaries are a shade either side of navy, for the hover and pressed
+   states a stylesheet needs and a brand book does not describe. */
+:root {
+  --color-primary: #0b2a4a;
+  --color-primary-dark: #061c33;
+  --color-primary-light: #2a4d71;
+  --color-accent: #b22234;
+  --color-accent-dark: #8e1b29;
+
+  /* Navy for text, slate for the small words. The guidelines draw this line
+     and not a third one, so the secondary and the light are the same slate:
+     a caption and a label are both small words. */
+  --color-text: #0b2a4a;
+  --color-text-secondary: #526274;
+  --color-text-light: #526274;
 
   --color-bg: #FFFFFF;
-  --color-bg-soft: #F6F8FA;
-  --color-bg-muted: #EDF1F5;
+  --color-bg-soft: #f7f9fb;
+  --color-bg-muted: #e6ebf1;
 
-  --color-border: #E2E8F0;
-  --color-border-light: #F0F4F8;
+  --color-border: #e6ebf1;
+  --color-border-light: #f1f5f9;
 
   --color-white: #FFFFFF;
-  --color-black: #0F1923;
+  --color-black: #0b2a4a;
 
   --font-heading: 'Playfair Display', Georgia, serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;

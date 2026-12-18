@@ -53,7 +53,7 @@ export async function sendRegistrationEmails(registration) {
           We'll send additional details including venue information, agenda, and logistics closer to the event.
         </p>
         <p style="font-size: 13px; color: #7A8B9C; line-height: 1.6;">
-          Questions? Contact us at <a href="mailto:conference@pepmed.org" style="color: #5B9EA5;">conference@pepmed.org</a>
+          Questions? Contact us at <a href="mailto:conference@pepmed.org" style="color: #0b2a4a;">conference@pepmed.org</a>
         </p>
         <hr style="border: none; border-top: 1px solid #E2E8F0; margin: 32px 0;" />
         <p style="font-size: 11px; color: #7A8B9C;">

@@ -158,7 +158,7 @@ export function renderCampaignHtml({ bodyHtml, preheader = '', recipient, unsubs
   <body style="margin: 0; padding: 0; background: #F6F8FA;">
     ${preheaderText ? `<div style="display: none; max-height: 0; overflow: hidden; opacity: 0;">${preheaderText}</div>` : ''}
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px; background: #FFFFFF; color: #1A2B3C; font-size: 15px; line-height: 1.7;">
-      <p style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: #5B9EA5; margin: 0 0 32px;">
+      <p style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: #0b2a4a; margin: 0 0 32px;">
         PepMed 2026
       </p>
 

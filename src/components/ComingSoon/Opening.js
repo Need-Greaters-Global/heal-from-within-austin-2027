@@ -92,7 +92,36 @@ const HOLD_SCRIPT = `(function () {
 
 export default function Opening() {
   useEffect(() => {
-    if (!window.__hfwOpening) return undefined
+    // The film behind the poster waits for this. Reduced motion never starts
+    // it: the stylesheet takes it out of the page there and the still carries
+    // the ground instead.
+    const film = document.querySelector('.ch__shot--film')
+    const still = () =>
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    // Fetch it, but do not start it. Called once the logo has arrived, so the
+    // two never compete for the connection, and by the time the poster is
+    // uncovered there is something buffered to show.
+    const prime = () => {
+      if (!film || still()) return
+      film.preload = 'auto'
+      film.load()
+    }
+
+    const roll = () => {
+      if (!film || still()) return
+      const started = film.play()
+      if (started && started.catch) started.catch(() => {})
+    }
+
+    // No opening to wait for: a second visit in the same session, or a
+    // visitor who asked for less motion. The page is already there, so the
+    // film starts with it.
+    if (!window.__hfwOpening) {
+      prime()
+      roll()
+      return undefined
+    }
 
     const ch = document.querySelector('.ch')
     const mark = ch && ch.querySelector('.ch__mark img')
@@ -100,6 +129,8 @@ export default function Opening() {
 
     if (!ch || !mark) {
       if (held) held.remove()
+      prime()
+      roll()
       return undefined
     }
 
@@ -181,6 +212,7 @@ export default function Opening() {
       window.clearTimeout(timer)
       window.clearTimeout(backstop)
       unpart()
+      roll()
       stop()
       delete window.__hfwOpening
       ch.classList.add('ch--settling')
@@ -216,6 +248,7 @@ export default function Opening() {
     // end of it. The backstop is for the file that never comes at all.
     const run = () => {
       window.clearTimeout(timer)
+      prime()
       if (band) part()
       timer = window.setTimeout(settle, LOOP)
     }

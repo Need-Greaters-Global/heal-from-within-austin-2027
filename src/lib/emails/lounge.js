@@ -69,7 +69,7 @@ export async function sendLoungeConfirmation(booking) {
           Please arrive a few minutes early and bring photo ID matching this booking. The Arete team will confirm your details and have a short intake form for you on site.
         </p>
         <p style="font-size: 13px; color: #7A8B9C; line-height: 1.6;">
-          Need to change or cancel? Email <a href="mailto:conference@pepmed.org" style="color: #5B9EA5;">conference@pepmed.org</a>
+          Need to change or cancel? Email <a href="mailto:conference@pepmed.org" style="color: #0b2a4a;">conference@pepmed.org</a>
         </p>
         <hr style="border: none; border-top: 1px solid #E2E8F0; margin: 32px 0;" />
         <p style="font-size: 11px; color: #7A8B9C;">
