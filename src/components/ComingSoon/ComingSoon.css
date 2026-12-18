@@ -132,12 +132,37 @@
   gap: clamp(18px, 2.6vh, 34px);
 }
 
+/* The conference and the academy, side by side with a hairline between them,
+   which is the arrangement the brand team's co-brand animation uses. The rule
+   stretches to the wordmark because the wordmark is the taller of the two and
+   the taller mark sets the height of the lockup. */
+.ch__lockup {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 32px);
+}
+
 /* The two-line wordmark is 3.43:1: wide enough to read across the top, compact
    enough that it does not have to span the page to stay legible. Comfortably
    above the 100px minimum width the guidelines set for the words alone. */
 .ch__logo {
   display: block;
   width: min(34vw, 480px);
+  height: auto;
+}
+
+.ch__rule {
+  align-self: stretch;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Secondary, and meant to read as such: the conference is what this page is,
+   the academy is who is behind it. Roughly two fifths of the wordmark's
+   width, which lands its cap height well under the wordmark's. */
+.ch__partner {
+  display: block;
+  width: min(14vw, 196px);
   height: auto;
 }
 
@@ -429,6 +454,24 @@
   .ch__mast,
   .ch__facts {
     width: 100%;
+  }
+
+  /* Side by side the two marks leave neither enough width to read, so the
+     lockup turns and the rule with it. */
+  .ch__lockup {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .ch__rule {
+    align-self: flex-start;
+    width: 64px;
+    height: 1px;
+  }
+
+  .ch__partner {
+    width: min(46vw, 180px);
   }
 
   /* Side by side, the address runs past the right rule at this width, so the

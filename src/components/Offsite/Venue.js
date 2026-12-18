@@ -61,16 +61,13 @@ export default function Venue() {
     <section className="vn" ref={ref} aria-labelledby="vn-title">
       <div className="vn__inner">
         <header className="vn__head">
-          <p className="vn__label" data-rise="1">
-            {VENUE.label}
-          </p>
-          <h2 className="vn__title" id="vn-title" data-rise="2">
+          <h2 className="vn__title" id="vn-title" data-rise="1">
             {VENUE.title}
           </h2>
-          <p className="vn__note" data-rise="3">
+          <p className="vn__note" data-rise="2">
             {VENUE.note}
           </p>
-          <p className="vn__when" data-rise="4">
+          <p className="vn__when" data-rise="3">
             {CONFERENCE.dateline}
           </p>
         </header>
@@ -95,7 +92,7 @@ export default function Venue() {
           ))}
         </ul>
 
-        <p className="vn__credit" data-rise="5">
+        <p className="vn__credit" data-rise="4">
           {VENUE.credit}
         </p>
       </div>

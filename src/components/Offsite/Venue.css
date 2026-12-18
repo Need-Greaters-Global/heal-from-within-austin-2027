@@ -28,16 +28,6 @@
   margin-bottom: clamp(28px, 5vh, 56px);
 }
 
-.vn__label {
-  margin: 0 0 clamp(14px, 2vh, 22px);
-  font-family: var(--hfw-font, system-ui, sans-serif);
-  font-size: var(--hfw-size-label, 13px);
-  font-weight: 600;
-  letter-spacing: var(--hfw-tracking-label, 0.08em);
-  text-transform: uppercase;
-  color: var(--hfw-red-on-navy, #e2535d);
-}
-
 /* Capitals in the display face, set the way the poster's statement is.
    The colour is stated rather than inherited: the inherited globals set a
    black on every h1-h6, which on this ground is navy on navy. */
@@ -208,9 +198,8 @@
 /* The order someone reads it in. The head goes first and close together, the
    lead picture lands under it, then the three across, left to right. */
 .vn--armed [data-rise='1'] { transition-delay: 0ms; }
-.vn--armed [data-rise='2'] { transition-delay: 60ms; }
-.vn--armed [data-rise='3'] { transition-delay: 120ms; }
-.vn--armed [data-rise='4'] { transition-delay: 170ms; }
+.vn--armed [data-rise='2'] { transition-delay: 80ms; }
+.vn--armed [data-rise='3'] { transition-delay: 150ms; }
 
 .vn--armed [data-reveal='1'] .vn__frame,
 .vn--armed [data-reveal='1'] .vn__frame img { transition-delay: 150ms; }
@@ -227,7 +216,7 @@
 .vn--armed [data-reveal='3'] figcaption { transition-delay: 710ms; }
 .vn--armed [data-reveal='4'] figcaption { transition-delay: 780ms; }
 
-.vn--armed [data-rise='5'] { transition-delay: 840ms; }
+.vn--armed [data-rise='4'] { transition-delay: 840ms; }
 
 /* The script does not arm itself when reduced motion is asked for, so this is
    the belt to that braces: if the class is ever there anyway, nothing hides. */

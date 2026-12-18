@@ -83,13 +83,27 @@ export default function ComingSoon() {
                 the file says what was and was not done to it. To revert to
                 kit artwork, point this at
                 /brand/logo/svg/hfw-austin-2027-words-reversed.svg. */}
-            <img
-              className="ch__logo"
-              src="/brand-proposed/hfw-austin-2027-words-2line-reversed.svg"
-              alt="Heal From Within"
-              width="2211"
-              height="646"
-            />
+            <div className="ch__lockup">
+              <img
+                className="ch__logo"
+                src="/brand-proposed/hfw-austin-2027-words-2line-reversed.svg"
+                alt="Heal From Within"
+                width="2211"
+                height="646"
+              />
+              {/* The co-brand, in the arrangement the brand team's own
+                  animation uses: the conference on the left, a hairline, the
+                  academy on the right. The academy rather than the 2026
+                  event's mark, which belongs to last year's conference. */}
+              <span className="ch__rule" aria-hidden="true" />
+              <img
+                className="ch__partner"
+                src="/brand/aapm-horizontal-white.png"
+                alt="American Academy of Peptide Medicine"
+                width="784"
+                height="240"
+              />
+            </div>
             <Facts />
           </div>
 

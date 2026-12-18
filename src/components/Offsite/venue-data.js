@@ -15,7 +15,6 @@
 // freedom and the supply chain. These four are where it sits, arriving,
 // inside, and the room people will be sitting in.
 export const VENUE = {
-  label: 'The venue',
   title: 'Four Seasons Hotel Austin',
   note: 'On Lady Bird Lake, at the foot of downtown Austin.',
 
