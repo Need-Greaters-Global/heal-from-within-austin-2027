@@ -1,6 +1,7 @@
 import './ComingSoon.css'
 import { CONFERENCE } from './conference'
 import LogoLoop from './LogoLoop'
+import Opening from './Opening'
 import WaitlistForm from './WaitlistForm'
 
 // The coming-soon page as a poster: one dark full-bleed ground, a masthead
@@ -48,6 +49,11 @@ function Facts() {
 export default function ComingSoon() {
   return (
     <section className="ch">
+      {/* Holds the poster back and plays the logo in front of it, once a
+          visit. It renders no element of its own: what it moves is the
+          masthead's own logo. */}
+      <Opening />
+
       <div className="ch__media" aria-hidden="true">
         {CONFERENCE.media ? (
           <>

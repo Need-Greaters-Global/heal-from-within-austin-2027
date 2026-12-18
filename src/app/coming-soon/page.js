@@ -1,5 +1,4 @@
 import ComingSoon from '@/components/ComingSoon/ComingSoon'
-import Intro from '@/components/ComingSoon/Intro'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
 import { absoluteUrl } from '@/lib/site'
 import ScatterGallery from '@/components/Offsite/ScatterGallery'
@@ -107,7 +106,6 @@ export default function ComingSoonPage() {
         // can reach gets into it.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(EVENT_LD) }}
       />
-      <Intro />
       <SmoothScroll />
       <ComingSoon />
       <ScatterGallery />

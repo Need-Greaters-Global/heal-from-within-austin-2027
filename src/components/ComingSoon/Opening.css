@@ -1,0 +1,68 @@
+/* ==========================================================================
+   The opening
+
+   Two states, both set from Opening.js, and between them the logo goes from
+   the middle of the screen to the top left without ever being a second copy
+   of itself. `ch--opening` holds the poster back and is what the logo is
+   lifted out of; `ch--settling` is only there to put a transition on the way
+   back, and comes off once the page is still.
+   ========================================================================== */
+
+.ch--opening .ch__media,
+.ch--opening .ch__nav,
+.ch--opening .ch__facts,
+.ch--opening .ch__bottom,
+.ch--opening .ch__rule,
+.ch--opening .ch__partner {
+  opacity: 0;
+}
+
+/* How much bigger the logo is in the middle of the screen than it is in the
+   masthead. A ratio rather than a width, so the opening is measured off the
+   masthead and there is one set of breakpoints to keep rather than two.
+   Opening.js reads this off the element. */
+.ch--opening .ch__mark img,
+.ch--settling .ch__mark img {
+  --ch-open-scale: 1.2;
+}
+
+/* Opacity only. The transform is the whole point of this and it is set on the
+   element from Opening.js, so nothing here may touch it: an animation would
+   win over the inline style and the logo would snap back to the masthead. */
+.ch--opening .ch__mark img {
+  animation: ch-open-in 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ch-open-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* The poster comes up behind the logo rather than with it: the delay is long
+   enough that the logo is already on its way when the ground appears. */
+.ch--settling .ch__media,
+.ch--settling .ch__nav,
+.ch--settling .ch__facts,
+.ch--settling .ch__bottom,
+.ch--settling .ch__rule,
+.ch--settling .ch__partner {
+  transition: opacity 780ms cubic-bezier(0.16, 1, 0.3, 1) 300ms;
+}
+
+.ch--settling .ch__mark img {
+  transition: transform 980ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The masthead mark is smaller here, so it has further to grow to fill the
+   middle of a phone. */
+@media (max-width: 640px) {
+  .ch--opening .ch__mark img,
+  .ch--settling .ch__mark img {
+    --ch-open-scale: 1.35;
+  }
+}
