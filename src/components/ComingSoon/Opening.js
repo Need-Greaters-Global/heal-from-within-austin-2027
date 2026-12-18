@@ -36,6 +36,26 @@ const LOOP = 3100
 const MOVE = 980
 const CLEAR = MOVE + 420
 
+// The lockup arrives in two pieces and they meet in the middle: Heal From
+// Within from the left, the academy from the right. Ali asked for this on
+// 2026-12-18.
+//
+// Both pieces are the masthead's own picture, each clipped to one side of the
+// gap the rule sits in and laid over the real one while it is held at nothing.
+// They are drawn from the file already being fetched, so there is no second
+// asset and nothing to keep in step, and the whole move happens inside the
+// loop's opening stillness, where every frame is the same frame: putting the
+// picture back at the end swaps like for like, with no seam to see.
+//
+// 0.316 is where the cut falls, read off the file like the timings: the
+// conference mark ends at 447 of 1600 and the academy begins at 674, so a cut
+// at 506 is in clear space, and the rule at 560 travels in with the academy.
+const SPLIT = 0.316
+
+// Kept the same as ch-part-in in Opening.css, which is what actually moves
+// them; this is only how long until the pieces are taken away again.
+const PART = 820
+
 // If the logo never arrives, nobody is kept waiting on it.
 const BACKSTOP = LOOP + 3000
 
@@ -85,6 +105,7 @@ export default function Opening() {
     // transform is cleared first so the box measured is the one the masthead
     // gave it, not the one this function last moved it to.
     const place = () => {
+      unpart()
       mark.style.transform = ''
       const box = mark.getBoundingClientRect()
       const scale =
@@ -99,7 +120,55 @@ export default function Opening() {
     const events = ['pointerdown', 'keydown', 'wheel', 'touchstart']
     let timer = 0
     let backstop = 0
+    let parting = 0
+    let pieces = null
     let settled = false
+
+    // Only the wide lockup comes in two pieces. The narrow one is the
+    // conference mark on its own, with the academy under it rather than
+    // beside it, so there is nothing to bring together and a cut down the
+    // middle would cut the logo in half.
+    const source = mark.currentSrc || mark.src
+    const band = source.indexOf('with-aapm') !== -1
+
+    const unpart = () => {
+      if (!pieces) return
+      window.clearTimeout(parting)
+      pieces.remove()
+      pieces = null
+      mark.style.opacity = '1'
+    }
+
+    const part = () => {
+      const box = mark.getBoundingClientRect()
+      const cut = box.left + box.width * SPLIT
+      pieces = document.createElement('div')
+      pieces.className = 'ch__parts'
+      pieces.style.cssText = `left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px`
+
+      // Each piece starts off its own side of the screen. They are different
+      // widths, so they travel different distances to arrive together.
+      const sides = [
+        [`inset(0 ${(1 - SPLIT) * 100}% 0 0)`, -(cut + 24)],
+        [`inset(0 0 0 ${SPLIT * 100}%)`, window.innerWidth - cut + 24],
+      ]
+      for (const [clip, from] of sides) {
+        const piece = document.createElement('div')
+        piece.className = 'ch__part'
+        piece.style.backgroundImage = `url("${source}")`
+        piece.style.clipPath = clip
+        piece.style.setProperty('--ch-part-from', `${Math.round(from)}px`)
+        pieces.appendChild(piece)
+      }
+
+      // The picture itself is held at nothing rather than hidden: an image
+      // that is not rendered may stop playing, and the loop would then be
+      // somewhere other than where the timer below believes it is.
+      mark.style.animation = 'none'
+      mark.style.opacity = '0'
+      document.body.appendChild(pieces)
+      parting = window.setTimeout(unpart, PART)
+    }
 
     // The move up. Taking the opening class off is what lets the rest of the
     // poster back, and clearing the transform is what sends the logo home; the
@@ -109,6 +178,7 @@ export default function Opening() {
       settled = true
       window.clearTimeout(timer)
       window.clearTimeout(backstop)
+      unpart()
       stop()
       delete window.__hfwOpening
       ch.classList.add('ch--settling')
@@ -117,6 +187,8 @@ export default function Opening() {
       window.setTimeout(() => {
         ch.classList.remove('ch--settling')
         mark.style.removeProperty('transform')
+        mark.style.removeProperty('opacity')
+        mark.style.removeProperty('animation')
       }, CLEAR)
     }
 
@@ -142,6 +214,7 @@ export default function Opening() {
     // end of it. The backstop is for the file that never comes at all.
     const run = () => {
       window.clearTimeout(timer)
+      if (band) part()
       timer = window.setTimeout(settle, LOOP)
     }
 
@@ -155,11 +228,14 @@ export default function Opening() {
     return () => {
       window.clearTimeout(timer)
       window.clearTimeout(backstop)
+      unpart()
       mark.removeEventListener('load', run)
       mark.removeEventListener('error', settle)
       stop()
       ch.classList.remove('ch--opening', 'ch--settling')
       mark.style.removeProperty('transform')
+      mark.style.removeProperty('opacity')
+      mark.style.removeProperty('animation')
     }
   }, [])
 

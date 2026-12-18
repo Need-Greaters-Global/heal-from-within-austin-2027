@@ -75,6 +75,48 @@ body:has(.ch--settling) .cookie {
   transition: opacity 780ms cubic-bezier(0.16, 1, 0.3, 1) 300ms;
 }
 
+/* The two pieces of the lockup on their way in, laid over the picture in the
+   place the opening has just put it, so what the eye follows into the middle
+   of the screen is the thing that is going to be there when they are gone.
+   Each is the same file as the picture, clipped to its own side of the gap;
+   which side, how far out it starts and where the cut falls are all set from
+   Opening.js, because they are measured rather than chosen.
+
+   Fixed to the viewport, like the thing they stand in for: the opening is a
+   full screen with nothing else on it, and the page behind is held still. */
+.ch__parts {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.ch__part {
+  position: absolute;
+  inset: 0;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  animation: ch-part-in 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* They are solid well before they land: the fade is only there to keep them
+   off the edges of the screen, not to be seen as a fade. */
+@keyframes ch-part-in {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--ch-part-from, 0), 0, 0);
+  }
+
+  55% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* The masthead mark is smaller here, so it has further to grow to fill the
    middle of a phone. */
 @media (max-width: 640px) {
