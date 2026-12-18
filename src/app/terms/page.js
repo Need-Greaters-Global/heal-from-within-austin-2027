@@ -46,7 +46,7 @@ export default function TermsPage() {
 
             <section className="legal__section">
               <h2>7. Governing Law</h2>
-              <p>These terms shall be governed by the laws of the District of Columbia, United States, without regard to conflict of law principles.</p>
+              <p>These terms shall be governed by the laws of the State of Texas, United States, without regard to conflict of law principles.</p>
             </section>
 
             <section className="legal__section">
