@@ -1,6 +1,6 @@
-import './ComingSoon.css'
-import { CONFERENCE } from './conference'
-import WaitlistForm from './WaitlistForm'
+import "./ComingSoon.css";
+import { CONFERENCE } from "./conference";
+import WaitlistForm from "./WaitlistForm";
 
 // The coming-soon page as a poster: one dark full-bleed ground, a masthead
 // across the top, one centred display line at the foot, one button. Nothing
@@ -41,7 +41,7 @@ function Facts() {
         ))}
       </p>
     </div>
-  )
+  );
 }
 
 export default function ComingSoon() {
@@ -74,27 +74,49 @@ export default function ComingSoon() {
       <div className="ch__inner">
         <header className="ch__top">
           <div className="ch__mast">
-            {/* Artwork, never type. Reversed, because the ground is dark.
-                The wordmark re-set as HEAL FROM over WITHIN: 3.43:1, so it
-                reads across the top without needing the width a single line
-                does, and it still holds its cap height on a phone.
-                NOT from the delivered kit. It is a proposal and needs Elias's
-                sign-off before anybody outside NGG sees it; the note inside
-                the file says what was and was not done to it. To revert to
-                kit artwork, point this at
-                /brand/logo/svg/hfw-austin-2027-words-reversed.svg. */}
             <div className="ch__lockup">
-              <img
-                className="ch__logo"
-                src="/brand-proposed/hfw-austin-2027-words-2line-reversed.svg"
-                alt="Heal From Within"
-                width="2211"
-                height="646"
-              />
-              {/* The co-brand, in the arrangement the brand team's own
-                  animation uses: the conference on the left, a hairline, the
-                  academy on the right. The academy rather than the 2026
-                  event's mark, which belongs to last year's conference. */}
+              {/* The co-brand lockup, as the brand team delivered it on
+                16 December. It is one piece of artwork, and it does not sit
+                still: the conference mark cycles from the words to the H, the
+                lectern and the helix and back, while the conference line, the
+                hairline and the academy beside it stay put. That cycling is
+                the thing Elias asked for on this page.
+
+                It is an animated image rather than a video, so it starts and
+                loops on its own; the -still source is its first frame, for
+                anyone who has asked for less motion.
+
+                The band is 10:3. Below 641px there is no width left to read it
+                at, so narrow screens get the square mark instead, which is the
+                same loop without the academy, and the academy's own mark goes
+                underneath. The media queries on the sources mean only one of
+                the two loops is ever fetched. */}
+              <picture className="ch__mark">
+                <source
+                  media="(min-width: 641px) and (prefers-reduced-motion: reduce)"
+                  srcSet="/brand/animation/hfw-austin-2027-logo-loop-with-aapm-transparent-white-still.png"
+                />
+                <source
+                  media="(min-width: 641px)"
+                  srcSet="/brand/animation/hfw-austin-2027-logo-loop-with-aapm-transparent-white.webp"
+                />
+                <source
+                  media="(prefers-reduced-motion: reduce)"
+                  srcSet="/brand/animation/hfw-austin-2027-logo-loop-fast-transparent-white-still.png"
+                />
+                <img
+                  src="/brand/animation/hfw-austin-2027-logo-loop-fast-transparent-white.webp"
+                  alt="Heal From Within, 2027 Conference, Austin"
+                  width="1080"
+                  height="1080"
+                />
+              </picture>
+
+              {/* Both of these are drawn into the band on a wide screen. They
+                are kept in the markup for the narrow one, where they are the
+                only place the academy appears, and the academy's name is left
+                to a screen reader at every width so that what is said matches
+                what is shown. */}
               <span className="ch__rule" aria-hidden="true" />
               <img
                 className="ch__partner"
@@ -104,6 +126,7 @@ export default function ComingSoon() {
                 height="240"
               />
             </div>
+
             <Facts />
           </div>
 
@@ -120,5 +143,5 @@ export default function ComingSoon() {
         </div>
       </div>
     </section>
-  )
+  );
 }

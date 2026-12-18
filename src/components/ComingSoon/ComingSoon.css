@@ -61,11 +61,14 @@
   position: absolute;
   inset: -10%;
   background-image:
-    url('/brand/logo/png/hfw-austin-2027-h-one-ink-white.png'),
-    url('/brand/logo/png/hfw-austin-2027-lectern-one-ink-white.png'),
-    url('/brand/logo/png/hfw-austin-2027-helix-one-ink-white.png');
+    url("/brand/logo/png/hfw-austin-2027-h-one-ink-white.png"),
+    url("/brand/logo/png/hfw-austin-2027-lectern-one-ink-white.png"),
+    url("/brand/logo/png/hfw-austin-2027-helix-one-ink-white.png");
   background-size: 116px 116px;
-  background-position: 0 0, 58px 66px, 30px 128px;
+  background-position:
+    0 0,
+    58px 66px,
+    30px 128px;
   background-repeat: repeat;
   opacity: 0.035;
 }
@@ -92,11 +95,11 @@
     /* The masthead and the box of facts live on the left, so that side is
        held down whatever the film is doing behind them. */
     linear-gradient(
-      to right,
-      rgba(6, 24, 43, 0.58) 0%,
-      rgba(6, 24, 43, 0.18) 32%,
-      rgba(6, 24, 43, 0) 52%
-    );
+        to right,
+        rgba(6, 24, 43, 0.58) 0%,
+        rgba(6, 24, 43, 0.18) 32%,
+        rgba(6, 24, 43, 0) 52%
+      );
 }
 
 /* --------------------------------------------------------------------------
@@ -112,7 +115,8 @@
   /* Less at the top than at the sides and foot: the wordmark's viewBox starts
      at the cap top with no bearing, so it sits close to the edge the way the
      reference's does. */
-  padding: clamp(12px, 1.6vw, 24px) clamp(20px, 3.2vw, 46px) clamp(20px, 3.2vw, 46px);
+  padding: clamp(12px, 1.6vw, 24px) clamp(20px, 3.2vw, 46px)
+    clamp(20px, 3.2vw, 46px);
   gap: clamp(18px, 2.4vh, 34px);
 }
 
@@ -132,38 +136,42 @@
   gap: clamp(18px, 2.6vh, 34px);
 }
 
-/* The conference and the academy, side by side with a hairline between them,
-   which is the arrangement the brand team's co-brand animation uses. The rule
-   stretches to the wordmark because the wordmark is the taller of the two and
-   the taller mark sets the height of the lockup. */
+/* The lockup the brand team delivered: one band on a wide screen, the square
+   mark with the academy under it on a narrow one. On a wide screen this is a
+   single image, so the box has nothing to arrange. */
 .ch__lockup {
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 2.2vw, 32px);
-}
-
-/* The two-line wordmark is 3.43:1: wide enough to read across the top, compact
-   enough that it does not have to span the page to stay legible. Comfortably
-   above the 100px minimum width the guidelines set for the words alone. */
-.ch__logo {
   display: block;
-  width: min(34vw, 480px);
-  height: auto;
 }
 
+.ch__mark,
+.ch__mark img {
+  display: block;
+}
+
+/* The band is 10:3. The ratio is stated rather than left to the file because
+   the <img> carries the square's dimensions, and without this the box would be
+   square until the band had loaded. */
+.ch__mark img {
+  width: min(58vw, 700px);
+  height: auto;
+  aspect-ratio: 10 / 3;
+}
+
+/* Both of these are drawn into the band here: the hairline goes, and the
+   academy's mark is taken off the page but left to a screen reader, so the
+   page says what it shows. */
 .ch__rule {
-  align-self: stretch;
+  display: none;
   width: 1px;
   background: rgba(255, 255, 255, 0.4);
 }
 
-/* Secondary, and meant to read as such: the conference is what this page is,
-   the academy is who is behind it. Roughly two fifths of the wordmark's
-   width, which lands its cap height well under the wordmark's. */
 .ch__partner {
-  display: block;
-  width: min(14vw, 196px);
-  height: auto;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .ch__nav {
@@ -300,7 +308,9 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 .ch__cta:hover:not(:disabled),
@@ -370,10 +380,15 @@
 .ch__select {
   appearance: none;
   padding-right: 44px;
-  background-image: linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.75) 50%),
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.75) 50%),
     linear-gradient(135deg, rgba(255, 255, 255, 0.75) 50%, transparent 50%);
-  background-position: calc(100% - 23px) 50%, calc(100% - 17px) 50%;
-  background-size: 6px 6px, 6px 6px;
+  background-position:
+    calc(100% - 23px) 50%,
+    calc(100% - 17px) 50%;
+  background-size:
+    6px 6px,
+    6px 6px;
   background-repeat: no-repeat;
   cursor: pointer;
 }
@@ -432,10 +447,38 @@
   /* Full width here: at 350px the two lines still carry a 42px cap height, so
      the star holds. The menu word is lifted out of the flow so the table under
      it can run full width and keep the address on two lines instead of four. */
-  /* Narrow enough to leave the menu word its corner, so the mark can sit at
-     the top edge here too instead of being pushed below it. */
-  .ch__logo {
-    width: 72%;
+  /* Side by side the two marks leave neither enough width to read, so the
+     band is swapped for the square mark and the academy goes under it, with
+     the hairline turned on its side between them. */
+  .ch__lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* The square carries its own clear space, which here would read as a hole
+     between the two marks and a dent in the top padding, so the layout is
+     pulled back over it. */
+  .ch__mark img {
+    width: min(56vw, 212px);
+    aspect-ratio: 1;
+    margin: -10% -12% -8%;
+  }
+
+  .ch__rule {
+    display: block;
+    align-self: flex-start;
+    width: 64px;
+    height: 1px;
+  }
+
+  .ch__partner {
+    position: static;
+    width: min(46vw, 180px);
+    height: auto;
+    overflow: visible;
+    clip-path: none;
   }
 
   /* The masthead takes the row, so the menu word is lifted out of the flow and
@@ -454,24 +497,6 @@
   .ch__mast,
   .ch__facts {
     width: 100%;
-  }
-
-  /* Side by side the two marks leave neither enough width to read, so the
-     lockup turns and the rule with it. */
-  .ch__lockup {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-  }
-
-  .ch__rule {
-    align-self: flex-start;
-    width: 64px;
-    height: 1px;
-  }
-
-  .ch__partner {
-    width: min(46vw, 180px);
   }
 
   /* Side by side, the address runs past the right rule at this width, so the

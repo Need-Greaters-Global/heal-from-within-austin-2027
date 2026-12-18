@@ -39,32 +39,39 @@ The white H with its red star on a navy square, as on the guide's favicon page.
 
 ## Logo animation (`animation/`)
 
-The approved loop: the logo changes from the words to the H, the lectern, the helix and back (9.6 s, 1080 x 1080, no sound).
-The ground is part of the video, so pick the file that matches the section color:
+The loop the brand team settled on, re-cut on 16 December 2026: the conference
+mark changes from the words to the H, the lectern, the helix and back. 7.5 s, no
+sound, no cut at the join. Two cuts of the same movement:
 
-- `...-on-navy.mp4` for a navy section (#0B2A4A)
-- `...-on-white.mp4` for a white section (#FFFFFF)
+| Cut | Files start with | Size | What it is |
+|---|---|---|---|
+| The conference alone | `hfw-austin-2027-logo-loop-fast-` | 1080 x 1080 | The mark and the conference line |
+| With the academy | `hfw-austin-2027-logo-loop-with-aapm-` | 1600 x 480 | The same, a hairline, then AAPM. Co-branded pages |
 
-Each one has a poster image (the first frame) to show while the video loads.
+The ground is transparent in both, so they sit on any colour or photograph.
+Pick the colour by what is behind them: `-transparent-white` on dark grounds and
+dark photographs, `-transparent-navy` on white and light ones.
 
-```html
-<video autoplay muted loop playsinline poster="hfw-austin-2027-logo-animation-on-navy-poster.png">
-  <source src="hfw-austin-2027-logo-animation-on-navy.mp4" type="video/mp4">
-</video>
-```
-
-### Transparent versions (any ground, photos too)
-
-Animated WebP with a transparent ground, 1080 x 1080, 9.6 s loop, under 1 MB. It plays in every current browser, Safari included.
-
-- `...-transparent-navy.webp`: navy logo, for white and light grounds
-- `...-transparent-white.webp`: white logo, for navy, dark grounds and photos
+Each one has a `-still.png`, its first frame, also transparent, for anyone who
+has asked for less motion. They are animated images, not video: they start and
+loop on their own.
 
 ```html
-<img src="hfw-austin-2027-logo-animation-transparent-white.webp" alt="Heal From Within 2027 Conference, Austin" width="540" height="540">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)"
+          srcset="hfw-austin-2027-logo-loop-with-aapm-transparent-white-still.png">
+  <img src="hfw-austin-2027-logo-loop-with-aapm-transparent-white.webp"
+       width="1600" height="480" style="width:100%;max-width:800px;height:auto"
+       alt="Heal From Within, 2027 Conference, Austin, with the American Academy of Peptide Medicine">
+</picture>
 ```
 
-It is an image, so it always plays and loops on its own. Use the MP4 when the section is plain navy or plain white; use the WebP on any other ground.
+Do not recolour the academy's mark and do not change the space between the two.
+The band is 10:3, so it needs width to read: the site swaps it for the square cut
+below 641px and sets the academy's own mark underneath.
+
+The earlier cut (9.6 s, with the ground baked into an MP4) was replaced by these
+files and is no longer in the kit.
 
 ## Colors
 
