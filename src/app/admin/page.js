@@ -23,6 +23,35 @@ function audienceLabel(id) {
   return CONFERENCE.audiences.find((a) => a.id === id)?.label || id
 }
 
+// What the first screen draws, counted off the waitlist itself.
+//
+// The dashboard this page came from opened on paid registrations and revenue.
+// Austin has neither and will not until registration opens in February. What
+// it has is a list of people who asked to be told, so that is what it shows:
+// who they say they are, and when they arrived.
+function tally(waitlist) {
+  const audiences = new Map()
+  const days = new Map()
+
+  for (const row of waitlist) {
+    const id = row.audience || ''
+    audiences.set(id, (audiences.get(id) || 0) + 1)
+    const day = new Date(row.createdAt).toISOString().slice(0, 10)
+    days.set(day, (days.get(day) || 0) + 1)
+  }
+
+  return {
+    audiences: [...audiences]
+      .map(([id, count]) => ({ id, count }))
+      .sort((a, b) => b.count - a.count),
+    // The last fortnight, oldest first, so the chart reads left to right.
+    days: [...days]
+      .map(([date, count]) => ({ date, count }))
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .slice(-14),
+  }
+}
+
 const ROLE_LABELS = {
   physician: 'Physician',
   pharmacist: 'Pharmacist',
@@ -160,7 +189,13 @@ export default function AdminDashboard() {
     return (
       <div className="admin-login">
         <form className="admin-login__form" onSubmit={handleLogin}>
-          <h1 className="admin-login__title">ADMIN</h1>
+          <img
+            className="admin__mark"
+            src="/brand/animation/hfw-austin-2027-logo-loop-with-aapm-transparent-navy-still.png"
+            alt="Heal From Within, 2027 Conference, Austin"
+            width="1600"
+            height="480"
+          />
           <input
             type="password"
             className="admin-login__input"
@@ -182,6 +217,9 @@ export default function AdminDashboard() {
   const maxDaily = Math.max(...dailyRegistrations.map((d) => d.count), 1)
 
   // Discounted tiers the automated checks could not clear on their own.
+  const counts = tally(waitlist)
+  const maxDay = Math.max(1, ...counts.days.map((d) => d.count))
+
   const needsReview = registrations.filter((r) => r.verificationStatus === 'pending')
   const pendingCount = needsReview.length
 
@@ -189,14 +227,26 @@ export default function AdminDashboard() {
     <div className="admin">
       <header className="admin__header">
         <div className="admin__header-left">
-          <h1 className="admin__title">AAPM ADMIN</h1>
-          <span className="admin__subtitle">Congress 2026 Dashboard</span>
+          <img
+            className="admin__mark"
+            src="/brand/animation/hfw-austin-2027-logo-loop-with-aapm-transparent-navy-still.png"
+            alt="Heal From Within, 2027 Conference, Austin"
+            width="1600"
+            height="480"
+          />
+          <span className="admin__subtitle">Austin 2027 Dashboard</span>
         </div>
         <button className="admin__logout" onClick={handleLogout}>Logout</button>
       </header>
 
       <nav className="admin__tabs">
-        {['overview', 'registrations', 'verification', 'revenue', 'invites', 'links', 'campaigns', 'app push', 'contacts', 'sponsors', 'lounge', 'shop', 'waitlist', 'dinner', 'hearing'].map((tab) => (
+        {/* Austin's three. The rest of this dashboard -- registrations,
+            verification, revenue, invites, links, campaigns, app push,
+            sponsors, lounge, shop, and the two that read pepmed.org's own
+            database -- belongs to the first conference and has nothing behind
+            it here. The code for each is left where it is, so a tab comes back
+            by being named again once the thing it manages exists. */}
+        {['overview', 'waitlist', 'contacts'].map((tab) => (
           <button
             key={tab}
             className={`admin__tab ${activeTab === tab ? 'admin__tab--active' : ''}`}
@@ -216,18 +266,18 @@ export default function AdminDashboard() {
           <>
             <div className="admin__grid">
               <div className="admin__card">
-                <h3 className="admin__card-title">Registration by Role</h3>
-                {roleCounts.length === 0 ? (
-                  <p className="admin__empty">No paid registrations yet</p>
+                <h3 className="admin__card-title">Who is signing up</h3>
+                {counts.audiences.length === 0 ? (
+                  <p className="admin__empty">Nobody on the list yet</p>
                 ) : (
                   <div className="admin__bars">
-                    {roleCounts.map(({ role, count }) => (
-                      <div key={role} className="admin__bar-row">
-                        <span className="admin__bar-label">{ROLE_LABELS[role] || role}</span>
+                    {counts.audiences.map(({ id, count }) => (
+                      <div key={id || 'none'} className="admin__bar-row">
+                        <span className="admin__bar-label">{audienceLabel(id)}</span>
                         <div className="admin__bar-track">
                           <div
                             className="admin__bar-fill"
-                            style={{ width: `${(count / stats.paidRegistrations) * 100}%` }}
+                            style={{ width: `${(count / waitlist.length) * 100}%` }}
                           />
                         </div>
                         <span className="admin__bar-count">{count}</span>
@@ -238,16 +288,16 @@ export default function AdminDashboard() {
               </div>
 
               <div className="admin__card">
-                <h3 className="admin__card-title">Daily Registrations</h3>
-                {dailyRegistrations.length === 0 ? (
+                <h3 className="admin__card-title">Sign-ups by day</h3>
+                {counts.days.length === 0 ? (
                   <p className="admin__empty">No data yet</p>
                 ) : (
                   <div className="admin__chart">
-                    {dailyRegistrations.map(({ date, count }) => (
+                    {counts.days.map(({ date, count }) => (
                       <div key={date} className="admin__chart-col">
                         <div
                           className="admin__chart-bar"
-                          style={{ height: `${(count / maxDaily) * 100}%` }}
+                          style={{ height: `${(count / maxDay) * 100}%` }}
                         />
                         <span className="admin__chart-label">{date.slice(5)}</span>
                       </div>
@@ -259,33 +309,38 @@ export default function AdminDashboard() {
 
             <div className="admin__card">
               <div className="admin__card-header">
-                <h3 className="admin__card-title">Recent Registrations</h3>
-                <button className="admin__export" onClick={handleExport}>Export CSV</button>
+                <h3 className="admin__card-title">Latest sign-ups</h3>
+                <span className="admin__subtitle">
+                  {waitlist.length} on the list, {contacts.length} message
+                  {contacts.length === 1 ? '' : 's'}
+                </span>
               </div>
-              <div className="admin__table-wrap">
-                <table className="admin__table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Email</th>
-                      <th>Role</th>
-                      <th>Status</th>
-                      <th>Date</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {registrations.slice(0, 10).map((r) => (
-                      <tr key={r.id}>
-                        <td>{r.firstName} {r.lastName}</td>
-                        <td>{r.email}</td>
-                        <td>{ROLE_LABELS[r.role] || r.role}</td>
-                        <td><span className={`admin__status admin__status--${r.paymentStatus}`}>{r.paymentStatus}</span></td>
-                        <td>{new Date(r.createdAt).toLocaleDateString()}</td>
+              {waitlist.length === 0 ? (
+                <p className="admin__empty">Nobody has signed up yet</p>
+              ) : (
+                <div className="admin__table-wrap">
+                  <table className="admin__table">
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Coming as</th>
+                        <th>Date</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody>
+                      {waitlist.slice(0, 10).map((w) => (
+                        <tr key={w.id}>
+                          <td>{w.name}</td>
+                          <td>{w.email}</td>
+                          <td>{audienceLabel(w.audience)}</td>
+                          <td>{new Date(w.createdAt).toLocaleDateString()}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
           </>
         )}

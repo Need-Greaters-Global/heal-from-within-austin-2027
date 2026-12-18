@@ -2,6 +2,28 @@
    Admin Dashboard
    =========================== */
 
+/* The palette this dashboard was built in belongs to the first conference: a
+   teal primary and a gold accent, both set in globals.css and still used by
+   the rest of this app. Rather than change them underneath those pages, the
+   brand's own colours are bound to the tokens here, so only this dashboard
+   moves. The values are the ones in the brand guidelines: navy carries
+   everything, slate is for small words, mist is for lines and panels, and the
+   flag red is kept for the one thing that needs attention.
+
+   When the rest of the site is taken off the first conference's palette, this
+   block is what is deleted, not rewritten. */
+.admin,
+.admin-login {
+  --color-primary: #0b2a4a;
+  --color-primary-dark: #061c33;
+  --color-primary-light: #526274;
+  --color-accent: #b22234;
+  --color-accent-dark: #8e1b29;
+  --color-black: #0b2a4a;
+  --color-text-light: #526274;
+  --color-border: #e6ebf1;
+}
+
 /* Login */
 .admin-login {
   min-height: 100vh;
@@ -88,8 +110,21 @@
 
 .admin__header-left {
   display: flex;
-  align-items: baseline;
-  gap: 16px;
+  align-items: center;
+  gap: 18px;
+}
+
+/* The lockup, where the old dashboard had its own name set in type. The
+   navy cut, because both places it sits are white. */
+.admin__mark {
+  display: block;
+  width: 190px;
+  height: auto;
+}
+
+.admin-login__form .admin__mark {
+  width: 100%;
+  margin-bottom: 8px;
 }
 
 .admin__title {
@@ -302,14 +337,17 @@
 /* Column chart */
 .admin__chart {
   display: flex;
+  justify-content: flex-start;
   align-items: flex-end;
   gap: 8px;
   height: 160px;
   padding-top: 16px;
 }
 
+/* A day is a column, not a share of the card: with one day on the list a
+   stretched column reads as a filled rectangle rather than as one day. */
 .admin__chart-col {
-  flex: 1;
+  flex: 0 1 44px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1696,4 +1734,12 @@
 .admin__invited-via .admin__muted {
   display: block;
   font-size: 0.7rem;
+}
+
+/* The cookie notice belongs to the poster, not in here. This page is behind a
+   password, it sets nothing to consent to, and the banner lands on top of the
+   table. */
+body:has(.admin) .cookie,
+body:has(.admin-login) .cookie {
+  display: none;
 }
