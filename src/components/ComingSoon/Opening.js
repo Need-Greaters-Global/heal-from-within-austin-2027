@@ -18,10 +18,19 @@ import './Opening.css'
 const SEEN = 'hfw-opening-seen'
 const HOLD = 'hfw-opening-hold'
 
-// One full turn of the loop, from the file: 7.5 s. It begins and ends on the
-// words, and holds them for 1.4 s at the join, so the move up starts on the
-// words even if the loop and this timer have drifted a little apart.
-const LOOP = 7500
+// How long the logo is left in the middle of the screen. The whole turn is
+// 7.5 s, which is longer than anyone wants to be kept from a page, so the
+// opening takes the first change out of it and goes: the words, and then the
+// H. The rest of the turn, the lectern and the helix, happens in the masthead
+// a moment later, where it is a thing noticed rather than a thing waited for.
+//
+// 3.1 s is not picked, it is read off the file. The loop holds the words still
+// for its first 1.4 s, spends the next second changing them into the H, and
+// then holds the H from 2.4 s to 3.83 s. 3.1 s is the middle of that second
+// stillness: a 700 ms margin either side, so the logo leaves as a finished
+// thing and never half way between two, however far the loop and this timer
+// have drifted apart.
+const LOOP = 3100
 
 // The move, and the gap before the page is left alone again.
 const MOVE = 980
@@ -48,7 +57,7 @@ const HOLD_SCRIPT = `(function () {
   } catch (e) {}
   var s = document.createElement('style')
   s.id = '${HOLD}'
-  s.textContent = '.ch__inner,.ch__media{opacity:0}'
+  s.textContent = '.ch__inner,.ch__media{opacity:0}.cookie{visibility:hidden;opacity:0}'
   document.head.appendChild(s)
   window.__hfwOpening = 1
   setTimeout(function () {

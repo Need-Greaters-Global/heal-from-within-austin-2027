@@ -58,6 +58,23 @@
   transition: transform 980ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* The cookie banner is fixed to the document rather than to the poster, so it
+   cannot be reached from .ch and has to be named from the body instead. Left
+   alone it arrives in the corner of the navy screen a second or two into the
+   opening, which is the one thing on the page with no business being there.
+
+   Hidden rather than faded: the banner fades itself in when it mounts, and an
+   animation beats a plain opacity, so visibility is what actually holds it.
+   Where :has is not understood the banner simply shows as it did before. */
+body:has(.ch--opening) .cookie {
+  visibility: hidden;
+  opacity: 0;
+}
+
+body:has(.ch--settling) .cookie {
+  transition: opacity 780ms cubic-bezier(0.16, 1, 0.3, 1) 300ms;
+}
+
 /* The masthead mark is smaller here, so it has further to grow to fill the
    middle of a phone. */
 @media (max-width: 640px) {
