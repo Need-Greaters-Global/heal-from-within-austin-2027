@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { notifyLimiter } from '@/lib/rate-limit'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
+import { notifyAdmins, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
+import { escapeHtml } from '@/lib/escape-html'
 
 // The announcement list for Heal From Within: both sign-up forms on
 // /coming-soon post here, the poster's compact one and the roomy one at the
@@ -25,6 +27,10 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // whatever the sender chose to type. Anything not on it is refused rather than
 // stored, so the column can be grouped and counted without being cleaned first.
 const AUDIENCES = new Set(CONFERENCE.audiences.map((a) => a.id))
+
+// The same list again, as a lookup. The column stores the id, which is what
+// a query wants; the email wants the sentence the person actually picked.
+const LABELS = new Map(CONFERENCE.audiences.map((a) => [a.id, a.label]))
 
 export async function POST(request) {
   const ip = request.headers.get('x-forwarded-for') || 'unknown'
@@ -70,10 +76,36 @@ export async function POST(request) {
     // they gave unprompted. An earlier unsubscribe is left standing for the
     // same reason. The reply is the same either way, so the form never reveals
     // who is on the list.
-    await prisma.$executeRaw`
+    const added = await prisma.$executeRaw`
       INSERT INTO waitlist_subscribers (name, email, source, audience)
       VALUES (${name}, ${email}, ${SOURCE}, ${audience})
       ON CONFLICT (email) DO NOTHING`
+
+    // Only a row that was actually written is worth an email. ON CONFLICT DO
+    // NOTHING answers 0 for an address already on the list, and somebody who
+    // signs up twice because they forgot is not news — without this check,
+    // one impatient visitor could send the same notification all afternoon.
+    //
+    // The record is in the database and in /admin either way, so notifyAdmins
+    // swallows a mail outage rather than telling the visitor their sign-up
+    // failed. With ADMIN_EMAIL or RESEND_API_KEY unset it simply logs.
+    if (added > 0) {
+      await notifyAdmins({
+        from: EMAIL_FROM,
+        to: ADMIN_TO,
+        subject: `Announcement list: ${name}`,
+        html: `
+          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; padding: 20px;">
+            <h2 style="font-size: 18px; margin-bottom: 16px;">Someone joined the announcement list</h2>
+            <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+            <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+            <p><strong>Coming as:</strong> ${escapeHtml(LABELS.get(audience) || audience)}</p>
+            <p style="color: #526274; font-size: 13px; margin-top: 20px;">The whole list is in the Waitlist tab of /admin.</p>
+          </div>
+        `,
+      })
+    }
+
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error('[notify] waitlist insert failed:', error)

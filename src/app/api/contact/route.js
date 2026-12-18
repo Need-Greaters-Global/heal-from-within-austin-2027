@@ -4,19 +4,13 @@ import { notifyAdmins, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
 import { contactLimiter, contactIpLimiter } from '@/lib/rate-limit'
 import { clientIp } from '@/lib/client-ip'
 import { spamReason } from '@/lib/spam-guard'
+import { escapeHtml } from '@/lib/escape-html'
 
 // Server-side gate for what lands in Postgres and the notification email;
 // the website form and the conference app both cap client-side too.
 const MAX = { name: 200, email: 320, organization: 300, message: 5000 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-function escapeHtml(value) {
-  return String(value).replace(
-    /[&<>"']/g,
-    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
-  )
-}
 
 export async function POST(request) {
   // Not the raw x-forwarded-for header: that is caller-supplied, so keying the
