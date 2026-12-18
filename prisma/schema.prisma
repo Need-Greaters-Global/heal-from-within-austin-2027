@@ -154,10 +154,20 @@ model SponsorInquiry {
   createdAt   DateTime @default(now())
 }
 
-// Written by the coming-soon waitlist site (website/coming_soon) via raw SQL;
-// declared here so Prisma migrations don't treat the table as drift.
+// The sign-up list. Written and read as raw SQL in four places -- the sign-up
+// endpoint, the dashboard's Waitlist tab, the campaign audiences and the
+// unsubscribe link -- and declared here so that none of them is drift.
+//
+// It came to the first conference's app as a table that was already there,
+// which is why nothing created it. Austin's database started empty, so it is
+// created by a migration of its own now.
 model WaitlistSubscriber {
-  id             String    @id @default(cuid())
+  // The database makes the id, not Prisma. Every write to this table is raw
+  // SQL (/api/notify) and names only the four columns a person filled in, so
+  // a cuid() generated client-side would never reach the insert and the row
+  // would be refused for a missing id. Nothing creates one through Prisma, so
+  // there is no second path that needs the old default back.
+  id             String    @id @default(dbgenerated("gen_random_uuid()::text"))
   name           String
   email          String    @unique
   source         String    @default("coming-soon")

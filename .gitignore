@@ -42,3 +42,5 @@ public/screenshot.png
 /docs/programming/*.xlsx
 
 /src/generated/prisma
+.env*
+!.env.example
