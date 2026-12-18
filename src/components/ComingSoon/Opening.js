@@ -53,8 +53,10 @@ const CLEAR = MOVE + 420
 const SPLIT = 0.316
 
 // Kept the same as ch-part-in in Opening.css, which is what actually moves
-// them; this is only how long until the pieces are taken away again.
-const PART = 820
+// them; this is only how long until the pieces are taken away again. It has
+// the whole of the loop's opening stillness to happen in, so it is long
+// enough to be a journey rather than an arrival.
+const PART = 950
 
 // If the logo never arrives, nobody is kept waiting on it.
 const BACKSTOP = LOOP + 3000
