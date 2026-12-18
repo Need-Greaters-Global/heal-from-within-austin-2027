@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import './ScatterGallery.css'
 import { PHOTOS, COVER_TARGET, COVER_INDEX, SCATTER, DESIGN_WIDTH, FIELD } from './offsite-data'
 import { useTrackProgress, span, easeOut, lerp } from './use-track-progress'
+import { useScrolledPast } from './use-deferred-load'
 import Lightbox from './Lightbox'
 
 // A field of photographs that assembles itself while the section is pinned,
@@ -134,6 +135,11 @@ export default function ScatterGallery() {
 
   const trackRef = useTrackProgress(frame)
 
+  // Forty-one photographs, five megabytes, and a visitor who may only ever
+  // look at the poster. They are asked for once there is a reason to think
+  // the page is being read downwards.
+  const near = useScrolledPast()
+
   // Sets the one scale factor the stylesheet needs, and keeps it current.
   useEffect(() => {
     const apply = () => {
@@ -252,7 +258,15 @@ export default function ScatterGallery() {
               }}
               aria-label={`Picture ${ph.id}. Open it larger.`}
             >
-              <img src={ph.src} alt="" draggable="false" />
+              {/* Lazy, and it costs the scatter nothing: a photograph's
+                  box comes from --w and --h above, not from the file, so the
+                  layout is the same whether or not it has arrived. */}
+              <img
+                src={near ? ph.src : undefined}
+                alt=""
+                draggable="false"
+                decoding="async"
+              />
               <span className="sg__knockout" aria-hidden="true">
                 {SCATTER.statement}
               </span>
@@ -264,7 +278,14 @@ export default function ScatterGallery() {
           <p>{SCATTER.statement}</p>
         </div>
 
-        <img className="sg__cover" ref={coverRef} src={SCATTER.cover} alt="" draggable="false" />
+        <img
+          className="sg__cover"
+          ref={coverRef}
+          src={near ? SCATTER.cover : undefined}
+          alt=""
+          draggable="false"
+          decoding="async"
+        />
       </div>
 
       {open ? <Lightbox photo={open} photos={PHOTOS} onChange={setOpen} onClose={() => setOpen(null)} /> : null}

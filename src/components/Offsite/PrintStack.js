@@ -1,9 +1,10 @@
 'use client'
 
-import { useCallback, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import './PrintStack.css'
 import { PRINTS } from './offsite-data'
 import { useTrackProgress, span, easeOut } from './use-track-progress'
+import { useNearViewport } from './use-deferred-load'
 
 // Prints landing one on top of the other, each with its own line over it.
 //
@@ -18,6 +19,7 @@ export default function PrintStack() {
   const layerRefs = useRef([])
   const capRefs = useRef([])
   const fillRefs = useRef([])
+  const filmRefs = useRef([])
 
   const frame = useCallback((p) => {
     // The track is divided evenly: one slice per print.
@@ -56,10 +58,32 @@ export default function PrintStack() {
 
   const trackRef = useTrackProgress(frame)
 
+  // The prints, and the film among them, are two screens below anything
+  // anyone can see. Nothing here is fetched until the section is near.
+  const near = useNearViewport(trackRef)
+
+  // A film does not start itself: `preload="none"` keeps it off the wire, and
+  // this is what asks for it, once the print it sits on is nearly in view.
+  useEffect(() => {
+    if (!near) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    for (const film of filmRefs.current.filter(Boolean)) {
+      film.preload = 'auto'
+      const playing = film.play()
+      if (playing && playing.catch) playing.catch(() => {})
+    }
+  }, [near])
+
   return (
     <section className="ps" ref={trackRef} aria-label="The 2026 conference in numbers">
       <div className="ps__stage">
-        <img className="ps__bleed" src={PRINTS.bleed} alt="" />
+        <img
+          className="ps__bleed"
+          src={near ? PRINTS.bleed : undefined}
+          alt=""
+          decoding="async"
+        />
         <div className="ps__film" aria-hidden="true" />
 
         {STEPS.map((step, i) => (
@@ -76,9 +100,19 @@ export default function PrintStack() {
                 {/* A step may carry a video instead of a photograph. `src` is
                     its poster, so the sheet is never blank while it loads. */}
                 {step.video ? (
-                  <video src={step.video} poster={step.src} autoPlay muted loop playsInline />
+                  <video
+                    ref={(el) => {
+                      filmRefs.current[i] = el
+                    }}
+                    src={step.video}
+                    poster={near ? step.src : undefined}
+                    preload="none"
+                    muted
+                    loop
+                    playsInline
+                  />
                 ) : (
-                  <img src={step.src} alt="" />
+                  <img src={near ? step.src : undefined} alt="" decoding="async" />
                 )}
               </span>
               <span className="ps__film ps__film--print" data-variant={i % 3} aria-hidden="true" />
