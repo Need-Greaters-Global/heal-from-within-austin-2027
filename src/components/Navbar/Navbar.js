@@ -36,15 +36,17 @@ export default function Navbar({ dark = true }) {
   // Over the dark hero (top): full white wordmark.
   // Solid navbar (scrolled, or light pages): compact full-color icon.
   const compact = scrolled || !dark
+  // Navy on the light bar, reversed over a dark hero. Both are the event
+  // lockup rather than a mark alone, so the name is readable at this size.
   const logoSrc = compact
-    ? '/images/Logo/pepmed-favicon-color.png'
-    : '/images/Logo/pepmed-horizontal-white.png'
+    ? '/brand/logo/png/hfw-austin-2027-event-one-ink-navy.png'
+    : '/brand/logo/png/hfw-austin-2027-event-reversed.png'
 
   return (
     <header className={className}>
       <div className="nav__inner">
         <a href="/" className="nav__brand">
-          <img src={logoSrc} alt="PepMed 2026" className={`nav__logo${compact ? ' nav__logo--icon' : ''}`} />
+          <img src={logoSrc} alt="Heal From Within 2027" className={`nav__logo${compact ? ' nav__logo--icon' : ''}`} />
         </a>
 
         <nav className="nav__links">

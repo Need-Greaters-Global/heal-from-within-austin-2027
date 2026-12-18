@@ -32,7 +32,7 @@ export default function Footer() {
 
         <div className="footer__top">
           <div className="footer__brand">
-            <img src="/images/Logo/pepmed-horizontal-white.png" alt="PepMed 2026" className="footer__logo" loading="lazy" />
+            <img src="/brand/logo/png/hfw-austin-2027-event-reversed.png" alt="Heal From Within 2027" className="footer__logo" loading="lazy" />
             <p className="footer__brand-full">
               American Academy of Peptide Medicine
             </p>
@@ -56,7 +56,7 @@ export default function Footer() {
             <div className="footer__col">
               <span className="footer__col-title">Contact</span>
               <div className="footer__col-links">
-                <a href="mailto:conference@pepmed.org" className="footer__col-link">conference@pepmed.org</a>
+                <a href="/contact" className="footer__col-link">Write to the organizers</a>
               </div>
             </div>
           </div>
@@ -71,7 +71,7 @@ export default function Footer() {
             <a href="/privacy" className="footer__legal-link">Privacy Policy</a>
           </div>
           <span className="footer__date">
-            September 17–18, 2026 &middot; Washington, DC
+            April 19 and 20, 2027 &middot; Austin, Texas
           </span>
         </div>
 

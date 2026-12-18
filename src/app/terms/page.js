@@ -15,17 +15,17 @@ export default function TermsPage() {
           <div className="legal__content">
             <section className="legal__section">
               <h2>1. Acceptance of Terms</h2>
-              <p>By accessing or using the website of the American Academy of Peptide Medicine ("AAPM"), including registering for PepMed 2026, you agree to be bound by these Terms of Service. If you do not agree, please do not use this website.</p>
+              <p>By accessing or using the website of the American Academy of Peptide Medicine ("AAPM"), including registering for Heal From Within 2027, you agree to be bound by these Terms of Service. If you do not agree, please do not use this website.</p>
             </section>
 
             <section className="legal__section">
               <h2>2. Event Registration</h2>
-              <p>Registration for PepMed 2026 is subject to availability and confirmation. By registering, you agree to provide accurate and complete information. AAPM reserves the right to refuse or cancel registrations at its discretion.</p>
+              <p>Registration for Heal From Within 2027 is subject to availability and confirmation. By registering, you agree to provide accurate and complete information. AAPM reserves the right to refuse or cancel registrations at its discretion.</p>
             </section>
 
             <section className="legal__section">
               <h2>3. Payment and Refunds</h2>
-              <p>All registration fees are due at the time of registration. Payments are processed securely through our third-party payment provider. Registration fees are non-refundable but may be transferred to another attendee by contacting conference@pepmed.org at least 14 days prior to the event.</p>
+              <p>All registration fees are due at the time of registration. Payments are processed securely through our third-party payment provider. Registration fees are non-refundable but may be transferred to another attendee by contacting the organizers at least 14 days prior to the event.</p>
             </section>
 
             <section className="legal__section">
@@ -40,7 +40,7 @@ export default function TermsPage() {
 
             <section className="legal__section">
               <h2>6. Intellectual Property</h2>
-              <p>All content presented at PepMed 2026, including presentations, materials, and recordings, is the intellectual property of AAPM and/or the respective speakers. Unauthorized recording, reproduction, or distribution is prohibited.</p>
+              <p>All content presented at Heal From Within 2027, including presentations, materials, and recordings, is the intellectual property of AAPM and/or the respective speakers. Unauthorized recording, reproduction, or distribution is prohibited.</p>
             </section>
 
             <section className="legal__section">
@@ -60,7 +60,7 @@ export default function TermsPage() {
 
             <section className="legal__section">
               <h2>10. Contact</h2>
-              <p>For questions regarding these terms, please contact us at <a href="mailto:conference@pepmed.org">conference@pepmed.org</a>.</p>
+              <p>For questions regarding these terms, please write to us through <a href="/contact">the contact page</a>.</p>
             </section>
           </div>
         </div>

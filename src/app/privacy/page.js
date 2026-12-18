@@ -15,7 +15,7 @@ export default function PrivacyPage() {
           <div className="legal__content">
             <section className="legal__section">
               <h2>1. Information We Collect</h2>
-              <p>When you register for PepMed 2026 or use our website, we may collect the following information:</p>
+              <p>When you register for Heal From Within 2027 or use our website, we may collect the following information:</p>
               <ul>
                 <li>Name, email address, and professional title</li>
                 <li>Organization and role</li>
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
                 <li>Opt out of marketing communications at any time</li>
                 <li>Withdraw consent for data processing</li>
               </ul>
-              <p>To exercise any of these rights, contact us at <a href="mailto:conference@pepmed.org">conference@pepmed.org</a>.</p>
+              <p>To exercise any of these rights, write to us through <a href="/contact">the contact page</a>.</p>
             </section>
 
             <section className="legal__section" id="app">
@@ -87,7 +87,7 @@ export default function PrivacyPage() {
                 <li><strong>Partner welcome screen.</strong> The one-time welcome screen shown at first launch introduces a congress partner. Whether you viewed or skipped it is not transmitted anywhere.</li>
               </ul>
               <p>The app contains no advertising and no third-party analytics or tracking SDKs. It does not collect your location or contacts.</p>
-              <p><strong>Deleting your account.</strong> You can delete your sign-in account from inside the app at any time: open the Ticket tab, sign in, and choose <em>Delete account</em>. This permanently removes your sign-in account and its data from our authentication provider. Your congress registration is a separate record held under section 1 and is not affected; to have it deleted as well, contact us at <a href="mailto:conference@pepmed.org">conference@pepmed.org</a>.</p>
+              <p><strong>Deleting your account.</strong> You can delete your sign-in account from inside the app at any time: open the Ticket tab, sign in, and choose <em>Delete account</em>. This permanently removes your sign-in account and its data from our authentication provider. Your congress registration is a separate record held under section 1 and is not affected; to have it deleted as well, write to us through <a href="/contact">the contact page</a>.</p>
             </section>
 
             <section className="legal__section">
@@ -102,7 +102,7 @@ export default function PrivacyPage() {
 
             <section className="legal__section">
               <h2>10. Contact</h2>
-              <p>For privacy-related inquiries, please contact us at <a href="mailto:conference@pepmed.org">conference@pepmed.org</a>.</p>
+              <p>For privacy-related inquiries, please write to us through <a href="/contact">the contact page</a>.</p>
             </section>
           </div>
         </div>
