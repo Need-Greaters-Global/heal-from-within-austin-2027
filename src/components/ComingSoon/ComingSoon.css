@@ -61,14 +61,11 @@
   position: absolute;
   inset: -10%;
   background-image:
-    url("/brand/logo/png/hfw-austin-2027-h-one-ink-white.png"),
-    url("/brand/logo/png/hfw-austin-2027-lectern-one-ink-white.png"),
-    url("/brand/logo/png/hfw-austin-2027-helix-one-ink-white.png");
+    url('/brand/logo/png/hfw-austin-2027-h-one-ink-white.png'),
+    url('/brand/logo/png/hfw-austin-2027-lectern-one-ink-white.png'),
+    url('/brand/logo/png/hfw-austin-2027-helix-one-ink-white.png');
   background-size: 116px 116px;
-  background-position:
-    0 0,
-    58px 66px,
-    30px 128px;
+  background-position: 0 0, 58px 66px, 30px 128px;
   background-repeat: repeat;
   opacity: 0.035;
 }
@@ -95,11 +92,11 @@
     /* The masthead and the box of facts live on the left, so that side is
        held down whatever the film is doing behind them. */
     linear-gradient(
-        to right,
-        rgba(6, 24, 43, 0.58) 0%,
-        rgba(6, 24, 43, 0.18) 32%,
-        rgba(6, 24, 43, 0) 52%
-      );
+      to right,
+      rgba(6, 24, 43, 0.58) 0%,
+      rgba(6, 24, 43, 0.18) 32%,
+      rgba(6, 24, 43, 0) 52%
+    );
 }
 
 /* --------------------------------------------------------------------------
@@ -115,8 +112,7 @@
   /* Less at the top than at the sides and foot: the wordmark's viewBox starts
      at the cap top with no bearing, so it sits close to the edge the way the
      reference's does. */
-  padding: clamp(12px, 1.6vw, 24px) clamp(20px, 3.2vw, 46px)
-    clamp(20px, 3.2vw, 46px);
+  padding: clamp(12px, 1.6vw, 24px) clamp(20px, 3.2vw, 46px) clamp(20px, 3.2vw, 46px);
   gap: clamp(18px, 2.4vh, 34px);
 }
 
@@ -149,8 +145,8 @@
 }
 
 /* The band is 10:3. The ratio is stated rather than left to the file because
-   the <img> carries the square's dimensions, and without this the box would be
-   square until the band had loaded. */
+   the <img> carries the square cut's dimensions, and without this the box
+   would be square until the band had loaded. */
 .ch__mark img {
   width: min(58vw, 700px);
   height: auto;
@@ -308,9 +304,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .ch__cta:hover:not(:disabled),
@@ -380,15 +374,10 @@
 .ch__select {
   appearance: none;
   padding-right: 44px;
-  background-image:
-    linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.75) 50%),
+  background-image: linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.75) 50%),
     linear-gradient(135deg, rgba(255, 255, 255, 0.75) 50%, transparent 50%);
-  background-position:
-    calc(100% - 23px) 50%,
-    calc(100% - 17px) 50%;
-  background-size:
-    6px 6px,
-    6px 6px;
+  background-position: calc(100% - 23px) 50%, calc(100% - 17px) 50%;
+  background-size: 6px 6px, 6px 6px;
   background-repeat: no-repeat;
   cursor: pointer;
 }
@@ -448,7 +437,7 @@
      the star holds. The menu word is lifted out of the flow so the table under
      it can run full width and keep the address on two lines instead of four. */
   /* Side by side the two marks leave neither enough width to read, so the
-     band is swapped for the square mark and the academy goes under it, with
+     band is swapped for the square cut and the academy goes under it, with
      the hairline turned on its side between them. */
   .ch__lockup {
     display: flex;

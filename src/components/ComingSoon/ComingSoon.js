@@ -1,6 +1,7 @@
-import "./ComingSoon.css";
-import { CONFERENCE } from "./conference";
-import WaitlistForm from "./WaitlistForm";
+import './ComingSoon.css'
+import { CONFERENCE } from './conference'
+import LogoLoop from './LogoLoop'
+import WaitlistForm from './WaitlistForm'
 
 // The coming-soon page as a poster: one dark full-bleed ground, a masthead
 // across the top, one centred display line at the foot, one button. Nothing
@@ -41,7 +42,7 @@ function Facts() {
         ))}
       </p>
     </div>
-  );
+  )
 }
 
 export default function ComingSoon() {
@@ -75,42 +76,13 @@ export default function ComingSoon() {
         <header className="ch__top">
           <div className="ch__mast">
             <div className="ch__lockup">
-              {/* The co-brand lockup, as the brand team delivered it on
-                16 December. It is one piece of artwork, and it does not sit
-                still: the conference mark cycles from the words to the H, the
-                lectern and the helix and back, while the conference line, the
-                hairline and the academy beside it stay put. That cycling is
-                the thing Elias asked for on this page.
-
-                It is an animated image rather than a video, so it starts and
-                loops on its own; the -still source is its first frame, for
-                anyone who has asked for less motion.
-
-                The band is 10:3. Below 641px there is no width left to read it
-                at, so narrow screens get the square mark instead, which is the
-                same loop without the academy, and the academy's own mark goes
-                underneath. The media queries on the sources mean only one of
-                the two loops is ever fetched. */}
-              <picture className="ch__mark">
-                <source
-                  media="(min-width: 641px) and (prefers-reduced-motion: reduce)"
-                  srcSet="/brand/animation/hfw-austin-2027-logo-loop-with-aapm-transparent-white-still.png"
-                />
-                <source
-                  media="(min-width: 641px)"
-                  srcSet="/brand/animation/hfw-austin-2027-logo-loop-with-aapm-transparent-white.webp"
-                />
-                <source
-                  media="(prefers-reduced-motion: reduce)"
-                  srcSet="/brand/animation/hfw-austin-2027-logo-loop-fast-transparent-white-still.png"
-                />
-                <img
-                  src="/brand/animation/hfw-austin-2027-logo-loop-fast-transparent-white.webp"
-                  alt="Heal From Within, 2027 Conference, Austin"
-                  width="1080"
-                  height="1080"
-                />
-              </picture>
+              {/* The lockup, animated, in the size the top of a poster
+                  takes it. What it is and why it changes shape is in
+                  LogoLoop. */}
+              <LogoLoop
+                className="ch__mark"
+                alt="Heal From Within, 2027 Conference, Austin"
+              />
 
               {/* Both of these are drawn into the band on a wide screen. They
                 are kept in the markup for the narrow one, where they are the
@@ -143,5 +115,5 @@ export default function ComingSoon() {
         </div>
       </div>
     </section>
-  );
+  )
 }
