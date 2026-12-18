@@ -99,13 +99,21 @@ export const CONFERENCE = {
   // wash over it is already tuned for white type on a dark image. The pattern
   // steps aside when this is set: texture under a picture is mud.
   //
-  // It is downtown Austin at dusk, from the licensed stock cut for the sizzle
-  // reel (04-sizzle-reel/stock-austin). It replaced a close-up of vials on
-  // 2026-12-17: Sara asked for the city on the page and Elias said the old
-  // ground could be better, and a poster for a conference in Austin that
-  // showed no Austin was the weaker half of both notes. Dusk rather than day,
-  // because white type needs the dark, and it is a third of the file size the
-  // vials were.
+  // Four shots on a twenty-one second loop, cross-faded: downtown Austin at
+  // dusk, peptide vials, stained cells under fluorescence, and cells in
+  // suspension. Sara asked for it on 2026-12-18, after the ground had been
+  // Austin alone for a day: the city says where, and said nothing about what,
+  // and the line above it had just been changed to name peptides and stem
+  // cells. The pictures now say the same thing the words do.
+  //
+  // The vials are the ground this page opened with, recovered from the
+  // history; the two cell shots come from the Alliance site's hero clips
+  // (projects/website/hero-video and motion-test-2). Austin is the licensed
+  // stock cut for the sizzle reel (04-sizzle-reel/stock-austin).
+  //
+  // Dusk and the darker grades, because white type needs the dark: the cell
+  // shot is pulled down six points of brightness for that reason. Still half
+  // the file size of the single vial clip it replaced.
   //
   // NOT the Four Seasons' own photographs. Those are in the sizzle reel's
   // four-seasons-austin folder and they are the hotel's copyright: Michael's
