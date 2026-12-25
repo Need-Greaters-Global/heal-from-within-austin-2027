@@ -1,0 +1,108 @@
+/* The registration page. The frame, the fields and the button are the contact
+   page's (.cn); only the tickets and the total are its own. */
+.rg__body {
+  margin-top: 0;
+}
+
+.rg__tickets {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: 560px;
+}
+
+.rg__ticket {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 18px 0;
+  cursor: pointer;
+}
+
+.rg__tickets legend {
+  margin-bottom: 16px;
+}
+
+.rg__ticket:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.rg__radio {
+  width: 20px;
+  height: 20px;
+  margin: 3px 0 0;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* A ring for every ticket, and a filled one for the ticket that is chosen. */
+.rg__radio:checked {
+  border-color: var(--hfw-white);
+  background: var(--hfw-white);
+  box-shadow: inset 0 0 0 4px var(--hfw-navy);
+}
+
+.rg__radio:focus-visible {
+  outline: 2px solid var(--hfw-white);
+  outline-offset: 3px;
+}
+
+.rg__what {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rg__name,
+.rg__price {
+  color: var(--hfw-white);
+  font-size: 20px;
+  font-weight: var(--hfw-weight-semibold);
+  line-height: 1.3;
+}
+
+.rg__who {
+  color: var(--hfw-mist);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.rg__select {
+  cursor: pointer;
+}
+
+.rg__select option {
+  background: var(--hfw-white);
+  color: var(--hfw-navy);
+}
+
+.rg__total {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  padding-top: 18px;
+  color: var(--hfw-white);
+  font-size: 20px;
+  font-weight: var(--hfw-weight-semibold);
+}
+
+.rg__done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin: auto;
+  max-width: 560px;
+  text-align: center;
+}
+
+.rg__donetitle {
+  max-width: none;
+  margin-bottom: 8px;
+}

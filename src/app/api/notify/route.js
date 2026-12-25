@@ -6,6 +6,7 @@ import { sendEmail, notifyAdmins, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
 import { waitlistEmail } from '@/lib/emails/waitlist'
 import { unsubscribeUrl } from '@/lib/unsubscribe'
 import { clientIp } from '@/lib/client-ip'
+import { isRegistrationOpen } from '@/lib/registration-switch'
 import { SITE_URL } from '@/lib/site'
 import { escapeHtml } from '@/lib/escape-html'
 
@@ -44,7 +45,11 @@ async function confirmToVisitor(email) {
     await sendEmail({
       from: EMAIL_FROM,
       to: email,
-      ...waitlistEmail({ unsubscribeUrl: unsubscribeUrl(SITE_URL, email), siteUrl: SITE_URL }),
+      ...waitlistEmail({
+        unsubscribeUrl: unsubscribeUrl(SITE_URL, email),
+        siteUrl: SITE_URL,
+        registrationOpen: await isRegistrationOpen(),
+      }),
     })
   } catch (error) {
     console.error('[notify] confirmation email failed (the sign-up was still saved):', error.message)

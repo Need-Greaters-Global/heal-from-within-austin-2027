@@ -1,4 +1,5 @@
 import Contact from '@/components/Contact/Contact'
+import { isRegistrationOpen } from '@/lib/registration-switch'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
 
 // The contact page for Heal From Within, Austin 2027. It replaces the first
@@ -37,10 +38,13 @@ export const metadata = {
   // Inherited from the root layout: noindex until the conference is announced.
 }
 
-export default function ContactPage() {
+// See the same line in src/app/coming-soon/page.js.
+export const revalidate = 300
+
+export default async function ContactPage() {
   return (
     <main>
-      <Contact />
+      <Contact registrationOpen={await isRegistrationOpen()} />
     </main>
   )
 }

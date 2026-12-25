@@ -1,6 +1,7 @@
 import ComingSoon from '@/components/ComingSoon/ComingSoon'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
 import { absoluteUrl } from '@/lib/site'
+import { isRegistrationOpen } from '@/lib/registration-switch'
 import Sister from '@/components/Offsite/Sister'
 import ScatterGallery from '@/components/Offsite/ScatterGallery'
 import PrintStack from '@/components/Offsite/PrintStack'
@@ -44,6 +45,10 @@ const OG_IMAGE = {
   height: 630,
   alt: 'Heal From Within. April 19 and 20, 2027, Four Seasons Hotel, Austin, Texas.',
 }
+
+// The registration switch is read from the database. Flipping it in /admin
+// refreshes the page at once; this is the net under that.
+export const revalidate = 300
 
 export const metadata = {
   // Absolute so the root layout's template does not make this
@@ -98,7 +103,9 @@ const EVENT_LD = {
   url: absoluteUrl('/coming-soon'),
 }
 
-export default function ComingSoonPage() {
+export default async function ComingSoonPage() {
+  const registrationOpen = await isRegistrationOpen()
+
   return (
     <main>
       <script
@@ -108,12 +115,12 @@ export default function ComingSoonPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(EVENT_LD) }}
       />
       <SmoothScroll />
-      <ComingSoon />
+      <ComingSoon registrationOpen={registrationOpen} />
       <Sister />
       <ScatterGallery />
       <PrintStack />
       <Venue />
-      <Notify />
+      <Notify registrationOpen={registrationOpen} />
     </main>
   )
 }

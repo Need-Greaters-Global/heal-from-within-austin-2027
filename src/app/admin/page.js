@@ -10,6 +10,7 @@ import { DinnerRsvps, HearingSignups } from './PepmedForms'
 import LoungeManager from './LoungeManager'
 import MerchManager from './MerchManager'
 import { downloadCsv } from '@/lib/csv'
+import RegistrationSwitch from './RegistrationSwitch'
 import { getTicket } from '@/lib/tickets'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
 import './admin.css'
@@ -52,15 +53,8 @@ function tally(waitlist) {
   }
 }
 
-const ROLE_LABELS = {
-  physician: 'Physician',
-  pharmacist: 'Pharmacist',
-  researcher: 'Researcher',
-  manufacturer: 'Manufacturer',
-  policy: 'Policy / Legislative',
-  student: 'Student / Resident',
-  other: 'Other',
-}
+// Who somebody says they are: the list on the sign-up and registration forms.
+const ROLE_LABELS = Object.fromEntries(CONFERENCE.audiences.map((a) => [a.id, a.label]))
 
 // Retired ids that are no longer in the ticket catalog but still sit on old
 // registration rows. Everything current is read from the catalog itself, so a
@@ -159,7 +153,7 @@ export default function AdminDashboard() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = 'aapm-registrations.csv'
+    a.download = 'heal-from-within-registrations.csv'
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -240,13 +234,12 @@ export default function AdminDashboard() {
       </header>
 
       <nav className="admin__tabs">
-        {/* Austin's three. The rest of this dashboard -- registrations,
-            verification, revenue, invites, links, campaigns, app push,
+        {/* Austin's four. The rest of this dashboard -- verification, revenue, invites, links, campaigns, app push,
             sponsors, lounge, shop, and the two that read pepmed.org's own
             database -- belongs to the first conference and has nothing behind
             it here. The code for each is left where it is, so a tab comes back
             by being named again once the thing it manages exists. */}
-        {['overview', 'waitlist', 'contacts'].map((tab) => (
+        {['overview', 'waitlist', 'registrations', 'contacts'].map((tab) => (
           <button
             key={tab}
             className={`admin__tab ${activeTab === tab ? 'admin__tab--active' : ''}`}
@@ -346,12 +339,15 @@ export default function AdminDashboard() {
         )}
 
         {activeTab === 'registrations' && (
-          <RegistrationsTable
-            registrations={registrations}
-            secret={secret}
-            onChanged={refreshData}
-            onExport={handleExport}
-          />
+          <>
+            <RegistrationSwitch secret={secret} />
+            <RegistrationsTable
+              registrations={registrations}
+              secret={secret}
+              onChanged={refreshData}
+              onExport={handleExport}
+            />
+          </>
         )}
 
         {activeTab === 'verification' && (

@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
-import { SALES_CLOSED, salesClosedResponse } from '@/lib/sales'
+import { isRegistrationOpen, registrationClosedResponse } from '@/lib/registration-switch'
+import { CONFERENCE } from '@/components/ComingSoon/conference'
+import { clientIp } from '@/lib/client-ip'
 import { stripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
 import { checkoutLimiter } from '@/lib/rate-limit'
@@ -11,6 +13,11 @@ import { isSettled } from '@/lib/registration-status'
 import { identityWhere, normalizeEmail, normalizeName } from '@/lib/registrant-identity'
 import { readAttribution } from '@/lib/attribution'
 
+const MAILBOX = CONFERENCE.contact.email
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const MAX = { name: 100, email: 320, organization: 300 }
+const ROLES = new Set(CONFERENCE.audiences.map((a) => a.id))
+
 // One call, made once, at the moment the visitor actually pays: it validates
 // eligibility, creates the PaymentIntent, writes the Registration, and hands
 // back the client secret for stripe.confirmPayment().
@@ -21,21 +28,21 @@ import { readAttribution } from '@/lib/attribution'
 // minute returned 429 and the page showed "Unable to start checkout". It also
 // left an abandoned intent in Stripe for every click (89 of the first 96).
 export async function POST(request) {
-  // PepMed 2026 is over: nothing is for sale. See src/lib/sales.js.
-  if (SALES_CLOSED) return salesClosedResponse()
+  if (!(await isRegistrationOpen())) return registrationClosedResponse()
 
-  const ip = request.headers.get('x-forwarded-for') || 'unknown'
+  const ip = clientIp(request.headers)
   const { success } = checkoutLimiter(ip)
   if (!success) {
     return NextResponse.json(
-      { error: 'Too many attempts from this network. Please wait a minute and try again, or email conference@pepmed.org.' },
+      { error: 'Too many attempts from this network. Please wait a minute and try again, or write to ' + MAILBOX + '.' },
       { status: 429 }
     )
   }
 
   try {
     const body = await request.json()
-    const { organization, role, ticketId, npi, discountCode } = body
+    const { role, ticketId, npi, discountCode } = body
+    const organization = String(body.organization ?? '').trim()
 
     const firstName = normalizeName(body.firstName)
     const lastName = normalizeName(body.lastName)
@@ -43,6 +50,17 @@ export async function POST(request) {
 
     if (!firstName || !lastName || !email || !role) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
+    }
+    if (!EMAIL.test(email) || !ROLES.has(role)) {
+      return NextResponse.json({ error: 'Please check your email and who you are coming as.' }, { status: 400 })
+    }
+    if (
+      firstName.length > MAX.name ||
+      lastName.length > MAX.name ||
+      email.length > MAX.email ||
+      organization.length > MAX.organization
+    ) {
+      return NextResponse.json({ error: 'One of those answers is too long.' }, { status: 400 })
     }
 
     // Price is resolved server-side from the catalog — never from the client.
@@ -75,7 +93,7 @@ export async function POST(request) {
 
     if (existing && isSettled(existing.paymentStatus)) {
       return NextResponse.json(
-        { error: `${firstName} ${lastName} is already registered with this email. Contact conference@pepmed.org if you need to make a change, or register a colleague under their own name.` },
+        { error: `${firstName} ${lastName} is already registered with this email. Write to ${MAILBOX} if you need to make a change, or register a colleague under their own name.` },
         { status: 409 }
       )
     }

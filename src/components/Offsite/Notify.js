@@ -24,7 +24,7 @@ const DONE = 'done'
 
 const EMPTY = { name: '', email: '', audience: '', website: '' }
 
-export default function Notify() {
+export default function Notify({ registrationOpen = false }) {
   const [fields, setFields] = useState(EMPTY)
   const [status, setStatus] = useState(IDLE)
   const [error, setError] = useState('')
@@ -92,14 +92,25 @@ export default function Notify() {
             <div className="nt__done" role="status">
               <p className="nt__donelabel">You are on the list</p>
               <p className="nt__text">
-                We will write when registration opens and as the programme is announced.
+                {registrationOpen
+                  ? 'We will write as the programme is announced.'
+                  : 'We will write when registration opens and as the programme is announced.'}
               </p>
             </div>
           ) : (
             <form className="nt__form" onSubmit={submit} noValidate>
               <p className="nt__text">
-                Registration opens in February 2027. Join the list to hear first, and as speakers
-                and the agenda are confirmed.
+                {registrationOpen ? (
+                  <>
+                    Registration is open. <a href="/register">Register here</a>, or join the list to
+                    hear as speakers and the agenda are confirmed.
+                  </>
+                ) : (
+                  <>
+                    Registration opens in February 2027. Join the list to hear first, and as speakers
+                    and the agenda are confirmed.
+                  </>
+                )}
               </p>
 
               <div className="nt__fields">

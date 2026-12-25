@@ -369,3 +369,11 @@ model MerchOrderItem {
   @@index([orderId])
   @@index([productId, size])
 }
+
+// One row per switch the organizers can flip from /admin. See
+// src/lib/registration-switch.js.
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

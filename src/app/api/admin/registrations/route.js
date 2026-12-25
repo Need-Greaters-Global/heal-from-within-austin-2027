@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { isAdminAuthorized } from '@/lib/admin-auth'
+import { CONFERENCE } from '@/components/ComingSoon/conference'
 import { getTicket } from '@/lib/tickets'
 import { releaseInviteCode } from '@/lib/invite'
 import { normalizeEmail, normalizeName } from '@/lib/registrant-identity'
@@ -18,7 +19,7 @@ import { normalizeEmail, normalizeName } from '@/lib/registrant-identity'
 
 // What a registrant can be. Mirrors the dropdown on /register; kept as a list
 // so a typo in the request cannot invent a role the dashboard cannot chart.
-const ROLES = ['physician', 'pharmacist', 'researcher', 'manufacturer', 'policy', 'student', 'other']
+const ROLES = CONFERENCE.audiences.map((a) => a.id)
 
 // Deliberately only the three the rest of the app already understands.
 // `isSettled()` in src/lib/registration-status.js decides from this whether a

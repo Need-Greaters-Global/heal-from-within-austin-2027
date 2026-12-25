@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar/Navbar'
 import Footer from '@/components/Footer/Footer'
 import { findInviteLink, LINK_STATE } from '@/lib/invite-link'
 import InviteLanding from './InviteLanding'
-import '@/app/register/register.css'
+import '@/app/invite/[path]/register.css'
 import './invite.css'
 
 // A personal invitation page: /invite/<path>.

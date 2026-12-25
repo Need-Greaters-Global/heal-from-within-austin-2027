@@ -177,6 +177,7 @@
   opacity: 0.7;
 }
 
+.nt__text a,
 .nt__fine a {
   color: inherit;
   text-underline-offset: 3px;

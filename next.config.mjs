@@ -26,11 +26,12 @@ const nextConfig = {
   // BECOME the root once the design is approved: at that point the poster moves
   // to app/page.js, the old home page goes, and this line comes out. A 308 here
   // would be cached in every visitor's browser and outlive the move.
+  // /register is not in the list: the page sends people to the sign-up itself
+  // while registration is closed (src/app/register/page.js).
   async redirects() {
     return [
       { source: '/', destination: '/coming-soon', permanent: false },
       { source: '/sponsors', destination: '/coming-soon', permanent: false },
-      { source: '/register', destination: '/coming-soon#notify', permanent: false },
       { source: '/invite/:path*', destination: '/coming-soon#notify', permanent: false },
       { source: '/exhibit', destination: '/coming-soon#notify', permanent: false },
       { source: '/lounge', destination: '/coming-soon#notify', permanent: false },

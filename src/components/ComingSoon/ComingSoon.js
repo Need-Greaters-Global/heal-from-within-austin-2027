@@ -41,7 +41,7 @@ function Facts() {
   )
 }
 
-export default function ComingSoon() {
+export default function ComingSoon({ registrationOpen = false }) {
   return (
     <section className="ch">
       {/* Holds the poster back and plays the logo in front of it, once a
@@ -131,7 +131,13 @@ export default function ComingSoon() {
           </span>
           <div className="ch__bottom">
             <p className="ch__statement">{CONFERENCE.statement}</p>
-            <WaitlistForm />
+            {registrationOpen ? (
+              <a className="ch__cta" href="/register">
+                Register
+              </a>
+            ) : (
+              <WaitlistForm />
+            )}
           </div>
         </div>
       </div>

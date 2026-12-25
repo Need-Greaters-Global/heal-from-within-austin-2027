@@ -1,3 +1,5 @@
+import { CONFERENCE } from '../components/ComingSoon/conference.js'
+
 // Eligibility rules for the discounted registration tiers.
 //
 // Source: Sara Totri call, Jul 31 2026. Medical is verified against the public
@@ -33,7 +35,7 @@ export const VERIFICATION = {
   },
 }
 
-export const MANUAL_REVIEW_CONTACT = 'conference@pepmed.org'
+export const MANUAL_REVIEW_CONTACT = CONFERENCE.contact.email
 
 export const STATUS = {
   NOT_REQUIRED: 'not_required',

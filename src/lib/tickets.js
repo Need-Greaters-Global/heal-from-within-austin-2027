@@ -1,75 +1,53 @@
-// Registration ticket catalog — single source of truth for pricing.
-// Imported by both server routes (authoritative amount) and the client
-// register page (display). NEVER trust a client-supplied amount: always
-// resolve the price from this catalog on the server.
+// Registration ticket catalog: the single source of truth for pricing.
+// Imported by both the server (authoritative amount) and the pages (display).
+// NEVER trust a client-supplied amount: always resolve the price from here.
 //
-// Source: client registration table, Jul 31 2026 (supersedes the Devon
-// Hinojosa / DH Events punch list of Jul 8 2026 and the 2026 Sponsorship
-// Prospectus registration table, p.08). Early-rate step-ups for Government
-// and Student added per Sara Totri, Aug 1 2026 (+$100 on every tier).
+// PRICES ARE NOT SET. The four tiers are the first conference's, carried over
+// as a starting point; Sara has not confirmed which ones Austin sells or for
+// how much. To put one on sale, write its `amount` in cents. A tier with no
+// amount is not shown and cannot be bought, and while none has one the switch
+// in /admin refuses to open registration (src/lib/registration-readiness.js).
 
-// Early Bird closes end of Aug 10, 2026 → first invalid instant is Aug 11 00:00.
-// Month is 0-indexed (7 = August).
-export const EARLY_BIRD_DEADLINE = Date.UTC(2026, 7, 11, 0, 0, 0)
+// The first instant the early price no longer applies, as a UTC timestamp, and
+// how that date is written on the page. Austin is on UTC-5 from mid-March and
+// UTC-6 before that. null: no early price, whatever the tiers say.
+export const EARLY_BIRD_DEADLINE = null
+export const EARLY_BIRD_LABEL = null
 
-// Shown in the per-tier early-rate note.
-export const EARLY_BIRD_LABEL = 'Aug 10'
-
-// Every self-serve tier is on sale all year and simply steps up from
-// `earlyBirdAmount` to `amount` once the Early Bird window closes — no tier
-// disappears from checkout on Aug 11.
+// `earlyBirdAmount` is optional and applies until EARLY_BIRD_DEADLINE. `note`
+// carries the eligibility requirement only; the early price is written by
+// ticketNote(). What each tier has to prove is in src/lib/verification.js.
 export const TICKETS = [
   {
     id: 'general',
     label: 'General Admission',
-    amount: 100000,
-    earlyBirdAmount: 75000,
-    eligibility: 'Full conference access, all sessions',
-    // `note` carries the eligibility requirement only; the price/deadline
-    // sentence is derived by priceNote() so it self-updates after Aug 10.
+    amount: null,
+    eligibility: 'Both days, all sessions',
     note: null,
     purchasable: true,
   },
   {
     id: 'medical',
     label: 'Medical Professional',
-    amount: 75000,
-    earlyBirdAmount: 65000,
-    eligibility: 'Credentialed physicians, NPs, PAs',
+    amount: null,
+    eligibility: 'Physicians, NPs and PAs',
     note: 'NPI required',
     purchasable: true,
   },
   {
     id: 'government',
-    label: 'Government / Policy',
-    amount: 50000,
-    earlyBirdAmount: 40000,
+    label: 'Government and Policy',
+    amount: null,
     eligibility: 'Government officials and staff',
     note: 'Government email required',
     purchasable: true,
   },
   {
     id: 'student',
-    label: 'Student / Trainee',
-    amount: 25000,
-    earlyBirdAmount: 15000,
+    label: 'Student and Trainee',
+    amount: null,
     eligibility: 'Medical students and residents',
     note: '.edu email required',
-    purchasable: true,
-  },
-  // Single-day pass for Friday only (Sara Totri, iMessage, Sep 3 2026:
-  // "a Day 2 Only ticket option for $200 on the registration page"). Flat
-  // price, no early-bird step — it was created after Aug 10. Day one has no
-  // equivalent: Thursday's policy programme is the reason people buy the
-  // two-day ticket. `access` is what the confirmation email and badge print,
-  // so a Friday-only guest never reads as a two-day attendee at Thursday's door.
-  {
-    id: 'day-two',
-    label: 'Day 2 Only',
-    amount: 20000,
-    eligibility: 'Friday sessions only — no Thursday access',
-    note: 'Friday, Sep 18 only',
-    access: 'Day Two only — Friday, September 18',
     purchasable: true,
   },
   {
@@ -78,7 +56,7 @@ export const TICKETS = [
     amount: 0,
     eligibility: 'Personally invited guests',
     note: 'Invitation code required',
-    access: 'Both days — September 17–18',
+    access: 'Both days, April 19 and 20',
     // Never listed or selectable in the normal checkout — unlocked only by a
     // valid code, which is checked server-side against SPECIAL_INVITE_CODE.
     purchasable: false,
@@ -91,7 +69,7 @@ export const TICKETS = [
   // One tier per day-scope, rather than one tier with a "days" setting, because
   // the scope has to survive on the registration row itself: the badge, the
   // check-in desk and the CSV export all read ticketType, and a guest comped
-  // for Friday must not read as a two-day attendee at Thursday's door. Which
+  // for day two must not read as a two-day attendee on day one. Which
   // one a link hands out is a dropdown in /admin, so the answer can change
   // after the link has been sent.
   {
@@ -100,7 +78,7 @@ export const TICKETS = [
     amount: 0,
     eligibility: 'Invited government and policy staff',
     note: 'Government email required',
-    access: 'Day One only — Thursday, September 17',
+    access: 'Day 1 only, Monday, April 19',
     purchasable: false,
     inviteOnly: true,
   },
@@ -110,7 +88,7 @@ export const TICKETS = [
     amount: 0,
     eligibility: 'Invited government and policy staff',
     note: 'Government email required',
-    access: 'Day Two only — Friday, September 18',
+    access: 'Day 2 only, Tuesday, April 20',
     purchasable: false,
     inviteOnly: true,
   },
@@ -120,7 +98,7 @@ export const TICKETS = [
     amount: 0,
     eligibility: 'Invited government and policy staff',
     note: 'Government email required',
-    access: 'Both days — September 17–18',
+    access: 'Both days, April 19 and 20',
     purchasable: false,
     inviteOnly: true,
   },
@@ -134,7 +112,7 @@ export const TICKETS = [
     label: 'Exhibit Sponsor',
     amount: 0,
     eligibility: 'Included with Exhibit Sponsorship',
-    access: 'Both days — September 17–18',
+    access: 'Both days, April 19 and 20',
     purchasable: false,
     inviteOnly: false,
   },
@@ -149,7 +127,7 @@ export function getTicket(id) {
 }
 
 export function isEarlyBirdOpen(now = Date.now()) {
-  return now < EARLY_BIRD_DEADLINE
+  return EARLY_BIRD_DEADLINE != null && now < EARLY_BIRD_DEADLINE
 }
 
 // Price a ticket costs right now. Tiers carrying `earlyBirdAmount` step up
@@ -162,7 +140,7 @@ export function currentAmount(ticket, now = Date.now()) {
   return ticket.amount
 }
 
-// "$750 through Aug 10, then $1,000" while the early window is open; null
+// "$750 through January 31, then $1,000" while the early window is open; null
 // afterwards, when the standard price is simply the price.
 export function priceNote(ticket, now = Date.now()) {
   if (!ticket || ticket.earlyBirdAmount == null) return null
@@ -200,6 +178,20 @@ export function purchasableTickets() {
   return TICKETS.filter((t) => t.purchasable)
 }
 
+// What the registration page lists: the tiers that have a price, each with the
+// one it costs right now and the line that goes under it.
+export function ticketsOnSale(now = Date.now()) {
+  return purchasableTickets()
+    .filter((t) => t.amount > 0)
+    .map((t) => ({
+      id: t.id,
+      label: t.label,
+      eligibility: t.eligibility,
+      note: ticketNote(t, now),
+      price: currentAmount(t, now),
+    }))
+}
+
 // Comped tiers, for the invitation-link picker in /admin. Never sold, never
 // listed on the register page.
 export function inviteOnlyTickets() {
@@ -214,7 +206,8 @@ export function isInviteOnlyTicket(id) {
 
 // Lowest and highest price on sale right now, for the homepage range.
 export function priceRange(now = Date.now()) {
-  const amounts = purchasableTickets().map((t) => currentAmount(t, now))
+  const amounts = ticketsOnSale(now).map((t) => t.price)
+  if (amounts.length === 0) return { min: null, max: null }
   return { min: Math.min(...amounts), max: Math.max(...amounts) }
 }
 

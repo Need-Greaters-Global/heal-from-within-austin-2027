@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { CONFERENCE } from '@/components/ComingSoon/conference'
 import { TICKETS, getTicket } from '@/lib/tickets'
 
 // The All Registrations table, with correcting and removing built in.
@@ -14,15 +15,7 @@ import { TICKETS, getTicket } from '@/lib/tickets'
 // corrected is almost always visible in the row next to it — a modal would
 // hide the very context that says which spelling is right.
 
-const ROLES = [
-  { value: 'physician', label: 'Physician' },
-  { value: 'pharmacist', label: 'Pharmacist' },
-  { value: 'researcher', label: 'Researcher' },
-  { value: 'manufacturer', label: 'Manufacturer' },
-  { value: 'policy', label: 'Policy / Legislative' },
-  { value: 'student', label: 'Student / Resident' },
-  { value: 'other', label: 'Other' },
-]
+const ROLES = CONFERENCE.audiences.map((a) => ({ value: a.id, label: a.label }))
 
 const PAYMENT_STATUSES = ['pending', 'paid', 'comp']
 

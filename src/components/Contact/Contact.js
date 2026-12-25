@@ -11,7 +11,7 @@ import ContactForm from './ContactForm'
 // The ground is the brand pattern, not the poster's film. The film is the
 // poster's one gesture; repeating it on every route spends it, and it is 3.5 MB.
 
-export default function Contact() {
+export default function Contact({ registrationOpen = false }) {
   const { email } = CONFERENCE.contact
 
   return (
@@ -22,8 +22,9 @@ export default function Contact() {
 
           <div className="cn__notes">
             <p className="cn__note">
-              Registration is not open yet. If you only want to hear when it does, join the
-              announcement list instead and we will write first.
+              {registrationOpen
+                ? 'Registration is open. This form is for everything else.'
+                : 'Registration is not open yet. If you only want to hear when it does, join the announcement list instead and we will write first.'}
             </p>
             <p className="cn__note">
               Writing about speaking, sponsorship or the press? Say which in your first line and
@@ -40,8 +41,8 @@ export default function Contact() {
               </p>
             ) : null}
 
-            <Link className="cn__back" href="/coming-soon#notify">
-              Join the announcement list
+            <Link className="cn__back" href={registrationOpen ? '/register' : '/coming-soon#notify'}>
+              {registrationOpen ? 'Register' : 'Join the announcement list'}
             </Link>
           </div>
         </div>
