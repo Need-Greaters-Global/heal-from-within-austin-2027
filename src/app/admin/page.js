@@ -9,6 +9,7 @@ import PushManager from './PushManager'
 import { DinnerRsvps, HearingSignups } from './PepmedForms'
 import LoungeManager from './LoungeManager'
 import MerchManager from './MerchManager'
+import SpeakerManager from './SpeakerManager'
 import { downloadCsv } from '@/lib/csv'
 import { getTicket } from '@/lib/tickets'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
@@ -240,13 +241,13 @@ export default function AdminDashboard() {
       </header>
 
       <nav className="admin__tabs">
-        {/* Austin's three. The rest of this dashboard -- registrations,
+        {/* Austin's four. The rest of this dashboard -- registrations,
             verification, revenue, invites, links, campaigns, app push,
             sponsors, lounge, shop, and the two that read pepmed.org's own
             database -- belongs to the first conference and has nothing behind
             it here. The code for each is left where it is, so a tab comes back
             by being named again once the thing it manages exists. */}
-        {['overview', 'waitlist', 'contacts'].map((tab) => (
+        {['overview', 'waitlist', 'contacts', 'speakers'].map((tab) => (
           <button
             key={tab}
             className={`admin__tab ${activeTab === tab ? 'admin__tab--active' : ''}`}
@@ -538,6 +539,8 @@ export default function AdminDashboard() {
         {activeTab === 'contacts' && (
           <ContactManager contacts={contacts} secret={secret} onUpdate={refreshData} />
         )}
+
+        {activeTab === 'speakers' && <SpeakerManager secret={secret} />}
 
         {activeTab === 'sponsors' && (
           <SponsorManager sponsors={sponsors} secret={secret} onUpdate={refreshData} />

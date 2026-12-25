@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Speakers
+
+   White, between the navy of the venue and the navy of the sign-up. Colours
+   are stated on the headings because the inherited globals set their own.
+   ========================================================================== */
+
+.spk {
+  position: relative;
+  z-index: 2;
+  background: var(--hfw-white);
+  color: var(--hfw-navy);
+  font-family: var(--hfw-font);
+  padding: clamp(64px, 12vh, 140px) clamp(20px, 3.2vw, 46px);
+}
+
+.spk__title {
+  margin: 0 0 clamp(24px, 5vh, 56px);
+  color: var(--hfw-navy);
+  font-family: var(--ch-display);
+  font-size: min(8.4vw, 17svh);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.spk__soon {
+  margin: 0;
+  border-top: 1px solid rgba(11, 42, 74, 0.22);
+  padding-top: clamp(16px, 2.6vh, 28px);
+  max-width: none;
+  font-size: clamp(17px, 1.55vw, 23px);
+  line-height: 1.5;
+}
+
+.spk__link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.spk__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: clamp(32px, 5vh, 56px) clamp(16px, 2vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spk__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--hfw-mist);
+}
+
+.spk__photo--none {
+  display: grid;
+  place-items: center;
+  color: var(--hfw-slate);
+  font-size: 56px;
+  letter-spacing: -0.02em;
+}
+
+.spk__name {
+  margin: 16px 0 4px;
+  color: var(--hfw-navy);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: var(--hfw-weight-semibold);
+  line-height: 1.25;
+}
+
+.spk__line {
+  margin: 0;
+  color: var(--hfw-slate);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.spk__bio {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: var(--hfw-leading-body);
+}
+
+.spk__bio summary {
+  width: fit-content;
+  font-size: var(--hfw-size-label);
+  font-weight: var(--hfw-weight-semibold);
+  cursor: pointer;
+}
+
+.spk__bio p {
+  margin: 8px 0 0;
+  white-space: pre-line;
+}
+
+.spk__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 640px) {
+  .spk__title {
+    font-size: 13vw;
+  }
+}

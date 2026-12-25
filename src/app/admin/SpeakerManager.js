@@ -1,0 +1,277 @@
+'use client'
+
+import { useCallback, useEffect, useState } from 'react'
+import { LIMITS, initials } from '@/lib/speakers'
+import { shrinkPhoto } from './shrink-photo'
+import './speakers.css'
+
+// The people on stage: add, edit, order, publish, remove. A new speaker is
+// hidden until somebody presses Publish, so an unfinished entry or an
+// unannounced name never reaches the site by accident.
+
+const EMPTY = { name: '', title: '', organization: '', bio: '' }
+
+const FIELDS = [
+  { key: 'name', label: 'Name', placeholder: 'Jane Doe, MD' },
+  { key: 'title', label: 'Title', placeholder: 'Founder and medical director' },
+  { key: 'organization', label: 'Organization', placeholder: 'Clinic, company or university' },
+]
+
+// The public address refuses an unpublished speaker, so the panel fetches the
+// picture with its own password and shows the bytes.
+function Thumb({ speaker, secret }) {
+  const [src, setSrc] = useState(null)
+
+  useEffect(() => {
+    if (!speaker.photoUpdatedAt) return undefined
+    let url = null
+    let cancelled = false
+    fetch(`/api/admin/speakers/${speaker.id}/photo`, { headers: { Authorization: `Bearer ${secret}` } })
+      .then((res) => (res.ok ? res.blob() : null))
+      .then((blob) => {
+        if (!blob || cancelled) return
+        url = URL.createObjectURL(blob)
+        setSrc(url)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+      if (url) URL.revokeObjectURL(url)
+      setSrc(null)
+    }
+  }, [speaker.id, speaker.photoUpdatedAt, secret])
+
+  return src ? (
+    <img className="spm__thumb" src={src} alt="" />
+  ) : (
+    <span className="spm__thumb spm__thumb--none">{initials(speaker.name)}</span>
+  )
+}
+
+export default function SpeakerManager({ secret }) {
+  const [speakers, setSpeakers] = useState(null)
+  const [editing, setEditing] = useState(null) // null | 'new' | speaker id
+  const [draft, setDraft] = useState(EMPTY)
+  const [photo, setPhoto] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  const call = useCallback(
+    async (path, method = 'GET', body) => {
+      const isBlob = body instanceof Blob
+      const res = await fetch(`/api/admin/speakers${path}`, {
+        method,
+        headers: {
+          Authorization: `Bearer ${secret}`,
+          'Content-Type': isBlob ? body.type : 'application/json',
+        },
+        body: body === undefined ? undefined : isBlob ? body : JSON.stringify(body),
+      })
+      const result = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(result.error || 'Something went wrong. Nothing was saved.')
+      return result
+    },
+    [secret],
+  )
+
+  const load = useCallback(async () => {
+    const { speakers: rows } = await call('')
+    setSpeakers(rows)
+  }, [call])
+
+  // Runs one change, reloads the list, and says so if it did not work.
+  const run = useCallback(
+    async (change) => {
+      setBusy(true)
+      setError('')
+      try {
+        await change()
+        await load()
+      } catch (problem) {
+        setError(problem.message)
+      } finally {
+        setBusy(false)
+      }
+    },
+    [load],
+  )
+
+  useEffect(() => {
+    run(async () => {})
+  }, [run])
+
+  const open = (speaker) => {
+    setError('')
+    setPhoto(null)
+    setEditing(speaker ? speaker.id : 'new')
+    setDraft(
+      speaker
+        ? Object.fromEntries(Object.keys(EMPTY).map((key) => [key, speaker[key] || '']))
+        : EMPTY,
+    )
+  }
+
+  const save = (event) => {
+    event.preventDefault()
+    run(async () => {
+      // Prepared first: a picture that cannot be read stops the save before
+      // anything is written.
+      const blob = photo ? await shrinkPhoto(photo) : null
+      const { speaker } =
+        editing === 'new'
+          ? await call('', 'POST', draft)
+          : await call('', 'PATCH', { id: editing, ...draft })
+      // Should the picture fail now, pressing Save again edits this row
+      // instead of adding the person a second time.
+      setEditing(speaker.id)
+      if (blob) await call(`/${speaker.id}/photo`, 'PUT', blob)
+      setEditing(null)
+    })
+  }
+
+  const move = (index, step) => {
+    const order = speakers.map((s) => s.id)
+    const [id] = order.splice(index, 1)
+    order.splice(index + step, 0, id)
+    run(() => call('', 'PATCH', { order }))
+  }
+
+  const remove = (speaker) => {
+    if (!window.confirm(`Remove ${speaker.name}? This cannot be undone.`)) return
+    if (editing === speaker.id) setEditing(null)
+    run(() => call('', 'DELETE', { id: speaker.id }))
+  }
+
+  const current = speakers?.find((s) => s.id === editing)
+  const live = speakers?.filter((s) => s.published).length ?? 0
+
+  return (
+    <div className="admin__card">
+      <div className="admin__card-header">
+        <h3 className="admin__card-title">
+          Speakers ({live} on the site, {(speakers?.length ?? 0) - live} hidden)
+        </h3>
+        <button className="admin__export" onClick={() => open(null)} disabled={busy}>
+          Add speaker
+        </button>
+      </div>
+
+      {error ? (
+        <p className="admin__invite-warning" role="alert">
+          {error}
+        </p>
+      ) : null}
+
+      {editing ? (
+        <form className="spm__form" onSubmit={save}>
+          {FIELDS.map((field) => (
+            <label className="spm__field" key={field.key}>
+              <span>{field.label}</span>
+              <input
+                name={field.key}
+                value={draft[field.key]}
+                maxLength={LIMITS[field.key]}
+                placeholder={field.placeholder}
+                required={field.key === 'name'}
+                onChange={(e) => setDraft({ ...draft, [field.key]: e.target.value })}
+              />
+            </label>
+          ))}
+          <label className="spm__field">
+            <span>{current?.photoUpdatedAt ? 'Replace photo' : 'Photo'}</span>
+            <input
+              name="photo"
+              type="file"
+              accept="image/*"
+              onChange={(e) => setPhoto(e.target.files[0] || null)}
+            />
+          </label>
+          <label className="spm__field spm__field--wide">
+            <span>Biography</span>
+            <textarea
+              name="bio"
+              rows={6}
+              value={draft.bio}
+              maxLength={LIMITS.bio}
+              onChange={(e) => setDraft({ ...draft, bio: e.target.value })}
+            />
+          </label>
+          <div className="spm__buttons">
+            <button className="admin__action-btn admin__action-btn--primary" type="submit" disabled={busy}>
+              {busy ? 'Saving' : 'Save'}
+            </button>
+            <button className="admin__action-btn" type="button" onClick={() => setEditing(null)} disabled={busy}>
+              Cancel
+            </button>
+            {current?.photoUpdatedAt ? (
+              <button
+                className="admin__action-btn"
+                type="button"
+                disabled={busy}
+                onClick={() => run(() => call(`/${current.id}/photo`, 'DELETE'))}
+              >
+                Remove photo
+              </button>
+            ) : null}
+          </div>
+        </form>
+      ) : null}
+
+      {speakers === null ? (
+        <p className="admin__empty">{error ? 'The list could not be loaded.' : 'Loading'}</p>
+      ) : speakers.length === 0 ? (
+        <p className="admin__empty">No speakers yet. The site says they will be announced soon.</p>
+      ) : (
+        <ol className="spm__list">
+          {speakers.map((speaker, i) => (
+            <li className="spm__row" key={speaker.id}>
+              <Thumb speaker={speaker} secret={secret} />
+              <div className="spm__who">
+                <strong>{speaker.name}</strong>
+                <span>{[speaker.title, speaker.organization].filter(Boolean).join(', ') || 'No title yet'}</span>
+              </div>
+              <span className={`spm__state ${speaker.published ? 'spm__state--live' : ''}`}>
+                {speaker.published ? 'On the site' : 'Hidden'}
+              </span>
+              <div className="spm__buttons">
+                <button
+                  className="admin__action-btn"
+                  aria-label={`Move ${speaker.name} up`}
+                  disabled={busy || i === 0}
+                  onClick={() => move(i, -1)}
+                >
+                  ↑
+                </button>
+                <button
+                  className="admin__action-btn"
+                  aria-label={`Move ${speaker.name} down`}
+                  disabled={busy || i === speakers.length - 1}
+                  onClick={() => move(i, 1)}
+                >
+                  ↓
+                </button>
+                <button
+                  className={`admin__action-btn ${speaker.published ? '' : 'admin__action-btn--primary'}`}
+                  disabled={busy}
+                  onClick={() => run(() => call('', 'PATCH', { id: speaker.id, published: !speaker.published }))}
+                >
+                  {speaker.published ? 'Hide' : 'Publish'}
+                </button>
+                <button className="admin__action-btn" disabled={busy} onClick={() => open(speaker)}>
+                  Edit
+                </button>
+                <button
+                  className="admin__action-btn admin__action-btn--danger"
+                  disabled={busy}
+                  onClick={() => remove(speaker)}
+                >
+                  Remove
+                </button>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  )
+}

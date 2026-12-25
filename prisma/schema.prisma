@@ -369,3 +369,30 @@ model MerchOrderItem {
   @@index([orderId])
   @@index([productId, size])
 }
+
+// Who is speaking, edited from the Speakers tab in /admin and drawn on the
+// front page. A new row is a draft: nobody is announced until `published`.
+//
+// The photograph lives in the row. The browser shrinks it before it is sent
+// (about 100 KB), there are a few dozen at most, and it saves the site a
+// storage service. Never select `photo` in a list; use the field sets in
+// src/lib/speakers-db.js.
+model Speaker {
+  id             String    @id @default(cuid())
+  name           String
+  // "MD, founder" and the like: the line under the name.
+  title          String?
+  organization   String?
+  bio            String?
+  photo          Bytes?
+  photoType      String?
+  // Null means no photograph. Also the version in the picture's address, so a
+  // replaced photograph is never served from a cache.
+  photoUpdatedAt DateTime?
+  position       Int       @default(0)
+  published      Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([published, position])
+}

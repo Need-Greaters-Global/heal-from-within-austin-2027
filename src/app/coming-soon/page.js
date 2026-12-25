@@ -5,6 +5,7 @@ import Sister from '@/components/Offsite/Sister'
 import ScatterGallery from '@/components/Offsite/ScatterGallery'
 import PrintStack from '@/components/Offsite/PrintStack'
 import Venue from '@/components/Offsite/Venue'
+import Speakers from '@/components/Offsite/Speakers'
 import Notify from '@/components/Offsite/Notify'
 import SmoothScroll from '@/components/Offsite/SmoothScroll'
 import './coming-soon.css'
@@ -44,6 +45,10 @@ const OG_IMAGE = {
   height: 630,
   alt: 'Heal From Within. April 19 and 20, 2027, Four Seasons Hotel, Austin, Texas.',
 }
+
+// The speakers come from the database. A change in /admin refreshes the page at
+// once; this is the net under that.
+export const revalidate = 300
 
 export const metadata = {
   // Absolute so the root layout's template does not make this
@@ -113,6 +118,7 @@ export default function ComingSoonPage() {
       <ScatterGallery />
       <PrintStack />
       <Venue />
+      <Speakers />
       <Notify />
     </main>
   )

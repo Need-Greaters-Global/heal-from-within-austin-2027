@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { sendEmail, EMAIL_FROM } from '@/lib/resend'
 import { isAdminAuthorized } from '@/lib/admin-auth'
+import { escapeHtml } from '@/lib/escape-html'
+import { CONFERENCE } from '@/components/ComingSoon/conference'
 
 export async function PATCH(request) {
   if (!isAdminAuthorized(request)) {
@@ -34,23 +36,22 @@ export async function PATCH(request) {
         await sendEmail({
           from: EMAIL_FROM,
           to: contact.email,
-          subject: 'Re: Your Inquiry — PepMed 2026',
+          subject: 'Re: your message to Heal From Within',
           html: `
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px;">
               <h1 style="font-size: 20px; font-weight: 700; margin-bottom: 24px;">
-                PepMed 2026
+                Heal From Within
               </h1>
               <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px;">
-                Dear ${contact.name},
+                Dear ${escapeHtml(contact.name)},
               </p>
-              <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px; white-space: pre-wrap;">${message}</p>
+              <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px; white-space: pre-wrap;">${escapeHtml(message)}</p>
               <p style="font-size: 13px; color: #7A8B9C; line-height: 1.6; margin-top: 24px;">
-                Best regards,<br />PepMed 2026 Team<br />
-                <a href="mailto:conference@pepmed.org" style="color: #0b2a4a;">conference@pepmed.org</a>
+                Best regards,<br />The Heal From Within team
               </p>
               <hr style="border: none; border-top: 1px solid #E2E8F0; margin: 32px 0;" />
               <p style="font-size: 11px; color: #7A8B9C;">
-                American Academy of Peptide Medicine · PepMed 2026 · Washington, DC
+                Heal From Within · ${CONFERENCE.dateline} · ${CONFERENCE.venue.join(', ')}
               </p>
             </div>
           `,
