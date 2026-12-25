@@ -69,6 +69,18 @@
   position: absolute;
   inset: 0;
   background:
+    /* The foot goes all the way to the shade the next section starts on
+       (.st in Offsite/Sister.css), in eased steps, so the film dissolves into
+       it instead of being cut off. Change the two together. */
+    linear-gradient(
+      to top,
+      rgb(6, 24, 43) 0%,
+      rgba(6, 24, 43, 0.94) 6%,
+      rgba(6, 24, 43, 0.74) 14%,
+      rgba(6, 24, 43, 0.4) 25%,
+      rgba(6, 24, 43, 0.12) 36%,
+      rgba(6, 24, 43, 0) 44%
+    ),
     radial-gradient(
       125% 95% at 46% 34%,
       rgba(11, 42, 74, 0) 0%,

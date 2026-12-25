@@ -8,28 +8,94 @@
    ========================================================================== */
 
 .st {
-  background: var(--hfw-navy);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Starts on the shade the poster's foot ends on, so there is no seam. */
+  background: linear-gradient(to bottom, #06182b, #06182b 8%, var(--hfw-navy) 75%);
+  color: var(--hfw-white);
   font-family: var(--hfw-font);
-  padding: clamp(88px, 18vh, 200px) clamp(20px, 3.2vw, 46px);
+  padding: clamp(56px, 11vh, 120px) clamp(20px, 3.2vw, 46px) clamp(64px, 13vh, 150px);
+}
+
+/* Cells in suspension, a grey frame of the poster's own film, screened over
+   the navy so it stays one colour. */
+.st::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/offsite/within.jpg') 70% 50% / cover no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.3;
+  mask-image: linear-gradient(to bottom, transparent 4%, #000 60%);
 }
 
 .st__title {
-  margin: 0;
-  max-width: 20ch;
-  color: var(--hfw-white);
-  font-family: var(--ch-display);
-  font-size: clamp(32px, 5vw, 76px);
-  font-weight: 400;
-  line-height: 1.06;
-  letter-spacing: -0.02em;
+  margin: 0 0 clamp(28px, 6vh, 64px);
+  color: rgba(255, 255, 255, 0.72);
+  font-family: inherit;
+  font-size: var(--hfw-size-label);
+  font-weight: var(--hfw-weight-semibold);
+  line-height: 1.35;
+  letter-spacing: var(--hfw-tracking-label);
+  text-transform: uppercase;
 }
 
-.st__text {
-  margin: clamp(24px, 5vh, 52px) 0 0;
-  max-width: 40ch;
+.st__lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  padding: clamp(14px, 2.4vh, 26px) 0 clamp(18px, 3.4vh, 38px);
+}
+
+.st__big {
+  margin-left: -0.04em;
+  font-family: var(--ch-display);
+  font-size: min(8.4vw, 17svh);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.st__sub {
+  flex: 0 0 auto;
   color: var(--hfw-mist);
-  font-size: clamp(17px, 1.55vw, 23px);
-  line-height: 1.45;
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.4;
+}
+
+/* Each line lights up as it is reached and stays lit. Armed by Sister.js, so
+   without the script the section is simply there. */
+.st--armed .st__line > * {
+  opacity: 0.14;
+  transform: translate3d(0, 0.18em, 0);
+  transition:
+    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.st--armed .st__line--in > * {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .st__line {
+    flex-direction: column;
+  }
+
+  .st__big {
+    font-size: 10vw;
+  }
 }
 
 .st__before {
