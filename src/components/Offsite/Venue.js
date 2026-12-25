@@ -74,9 +74,8 @@ export default function Venue() {
 
         <figure className="vn__lead" data-reveal="1">
           <span className="vn__frame">
-            <img src={VENUE.lead.src} alt={VENUE.lead.caption} loading="lazy" />
+            <img src={VENUE.lead.src} alt={VENUE.lead.alt} loading="lazy" />
           </span>
-          <figcaption>{VENUE.lead.caption}</figcaption>
         </figure>
 
         <ul className="vn__grid">
@@ -84,9 +83,8 @@ export default function Venue() {
             <li className="vn__cell" key={shot.src} data-reveal={i + 2}>
               <figure>
                 <span className="vn__frame">
-                  <img src={shot.src} alt={shot.caption} loading="lazy" />
+                  <img src={shot.src} alt={shot.alt} loading="lazy" />
                 </span>
-                <figcaption>{shot.caption}</figcaption>
               </figure>
             </li>
           ))}

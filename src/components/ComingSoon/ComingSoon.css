@@ -94,7 +94,7 @@
       rgba(6, 24, 43, 0) 48%,
       rgba(6, 24, 43, 0.85) 100%
     ),
-    /* The logo and the dates are small type on the left of the middle row,
+    /* The logo is small type on the left of the middle row,
        over the brightest part of the skyline, so that side is held down
        whatever the film is doing behind them. */
     linear-gradient(
@@ -122,7 +122,10 @@
   flex: 1 0 auto;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: start;
+  /* The track is as tall as the word and no taller, so centring the small
+     text in it centres it on the word (Michael, 2026-12-25). */
+  align-content: start;
+  align-items: center;
   column-gap: clamp(12px, 1.6vw, 24px);
   min-height: 33.33svh;
   padding: clamp(14px, 2.6vh, 28px) var(--ch-edge);
@@ -138,6 +141,8 @@
 .ch__word {
   grid-row: 1;
   grid-column: 1 / span 7;
+  /* Holds still when the form beside it opens and outgrows it. */
+  align-self: start;
   margin-left: -0.07em;
   color: var(--hfw-white);
   font-family: var(--ch-display);
@@ -168,6 +173,18 @@
 
 .ch__row:last-child .ch__word {
   animation-delay: 1300ms;
+}
+
+/* The small text comes in the same way, from its own side, half a beat after
+   the word it stands beside. */
+.ch__facts,
+.ch__bottom {
+  --ch-word-from: 52vw;
+  animation: ch-word-in 950ms cubic-bezier(0.2, 0.7, 0.2, 1) 325ms both;
+}
+
+.ch__bottom {
+  animation-delay: 1625ms;
 }
 
 @keyframes ch-word-in {
@@ -233,6 +250,7 @@
 
 /* In the top right corner, side by side. */
 .ch__nav {
+  align-self: start;
   display: flex;
   justify-content: flex-end;
   gap: 22px;
@@ -254,11 +272,12 @@
   opacity: 1;
 }
 
-/* Where and when: running text, no box. The rows' hairlines are the only
+/* Where and when, beside the first word and on the same left edge as the line
+   beside the last one. Running text, no box: the rows' hairlines are the only
    rules on the poster. */
 .ch__facts {
   grid-row: 1;
-  grid-column: 5 / span 3;
+  grid-column: 8 / -1;
   color: var(--hfw-white);
   font-size: clamp(15px, 1.3vw, 19px);
   line-height: 1.4;
@@ -450,6 +469,14 @@
   white-space: nowrap;
 }
 
+/* The word is short here and the links reach over the dates, so the dates sit
+   on its foot instead of its middle. */
+@media (max-width: 1100px) {
+  .ch__facts {
+    align-self: end;
+  }
+}
+
 /* --------------------------------------------------------------------------
    Narrow screens: the words keep stepping, the text goes under each one
    -------------------------------------------------------------------------- */
@@ -533,23 +560,29 @@
     clip-path: none;
   }
 
+  /* Under the first word: the days on one side, the hotel on the other, and
+     one under the other where they do not both fit. */
   .ch__facts {
-    flex: 0 1 auto;
-    padding-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 20px;
+    width: 100%;
     font-size: 15px;
   }
 
-  .ch__dates {
-    grid-template-columns: auto;
-  }
-
-  .ch__factdate + .ch__factlabel,
-  .ch__date + .ch__date .ch__factlabel {
-    margin-top: 6px;
+  .ch__venue {
+    margin: 0;
   }
 
   .ch__bottom {
     width: 100%;
+  }
+
+  /* As wide as the screen here, so further to go to start out of sight. */
+  .ch__facts,
+  .ch__bottom {
+    --ch-word-from: 100vw;
   }
 
   .ch__field {
@@ -567,7 +600,9 @@
     transition: none;
   }
 
-  .ch__word {
+  .ch__word,
+  .ch__facts,
+  .ch__bottom {
     animation: none;
   }
 
