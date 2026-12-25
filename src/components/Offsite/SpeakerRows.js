@@ -1,20 +1,23 @@
 'use client'
 
-import { Fragment, useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SOCIALS, initials, photoUrl } from '@/lib/speakers'
+import SpeakerPoster from './SpeakerPoster'
 
-// Large portraits and large names, three to a row. Pressing somebody opens
-// their biography across the full width under the row they are in.
+// Large portraits and large names, three to a row. Pressing somebody gives
+// them the whole screen: SpeakerPoster.
 
 // Two rows of three before the reader asks for the rest: there may be forty,
 // and all of them at this size is a page of its own.
 const FIRST = 6
 
-const linksOf = (speaker) => Object.keys(SOCIALS).filter((network) => speaker[network])
+// Nobody is opened onto an empty screen.
+const hasMore = (speaker) =>
+  Boolean(speaker.bio) || Object.keys(SOCIALS).some((network) => speaker[network])
 
-function Speaker({ speaker, turn, open, panelId, onToggle }) {
+function Speaker({ speaker, turn, onOpen }) {
   const src = photoUrl(speaker)
-  const hasMore = Boolean(speaker.bio) || linksOf(speaker).length > 0
+  const opens = hasMore(speaker)
   const role = [speaker.title, speaker.organization].filter(Boolean).join(', ')
 
   const face = (
@@ -25,7 +28,7 @@ function Speaker({ speaker, turn, open, panelId, onToggle }) {
         ) : (
           <span aria-hidden="true">{initials(speaker.name)}</span>
         )}
-        {hasMore ? <span className="spk__sign" aria-hidden="true" /> : null}
+        {opens ? <span className="spk__sign" aria-hidden="true" /> : null}
       </span>
       <span className="spk__name">{speaker.name}</span>
       {role ? <span className="spk__line">{role}</span> : null}
@@ -35,14 +38,8 @@ function Speaker({ speaker, turn, open, panelId, onToggle }) {
   return (
     <li className="spk__one" style={{ '--spk-turn': turn }}>
       <h3 className="spk__head">
-        {hasMore ? (
-          <button
-            className="spk__face"
-            type="button"
-            aria-expanded={open}
-            aria-controls={open ? panelId : undefined}
-            onClick={onToggle}
-          >
+        {opens ? (
+          <button className="spk__face" type="button" aria-haspopup="dialog" onClick={onOpen}>
             {face}
           </button>
         ) : (
@@ -53,49 +50,12 @@ function Speaker({ speaker, turn, open, panelId, onToggle }) {
   )
 }
 
-function Panel({ speaker, id }) {
-  const ref = useRef(null)
-  const links = linksOf(speaker)
-
-  // The portrait is tall, so what opened under it can be below the screen.
-  useEffect(() => {
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ref.current.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' })
-  }, [])
-
-  return (
-    <li className="spk__panel" id={id} ref={ref}>
-      <div>
-        <p className="spk__panelname">{speaker.name}</p>
-        {speaker.tag ? <p className="spk__tag">{speaker.tag}</p> : null}
-      </div>
-      <div className="spk__words">
-        {speaker.bio ? <p className="spk__bio">{speaker.bio}</p> : null}
-        {links.length > 0 ? (
-          <p className="spk__links">
-            {links.map((network) => (
-              <a
-                key={network}
-                href={speaker[network]}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${speaker.name} on ${SOCIALS[network].label}`}
-              >
-                {SOCIALS[network].label}
-              </a>
-            ))}
-          </p>
-        ) : null}
-      </div>
-    </li>
-  )
-}
-
 export default function SpeakerRows({ speakers }) {
   const ref = useRef(null)
-  const panelId = useId()
   const [all, setAll] = useState(false)
   const [openId, setOpenId] = useState(null)
+  const opened = speakers.find((speaker) => speaker.id === openId)
+  const readable = speakers.filter(hasMore)
   const shown = all ? speakers : speakers.slice(0, FIRST)
 
   // Each one comes in once. Armed here, so without the script they are simply
@@ -118,26 +78,34 @@ export default function SpeakerRows({ speakers }) {
     return () => io.disconnect()
   }, [shown.length])
 
+  const step = (by) => {
+    const at = readable.findIndex((speaker) => speaker.id === openId)
+    setOpenId(readable[(at + by + readable.length) % readable.length].id)
+  }
+
   return (
     <>
       <ul className="spk__rows" ref={ref}>
         {shown.map((speaker, i) => (
-          <Fragment key={speaker.id}>
-            <Speaker
-              speaker={speaker}
-              turn={i % 3}
-              open={openId === speaker.id}
-              panelId={panelId}
-              onToggle={() => setOpenId(openId === speaker.id ? null : speaker.id)}
-            />
-            {openId === speaker.id ? <Panel speaker={speaker} id={panelId} /> : null}
-          </Fragment>
+          <Speaker
+            speaker={speaker}
+            key={speaker.id}
+            turn={i % 3}
+            onOpen={() => setOpenId(speaker.id)}
+          />
         ))}
       </ul>
       {shown.length < speakers.length ? (
         <button className="spk__all" type="button" onClick={() => setAll(true)}>
           Show all {speakers.length} speakers
         </button>
+      ) : null}
+      {opened ? (
+        <SpeakerPoster
+          speaker={opened}
+          onStep={readable.length > 1 ? step : undefined}
+          onClose={() => setOpenId(null)}
+        />
       ) : null}
     </>
   )

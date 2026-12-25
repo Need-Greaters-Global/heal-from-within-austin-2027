@@ -35,12 +35,9 @@
   letter-spacing: -0.035em;
 }
 
-/* Dense: an opened biography takes the whole width under its row, and the
-   people after it close up beside the one who was pressed, so nobody moves. */
 .spk__rows {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-flow: dense;
   gap: clamp(32px, 5.5vh, 56px) clamp(14px, 1.6vw, 24px);
   margin: 0;
   padding: 0;
@@ -115,7 +112,7 @@ button.spk__face:hover img {
   line-height: 1.4;
 }
 
-/* A plus on the corner of the portrait, and a minus once open. */
+/* A plus on the corner of the portrait: there is more. */
 .spk__sign {
   position: absolute;
   right: 0;
@@ -135,85 +132,10 @@ button.spk__face:hover img {
   width: 18px;
   height: 1px;
   background: currentColor;
-  transition: transform 0.25s ease;
 }
 
 .spk__sign::after {
   transform: rotate(90deg);
-}
-
-[aria-expanded='true'] .spk__sign::after {
-  transform: none;
-}
-
-/* On the same three columns: who on the first, their words on the other two. */
-.spk__panel {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-  scroll-margin: 24px;
-  border: solid rgba(255, 255, 255, 0.28);
-  border-width: 1px 0;
-  padding: clamp(20px, 3.4vh, 32px) 0;
-  animation: spk-open 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes spk-open {
-  from {
-    opacity: 0;
-    transform: translate3d(5vw, 0, 0);
-  }
-}
-
-.spk__panelname {
-  margin: 0;
-  color: var(--hfw-white);
-  font-size: clamp(20px, 1.8vw, 28px);
-  line-height: 1.2;
-}
-
-.spk__words {
-  grid-column: 2 / -1;
-}
-
-.spk__tag {
-  margin: 8px 0 0;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: var(--hfw-size-label);
-  font-weight: var(--hfw-weight-semibold);
-  letter-spacing: var(--hfw-tracking-label);
-  text-transform: uppercase;
-}
-
-.spk__bio {
-  margin: 0;
-  max-width: 72ch;
-  color: var(--hfw-mist);
-  font-size: clamp(16px, 1.2vw, 19px);
-  line-height: 1.6;
-  white-space: pre-line;
-}
-
-.spk__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-  margin: 14px 0 0;
-}
-
-.spk__links a,
-.spk__all {
-  padding: 6px 0;
-  color: var(--hfw-white);
-  font-size: 15px;
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.45);
-  text-underline-offset: 0.3em;
-}
-
-.spk__links a:hover,
-.spk__all:hover {
-  text-decoration-color: currentColor;
 }
 
 .spk__all {
@@ -226,8 +148,16 @@ button.spk__face:hover img {
   background: none;
   font-family: inherit;
   font-size: clamp(18px, 1.55vw, 23px);
+  color: var(--hfw-white);
   text-align: left;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  text-underline-offset: 0.3em;
   cursor: pointer;
+}
+
+.spk__all:hover {
+  text-decoration-color: currentColor;
 }
 
 /* The arrival: in from the right, one after another along the row. */
@@ -253,14 +183,6 @@ button.spk__face:hover img {
 
   .spk__name {
     font-size: clamp(22px, 5vw, 40px);
-  }
-
-  .spk__panel {
-    display: block;
-  }
-
-  .spk__words {
-    margin-top: 16px;
   }
 }
 
@@ -288,12 +210,7 @@ button.spk__face:hover img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spk__portrait img,
-  .spk__sign::after {
+  .spk__portrait img {
     transition: none;
-  }
-
-  .spk__panel {
-    animation: none;
   }
 }

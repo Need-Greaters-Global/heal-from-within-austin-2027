@@ -1,7 +1,7 @@
 // Shrinks a picture in the browser before it is sent: a camera file is several
 // megabytes and the page draws it a few hundred pixels wide. Always a JPEG,
 // because Safari quietly hands back a PNG when asked for WebP.
-const MAX_SIDE = 1000
+const MAX_SIDE = 1400
 
 export async function shrinkPhoto(file) {
   let bitmap
