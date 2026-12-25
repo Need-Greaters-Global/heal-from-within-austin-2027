@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { isAdminAuthorized } from '@/lib/admin-auth'
-import { resend, sendEmail, EMAIL_FROM } from '@/lib/resend'
+import { resend, sendEmail, EMAIL_FROM, REPLY_TO } from '@/lib/resend'
 import { getRecipients } from '@/lib/campaign-audiences'
 import { unsubscribeUrl } from '@/lib/unsubscribe'
 import { siteUrl } from '@/lib/site-url'
@@ -29,9 +29,6 @@ export const maxDuration = 300
 const BATCH_SIZE = 100
 const BATCH_PAUSE_MS = 600
 const MAX_RECIPIENTS = 5000
-
-// Unset, a reply goes to the sending address.
-const REPLY_TO = process.env.CAMPAIGN_REPLY_TO || undefined
 
 // `unsubscribeFor` exists for the test send, where the two differ: the message
 // is rendered against a real person from the list so merge tags get real data,

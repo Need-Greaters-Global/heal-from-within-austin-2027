@@ -24,14 +24,9 @@ export const CONFERENCE = {
   // metadata. Written out rather than joined with a dash, per the copy rule.
   dateline: 'April 19 and 20, 2027',
 
-  // The conference has no mailbox yet. The domain question is still open, so
-  // nothing can be pointed at an address: healfromwithinalliance.org is in
-  // Sara's Namecheap and shared with NeedGreaters, the .com sits in a friend's
-  // GoDaddy, and no deploy domain has been chosen. Until one is, the contact
-  // form is the only channel and no address is printed, because an address
-  // that bounces is worse than none. Put the real one here and the contact
-  // page renders it beside the form.
-  contact: { email: null },
+  // The conference's own mailbox, open since 2026-12-25. The contact page prints
+  // it beside the form, and replies to the site's emails go to it.
+  contact: { email: 'conference@healfromwithin.org' },
 
   // The centred display line: what the conference is about, and nothing else.
   // The reference repeats its dates and venue here because its logo lockup

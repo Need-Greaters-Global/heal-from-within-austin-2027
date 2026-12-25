@@ -8,16 +8,8 @@ import ContactForm from './ContactForm'
 // It replaces the first conference's contact page, which carried PepMed's name,
 // its Washington dates and its mailbox.
 //
-// Two deliberate differences from the poster:
-//
-//  - The ground is the brand pattern, not the film. The film is the poster's
-//    one gesture; repeating it on every route spends it, and it is 3.5 MB.
-//  - There is no published email address. The conference does not have a
-//    mailbox yet: the domain question is still open (healfromwithinalliance.org
-//    sits in Sara's Namecheap, the .com in a friend's GoDaddy) and nothing has
-//    been pointed anywhere. Rather than print an address that bounces, the form
-//    is the only channel. CONFERENCE.contact.email in conference.js is the slot:
-//    fill it in and the address renders itself beside the form.
+// The ground is the brand pattern, not the poster's film. The film is the
+// poster's one gesture; repeating it on every route spends it, and it is 3.5 MB.
 
 export default function Contact() {
   const { email } = CONFERENCE.contact

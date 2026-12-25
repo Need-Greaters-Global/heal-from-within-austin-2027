@@ -85,6 +85,7 @@ export async function POST(request) {
     await notifyAdmins({
       from: EMAIL_FROM,
       to: ADMIN_TO,
+      replyTo: email,
       subject: `New ${topicLabel(topic) || 'Contact'}: ${name}`,
       html: `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; padding: 20px;">

@@ -1,4 +1,5 @@
 import { Resend } from 'resend'
+import { CONFERENCE } from '@/components/ComingSoon/conference'
 
 // Built on first use, not at import.
 //
@@ -39,6 +40,10 @@ export const resend = new Proxy(
 // missing setting would have sent Austin's mail out under PepMed's name.
 export const EMAIL_FROM = process.env.EMAIL_FROM?.trim() || ''
 
+// Where an answer to any of our emails goes: a mailbox somebody reads, which
+// the sending address may not be.
+export const REPLY_TO = process.env.CAMPAIGN_REPLY_TO || CONFERENCE.contact.email
+
 // Internal notifications (new registration, contact form, sponsor inquiry) go
 // to the whole organizing side. Comma-separated, from ADMIN_EMAIL.
 //
@@ -59,7 +64,7 @@ export const ADMIN_TO = (process.env.ADMIN_EMAIL || '')
 export async function sendEmail(options) {
   if (!options.from) throw new Error('EMAIL_FROM is not set, so no email can be sent.')
 
-  const { data, error } = await resend.emails.send(options)
+  const { data, error } = await resend.emails.send({ replyTo: REPLY_TO, ...options })
 
   if (error) {
     const recipients = [].concat(options.to).join(', ')
