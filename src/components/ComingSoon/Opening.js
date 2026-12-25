@@ -34,7 +34,7 @@ const LOOP = 3100
 
 // The move, and the gap before the page is left alone again.
 const MOVE = 980
-const CLEAR = MOVE + 420
+const CLEAR = MOVE + 1600
 
 // The lockup arrives in two pieces and they meet in the middle: Heal From
 // Within from the left, the academy from the right. Ali asked for this on
