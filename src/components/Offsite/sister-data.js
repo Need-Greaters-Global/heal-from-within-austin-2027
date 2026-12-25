@@ -11,8 +11,14 @@
 //
 // No long dashes in outward-facing text.
 export const SISTER = {
-  title: 'A new conference with a subject of its own',
-  text: 'Heal From Within is about the freedom to choose a treatment, what that treatment costs, and where it comes from.',
+  title: 'What Austin is about',
+
+  // The three subjects, each as the plain question behind it.
+  lines: [
+    { text: 'Who decides', label: 'Medical freedom' },
+    { text: 'What it costs', label: 'Price transparency' },
+    { text: 'Where it comes from', label: 'The supply chain' },
+  ],
 
   // On the gallery's side of the break.
   before: {
