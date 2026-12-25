@@ -96,6 +96,7 @@ export default function ComingSoon() {
               Contact
             </a>
           </nav>
+          <Facts />
         </div>
 
         <div className="ch__row ch__row--turn">
@@ -118,8 +119,6 @@ export default function ComingSoon() {
               height="240"
             />
           </div>
-
-          <Facts />
 
           <span className="ch__word" aria-hidden="true">
             From
