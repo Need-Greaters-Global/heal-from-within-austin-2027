@@ -122,7 +122,10 @@
   flex: 1 0 auto;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: start;
+  /* The track is as tall as the word and no taller, so centring the small
+     text in it centres it on the word (Michael, 2026-12-25). */
+  align-content: start;
+  align-items: center;
   column-gap: clamp(12px, 1.6vw, 24px);
   min-height: 33.33svh;
   padding: clamp(14px, 2.6vh, 28px) var(--ch-edge);
@@ -138,6 +141,8 @@
 .ch__word {
   grid-row: 1;
   grid-column: 1 / span 7;
+  /* Holds still when the form beside it opens and outgrows it. */
+  align-self: start;
   margin-left: -0.07em;
   color: var(--hfw-white);
   font-family: var(--ch-display);
@@ -233,6 +238,7 @@
 
 /* In the top right corner, side by side. */
 .ch__nav {
+  align-self: start;
   display: flex;
   justify-content: flex-end;
   gap: 22px;

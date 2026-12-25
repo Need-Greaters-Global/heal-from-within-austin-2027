@@ -104,16 +104,6 @@
   object-fit: cover;
 }
 
-/* Captions are notes, not copy: slate on navy is too dark to read, so this is
-   the same idea at white's low end. */
-.vn figcaption {
-  margin-top: 10px;
-  font-family: var(--hfw-font, system-ui, sans-serif);
-  font-size: var(--hfw-size-small, 13px);
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.58);
-}
-
 .vn__credit {
   margin: clamp(28px, 5vh, 52px) 0 0;
   padding-top: clamp(16px, 2.5vh, 26px);
@@ -153,14 +143,9 @@
   transform: scale(1.06);
 }
 
-.vn--armed figcaption {
-  opacity: 0;
-}
-
 .vn--armed [data-rise],
 .vn--armed .vn__frame,
-.vn--armed .vn__frame img,
-.vn--armed figcaption {
+.vn--armed .vn__frame img {
   /* The same curve everywhere: fast off the mark, long tail. */
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   transition-duration: 760ms;
@@ -191,10 +176,6 @@
   transform: none;
 }
 
-.vn--in figcaption {
-  opacity: 1;
-}
-
 /* The order someone reads it in. The head goes first and close together, the
    lead picture lands under it, then the three across, left to right. */
 .vn--armed [data-rise='1'] { transition-delay: 0ms; }
@@ -210,19 +191,12 @@
 .vn--armed [data-reveal='4'] .vn__frame,
 .vn--armed [data-reveal='4'] .vn__frame img { transition-delay: 470ms; }
 
-/* Each caption follows its own picture rather than the clock. */
-.vn--armed [data-reveal='1'] figcaption { transition-delay: 480ms; }
-.vn--armed [data-reveal='2'] figcaption { transition-delay: 640ms; }
-.vn--armed [data-reveal='3'] figcaption { transition-delay: 710ms; }
-.vn--armed [data-reveal='4'] figcaption { transition-delay: 780ms; }
-
 .vn--armed [data-rise='4'] { transition-delay: 840ms; }
 
 /* The script does not arm itself when reduced motion is asked for, so this is
    the belt to that braces: if the class is ever there anyway, nothing hides. */
 @media (prefers-reduced-motion: reduce) {
-  .vn--armed [data-rise],
-  .vn--armed figcaption {
+  .vn--armed [data-rise] {
     opacity: 1;
     transform: none;
   }
