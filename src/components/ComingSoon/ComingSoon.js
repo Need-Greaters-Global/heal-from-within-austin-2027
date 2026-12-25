@@ -3,28 +3,23 @@ import { CONFERENCE } from './conference'
 import LogoLoop from './LogoLoop'
 import Opening from './Opening'
 import WaitlistForm from './WaitlistForm'
+import { SPONSORSHIP } from '@/components/Sponsorship/sponsorship-data'
 
-// The coming-soon page as a poster: one dark full-bleed ground, a masthead
-// across the top, one centred display line at the foot, one button. Nothing
-// scrolls. The structure follows offforum.com, which Ali picked as the
-// reference. Two things there are not ours to copy:
+// The coming-soon page as a poster: one dark full-bleed ground and the name
+// across it, a word to a row, stepping left, right, left. A hairline between
+// the rows, and the small text in whatever space each word leaves. The layout
+// follows the Digital Design Days reference Ali picked on 2026-12-25; it
+// replaced a masthead with one centred line at the foot.
 //
-//  - Its logo is a wide band, so it can span the top. Every form in our kit is
-//    the same three-line block (the widest, the words alone, is 1.42:1), so the
-//    block and the table of facts sit side by side instead, and the masthead
-//    reads across the page without a horizontal lockup we do not have.
-//  - Its display line is a high-contrast serif. The brand allows one typeface
-//    for the logo, the titles and the body alike, so ours is Messina Sans in
-//    capitals.
+// The name is set in type here and drawn in the logo beside it. The logo is
+// small on purpose: it is the signature, and the words are the poster.
 //
 // The ground is in .ch__media. It currently renders the brand pattern on navy,
 // which needs no permission from anybody. A photograph or a film goes in the
 // same slot when one is cleared: see the note in ComingSoon.css.
 
-// The box of facts, as the reference draws it: an outer rule and ONE vertical
-// rule, nothing between the rows or between label and date. The days are a
-// description list (day is the term, the date is its description), which lands
-// in a two-column grid through display:contents on each pair.
+// Where and when. The days are a description list (day is the term, the date
+// is its description), laid out in two columns through display:contents.
 function Facts() {
   return (
     <div className="ch__facts">
@@ -87,45 +82,58 @@ export default function ComingSoon() {
       </div>
 
       <div className="ch__inner">
-        <header className="ch__top">
-          <div className="ch__mast">
-            <div className="ch__lockup">
-              {/* The lockup, animated, in the size the top of a poster
-                  takes it. What it is and why it changes shape is in
-                  LogoLoop. */}
-              <LogoLoop
-                className="ch__mark"
-                alt="Heal From Within, 2027 Conference, Austin"
-              />
+        <h1 className="ch__sr">Heal From Within</h1>
 
-              {/* Both of these are drawn into the band on a wide screen. They
-                are kept in the markup for the narrow one, where they are the
-                only place the academy appears, and the academy's name is left
-                to a screen reader at every width so that what is said matches
-                what is shown. */}
-              <span className="ch__rule" aria-hidden="true" />
-              <img
-                className="ch__partner"
-                src="/brand/aapm-horizontal-white.png"
-                alt="American Academy of Peptide Medicine"
-                width="784"
-                height="240"
-              />
-            </div>
-
-            <Facts />
-          </div>
-
+        <div className="ch__row">
+          <span className="ch__word" aria-hidden="true">
+            Heal
+          </span>
           <nav className="ch__nav">
+            <a className="ch__navlink" href="/sponsorship">
+              {SPONSORSHIP.navLabel}
+            </a>
             <a className="ch__navlink" href="/contact">
               Contact
             </a>
           </nav>
-        </header>
+        </div>
 
-        <div className="ch__bottom">
-          <h1 className="ch__statement">{CONFERENCE.statement}</h1>
-          <WaitlistForm />
+        <div className="ch__row ch__row--turn">
+          <div className="ch__lockup">
+            {/* The lockup, animated. What it is and why it changes shape is
+                in LogoLoop. */}
+            <LogoLoop className="ch__mark" alt="Heal From Within, 2027 Conference, Austin" />
+
+            {/* Both of these are drawn into the band on a wide screen. They
+                are kept in the markup for the narrow one, where they are the
+                only place the academy appears, and the academy's name is left
+                to a screen reader at every width so that what is said matches
+                what is shown. */}
+            <span className="ch__rule" aria-hidden="true" />
+            <img
+              className="ch__partner"
+              src="/brand/aapm-horizontal-white.png"
+              alt="American Academy of Peptide Medicine"
+              width="784"
+              height="240"
+            />
+          </div>
+
+          <Facts />
+
+          <span className="ch__word" aria-hidden="true">
+            From
+          </span>
+        </div>
+
+        <div className="ch__row">
+          <span className="ch__word" aria-hidden="true">
+            Within
+          </span>
+          <div className="ch__bottom">
+            <p className="ch__statement">{CONFERENCE.statement}</p>
+            <WaitlistForm />
+          </div>
         </div>
       </div>
     </section>

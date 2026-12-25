@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Sister — the break between this conference and the last one's pictures
+
+   Two grounds and one hard edge: navy for Heal From Within, white for what
+   came before. The side padding is the poster's, so the two line up. Colours
+   are stated on the heading because the inherited globals set their own on
+   h1 to h6.
+   ========================================================================== */
+
+.st {
+  background: var(--hfw-navy);
+  font-family: var(--hfw-font);
+  padding: clamp(88px, 18vh, 200px) clamp(20px, 3.2vw, 46px);
+}
+
+.st__title {
+  margin: 0;
+  max-width: 20ch;
+  color: var(--hfw-white);
+  font-family: var(--ch-display);
+  font-size: clamp(32px, 5vw, 76px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.st__text {
+  margin: clamp(24px, 5vh, 52px) 0 0;
+  max-width: 40ch;
+  color: var(--hfw-mist);
+  font-size: clamp(17px, 1.55vw, 23px);
+  line-height: 1.45;
+}
+
+.st__before {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px clamp(20px, 3vw, 44px);
+  background: var(--hfw-white);
+  font-family: var(--hfw-font);
+  padding: clamp(40px, 8vh, 88px) clamp(20px, 3.2vw, 46px) clamp(24px, 4vh, 48px);
+}
+
+.st__label {
+  margin: 0;
+  color: var(--hfw-navy);
+  font-size: var(--hfw-size-label);
+  font-weight: var(--hfw-weight-semibold);
+  letter-spacing: var(--hfw-tracking-label);
+  text-transform: uppercase;
+}
+
+.st__caption {
+  margin: 0;
+  color: var(--hfw-slate);
+  font-size: var(--hfw-size-body);
+  line-height: 1.5;
+}

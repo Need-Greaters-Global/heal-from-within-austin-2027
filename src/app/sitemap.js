@@ -21,6 +21,7 @@ import { SITE_URL } from '@/lib/site';
 //                       sitemap is a contradiction, so it comes out and goes
 //                       back when Austin goes public
 //   /coming-soon        the Austin poster, also noindex for the same reason
+//   /sponsorship        the Austin expo hall page, likewise
 //
 // No <lastmod> is emitted. Nothing here tracks a real per-page modified date,
 // and stamping every URL with the build time would be a value Google is told to

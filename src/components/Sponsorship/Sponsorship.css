@@ -1,0 +1,20 @@
+/* The expo hall details, under the introduction. Everything else on the page
+   is the contact page's (.cn). Same hairline, same label setting. */
+.sps__details {
+  margin: clamp(28px, 4vh, 44px) 0 0;
+  max-width: 46ch;
+}
+
+.sps__detail {
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 16px 0;
+}
+
+.sps__term {
+  margin-bottom: 6px;
+  color: var(--hfw-white);
+  font-size: var(--hfw-size-label);
+  font-weight: var(--hfw-weight-semibold);
+  letter-spacing: var(--hfw-tracking-label);
+  text-transform: uppercase;
+}

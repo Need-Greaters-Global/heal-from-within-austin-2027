@@ -5,6 +5,7 @@ import { contactLimiter, contactIpLimiter } from '@/lib/rate-limit'
 import { clientIp } from '@/lib/client-ip'
 import { spamReason } from '@/lib/spam-guard'
 import { escapeHtml } from '@/lib/escape-html'
+import { topicLabel, withTopic } from '@/lib/contact-topics'
 
 // Server-side gate for what lands in Postgres and the notification email;
 // the website form and the conference app both cap client-side too.
@@ -19,7 +20,7 @@ export async function POST(request) {
 
   try {
     const body = await request.json()
-    const { name, email, organization, message } = body
+    const { name, email, organization, message, topic } = body
 
     if (!name || !email) {
       return NextResponse.json(
@@ -75,7 +76,7 @@ export async function POST(request) {
         name,
         email,
         organization: organization || null,
-        message: message || null,
+        message: withTopic(message, topic),
       },
     })
 
@@ -84,7 +85,7 @@ export async function POST(request) {
     await notifyAdmins({
       from: EMAIL_FROM,
       to: ADMIN_TO,
-      subject: `New Contact: ${name}`,
+      subject: `New ${topicLabel(topic) || 'Contact'}: ${name}`,
       html: `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; padding: 20px;">
           <h2 style="font-size: 18px; margin-bottom: 16px;">New Contact Form Submission</h2>

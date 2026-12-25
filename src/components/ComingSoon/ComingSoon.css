@@ -1,20 +1,13 @@
 /* ==========================================================================
    Coming-soon poster — Heal From Within, Austin 2027
 
-   One screen, no scroll. Structure follows offforum.com: a dark full-bleed
-   ground, the logo placed large at the top left, a hairline table of the
-   facts under it, one centred display line at the foot, one button.
+   One screen. Three rows on a twelve-column grid with a hairline between
+   them, the name set a word to a row as large as the screen carries, and the
+   small text in the space each word leaves.
 
-   Two deliberate departures from the reference:
-
-   1. The reference sets its display line in a high-contrast serif. The brand
-      allows one typeface, Messina Sans, for the logo, the titles and the body
-      alike. So the display line is Messina Bold in capitals. The page reads
-      more Swiss and less fashion-editorial than the reference, which suits
-      "clinical and credible".
-   2. Messina Sans is not licensed for the web yet, so --hfw-font still falls
-      through to the system stack. The page is drawn at the right weights and
-      sizes; the letterforms arrive with the licence.
+   Messina Sans is not licensed for the web yet, so --hfw-font still falls
+   through to the system stack. The page is drawn at the right weights and
+   sizes; the letterforms arrive with the licence.
 
    Everything is scoped under .ch so the old PepMed styles in globals.css,
    which colour every h1 black and set it in Playfair, do not reach in.
@@ -89,13 +82,14 @@
       rgba(6, 24, 43, 0) 48%,
       rgba(6, 24, 43, 0.85) 100%
     ),
-    /* The masthead and the box of facts live on the left, so that side is
-       held down whatever the film is doing behind them. */
+    /* The logo and the dates are small type on the left of the middle row,
+       over the brightest part of the skyline, so that side is held down
+       whatever the film is doing behind them. */
     linear-gradient(
       to right,
-      rgba(6, 24, 43, 0.58) 0%,
-      rgba(6, 24, 43, 0.18) 32%,
-      rgba(6, 24, 43, 0) 52%
+      rgba(6, 24, 43, 0.66) 0%,
+      rgba(6, 24, 43, 0.56) 48%,
+      rgba(6, 24, 43, 0) 72%
     );
 }
 
@@ -104,39 +98,91 @@
    -------------------------------------------------------------------------- */
 
 .ch__inner {
+  --ch-edge: clamp(20px, 3.2vw, 46px);
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  /* Less at the top than at the sides and foot: the wordmark's viewBox starts
-     at the cap top with no bearing, so it sits close to the edge the way the
-     reference's does. */
-  padding: clamp(12px, 1.6vw, 24px) clamp(20px, 3.2vw, 46px) clamp(20px, 3.2vw, 46px);
-  gap: clamp(18px, 2.4vh, 34px);
 }
 
-.ch__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
+.ch__row {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  column-gap: clamp(12px, 1.6vw, 24px);
+  min-height: 33.33svh;
+  padding: clamp(14px, 2.6vh, 28px) var(--ch-edge);
 }
 
-/* The wordmark spans the top as a band, the table of facts sits under it:
-   the reference's arrangement, available now that the mark is one line. */
-.ch__mast {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(18px, 2.6vh, 34px);
+.ch__row + .ch__row {
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
 }
 
-/* The lockup the brand team delivered: one band on a wide screen, the square
-   mark with the academy under it on a narrow one. On a wide screen this is a
-   single image, so the box has nothing to arrange. */
+/* Sized by the width of the screen or a third of its height, whichever runs
+   out first, so all three rows are on the first screen. Pulled left by the
+   side bearing, so the stem and not its box meets the edge. */
+.ch__word {
+  grid-row: 1;
+  grid-column: 1 / span 7;
+  margin-left: -0.07em;
+  color: var(--hfw-white);
+  font-family: var(--ch-display);
+  font-size: min(17vw, 27svh);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+/* The three words come in from their own sides of the screen, left, right,
+   left, one after the other in the order the name is read: each sets off as
+   the one before it is coming to rest. The distance only has to be longer than
+   the widest word, so each one starts out of sight; .ch clips it there.
+
+   An animation rather than a transition, so it plays on its own for a visitor
+   who gets no opening. Opening.css holds it at none while the logo has the
+   screen, and letting go of that is what starts it. */
+.ch__word {
+  --ch-word-from: -52vw;
+  animation: ch-word-in 950ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.ch__row--turn .ch__word {
+  --ch-word-from: 52vw;
+  animation-delay: 650ms;
+}
+
+.ch__row:last-child .ch__word {
+  animation-delay: 1300ms;
+}
+
+@keyframes ch-word-in {
+  from {
+    transform: translate3d(var(--ch-word-from), 0, 0);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+/* A W has no side bearing to pull back. */
+.ch__row:last-child .ch__word {
+  margin-left: 0;
+}
+
+.ch__row--turn .ch__word,
+.ch__nav,
+.ch__bottom {
+  grid-row: 1;
+  grid-column: 8 / -1;
+}
+
 .ch__lockup {
-  display: block;
+  grid-row: 1;
+  grid-column: 1 / span 4;
 }
 
 .ch__mark,
@@ -146,11 +192,14 @@
 
 /* The band is 10:3. The ratio is stated rather than left to the file because
    the <img> carries the square cut's dimensions, and without this the box
-   would be square until the band had loaded. */
+   would be square until the band had loaded. The band carries clear space of
+   its own, which is pulled back so the mark lines up with the words. */
 .ch__mark img {
-  width: min(58vw, 700px);
+  width: 100%;
+  max-width: 560px;
   height: auto;
   aspect-ratio: 10 / 3;
+  margin: -4% 0 0 -4.5%;
 }
 
 /* Both of these are drawn into the band here: the hairline goes, and the
@@ -170,10 +219,11 @@
   clip-path: inset(50%);
 }
 
+/* In the top right corner, side by side. */
 .ch__nav {
   display: flex;
+  justify-content: flex-end;
   gap: 22px;
-  padding-top: 6px;
 }
 
 .ch__navlink {
@@ -192,101 +242,62 @@
   opacity: 1;
 }
 
-/* --------------------------------------------------------------------------
-   The box of facts
-
-   Drawn the way the reference draws it: one outer rule and one vertical rule,
-   and nothing between the rows or between a label and its date. The columns
-   are held by the grid, not by cell borders.
-
-   The setting is the reference's too: one weight throughout, no tracking on
-   the capitals, leading just under the cap height. That departs from the
-   guidelines' label style, which is 13px SemiBold spaced capitals.
-   -------------------------------------------------------------------------- */
-
+/* Where and when: running text, no box. The rows' hairlines are the only
+   rules on the poster. */
 .ch__facts {
-  display: flex;
-  align-self: flex-start;
-  border: 2px solid rgba(255, 255, 255, 0.82);
+  grid-row: 1;
+  grid-column: 5 / span 3;
   color: var(--hfw-white);
+  font-size: clamp(15px, 1.3vw, 19px);
+  line-height: 1.4;
 }
 
 .ch__dates {
   display: grid;
-  grid-template-columns: auto auto;
-  column-gap: clamp(30px, 4.4vw, 76px);
-  row-gap: clamp(18px, 1.8vw, 28px);
+  grid-template-columns: auto 1fr;
+  column-gap: clamp(12px, 1.4vw, 22px);
   margin: 0;
-  padding: clamp(18px, 1.9vw, 28px);
 }
 
-/* Drops each day/date pair straight into the grid as two cells. */
 .ch__date {
   display: contents;
 }
 
-.ch__venue {
-  margin: 0;
-  padding: clamp(18px, 1.9vw, 28px);
-  border-left: 2px solid rgba(255, 255, 255, 0.82);
-}
-
-.ch__facts dt,
-.ch__facts dd,
-.ch__venue {
-  font-size: clamp(15px, 1.3vw, 19px);
-  font-weight: var(--hfw-weight-bold);
-  line-height: 1.06;
-}
-
 .ch__factlabel {
-  text-transform: uppercase;
-  letter-spacing: -0.005em;
+  color: rgba(255, 255, 255, 0.72);
   white-space: nowrap;
 }
 
 .ch__factdate {
   margin: 0;
-  white-space: nowrap;
 }
 
-/* Each line of the address keeps its own line, so the cell is sized by the
-   address rather than breaking it across four. */
+.ch__venue {
+  margin: 0.8em 0 0;
+}
+
 .ch__venue span {
   display: block;
-  white-space: nowrap;
 }
 
 /* --------------------------------------------------------------------------
-   The display line and the one button
+   The line and the one button
    -------------------------------------------------------------------------- */
 
 .ch__bottom {
-  margin-top: auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: clamp(18px, 2.6vh, 34px);
-  padding-bottom: clamp(8px, 2vh, 28px);
+  align-items: flex-start;
+  gap: clamp(16px, 2.6vh, 28px);
 }
 
-/* Capitals, as in the logo. Set in the brand sans a step below the logo's own
-   weight, so the line reads as the logo's sentence rather than competing with
-   it. Capitals in a sans need the tracking opened and the leading let out a
-   little; a serif needed neither, which is why these numbers changed with the
-   face. */
 .ch__statement {
   margin: 0;
-  max-width: min(960px, 88vw);
-  font-family: var(--ch-display);
-  font-size: clamp(22px, 3.35vw, 48px);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-align: center;
-  text-wrap: balance;
+  max-width: 34ch;
   color: var(--hfw-white);
+  font-size: clamp(17px, 1.55vw, 23px);
+  font-weight: var(--hfw-weight-regular);
+  line-height: 1.4;
 }
 
 .ch__cta {
@@ -324,15 +335,15 @@
 .ch__form {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
-  width: min(620px, 92vw);
+  width: 100%;
+  max-width: 560px;
 }
 
 .ch__fields {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 10px;
   width: 100%;
 }
@@ -414,7 +425,6 @@
   color: var(--hfw-mist);
   font-size: var(--hfw-size-body);
   line-height: var(--hfw-leading-body);
-  text-align: center;
 }
 
 .ch__sr {
@@ -429,16 +439,59 @@
 }
 
 /* --------------------------------------------------------------------------
-   Narrow screens: the poster keeps its order, everything gets smaller.
+   Narrow screens: the words keep stepping, the text goes under each one
    -------------------------------------------------------------------------- */
 
 @media (max-width: 640px) {
-  /* Full width here: at 350px the two lines still carry a 42px cap height, so
-     the star holds. The menu word is lifted out of the flow so the table under
-     it can run full width and keep the address on two lines instead of four. */
-  /* Side by side the two marks leave neither enough width to read, so the
-     band is swapped for the square cut and the academy goes under it, with
-     the hairline turned on its side between them. */
+  /* The small type runs the full width here, so the hold does too. */
+  .ch__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 24, 43, 0.4);
+  }
+
+  .ch__row {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 0;
+    padding-top: 14px;
+    padding-bottom: 18px;
+  }
+
+  .ch__row:last-child {
+    flex: 1 0 auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+
+  .ch__word {
+    --ch-word-from: -80vw;
+    font-size: 26vw;
+  }
+
+  .ch__row--turn .ch__word {
+    --ch-word-from: 80vw;
+    order: -1;
+    width: 100%;
+    margin: 0;
+    text-align: right;
+  }
+
+  /* Stacked: side by side, the two reach over the first word. */
+  .ch__nav {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+  }
+
+  /* The band is swapped for the square cut and the academy goes under it,
+     with the hairline turned on its side between them. */
   .ch__lockup {
     display: flex;
     flex-direction: column;
@@ -447,66 +500,44 @@
   }
 
   /* The square carries its own clear space, which here would read as a hole
-     between the two marks and a dent in the top padding, so the layout is
-     pulled back over it. */
+     between the two marks, so the layout is pulled back over it. */
   .ch__mark img {
-    width: min(56vw, 212px);
+    width: min(50vw, 200px);
     aspect-ratio: 1;
     margin: -10% -12% -8%;
   }
 
   .ch__rule {
     display: block;
-    align-self: flex-start;
     width: 64px;
     height: 1px;
   }
 
   .ch__partner {
     position: static;
-    width: min(46vw, 180px);
+    width: min(42vw, 160px);
     height: auto;
     overflow: visible;
     clip-path: none;
   }
 
-  /* The masthead takes the row, so the menu word is lifted out of the flow and
-     pinned to its corner beside the logo rather than being pushed off-screen. */
-  .ch__top {
-    position: relative;
-    gap: 12px;
-  }
-
-  .ch__nav {
-    position: absolute;
-    top: 0;
-    right: 0;
-  }
-
-  .ch__mast,
   .ch__facts {
-    width: 100%;
-  }
-
-  /* Side by side, the address runs past the right rule at this width, so the
-     box turns: dates above, the single rule horizontal, the address below. */
-  .ch__facts {
-    flex-direction: column;
-  }
-
-  .ch__venue {
-    border-left: 0;
-    border-top: 2px solid rgba(255, 255, 255, 0.82);
-  }
-
-  .ch__dates,
-  .ch__venue {
-    padding: 15px 14px;
+    flex: 0 1 auto;
+    padding-top: 8px;
+    font-size: 15px;
   }
 
   .ch__dates {
-    column-gap: 26px;
-    row-gap: 14px;
+    grid-template-columns: auto;
+  }
+
+  .ch__factdate + .ch__factlabel,
+  .ch__date + .ch__date .ch__factlabel {
+    margin-top: 6px;
+  }
+
+  .ch__bottom {
+    width: 100%;
   }
 
   .ch__field {
@@ -522,6 +553,10 @@
   .ch__navlink,
   .ch__cta {
     transition: none;
+  }
+
+  .ch__word {
+    animation: none;
   }
 
   /* The still underneath carries the ground instead. */

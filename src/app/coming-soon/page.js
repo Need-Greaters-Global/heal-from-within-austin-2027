@@ -1,6 +1,7 @@
 import ComingSoon from '@/components/ComingSoon/ComingSoon'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
 import { absoluteUrl } from '@/lib/site'
+import Sister from '@/components/Offsite/Sister'
 import ScatterGallery from '@/components/Offsite/ScatterGallery'
 import PrintStack from '@/components/Offsite/PrintStack'
 import Venue from '@/components/Offsite/Venue'
@@ -108,6 +109,7 @@ export default function ComingSoonPage() {
       />
       <SmoothScroll />
       <ComingSoon />
+      <Sister />
       <ScatterGallery />
       <PrintStack />
       <Venue />
