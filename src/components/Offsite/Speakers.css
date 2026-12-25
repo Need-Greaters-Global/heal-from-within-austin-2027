@@ -1,13 +1,16 @@
 /* ==========================================================================
    Speakers
 
-   The poster's ground, its type and its hairlines, at the size of a roster:
-   forty people have to fit without the page becoming about them. It comes out
-   of the venue's navy and goes back into the sign-up's, so neither edge shows.
-   Colours are stated on the headings because the inherited globals set theirs.
+   The poster's ground and the poster's type, on one line that runs sideways
+   off the right of the screen: the portraits and names can be large and forty
+   people are no taller than four. It comes out of the venue's navy and goes
+   back into the sign-up's, so neither edge shows. Colours are stated on the
+   headings because the inherited globals set theirs.
    ========================================================================== */
 
 .spk {
+  --spk-edge: clamp(20px, 3.2vw, 46px);
+  --spk-one: clamp(270px, 28vw, 460px);
   position: relative;
   z-index: 2;
   overflow: hidden;
@@ -20,47 +23,99 @@
   );
   color: var(--hfw-white);
   font-family: var(--hfw-font);
-  padding: clamp(56px, 10vh, 112px) clamp(20px, 3.2vw, 46px);
+  padding: clamp(56px, 10vh, 112px) 0;
+}
+
+.spk__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 var(--spk-edge) clamp(20px, 4vh, 40px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  padding-bottom: clamp(14px, 2.4vh, 24px);
 }
 
 .spk__title {
-  margin: 0 0 clamp(20px, 4vh, 40px);
+  margin: 0;
   color: var(--hfw-white);
   font-family: var(--ch-display);
-  font-size: clamp(44px, 6.5vw, 104px);
+  font-size: clamp(48px, 8vw, 128px);
   font-weight: 400;
   line-height: 0.95;
   letter-spacing: -0.035em;
 }
 
-/* Dense, so opening one leaves no hole where it was. */
-.spk__rows {
+.spk__arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.spk__arrow {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-flow: dense;
-  column-gap: clamp(20px, 2.4vw, 36px);
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: none;
+  color: var(--hfw-white);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.spk__arrow:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.spk__arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Positioned, so a speaker's offsetLeft is measured from here. */
+.spk__rail {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 1.6vw, 24px);
   margin: 0;
-  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 4px var(--spk-edge);
+  scroll-behavior: smooth;
+  scroll-padding-left: var(--spk-edge);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
   list-style: none;
 }
 
-.spk__row {
-  border-top: 1px solid rgba(255, 255, 255, 0.28);
+.spk__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.spk__one {
+  flex: 0 0 auto;
+  display: flex;
+  gap: clamp(20px, 2.4vw, 36px);
+  scroll-snap-align: start;
 }
 
 .spk__head {
+  flex: 0 0 auto;
+  width: var(--spk-one);
   margin: 0;
   color: inherit;
   font: inherit;
 }
 
 .spk__face {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  display: block;
   width: 100%;
   border: 0;
-  padding: 12px 0;
+  padding: 0;
   background: none;
   color: var(--hfw-white);
   font-family: inherit;
@@ -72,77 +127,70 @@ button.spk__face {
 }
 
 .spk__portrait {
-  flex: 0 0 auto;
+  position: relative;
   display: grid;
   place-items: center;
-  width: 64px;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--hfw-navy);
   color: rgba(255, 255, 255, 0.72);
-  font-size: 20px;
+  font-size: clamp(64px, 7vw, 110px);
+  letter-spacing: -0.035em;
 }
 
 .spk__portrait img {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 20%;
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.spk__who {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow-wrap: break-word;
+button.spk__face:hover img {
+  transform: scale(1.03);
 }
 
 .spk__name,
-.spk__line,
-.spk__tag {
+.spk__line {
   display: block;
+  overflow-wrap: break-word;
 }
 
 .spk__name {
+  margin: 18px 0 0 -0.03em;
   font-family: var(--ch-display);
-  font-size: clamp(19px, 1.6vw, 25px);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  font-size: clamp(32px, 3.1vw, 54px);
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 .spk__line {
-  margin-top: 4px;
+  margin-top: 10px;
   color: var(--hfw-mist);
-  font-size: 14px;
+  font-size: clamp(16px, 1.2vw, 19px);
   line-height: 1.4;
 }
 
-/* Said only once somebody is opened: in the roster it is one line too many. */
-.spk__tag {
-  display: none;
-  margin-top: 12px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: var(--hfw-size-label);
-  font-weight: var(--hfw-weight-semibold);
-  letter-spacing: var(--hfw-tracking-label);
-  text-transform: uppercase;
-}
-
-/* A plus, and a minus once open. */
+/* A plus on the corner of the portrait, and a minus once open. */
 .spk__sign {
-  position: relative;
-  flex: 0 0 auto;
-  width: 13px;
-  height: 13px;
-  opacity: 0.6;
-  transition: opacity 0.2s ease;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48px;
+  height: 48px;
+  background: #06182b;
+  color: var(--hfw-white);
 }
 
 .spk__sign::before,
 .spk__sign::after {
   content: '';
   position: absolute;
-  inset: 6px 0 auto;
+  top: 23px;
+  left: 15px;
+  width: 18px;
   height: 1px;
   background: currentColor;
   transition: transform 0.25s ease;
@@ -152,51 +200,29 @@ button.spk__face {
   transform: rotate(90deg);
 }
 
-.spk__face:hover .spk__sign,
-.spk__face:focus-visible .spk__sign {
-  opacity: 1;
-}
-
-.spk__row[data-open] .spk__sign::after {
+.spk__one[data-open] .spk__sign::after {
   transform: none;
 }
 
-/* Opened: the whole width, the person on the left and their words on the
-   right. */
-.spk__row[data-open] {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  column-gap: clamp(20px, 2.4vw, 36px);
-  padding: 12px 0 28px;
-}
-
-.spk__row[data-open] .spk__face {
-  align-items: flex-start;
-}
-
-.spk__row[data-open] .spk__portrait {
-  width: clamp(110px, 13vw, 200px);
-}
-
-.spk__row[data-open] .spk__name {
-  font-size: clamp(26px, 2.6vw, 42px);
-  line-height: 1.05;
-}
-
-.spk__row[data-open] .spk__tag {
-  display: block;
-}
-
 .spk__panel {
-  padding-top: 12px;
+  width: clamp(300px, 36vw, 580px);
+  padding-right: clamp(0px, 2vw, 32px);
+}
+
+.spk__tag {
+  margin: 0 0 14px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: var(--hfw-size-label);
+  font-weight: var(--hfw-weight-semibold);
+  letter-spacing: var(--hfw-tracking-label);
+  text-transform: uppercase;
 }
 
 .spk__bio {
   margin: 0;
-  max-width: 68ch;
+  max-width: none;
   color: var(--hfw-mist);
-  font-size: var(--hfw-size-body);
+  font-size: clamp(16px, 1.2vw, 19px);
   line-height: 1.6;
   white-space: pre-line;
 }
@@ -205,71 +231,75 @@ button.spk__face {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 18px;
-  margin: 12px 0 0;
+  margin: 14px 0 0;
 }
 
-.spk__links a,
-.spk__all {
+.spk__links a {
   padding: 6px 0;
   color: var(--hfw-white);
-  font-family: inherit;
   font-size: 15px;
   text-decoration: underline;
   text-decoration-color: rgba(255, 255, 255, 0.45);
   text-underline-offset: 0.3em;
 }
 
-.spk__links a:hover,
-.spk__all:hover {
+.spk__links a:hover {
   text-decoration-color: currentColor;
 }
 
-.spk__all {
-  display: block;
-  width: 100%;
-  border: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.28);
-  padding: 20px 0;
-  background: none;
-  font-size: 17px;
-  text-align: left;
-  cursor: pointer;
+/* The arrival: in from the right, one after another. Past the fifth they are
+   off the screen and there is nobody to wait for. */
+.spk__rail--armed .spk__one {
+  transform: translate3d(100vw, 0, 0);
+  transition: transform 1000ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* The arrival: from the side, left and right in turn, as the poster's words. */
-.spk__rows--armed .spk__row {
-  opacity: 0;
-  transform: translate3d(-5vw, 0, 0);
-  transition:
-    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
-}
+.spk__rail--armed .spk__one:nth-child(2) { transition-delay: 140ms; }
+.spk__rail--armed .spk__one:nth-child(3) { transition-delay: 280ms; }
+.spk__rail--armed .spk__one:nth-child(4) { transition-delay: 420ms; }
+.spk__rail--armed .spk__one:nth-child(5) { transition-delay: 560ms; }
 
-.spk__rows--armed .spk__row:nth-child(even) {
-  transform: translate3d(5vw, 0, 0);
-}
-
-.spk__rows--armed .spk__row.spk__row--in {
-  opacity: 1;
+.spk__rail--armed.spk__rail--in .spk__one {
   transform: none;
 }
 
-@media (max-width: 1024px) {
-  .spk__rows {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 640px) {
+  .spk {
+    --spk-one: 78vw;
+  }
+
+  .spk__name {
+    font-size: 9vw;
+  }
+
+  .spk__arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* No room beside the portrait, so the words go under the name. */
+  .spk__one[data-open] {
+    display: block;
+    width: calc(100vw - 2 * var(--spk-edge));
+  }
+
+  .spk__one[data-open] .spk__head,
+  .spk__panel {
+    width: 100%;
+  }
+
+  .spk__panel {
+    padding: 20px 0 0;
   }
 }
 
-@media (max-width: 640px) {
-  .spk__rows {
-    grid-template-columns: minmax(0, 1fr);
+@media (prefers-reduced-motion: reduce) {
+  .spk__rail {
+    scroll-behavior: auto;
   }
 
-  .spk__row[data-open] {
-    display: block;
-  }
-
-  .spk__portrait {
-    width: 56px;
+  .spk__portrait img,
+  .spk__sign::after {
+    transition: none;
   }
 }
