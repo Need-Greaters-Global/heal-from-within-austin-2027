@@ -1,6 +1,6 @@
 import './Speakers.css'
 import { publishedSpeakers } from '@/lib/speakers-db'
-import SpeakerRail from './SpeakerRail'
+import SpeakerRows from './SpeakerRows'
 
 // Who is speaking. The names, words and pictures come from the Speakers tab in
 // /admin. The site opens without speakers (Ali, 2026-12-25), so with nobody
@@ -12,7 +12,10 @@ export default async function Speakers() {
 
   return (
     <section className="spk" id="speakers" aria-labelledby="spk-title">
-      <SpeakerRail speakers={speakers} />
+      <h2 className="spk__title" id="spk-title">
+        Speakers
+      </h2>
+      <SpeakerRows speakers={speakers} />
     </section>
   )
 }
