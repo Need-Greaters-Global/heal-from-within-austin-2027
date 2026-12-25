@@ -10,16 +10,16 @@
 
 .ch--opening .ch__media,
 .ch--opening .ch__nav,
-.ch--opening .ch__facts,
-.ch--opening .ch__bottom,
 .ch--opening .ch__rule,
 .ch--opening .ch__partner {
   opacity: 0;
 }
 
 /* Held off the page and out of its animation. When this class goes the words
-   start their run in from the sides. */
-.ch--opening .ch__word {
+   and the text beside them start their run in from the sides. */
+.ch--opening .ch__word,
+.ch--opening .ch__facts,
+.ch--opening .ch__bottom {
   opacity: 0;
   animation: none;
 }
@@ -63,18 +63,14 @@
    enough that the logo is already on its way when the ground appears. */
 .ch--settling .ch__media,
 .ch--settling .ch__nav,
-.ch--settling .ch__facts,
-.ch--settling .ch__bottom,
 .ch--settling .ch__rule,
 .ch--settling .ch__partner {
   transition: opacity 780ms cubic-bezier(0.16, 1, 0.3, 1) 300ms;
 }
 
-/* The small text waits for the last word to be on its way in. Opening.js keeps this class on
-   until the slowest of these is done. */
-.ch--settling .ch__nav,
-.ch--settling .ch__facts,
-.ch--settling .ch__bottom {
+/* The links wait for the last word to be on its way in. Opening.js keeps this
+   class on until the slowest of these is done. */
+.ch--settling .ch__nav {
   transition-delay: 1750ms;
 }
 
