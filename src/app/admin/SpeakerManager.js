@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { LIMITS, initials } from '@/lib/speakers'
+import { LIMITS, SOCIALS, initials } from '@/lib/speakers'
 import { shrinkPhoto } from './shrink-photo'
 import './speakers.css'
 
@@ -9,12 +9,27 @@ import './speakers.css'
 // hidden until somebody presses Publish, so an unfinished entry or an
 // unannounced name never reaches the site by accident.
 
-const EMPTY = { name: '', title: '', organization: '', bio: '' }
+const EMPTY = {
+  name: '',
+  title: '',
+  organization: '',
+  tag: '',
+  bio: '',
+  linkedin: '',
+  instagram: '',
+  x: '',
+  tiktok: '',
+}
 
 const FIELDS = [
   { key: 'name', label: 'Name', placeholder: 'Jane Doe, MD' },
   { key: 'title', label: 'Title', placeholder: 'Founder and medical director' },
   { key: 'organization', label: 'Organization', placeholder: 'Clinic, company or university' },
+  { key: 'tag', label: 'Tag', placeholder: 'Keynote, Medical, Policy' },
+  { key: 'linkedin', label: SOCIALS.linkedin.label, placeholder: 'linkedin.com/in/janedoe' },
+  { key: 'instagram', label: SOCIALS.instagram.label, placeholder: '@janedoe' },
+  { key: 'x', label: SOCIALS.x.label, placeholder: '@janedoe' },
+  { key: 'tiktok', label: SOCIALS.tiktok.label, placeholder: '@janedoe' },
 ]
 
 // The public address refuses an unpublished speaker, so the panel fetches the
@@ -170,7 +185,7 @@ export default function SpeakerManager({ secret }) {
               <input
                 name={field.key}
                 value={draft[field.key]}
-                maxLength={LIMITS[field.key]}
+                maxLength={LIMITS[field.key] || 300}
                 placeholder={field.placeholder}
                 required={field.key === 'name'}
                 onChange={(e) => setDraft({ ...draft, [field.key]: e.target.value })}

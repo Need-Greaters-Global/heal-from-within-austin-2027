@@ -383,7 +383,14 @@ model Speaker {
   // "MD, founder" and the like: the line under the name.
   title          String?
   organization   String?
+  // The small word over the name: "Keynote", "Medical", "Policy".
+  tag            String?
   bio            String?
+  // Full https addresses, checked by cleanSpeaker (src/lib/speakers.js).
+  linkedin       String?
+  instagram      String?
+  x              String?
+  tiktok         String?
   photo          Bytes?
   photoType      String?
   // Null means no photograph. Also the version in the picture's address, so a

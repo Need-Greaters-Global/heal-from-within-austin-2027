@@ -6,7 +6,12 @@ const PUBLIC_FIELDS = {
   name: true,
   title: true,
   organization: true,
+  tag: true,
   bio: true,
+  linkedin: true,
+  instagram: true,
+  x: true,
+  tiktok: true,
   photoUpdatedAt: true,
 }
 

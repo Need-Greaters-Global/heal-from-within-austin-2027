@@ -39,33 +39,76 @@
   text-underline-offset: 0.2em;
 }
 
+/* Hairlines between the cards, as in the first conference's grid. Every card
+   draws its own right and bottom rule and the list hides the ones that would
+   run along its outer edges, so any number of columns comes out right. */
 .spk__grid {
+  --spk-gap: clamp(16px, 2.2vw, 32px);
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-  gap: clamp(32px, 5vh, 56px) clamp(16px, 2vw, 28px);
-  margin: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 calc(var(--spk-gap) * -1);
+  border-top: 1px solid rgba(11, 42, 74, 0.18);
   padding: 0;
+  overflow: hidden;
   list-style: none;
 }
 
-.spk__photo {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  background: var(--hfw-mist);
+.spk__card {
+  position: relative;
+  margin: 0 -1px -1px 0;
+  border: solid rgba(11, 42, 74, 0.18);
+  border-width: 0 1px 1px 0;
+  padding: clamp(24px, 4vh, 40px) var(--spk-gap);
 }
 
-.spk__photo--none {
+.spk__portrait {
   display: grid;
   place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--hfw-mist);
   color: var(--hfw-slate);
   font-size: 56px;
   letter-spacing: -0.02em;
 }
 
+.spk__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* A portrait is usually taller than wide: keep the head, lose the jacket. */
+  object-position: 50% 15%;
+  filter: grayscale(1);
+  transition: filter 0.4s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spk__card:hover .spk__portrait img,
+.spk__card:focus-within .spk__portrait img,
+.spk__drawer .spk__portrait img {
+  filter: none;
+}
+
+.spk__card:hover .spk__portrait img {
+  transform: scale(1.03);
+}
+
+.spk__card > .spk__id {
+  margin-top: 20px;
+}
+
+.spk__tag {
+  margin: 0 0 8px;
+  color: var(--hfw-red);
+  font-size: 12px;
+  font-weight: var(--hfw-weight-semibold);
+  letter-spacing: var(--hfw-tracking-label);
+  text-transform: uppercase;
+}
+
 .spk__name {
-  margin: 16px 0 4px;
+  margin: 0 0 4px;
   color: var(--hfw-navy);
   font-family: inherit;
   font-size: 20px;
@@ -75,27 +118,156 @@
 
 .spk__line {
   margin: 0;
-  color: var(--hfw-slate);
+  color: var(--hfw-navy);
   font-size: 15px;
   line-height: 1.45;
 }
 
-.spk__bio {
-  margin-top: 12px;
-  font-size: 15px;
-  line-height: var(--hfw-leading-body);
+.spk__line--org {
+  color: var(--hfw-slate);
 }
 
-.spk__bio summary {
-  width: fit-content;
+.spk__socials {
+  display: flex;
+  gap: 4px;
+  margin: 10px 0 0 -6px;
+}
+
+.spk__socials a {
+  /* Above the card-wide target of .spk__more. */
+  position: relative;
+  z-index: 1;
+  padding: 6px;
+  color: var(--hfw-slate);
+  line-height: 0;
+}
+
+.spk__socials a:hover {
+  color: var(--hfw-navy);
+}
+
+.spk__socials svg {
+  width: 17px;
+  height: 17px;
+}
+
+.spk__more {
+  margin-top: 14px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--hfw-navy);
+  font-family: inherit;
   font-size: var(--hfw-size-label);
   font-weight: var(--hfw-weight-semibold);
   cursor: pointer;
 }
 
-.spk__bio p {
-  margin: 8px 0 0;
+/* The whole card opens the biography, while the button stays the one thing a
+   keyboard or a screen reader meets. */
+.spk__more::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.spk__more:focus-visible {
+  outline: none;
+}
+
+.spk__more:focus-visible::after {
+  outline: 2px solid var(--hfw-navy);
+  outline-offset: -3px;
+}
+
+/* --------------------------------------------------------------------------
+   The biography
+   -------------------------------------------------------------------------- */
+
+.spk__drawer {
+  width: min(580px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  border: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--hfw-white);
+  color: var(--hfw-navy);
+  animation: spk-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spk__drawer::backdrop {
+  background: rgba(6, 24, 43, 0.6);
+}
+
+@keyframes spk-in {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.spk__sheet {
+  position: relative;
+  min-height: 100%;
+  padding: clamp(28px, 5vw, 52px);
+}
+
+.spk__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--hfw-navy);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.spk__sheethead {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(11, 42, 74, 0.18);
+  padding: 20px 0 24px;
+}
+
+.spk__sheethead .spk__portrait {
+  flex: 0 0 auto;
+  width: clamp(110px, 30vw, 160px);
+}
+
+.spk__sheethead .spk__name {
+  font-size: 26px;
+}
+
+.spk__biotext {
+  margin: 0;
+  font-size: var(--hfw-size-body);
+  line-height: 1.7;
   white-space: pre-line;
+}
+
+@media (max-width: 1024px) {
+  .spk__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spk__drawer {
+    animation: none;
+  }
+
+  .spk__portrait img {
+    transition: none;
+  }
 }
 
 .spk__sr {
@@ -104,6 +276,12 @@
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+@media (max-width: 560px) {
+  .spk__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 640px) {
