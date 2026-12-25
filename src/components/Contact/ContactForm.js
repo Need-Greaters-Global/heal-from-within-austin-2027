@@ -29,7 +29,16 @@ const EMPTY = { name: '', email: '', organization: '', message: '' }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-export default function ContactForm() {
+// The defaults are the contact page's. The sponsorship page passes a topic, which
+// the server turns into a label on the stored message (src/lib/contact-topics.js).
+export default function ContactForm({
+  topic,
+  organizationLabel = 'Practice or organization',
+  organizationRequired = false,
+  submitLabel = 'Send message',
+  doneTitle = 'Your message is with us',
+  doneNote = 'Someone will read it and write back. If it is urgent, send it again in a day and say so.',
+}) {
   const [fields, setFields] = useState(EMPTY)
   const [honeypot, setHoneypot] = useState('')
   const [status, setStatus] = useState(IDLE)
@@ -54,6 +63,10 @@ export default function ContactForm() {
       setError('Please fill in your name, your email and your message.')
       return
     }
+    if (organizationRequired && !organization) {
+      setError('Please tell us which company or organization you are writing for.')
+      return
+    }
     if (!EMAIL.test(email)) {
       setError('Please enter a valid email address.')
       return
@@ -70,6 +83,7 @@ export default function ContactForm() {
           email,
           organization,
           message,
+          topic,
           hp_field: honeypot,
           elapsedMs: Date.now() - openedAt.current,
         }),
@@ -94,10 +108,8 @@ export default function ContactForm() {
   if (status === DONE) {
     return (
       <div className="cn__done" role="status">
-        <p className="cn__donetitle">Your message is with us</p>
-        <p className="cn__note">
-          Someone will read it and write back. If it is urgent, send it again in a day and say so.
-        </p>
+        <p className="cn__donetitle">{doneTitle}</p>
+        <p className="cn__note">{doneNote}</p>
       </div>
     )
   }
@@ -135,7 +147,7 @@ export default function ContactForm() {
       </div>
 
       <label className="cn__field">
-        <span className="cn__label">Practice or organization</span>
+        <span className="cn__label">{organizationLabel}</span>
         <input
           className="cn__input"
           type="text"
@@ -144,6 +156,7 @@ export default function ContactForm() {
           maxLength={300}
           value={fields.organization}
           onChange={change('organization')}
+          required={organizationRequired}
         />
       </label>
 
@@ -183,7 +196,7 @@ export default function ContactForm() {
       ) : null}
 
       <button type="submit" className="cn__cta" disabled={status === SENDING}>
-        {status === SENDING ? 'Sending' : 'Send message'}
+        {status === SENDING ? 'Sending' : submitLabel}
       </button>
     </form>
   )
