@@ -1,84 +1,86 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { SOCIALS, initials, photoUrl } from '@/lib/speakers'
 
-// One speaker to a row, in the poster's language: the name as large as the row
-// carries, a hairline between people, and the portrait stepping left, right,
-// left down the page the way Heal, From and Within do. The biography is on the
-// page, not behind a click; only the rest of a long one is folded away.
+// A roster, drawn small because there may be forty of them: a portrait, a name
+// and a line each, three across with a hairline over every row. Pressing one
+// opens it in place across the full width, with the portrait larger and the
+// biography beside it. One is open at a time.
 
 // How many people are drawn before the reader asks for the rest.
-const FIRST = 8
+const FIRST = 12
 
-function Biography({ speaker }) {
-  const ref = useRef(null)
-  const [open, setOpen] = useState(false)
-  const [cut, setCut] = useState(false)
-
-  // The stylesheet keeps the first seven lines. Whether that hides anything
-  // depends on the width of the column, so it is measured, and a biography
-  // that fits gets no button.
-  useEffect(() => {
-    if (open) return undefined
-    const text = ref.current
-    const watch = new ResizeObserver(() => setCut(text.scrollHeight > text.clientHeight + 1))
-    watch.observe(text)
-    return () => watch.disconnect()
-  }, [open])
-
-  return (
-    <div className="spk__bio">
-      <p className={open ? 'spk__biotext' : 'spk__biotext spk__biotext--cut'} ref={ref}>
-        {speaker.bio}
-      </p>
-      {cut || open ? (
-        <button className="spk__more" type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
-          {open ? 'Show less' : 'Read on'}
-          <span className="spk__sr"> about {speaker.name}</span>
-        </button>
-      ) : null}
-    </div>
-  )
-}
-
-function Row({ speaker }) {
+function Face({ speaker }) {
   const src = photoUrl(speaker)
-  const links = Object.keys(SOCIALS).filter((network) => speaker[network])
+  const role = [speaker.title, speaker.organization].filter(Boolean).join(', ')
 
   return (
-    <li className="spk__row">
-      <div className="spk__portrait">
+    <>
+      <span className="spk__portrait">
         {src ? (
           <img src={src} alt="" loading="lazy" decoding="async" />
         ) : (
           <span aria-hidden="true">{initials(speaker.name)}</span>
         )}
-      </div>
+      </span>
+      <span className="spk__who">
+        <span className="spk__name">{speaker.name}</span>
+        {role ? <span className="spk__line">{role}</span> : null}
+        {speaker.tag ? <span className="spk__tag">{speaker.tag}</span> : null}
+      </span>
+    </>
+  )
+}
 
-      <div className="spk__who">
-        {speaker.tag ? <p className="spk__tag">{speaker.tag}</p> : null}
-        <h3 className="spk__name">{speaker.name}</h3>
-        {speaker.title ? <p className="spk__line">{speaker.title}</p> : null}
-        {speaker.organization ? <p className="spk__line">{speaker.organization}</p> : null}
-        {links.length > 0 ? (
-          <p className="spk__links">
-            {links.map((network) => (
-              <a
-                key={network}
-                href={speaker[network]}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${speaker.name} on ${SOCIALS[network].label}`}
-              >
-                {SOCIALS[network].label}
-              </a>
-            ))}
-          </p>
-        ) : null}
-      </div>
+function Row({ speaker, open, onToggle }) {
+  const panel = useId()
+  const links = Object.keys(SOCIALS).filter((network) => speaker[network])
+  const hasMore = Boolean(speaker.bio) || links.length > 0
 
-      {speaker.bio ? <Biography speaker={speaker} /> : null}
+  // Open is a data attribute and not a class: the arrival below adds a class
+  // of its own to this element, and React would write over it.
+  return (
+    <li className="spk__row" data-open={open || undefined}>
+      <h3 className="spk__head">
+        {hasMore ? (
+          <button
+            className="spk__face"
+            type="button"
+            aria-expanded={open}
+            aria-controls={open ? panel : undefined}
+            onClick={onToggle}
+          >
+            <Face speaker={speaker} />
+            <span className="spk__sign" aria-hidden="true" />
+          </button>
+        ) : (
+          <span className="spk__face">
+            <Face speaker={speaker} />
+          </span>
+        )}
+      </h3>
+
+      {open ? (
+        <div className="spk__panel" id={panel}>
+          {speaker.bio ? <p className="spk__bio">{speaker.bio}</p> : null}
+          {links.length > 0 ? (
+            <p className="spk__links">
+              {links.map((network) => (
+                <a
+                  key={network}
+                  href={speaker[network]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${speaker.name} on ${SOCIALS[network].label}`}
+                >
+                  {SOCIALS[network].label}
+                </a>
+              ))}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
     </li>
   )
 }
@@ -86,10 +88,11 @@ function Row({ speaker }) {
 export default function SpeakerRows({ speakers }) {
   const ref = useRef(null)
   const [all, setAll] = useState(false)
+  const [openId, setOpenId] = useState(null)
   const shown = all ? speakers : speakers.slice(0, FIRST)
 
-  // Each row comes in once, from its portrait's side. Armed here, so without
-  // the script the rows are simply there.
+  // Each one comes in once, from the side. Armed here, so without the script
+  // they are simply there.
   useEffect(() => {
     const list = ref.current
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
@@ -102,7 +105,7 @@ export default function SpeakerRows({ speakers }) {
           io.unobserve(entry.target)
         }
       },
-      { rootMargin: '0px 0px -18% 0px' },
+      { rootMargin: '0px 0px -8% 0px' },
     )
     for (const row of list.children) io.observe(row)
     return () => io.disconnect()
@@ -112,7 +115,12 @@ export default function SpeakerRows({ speakers }) {
     <>
       <ul className="spk__rows" ref={ref}>
         {shown.map((speaker) => (
-          <Row speaker={speaker} key={speaker.id} />
+          <Row
+            speaker={speaker}
+            key={speaker.id}
+            open={openId === speaker.id}
+            onToggle={() => setOpenId(openId === speaker.id ? null : speaker.id)}
+          />
         ))}
       </ul>
       {shown.length < speakers.length ? (

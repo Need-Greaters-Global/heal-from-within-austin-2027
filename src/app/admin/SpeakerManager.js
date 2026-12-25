@@ -235,7 +235,7 @@ export default function SpeakerManager({ secret }) {
       {speakers === null ? (
         <p className="admin__empty">{error ? 'The list could not be loaded.' : 'Loading'}</p>
       ) : speakers.length === 0 ? (
-        <p className="admin__empty">No speakers yet. The site says they will be announced soon.</p>
+        <p className="admin__empty">No speakers yet. The site shows no speakers section until one is published.</p>
       ) : (
         <ol className="spm__list">
           {speakers.map((speaker, i) => (
