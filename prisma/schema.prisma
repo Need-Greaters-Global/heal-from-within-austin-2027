@@ -383,7 +383,7 @@ model Speaker {
   // "MD, founder" and the like: the line under the name.
   title          String?
   organization   String?
-  // The small word over the name: "Keynote", "Medical", "Policy".
+  // The small word over the name: "Keynote", "Policy".
   tag            String?
   bio            String?
   // Full https addresses, checked by cleanSpeaker (src/lib/speakers.js).

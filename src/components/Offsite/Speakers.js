@@ -1,6 +1,6 @@
 import './Speakers.css'
 import { publishedSpeakers } from '@/lib/speakers-db'
-import SpeakerGrid from './SpeakerGrid'
+import SpeakerRows from './SpeakerRows'
 
 // Who is speaking. The names, words and pictures come from the Speakers tab in
 // /admin; with nobody published yet this is the placeholder.
@@ -21,7 +21,7 @@ export default async function Speakers() {
           </a>
         </p>
       ) : (
-        <SpeakerGrid speakers={speakers} />
+        <SpeakerRows speakers={speakers} />
       )}
     </section>
   )
