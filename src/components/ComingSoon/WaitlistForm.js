@@ -155,6 +155,10 @@ export default function WaitlistForm() {
         <button type="submit" className="ch__cta" disabled={status === 'sending'}>
           {status === 'sending' ? 'Sending' : 'Sign up'}
         </button>
+
+        <a className="ch__privacy" href="/privacy">
+          Privacy Policy
+        </a>
       </div>
 
       {error ? (

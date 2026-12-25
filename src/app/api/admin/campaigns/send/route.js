@@ -30,7 +30,8 @@ const BATCH_SIZE = 100
 const BATCH_PAUSE_MS = 600
 const MAX_RECIPIENTS = 5000
 
-const REPLY_TO = process.env.CAMPAIGN_REPLY_TO || 'conference@pepmed.org'
+// Unset, a reply goes to the sending address.
+const REPLY_TO = process.env.CAMPAIGN_REPLY_TO || undefined
 
 // `unsubscribeFor` exists for the test send, where the two differ: the message
 // is rendered against a real person from the list so merge tags get real data,

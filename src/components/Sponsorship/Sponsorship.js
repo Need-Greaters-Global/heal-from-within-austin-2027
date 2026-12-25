@@ -1,7 +1,5 @@
-import Link from 'next/link'
-import '@/components/Contact/Contact.css'
+import PageShell from '@/components/PageShell/PageShell'
 import './Sponsorship.css'
-import { CONFERENCE } from '@/components/ComingSoon/conference'
 import ContactForm from '@/components/Contact/ContactForm'
 import { SPONSORSHIP } from './sponsorship-data'
 
@@ -12,72 +10,42 @@ export default function Sponsorship() {
   const { title, intro, details } = SPONSORSHIP
 
   return (
-    <section className="cn">
-      <div className="cn__media" aria-hidden="true">
-        <div className="cn__pattern" />
-        <div className="cn__wash" />
-      </div>
+    <PageShell>
+      <div className="cn__body">
+        <div className="cn__left">
+          <h1 className="cn__title">{title}</h1>
 
-      <div className="cn__inner">
-        <header className="cn__top">
-          <Link className="cn__home" href="/coming-soon" aria-label="Heal From Within, back to the front page">
-            <img
-              className="cn__logo"
-              src="/brand-proposed/hfw-austin-2027-words-2line-reversed.svg"
-              alt="Heal From Within"
-              width="2211"
-              height="646"
-            />
-          </Link>
+          <div className="cn__notes">
+            {intro.map((line) => (
+              <p className="cn__note" key={line}>
+                {line}
+              </p>
+            ))}
+          </div>
 
-          <nav className="cn__nav">
-            <Link className="cn__navlink" href="/coming-soon">
-              Back
-            </Link>
-          </nav>
-        </header>
-
-        <div className="cn__body">
-          <div className="cn__left">
-            <h1 className="cn__title">{title}</h1>
-
-            <div className="cn__notes">
-              {intro.map((line) => (
-                <p className="cn__note" key={line}>
-                  {line}
-                </p>
+          {details.length > 0 ? (
+            <dl className="sps__details">
+              {details.map((detail) => (
+                <div className="sps__detail" key={detail.title}>
+                  <dt className="sps__term">{detail.title}</dt>
+                  <dd className="cn__note">{detail.text}</dd>
+                </div>
               ))}
-            </div>
-
-            {details.length > 0 ? (
-              <dl className="sps__details">
-                {details.map((detail) => (
-                  <div className="sps__detail" key={detail.title}>
-                    <dt className="sps__term">{detail.title}</dt>
-                    <dd className="cn__note">{detail.text}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : null}
-          </div>
-
-          <div className="cn__right">
-            <ContactForm
-              topic="sponsorship"
-              organizationLabel="Company or organization"
-              organizationRequired
-              submitLabel="Send inquiry"
-              doneTitle="Your inquiry is with us"
-              doneNote="Someone will read it and write back about the expo hall."
-            />
-          </div>
+            </dl>
+          ) : null}
         </div>
 
-        <footer className="cn__foot">
-          <p className="cn__facts">{CONFERENCE.dateline}</p>
-          <p className="cn__facts">{CONFERENCE.venue.join(', ')}</p>
-        </footer>
+        <div className="cn__right">
+          <ContactForm
+            topic="sponsorship"
+            organizationLabel="Company or organization"
+            organizationRequired
+            submitLabel="Send inquiry"
+            doneTitle="Your inquiry is with us"
+            doneNote="Someone will read it and write back about the expo hall."
+          />
+        </div>
       </div>
-    </section>
+    </PageShell>
   )
 }

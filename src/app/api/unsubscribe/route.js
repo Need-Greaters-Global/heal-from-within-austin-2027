@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { escapeHtml } from '@/lib/escape-html'
 import { normalizeEmail, verifyUnsubscribeToken } from '@/lib/unsubscribe'
 
 // The unsubscribe link at the foot of every campaign.
@@ -17,15 +18,15 @@ function page(title, message) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${title} — PepMed 2026</title>
+    <title>${title} | Heal From Within</title>
   </head>
-  <body style="margin: 0; background: #F6F8FA; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <body style="margin: 0; background: #E6EBF1; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
     <div style="max-width: 520px; margin: 80px auto; padding: 40px; background: #FFFFFF; border: 1px solid #E2E8F0;">
-      <p style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: #0b2a4a; margin: 0 0 24px;">PepMed 2026</p>
+      <p style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: #0b2a4a; margin: 0 0 24px;">Heal From Within</p>
       <h1 style="font-size: 20px; color: #1A2B3C; margin: 0 0 16px;">${title}</h1>
       <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin: 0 0 24px;">${message}</p>
       <p style="font-size: 13px; color: #7A8B9C; line-height: 1.6; margin: 0;">
-        Questions? Write to <a href="mailto:conference@pepmed.org" style="color: #0b2a4a;">conference@pepmed.org</a>.
+        Questions? <a href="/contact" style="color: #0b2a4a;">Write to us</a>.
       </p>
     </div>
   </body>
@@ -75,19 +76,19 @@ export async function GET(request) {
     if (!ok) {
       return html(page(
         'This link is not valid',
-        'It may have been copied incompletely. Forward us the email you received and we will remove you by hand.'
+        'It may have been copied incompletely. Write to us from the contact page and we will remove you by hand.'
       ), 400)
     }
 
     return html(page(
       'You have been unsubscribed',
-      `We will not send any further conference announcements to <strong>${email}</strong>. Registration confirmations and receipts still go out, since those concern a ticket you hold.`
+      `We will not send any further conference announcements to <strong>${escapeHtml(email)}</strong>. If you register for the conference, your confirmation will still reach you.`
     ))
   } catch (error) {
     console.error('Unsubscribe failed:', error)
     return html(page(
       'Something went wrong',
-      'We could not process that just now. Please email us and we will remove you by hand.'
+      'We could not process that just now. Please write to us from the contact page and we will remove you by hand.'
     ), 500)
   }
 }

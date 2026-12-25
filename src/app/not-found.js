@@ -1,27 +1,24 @@
-import Navbar from '@/components/Navbar/Navbar'
-import Footer from '@/components/Footer/Footer'
-import './not-found.css'
+import Link from 'next/link'
+import PageShell from '@/components/PageShell/PageShell'
+
+export const metadata = { title: 'Page not found' }
 
 export default function NotFound() {
   return (
-    <>
-      <Navbar dark={false} />
-
-      <div className="nf">
-        <div className="nf__inner">
-          <span className="nf__code">404</span>
-          <h1 className="nf__title">PAGE NOT FOUND</h1>
-          <p className="nf__text">
-            The page you're looking for doesn't exist or has been moved.
-          </p>
-          <div className="nf__actions">
-            <a href="/" className="nf__btn nf__btn--primary">Back to Home</a>
-            <a href="/contact" className="nf__btn nf__btn--secondary">Contact Us</a>
+    <main>
+      <PageShell>
+        <div className="cn__body">
+          <div className="cn__left">
+            <h1 className="cn__title">Page not found</h1>
+            <div className="cn__notes">
+              <p className="cn__note">The page you are looking for does not exist or has moved.</p>
+              <Link className="cn__back" href="/coming-soon">
+                Go to the front page
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
-
-      <Footer />
-    </>
+      </PageShell>
+    </main>
   )
 }

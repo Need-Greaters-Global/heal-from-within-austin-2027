@@ -1,6 +1,5 @@
 import Contact from '@/components/Contact/Contact'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
-import './contact.css'
 
 // The contact page for Heal From Within, Austin 2027. It replaces the first
 // conference's page, which carried PepMed's name, its Washington dates and a

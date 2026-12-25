@@ -407,7 +407,7 @@ export default function CampaignManager({ secret }) {
           <span>Subject</span>
           <input
             className="admin__input"
-            placeholder="The PepMed 2026 programme is live"
+            placeholder="The Heal From Within programme is live"
             value={draft.subject}
             disabled={sent}
             onChange={(e) => update('subject', e.target.value)}
@@ -575,7 +575,7 @@ export default function CampaignManager({ secret }) {
         ) : (
           <>
             <div className="admin__campaign-headers">
-              <p className="admin__email-preview-meta">From: PepMed 2026 &lt;noreply@pepmed.org&gt;</p>
+              <p className="admin__email-preview-meta">From: Heal From Within</p>
               <p className="admin__email-preview-meta">
                 To: {preview.recipient.email}
                 {!preview.isRealRecipient && ' (sample — this list is empty)'}

@@ -34,10 +34,10 @@ export const resend = new Proxy(
   },
 )
 
-// Sender for every transactional email. `pepmed.org` is verified in Resend, so
-// this reaches real attendees — the old `onboarding@resend.dev` sandbox address
-// only ever delivered to the Resend account owner.
-export const EMAIL_FROM = process.env.EMAIL_FROM || 'PepMed 2026 <noreply@pepmed.org>'
+// Sender for every email, written as 'Heal From Within <address>'. There is no
+// fallback on purpose: the old one was the first conference's address, so a
+// missing setting would have sent Austin's mail out under PepMed's name.
+export const EMAIL_FROM = process.env.EMAIL_FROM?.trim() || ''
 
 // Internal notifications (new registration, contact form, sponsor inquiry) go
 // to the whole organizing side. Comma-separated, from ADMIN_EMAIL.
@@ -57,6 +57,8 @@ export const ADMIN_TO = (process.env.ADMIN_EMAIL || '')
 // success no matter what, which is how confirmation emails went missing
 // without anything in the logs. Every send goes through this instead.
 export async function sendEmail(options) {
+  if (!options.from) throw new Error('EMAIL_FROM is not set, so no email can be sent.')
+
   const { data, error } = await resend.emails.send(options)
 
   if (error) {

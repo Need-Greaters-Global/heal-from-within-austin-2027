@@ -198,6 +198,10 @@ export default function ContactForm({
       <button type="submit" className="cn__cta" disabled={status === SENDING}>
         {status === SENDING ? 'Sending' : submitLabel}
       </button>
+
+      <p className="cn__fine">
+        We use what you send to answer you. <a href="/privacy">Privacy Policy</a>
+      </p>
     </form>
   )
 }

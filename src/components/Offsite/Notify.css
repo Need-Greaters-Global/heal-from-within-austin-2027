@@ -177,6 +177,44 @@
   opacity: 0.7;
 }
 
+.nt__fine a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+/* The foot of the whole page: the same line the contact page closes on. */
+.nt__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(20px, 3vw, 44px);
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: clamp(14px, 2vh, 22px) clamp(20px, 4vw, 56px) clamp(20px, 3.2vw, 46px);
+}
+
+.nt__facts,
+.nt__legallink {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--hfw-font, system-ui, sans-serif);
+  font-size: var(--hfw-size-label, 13px);
+  font-weight: var(--hfw-weight-semibold, 600);
+  letter-spacing: var(--hfw-tracking-label, 0.08em);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.nt__legal {
+  display: flex;
+  gap: clamp(20px, 3vw, 44px);
+  margin-left: auto;
+}
+
+.nt__legallink:hover,
+.nt__legallink:focus-visible {
+  color: var(--hfw-white, #fff);
+}
+
 .nt__donelabel {
   margin: 0 0 12px;
   font-family: var(--hfw-font, system-ui, sans-serif);
@@ -195,6 +233,11 @@
 }
 
 @media (max-width: 760px) {
+  .nt__legal {
+    margin-left: 0;
+    width: 100%;
+  }
+
   .nt__inner {
     grid-template-columns: 1fr;
     gap: clamp(22px, 4vh, 36px);

@@ -14,10 +14,11 @@ const nextConfig = {
   //
   // PepMed 2026 is over (Sep 17-18 2026), so every page that sold something
   // sends visitors to the "Get notified" section on the homepage instead. The
-  // API routes behind them refuse too (src/lib/sales.js). Exact paths only:
-  // /register/success (receipts), /store/pickup (the pickup desk) and
-  // /lounge/team (waivers) keep working. Temporary, for the same reason as
-  // /sponsors: the next congress may want these addresses back. They used to
+  // API routes behind them refuse too (src/lib/sales.js). The rest of that
+  // conference's pages (its app, PepCheck, the pickup and waiver desks, the
+  // receipts) go to the front page: they still run on its own site,
+  // congress2026.pepmed.org, and here they only showed its name. Temporary,
+  // for the same reason as /sponsors: Austin may want these addresses back. They used to
   // land on the old home page's sign-up; they land on the poster's now.
   //
   // The root is the first conference's home page and the site is Austin's now,
@@ -34,6 +35,14 @@ const nextConfig = {
       { source: '/exhibit', destination: '/coming-soon#notify', permanent: false },
       { source: '/lounge', destination: '/coming-soon#notify', permanent: false },
       { source: '/store', destination: '/coming-soon#notify', permanent: false },
+      { source: '/s/:slug', destination: '/coming-soon#notify', permanent: false },
+      { source: '/register/success', destination: '/coming-soon', permanent: false },
+      { source: '/sponsors/thank-you', destination: '/coming-soon', permanent: false },
+      { source: '/store/pickup', destination: '/coming-soon', permanent: false },
+      { source: '/lounge/team', destination: '/coming-soon', permanent: false },
+      { source: '/app', destination: '/coming-soon', permanent: false },
+      { source: '/pepcheck/:path*', destination: '/coming-soon', permanent: false },
+      { source: '/offsite-demo', destination: '/coming-soon', permanent: false },
     ]
   },
 }

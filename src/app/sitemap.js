@@ -10,6 +10,7 @@ import { SITE_URL } from '@/lib/site';
 //                       when that redirect is removed
 //   /register, /store   307 to / since PepMed 2026 ended (same file); so do
 //   /exhibit, /lounge   /exhibit, /lounge and /invite/*
+//   /app, /pepcheck     307 to the front page, the first conference's too
 //   /sponsors/thank-you  post-transaction confirmation
 //   /register/success    post-checkout confirmation, needs a Stripe session id
 //   /invite/*            personal invitations; the path IS the credential, so
@@ -28,8 +29,6 @@ import { SITE_URL } from '@/lib/site';
 // distrust. Omitting it is better than inventing it.
 const ROUTES = [
   { path: '/', changeFrequency: 'weekly', priority: 1.0 },
-  { path: '/app', changeFrequency: 'monthly', priority: 0.6 },
-  { path: '/pepcheck', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/privacy', changeFrequency: 'yearly', priority: 0.2 },
   { path: '/terms', changeFrequency: 'yearly', priority: 0.2 },
 ];

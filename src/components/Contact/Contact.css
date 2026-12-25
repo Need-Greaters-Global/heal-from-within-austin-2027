@@ -12,6 +12,9 @@
    ========================================================================== */
 
 .cn {
+  /* The display face, the same token the coming-soon route declares. It is the
+     brand sans; src/app/coming-soon/coming-soon.css says why. */
+  --ch-display: var(--hfw-font);
   position: relative;
   min-height: 100svh;
   overflow: hidden;
@@ -335,6 +338,40 @@
   text-transform: uppercase;
 }
 
+.cn__legal {
+  display: flex;
+  gap: clamp(20px, 3vw, 44px);
+  margin-left: auto;
+}
+
+.cn__legallink {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: var(--hfw-size-label);
+  font-weight: var(--hfw-weight-semibold);
+  letter-spacing: var(--hfw-tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.cn__legallink:hover,
+.cn__legallink:focus-visible {
+  color: var(--hfw-white);
+}
+
+/* What happens to the message, under the button. */
+.cn__fine {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: var(--hfw-size-small);
+  line-height: 1.5;
+}
+
+.cn__fine a {
+  color: var(--hfw-white);
+  text-underline-offset: 3px;
+}
+
 /* --------------------------------------------------------------------------
    Narrow screens: one column, the title above the form
    -------------------------------------------------------------------------- */
@@ -347,6 +384,11 @@
 }
 
 @media (max-width: 640px) {
+  .cn__legal {
+    margin-left: 0;
+    width: 100%;
+  }
+
   .cn__logo {
     width: 54%;
   }
@@ -363,6 +405,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cn__navlink,
+  .cn__legallink,
   .cn__input,
   .cn__cta,
   .cn__mail,

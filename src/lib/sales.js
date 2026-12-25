@@ -15,7 +15,7 @@ export function salesClosedResponse() {
   return NextResponse.json(
     {
       error:
-        'PepMed 2026 has concluded, so registration and purchases are closed. The next PepMed Congress will be announced soon.',
+        'Registration for Heal From Within is not open yet. Join the announcement list and we will write when it is.',
       code: 'sales_closed',
     },
     { status: 410 },

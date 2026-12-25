@@ -2,7 +2,11 @@ import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { notifyLimiter } from '@/lib/rate-limit'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
-import { notifyAdmins, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
+import { sendEmail, notifyAdmins, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
+import { waitlistEmail } from '@/lib/emails/waitlist'
+import { unsubscribeUrl } from '@/lib/unsubscribe'
+import { clientIp } from '@/lib/client-ip'
+import { SITE_URL } from '@/lib/site'
 import { escapeHtml } from '@/lib/escape-html'
 
 // The announcement list for Heal From Within: both sign-up forms on
@@ -32,8 +36,23 @@ const AUDIENCES = new Set(CONFERENCE.audiences.map((a) => a.id))
 // a query wants; the email wants the sentence the person actually picked.
 const LABELS = new Map(CONFERENCE.audiences.map((a) => [a.id, a.label]))
 
+// A mail outage must not tell the visitor their sign-up failed: the row is
+// already written. The links are built on SITE_URL and not on the request, whose
+// Origin header is whatever the sender says it is.
+async function confirmToVisitor(email) {
+  try {
+    await sendEmail({
+      from: EMAIL_FROM,
+      to: email,
+      ...waitlistEmail({ unsubscribeUrl: unsubscribeUrl(SITE_URL, email), siteUrl: SITE_URL }),
+    })
+  } catch (error) {
+    console.error('[notify] confirmation email failed (the sign-up was still saved):', error.message)
+  }
+}
+
 export async function POST(request) {
-  const ip = request.headers.get('x-forwarded-for') || 'unknown'
+  const ip = clientIp(request.headers)
   if (!notifyLimiter(ip).success) {
     return NextResponse.json({ error: 'Too many requests. Please try again in a few minutes.' }, { status: 429 })
   }
@@ -90,6 +109,7 @@ export async function POST(request) {
     // swallows a mail outage rather than telling the visitor their sign-up
     // failed. With ADMIN_EMAIL or RESEND_API_KEY unset it simply logs.
     if (added > 0) {
+      const toVisitor = confirmToVisitor(email)
       await notifyAdmins({
         from: EMAIL_FROM,
         to: ADMIN_TO,
@@ -104,6 +124,7 @@ export async function POST(request) {
           </div>
         `,
       })
+      await toVisitor
     }
 
     return NextResponse.json({ success: true })

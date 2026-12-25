@@ -804,18 +804,26 @@ function ContactManager({ contacts, secret, onUpdate }) {
   const [selected, setSelected] = useState(null)
   const [replyText, setReplyText] = useState('')
   const [actionLoading, setActionLoading] = useState('')
+  const [actionError, setActionError] = useState('')
 
   async function handleAction(id, action, message) {
     setActionLoading(action)
-    await fetch('/api/admin/contacts', {
+    setActionError('')
+    const response = await fetch('/api/admin/contacts', {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${secret}`,
       },
       body: JSON.stringify({ id, action, message }),
-    })
+    }).catch(() => null)
     setActionLoading('')
+    // The reply stays in the box, so it can be sent again or copied.
+    if (!response?.ok) {
+      const result = await response?.json().catch(() => null)
+      setActionError(result?.error || 'That did not go through. Please try again.')
+      return
+    }
     if (action === 'delete') setSelected(null)
     if (action === 'reply') setReplyText('')
     await onUpdate()
@@ -833,7 +841,7 @@ function ContactManager({ contacts, secret, onUpdate }) {
               <div
                 key={c.id}
                 className={`admin__sponsor-row ${selected?.id === c.id ? 'admin__sponsor-row--active' : ''}`}
-                onClick={() => setSelected(c)}
+                onClick={() => { setSelected(c); setActionError('') }}
               >
                 <div className="admin__sponsor-row-main">
                   <strong>{c.name}</strong>
@@ -894,11 +902,11 @@ function ContactManager({ contacts, secret, onUpdate }) {
                   <span className="admin__sponsor-info-label">Preview</span>
                   <div className="admin__email-preview-box">
                     <p className="admin__email-preview-meta">To: {selected.email}</p>
-                    <p className="admin__email-preview-meta">Subject: Re: Your Inquiry — PepMed 2026</p>
+                    <p className="admin__email-preview-meta">Subject: Re: your message to Heal From Within</p>
                     <hr className="admin__email-preview-hr" />
                     <p className="admin__email-preview-greeting">Dear {selected.name},</p>
                     <p className="admin__email-preview-body">{replyText}</p>
-                    <p className="admin__email-preview-sign">Best regards,<br />PepMed 2026 Team<br />conference@pepmed.org</p>
+                    <p className="admin__email-preview-sign">Best regards,<br />The Heal From Within team</p>
                   </div>
                 </div>
               )}
@@ -910,6 +918,8 @@ function ContactManager({ contacts, secret, onUpdate }) {
                 {actionLoading === 'reply' ? 'Sending...' : 'Send Reply'}
               </button>
             </div>
+
+            {actionError && <p className="admin__notice admin__notice--error" role="alert">{actionError}</p>}
 
             <button
               className="admin__action-btn admin__action-btn--danger"

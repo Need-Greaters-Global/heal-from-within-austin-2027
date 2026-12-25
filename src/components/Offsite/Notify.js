@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import './Notify.css'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
+import LegalLinks from '@/components/PageShell/LegalLinks'
 
 // The sign-up at the foot of the page, built the way the first conference's
 // coming-soon built it: a heading holding one side, the form the other, two
@@ -185,12 +186,19 @@ export default function Notify() {
               ) : null}
 
               <p className="nt__fine">
-                We will only email you about Heal From Within. Unsubscribe at any time.
+                We will only email you about Heal From Within. Unsubscribe at any time.{' '}
+                <a href="/privacy">Privacy Policy</a>
               </p>
             </form>
           )}
         </div>
       </div>
+
+      <footer className="nt__foot">
+        <p className="nt__facts">{CONFERENCE.dateline}</p>
+        <p className="nt__facts">{CONFERENCE.venue.join(', ')}</p>
+        <LegalLinks className="nt__legal" linkClassName="nt__legallink" />
+      </footer>
     </section>
   )
 }

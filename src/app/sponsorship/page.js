@@ -1,7 +1,6 @@
 import Sponsorship from '@/components/Sponsorship/Sponsorship'
 import { SPONSORSHIP } from '@/components/Sponsorship/sponsorship-data'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
-import '../contact/contact.css'
 
 // Its own address rather than /sponsors: that route still holds the first
 // conference's prospectus, prices included, and stays redirected away.

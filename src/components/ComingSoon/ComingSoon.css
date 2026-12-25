@@ -450,6 +450,14 @@
   font-size: var(--hfw-size-small);
 }
 
+.ch__privacy {
+  align-self: center;
+  padding: 4px 8px;
+  color: var(--hfw-mist);
+  font-size: var(--hfw-size-small);
+  text-underline-offset: 3px;
+}
+
 .ch__done {
   margin: 0;
   max-width: 44ch;

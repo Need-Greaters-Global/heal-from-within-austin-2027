@@ -6,6 +6,10 @@
 // wordmark, the footer, the unsubscribe line) lives here so no campaign can go
 // out without it.
 
+import { CONFERENCE } from '../../components/ComingSoon/conference.js'
+
+const WHERE = `${CONFERENCE.dateline} · ${CONFERENCE.venue.join(', ')}`
+
 export const MERGE_TAGS = [
   { tag: '{{firstName}}', description: 'First name — "there" when unknown' },
   { tag: '{{lastName}}', description: 'Last name — blank when unknown' },
@@ -116,8 +120,8 @@ export function renderCampaignHtml({ bodyHtml, preheader = '', recipient, unsubs
   const body = stripActiveContent(applyMergeTags(normalizeBody(bodyHtml), recipient, { urls }))
   const preheaderText = applyMergeTags(preheader, recipient, { urls })
 
-  const footerNote = `You are receiving this because you registered, joined the waitlist, RSVPd to an event, signed up for
-        hearing updates, or contacted the American Academy of Peptide Medicine.
+  const footerNote = `You are receiving this because you joined the announcement list, registered, or wrote to
+        Heal From Within.
         ${unsubUrl ? `<a href="${escapeHtml(unsubUrl)}" style="color: #7A8B9C;">Unsubscribe</a>` : '<span>Unsubscribe link appears on the real send.</span>'}`
 
   if (isFullBleed(bodyHtml)) {
@@ -136,8 +140,8 @@ export function renderCampaignHtml({ bodyHtml, preheader = '', recipient, unsubs
         <td align="center" style="padding: 0 20px 32px;">
           <div style="max-width: 600px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 11px; line-height: 1.6; color: #5A7086; text-align: center;">
             <p style="margin: 0 0 8px;">
-              American Academy of Peptide Medicine<br />
-              PepMed 2026 Regenerative Health World Congress · September 17–18, 2026 · Washington, DC
+              Heal From Within<br />
+              ${WHERE}
             </p>
             <p style="margin: 0;">${footerNote}</p>
           </div>
@@ -159,15 +163,15 @@ export function renderCampaignHtml({ bodyHtml, preheader = '', recipient, unsubs
     ${preheaderText ? `<div style="display: none; max-height: 0; overflow: hidden; opacity: 0;">${preheaderText}</div>` : ''}
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px; background: #FFFFFF; color: #1A2B3C; font-size: 15px; line-height: 1.7;">
       <p style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: #0b2a4a; margin: 0 0 32px;">
-        PepMed 2026
+        Heal From Within
       </p>
 
       ${body}
 
       <hr style="border: none; border-top: 1px solid #E2E8F0; margin: 40px 0 24px;" />
       <p style="font-size: 11px; color: #7A8B9C; line-height: 1.6; margin: 0 0 8px;">
-        American Academy of Peptide Medicine<br />
-        PepMed 2026 Regenerative Health World Congress · September 17–18, 2026 · Washington, DC
+        Heal From Within<br />
+        ${WHERE}
       </p>
       <p style="font-size: 11px; color: #7A8B9C; line-height: 1.6; margin: 0;">
         ${footerNote}
@@ -201,8 +205,8 @@ export function renderCampaignText({ bodyHtml, recipient, unsubscribeUrl: unsubU
 
   const footer = [
     '—',
-    'American Academy of Peptide Medicine',
-    'PepMed 2026 · September 17–18, 2026 · Washington, DC',
+    'Heal From Within',
+    WHERE,
     unsubUrl ? `Unsubscribe: ${unsubUrl}` : '',
   ].filter(Boolean).join('\n')
 
