@@ -1,0 +1,14 @@
+/* The 404: one centred block in the page frame. */
+.nf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin: auto;
+  text-align: center;
+}
+
+.nf__title {
+  max-width: none;
+  margin-bottom: 8px;
+}
