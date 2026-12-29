@@ -18,3 +18,57 @@
   letter-spacing: var(--hfw-tracking-label);
   text-transform: uppercase;
 }
+
+/* The expo hall in pictures, under the form: the room first and across the
+   whole page, then the booths side by side. */
+.sps__hall {
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  padding: clamp(24px, 4vh, 44px) 0 clamp(16px, 4vh, 48px);
+}
+
+.sps__hallhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 40px;
+  margin-bottom: clamp(22px, 4vh, 44px);
+}
+
+.sps__halltitle {
+  margin: 0;
+  color: var(--hfw-white);
+  font-family: var(--ch-display);
+  font-size: clamp(30px, 4.6vw, 72px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.sps__photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 18px);
+}
+
+.sps__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sps__photo:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .sps__photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sps__photo:first-child {
+    aspect-ratio: 3 / 2;
+  }
+}

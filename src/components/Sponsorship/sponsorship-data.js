@@ -19,4 +19,16 @@ export const SPONSORSHIP = {
   // The expo hall details. Each entry is { title, text } and the section
   // renders itself as soon as there is one; empty, it is not on the page.
   details: [],
+
+  // Sara asked on 2026-12-28 for pictures of what exhibiting looked like. From
+  // the DH Events delivery; chosen (and one cropped) so that none shows the first conference's
+  // name. The exhibitors' own brands are visible in them.
+  photosTitle: 'What exhibiting looks like',
+  photosNote: 'The expo hall at our sister conference in Washington, September 2026.',
+  photos: [
+    { src: '/sponsorship/hall.jpg', w: 2000, h: 1334, alt: 'Three people talking across an exhibitor table, with other booths behind them' },
+    { src: '/sponsorship/lounge.jpg', w: 1200, h: 800, alt: 'An exhibitor lounge with white armchairs around a low black table' },
+    { src: '/sponsorship/booth.jpg', w: 1200, h: 800, alt: 'An exhibitor booth with a long black counter, two stools and a branded backdrop' },
+    { src: '/sponsorship/desks.jpg', w: 1200, h: 800, alt: 'Exhibitor desks with chairs, set up in the expo hall' },
+  ],
 }

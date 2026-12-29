@@ -7,7 +7,7 @@ import { SPONSORSHIP } from './sponsorship-data'
 // because it is the same thing with a subject: a few words on the left, a form
 // to the organizers on the right. Only the expo hall details are its own.
 export default function Sponsorship() {
-  const { title, intro, details } = SPONSORSHIP
+  const { title, intro, details, photos, photosTitle, photosNote } = SPONSORSHIP
 
   return (
     <PageShell>
@@ -46,6 +46,29 @@ export default function Sponsorship() {
           />
         </div>
       </div>
+
+      <section className="sps__hall" aria-labelledby="sps-hall">
+        <div className="sps__hallhead">
+          <h2 className="sps__halltitle" id="sps-hall">
+            {photosTitle}
+          </h2>
+          <p className="cn__note">{photosNote}</p>
+        </div>
+        <div className="sps__photos">
+          {photos.map((photo) => (
+            <img
+              className="sps__photo"
+              key={photo.src}
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.w}
+              height={photo.h}
+              loading="lazy"
+              decoding="async"
+            />
+          ))}
+        </div>
+      </section>
     </PageShell>
   )
 }
