@@ -38,7 +38,7 @@ export async function sendRegistrationEmails(registration) {
           Dear ${escapeHtml(registration.firstName)},
         </p>
         <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px;">
-          Thank you for registering for the <strong>Heal From Within</strong>.
+          Thank you for registering for <strong>Heal From Within</strong>.
           ${amountLine}
         </p>
         <div style="background: #F6F8FA; padding: 24px; margin-bottom: 24px;">

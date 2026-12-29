@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { notifyAdmins, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
+import { sendEmail, notifyAdmins, EMAIL_FROM, ADMIN_TO } from '@/lib/resend'
+import { contactReceivedEmail } from '@/lib/emails/contact-received'
+import { SITE_URL } from '@/lib/site'
 import { contactLimiter, contactIpLimiter } from '@/lib/rate-limit'
 import { clientIp } from '@/lib/client-ip'
 import { spamReason } from '@/lib/spam-guard'
@@ -12,6 +14,20 @@ import { topicLabel, withTopic } from '@/lib/contact-topics'
 const MAX = { name: 200, email: 320, organization: 300, message: 5000 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+// The message is already stored, so a mail outage is logged and never reported
+// to the sender as a failure.
+async function confirmToSender(email, topic) {
+  try {
+    await sendEmail({
+      from: EMAIL_FROM,
+      to: email,
+      ...contactReceivedEmail({ topic, siteUrl: SITE_URL }),
+    })
+  } catch (error) {
+    console.error('[contact] confirmation email failed (the message was still saved):', error.message)
+  }
+}
 
 export async function POST(request) {
   // Not the raw x-forwarded-for header: that is caller-supplied, so keying the
@@ -80,6 +96,8 @@ export async function POST(request) {
       },
     })
 
+    const toSender = confirmToSender(String(email).trim(), topic)
+
     // The message is already stored and visible in /admin, so a mail outage
     // must not tell the sender their message failed. Logged loudly instead.
     await notifyAdmins({
@@ -97,6 +115,7 @@ export async function POST(request) {
         </div>
       `,
     })
+    await toSender
 
     return NextResponse.json({ success: true })
   } catch (error) {
