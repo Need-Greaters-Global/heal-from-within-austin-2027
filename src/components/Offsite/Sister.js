@@ -1,56 +1,105 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import './Sister.css'
+import FolderSheet from './FolderSheet'
 import { SISTER } from './sister-data'
+import { useNearViewport } from './use-deferred-load'
+import { useTrackProgress, span } from './use-track-progress'
 
-// Between the poster and the gallery. The navy half belongs to the poster above
-// it and speaks for this conference; the white half belongs to the gallery
-// below and says whose pictures those are. The edge between them is the point.
+// Between the poster and the film: what this conference is about.
+//
+// A folder with three tabs, on the same navy as both. Scrolling slides the
+// next sheet up over the one before it; a tab goes straight to its own.
+//
+// ARRIVE: the stretch of the track in which each sheet comes up.
+// REST: where on the track a sheet lies still, which is where its tab goes.
+const ARRIVE = [null, [0.2, 0.44], [0.62, 0.86]]
+const REST = [0.06, 0.53, 0.93]
+const IN_FRONT = 0.55 // how far up a sheet is when it counts as the one in front
+
 export default function Sister() {
-  const ref = useRef(null)
+  const sheetRefs = useRef([])
+  const [active, setActive] = useState(0)
+  const [onScreen, setOnScreen] = useState(false)
 
-  // Lights each line once, as it comes a quarter of the way up the screen.
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return undefined
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-
-    el.classList.add('st--armed')
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          entry.target.classList.add('st__line--in')
-          io.unobserve(entry.target)
-        }
-      },
-      { rootMargin: '0px 0px -25% 0px' },
-    )
-    for (const line of el.querySelectorAll('.st__line')) io.observe(line)
-    return () => io.disconnect()
+  const frame = useCallback((p) => {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let front = 0
+    ARRIVE.forEach((range, i) => {
+      if (!range) return
+      const up = span(p, range[0], range[1])
+      if (up >= IN_FRONT) front = i
+      const shown = still ? Number(up >= IN_FRONT) : up
+      const sheet = sheetRefs.current[i]
+      if (sheet) sheet.style.transform = `translate3d(0, ${((1 - shown) * 101).toFixed(2)}%, 0)`
+    })
+    setActive(front)
   }, [])
 
+  const trackRef = useTrackProgress(frame)
+  const near = useNearViewport(trackRef, '60% 0px')
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return undefined
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting))
+    observer.observe(track)
+    return () => observer.disconnect()
+  }, [trackRef])
+
+  const open = (i) => {
+    const track = trackRef.current
+    if (!track) return
+    const { top, height } = track.getBoundingClientRect()
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({
+      top: window.scrollY + top + (height - window.innerHeight) * REST[i],
+      behavior: still ? 'instant' : 'smooth',
+    })
+  }
+
   return (
-    <>
-      <section className="st" ref={ref} aria-labelledby="st-title">
+    <section className="st" ref={trackRef} aria-labelledby="st-title">
+      <div className="st__stage">
         <h2 className="st__title" id="st-title">
           {SISTER.title}
         </h2>
-        <ul className="st__lines">
-          {SISTER.lines.map((line) => (
-            <li className="st__line" key={line.text}>
-              <span className="st__big">{line.text}</span>
-              <span className="st__sub">{line.label}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
 
-      <div className="st__before">
-        <p className="st__label">{SISTER.before.label}</p>
-        <p className="st__caption">{SISTER.before.text}</p>
+        <div className="st__folder">
+          <div className="st__tabs">
+            {SISTER.subjects.map((item, i) => (
+              <button
+                type="button"
+                className="st__tab"
+                key={item.subject}
+                aria-label={item.subject}
+                aria-current={active === i ? 'true' : undefined}
+                onClick={() => open(i)}
+              >
+                <span className="st__long">{item.subject}</span>
+                <span className="st__short">{item.short}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="st__sheets">
+            {SISTER.subjects.map((item, i) => (
+              <FolderSheet
+                key={item.subject}
+                item={item}
+                front={active === i}
+                arrived={active >= i}
+                near={near}
+                onScreen={onScreen}
+                sheetRef={(el) => {
+                  sheetRefs.current[i] = el
+                }}
+              />
+            ))}
+          </div>
+        </div>
       </div>
-    </>
+    </section>
   )
 }

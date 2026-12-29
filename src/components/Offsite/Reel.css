@@ -1,0 +1,380 @@
+/* ==========================================================================
+   Reel — option B: a statement, a small film that grows to the whole screen,
+   and a player
+
+   Navy, like the section above. --shown is set from Reel.js on the stage: how
+   far the words on the full-size film have come in.
+   ========================================================================== */
+
+.rl {
+  position: relative;
+  height: 340lvh;
+  background: var(--hfw-navy);
+  color: var(--hfw-white);
+  font-family: var(--hfw-font);
+}
+
+.rl__stage {
+  --shown: 0;
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: hidden;
+}
+
+.rl__statement {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 62%;
+  padding: 0 20px;
+  text-align: center;
+  will-change: transform;
+}
+
+.rl__label {
+  margin: 0 0 clamp(16px, 3vh, 32px);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: var(--hfw-size-label);
+  font-weight: var(--hfw-weight-semibold);
+  letter-spacing: var(--hfw-tracking-label);
+  text-transform: uppercase;
+}
+
+.rl__words {
+  margin: 0;
+  color: var(--hfw-white);
+  font-family: var(--ch-display);
+  font-size: min(6.4vw, 12.5svh);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.rl__words span {
+  display: block;
+}
+
+.rl__box {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(26.5%, 62%, 0) scale(0.47);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.rl__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rl__dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 24, 43, 0.62);
+  opacity: calc(0.3 + 0.7 * var(--shown));
+}
+
+.rl__centre {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* All three share the one cell, so the button stays exactly in the middle. */
+.rl__centre > * {
+  grid-area: 1 / 1;
+}
+
+.rl__title {
+  margin: 0;
+  padding: 0 20px;
+  max-width: 14ch;
+  translate: 0 calc(-50% - 52px);
+  font-family: var(--ch-display);
+  font-size: min(5.6vw, 11svh);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-align: center;
+  opacity: var(--shown);
+}
+
+.rl__source {
+  margin: 0;
+  padding: 0 20px;
+  max-width: 44ch;
+  translate: 0 calc(50% + 50px);
+  color: var(--hfw-mist);
+  font-size: var(--hfw-size-small);
+  line-height: 1.5;
+  text-align: center;
+  opacity: var(--shown);
+}
+
+.rl__play {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  padding: 17px 30px;
+  background: var(--hfw-white);
+  color: var(--hfw-navy);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.2s ease, padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rl__play:hover,
+.rl__play:focus-visible {
+  padding-inline: 38px;
+  background: var(--hfw-mist);
+}
+
+.rl__play:focus-visible {
+  outline: 2px solid var(--hfw-white);
+  outline-offset: 4px;
+}
+
+.rl__length {
+  font-variant-numeric: tabular-nums;
+}
+
+.rl__foot {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  margin: 0;
+  padding: 0 clamp(20px, 3.2vw, 46px) clamp(18px, 3.4svh, 34px);
+  font-size: clamp(17px, 1.5vw, 24px);
+  opacity: var(--shown);
+}
+
+.rl__foot span:last-child {
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .rl__words {
+    font-size: 10.4vw;
+  }
+
+  .rl__title {
+    font-size: 11vw;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   The player
+   -------------------------------------------------------------------------- */
+
+.rp {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #06182b;
+  color: var(--hfw-white);
+  font-family: var(--hfw-font);
+  animation: rp-in 0.45s ease backwards;
+}
+
+.rp[data-leaving] {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+@keyframes rp-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.rp__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.rp__close {
+  position: absolute;
+  top: clamp(14px, 2vw, 28px);
+  right: clamp(14px, 2vw, 28px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  padding: 12px 22px;
+  background: rgba(6, 24, 43, 0.55);
+  color: var(--hfw-white);
+  font: 600 13px/1 var(--hfw-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.rp__bar {
+  position: absolute;
+  bottom: clamp(20px, 4vh, 40px);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(400px, 100% - 40px);
+  border-radius: 999px;
+  padding: 6px 8px;
+  transform: translateX(-50%);
+  background: var(--hfw-white);
+  color: var(--hfw-navy);
+}
+
+.rp__toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.rp__seek {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--hfw-navy);
+  cursor: pointer;
+}
+
+.rp__time {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rp button:focus-visible,
+.rp__seek:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* The pointer: one large word and the site's hairline, drawn from the left. */
+.rp__pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  pointer-events: none;
+}
+
+.rp__word {
+  position: absolute;
+  display: block;
+  padding-bottom: 8px;
+  translate: -50% -50%;
+  color: var(--hfw-white);
+  font-size: clamp(44px, 4.6vw, 76px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-shadow: 0 0 28px rgba(6, 24, 43, 0.55);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.rp__word::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rp__pointer[data-on='1'] .rp__word {
+  opacity: 1;
+}
+
+.rp__pointer[data-on='1'] .rp__word::after {
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rp__pointer {
+    display: block;
+  }
+
+  .rp {
+    cursor: none;
+  }
+
+  /* The word does this job for a mouse. The button comes back for a keyboard. */
+  .rp__close:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion: the statement, then the film's still with its words on it
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .rl {
+    height: auto;
+  }
+
+  .rl__stage {
+    --shown: 1 !important;
+    position: relative;
+    height: auto;
+    padding-top: 62svh;
+  }
+
+  .rl__statement {
+    height: 62svh;
+    transform: none !important;
+  }
+
+  .rl__box {
+    position: relative;
+    height: 100svh;
+    transform: none !important;
+  }
+
+  .rl__centre {
+    inset: 62svh 0 0;
+    transform: none !important;
+  }
+
+  .rp {
+    animation: none;
+  }
+
+  .rp__word,
+  .rp__word::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Film — the room, full screen
+
+   Navy like the section above it, so the film opens out of the same ground.
+   The track is three screens: one to open, half to hold, and the last one is
+   where the prints slide up over it. The side padding is the poster's.
+   ========================================================================== */
+
+.fm {
+  position: relative;
+  height: 300lvh;
+  background: var(--hfw-navy);
+  color: var(--hfw-white);
+  font-family: var(--hfw-font);
+}
+
+.fm__stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: hidden;
+}
+
+.fm__window {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+
+.fm__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fm__wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 24, 43, 0.92) 0%, rgba(6, 24, 43, 0.55) 38%, rgba(6, 24, 43, 0.12) 75%);
+}
+
+.fm__copy {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 clamp(20px, 3.2vw, 46px) clamp(28px, 5svh, 56px);
+  will-change: transform, opacity;
+}
+
+.fm__title {
+  margin: 0 0 clamp(14px, 2.4vh, 26px) -0.04em;
+  color: var(--hfw-white);
+  font-family: var(--ch-display);
+  font-size: min(15vw, 30svh);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.fm__foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  padding-top: clamp(14px, 2.4vh, 24px);
+}
+
+.fm__text {
+  margin: 0;
+  max-width: 40ch;
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.4;
+}
+
+.fm__source {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--hfw-mist);
+  font-size: var(--hfw-size-small);
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .fm__foot {
+    flex-direction: column;
+  }
+
+  .fm__title {
+    font-size: 17vw;
+  }
+}
+
+/* No pinning and no opening. The still stands in for the film. */
+@media (prefers-reduced-motion: reduce) {
+  .fm {
+    height: auto;
+  }
+
+  .fm__stage {
+    position: relative;
+  }
+
+  .fm__window {
+    clip-path: none !important;
+  }
+
+  .fm__copy {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

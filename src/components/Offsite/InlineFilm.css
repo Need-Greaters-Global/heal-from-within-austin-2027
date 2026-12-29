@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Inline film — option C: a line with the film running inside it
+
+   Navy, like the section above. --shown is set from InlineFilm.js on the
+   stage: how far the foot has come in once the film fills the screen.
+   ========================================================================== */
+
+.il {
+  position: relative;
+  height: 340lvh;
+  background: var(--hfw-navy);
+  color: var(--hfw-white);
+  font-family: var(--hfw-font);
+}
+
+.il__stage {
+  --shown: 0;
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: hidden;
+}
+
+.il__line {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.24em;
+  margin: 0;
+  color: var(--hfw-white);
+  font-family: var(--ch-display);
+  font-size: 7.7vw;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.il__gap {
+  flex: none;
+  width: 1.75em;
+  height: 1em;
+}
+
+.il__box {
+  position: absolute;
+  inset: 0;
+  /* Until it has been measured into the gap it would cover the line. */
+  visibility: hidden;
+  transform-origin: 0 0;
+  will-change: transform, clip-path;
+}
+
+.il__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.il__wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 24, 43, 0.92) 0%, rgba(6, 24, 43, 0.4) 34%, rgba(6, 24, 43, 0) 62%);
+  opacity: var(--shown);
+}
+
+.il__foot {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 40px;
+  padding: 0 clamp(20px, 3.2vw, 46px) clamp(24px, 5svh, 52px);
+  opacity: var(--shown);
+}
+
+.il__source {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--hfw-mist);
+  font-size: var(--hfw-size-small);
+  line-height: 1.5;
+}
+
+.il__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  color: var(--hfw-white);
+  font-family: var(--ch-display);
+  font-size: clamp(38px, 5.4vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+
+.il__link svg {
+  width: 0.8em;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.il__link:hover svg,
+.il__link:focus-visible svg {
+  transform: translateX(0.18em);
+}
+
+.il__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 8px;
+}
+
+/* On a phone the line is three: words, film, words. */
+@media (max-width: 640px), (max-aspect-ratio: 4/5) {
+  .il__line {
+    flex-direction: column;
+    gap: 0.2em;
+    font-size: 16.5vw;
+  }
+
+  .il__gap {
+    width: 3.4em;
+    height: 2.1em;
+  }
+
+  .il__foot {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+}
+
+/* No growing: the line, then the still across the page with its foot. */
+@media (prefers-reduced-motion: reduce) {
+  .il {
+    height: auto;
+  }
+
+  .il__stage {
+    --shown: 1 !important;
+    position: relative;
+    height: auto;
+    padding-top: 60svh;
+  }
+
+  .il__line {
+    inset: 0 0 auto;
+    height: 60svh;
+    opacity: 1 !important;
+  }
+
+  .il__gap {
+    display: none;
+  }
+
+  .il__box {
+    position: relative;
+    height: 100svh;
+    visibility: visible !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .il__foot {
+    visibility: visible !important;
+  }
+
+  .il__link svg {
+    transition: none;
+  }
+}

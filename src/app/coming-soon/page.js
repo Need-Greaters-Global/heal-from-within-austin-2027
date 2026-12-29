@@ -3,7 +3,7 @@ import { CONFERENCE } from '@/components/ComingSoon/conference'
 import { absoluteUrl } from '@/lib/site'
 import { isRegistrationOpen } from '@/lib/registration-switch'
 import Sister from '@/components/Offsite/Sister'
-import ScatterGallery from '@/components/Offsite/ScatterGallery'
+import Film from '@/components/Offsite/Film'
 import PrintStack from '@/components/Offsite/PrintStack'
 import Venue from '@/components/Offsite/Venue'
 import Notify from '@/components/Offsite/Notify'
@@ -15,11 +15,10 @@ import './coming-soon.css'
 // untouched while the design is being settled. Once it is approved this becomes
 // the site root and the old home moves aside.
 //
-// The pictures and the numbers in the two sections below are still
-// placeholders. Real content goes in through
-// src/components/Offsite/offsite-data.js; /offsite-demo renders the same two
-// components on their own, which is the quicker place to tune their timing
-// without scrolling past the poster every time.
+// The photo field that used to sit under the poster came off on 2026-12-28
+// (Sara found it too much at once) and a film took its place: see
+// src/components/Offsite/film-data.js. The field itself is still in the
+// repository and still renders on /offsite-demo.
 
 // ONE TYPEFACE. The display line, the buttons and the sign-up heading are set
 // in the brand sans, the same face as everything else on the page.
@@ -117,7 +116,7 @@ export default async function ComingSoonPage() {
       <SmoothScroll />
       <ComingSoon registrationOpen={registrationOpen} />
       <Sister />
-      <ScatterGallery />
+      <Film />
       <PrintStack />
       <Venue />
       <Notify registrationOpen={registrationOpen} />

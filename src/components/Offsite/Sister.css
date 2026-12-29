@@ -1,125 +1,272 @@
 /* ==========================================================================
-   Sister — the break between this conference and the last one's pictures
+   Sister — what this conference is about
 
-   Two grounds and one hard edge: navy for Heal From Within, white for what
-   came before. The side padding is the poster's, so the two line up. Colours
-   are stated on the heading because the inherited globals set their own on
-   h1 to h6.
+   A folder with three tabs lying on the navy that runs from the poster above
+   to the film below. The three sheets go from deep blue to the brand's mist,
+   so the folder gets lighter as it is read. Colours are stated on the
+   headings because the inherited globals set their own on h1 to h6.
    ========================================================================== */
 
 .st {
+  --edge: clamp(14px, 3.2vw, 46px);
+  --round: clamp(12px, 1.1vw, 18px);
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  height: 340lvh;
   /* Starts on the shade the poster's foot ends on, so there is no seam. */
-  background: linear-gradient(to bottom, #06182b, #06182b 8%, var(--hfw-navy) 75%);
+  background: linear-gradient(to bottom, #06182b, var(--hfw-navy) 40%);
   color: var(--hfw-white);
   font-family: var(--hfw-font);
-  padding: clamp(56px, 11vh, 120px) clamp(20px, 3.2vw, 46px) clamp(64px, 13vh, 150px);
 }
 
-/* Cells in suspension, a grey frame of the poster's own film, screened over
-   the navy so it stays one colour. */
-.st::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url('/offsite/within.jpg') 70% 50% / cover no-repeat;
-  mix-blend-mode: screen;
-  opacity: 0.3;
-  mask-image: linear-gradient(to bottom, transparent 4%, #000 60%);
+.st__stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 4.4svh, 48px);
+  height: 100svh;
+  padding: clamp(28px, 6svh, 64px) var(--edge) clamp(16px, 3.6svh, 40px);
 }
 
 .st__title {
-  margin: 0 0 clamp(28px, 6vh, 64px);
-  color: rgba(255, 255, 255, 0.72);
-  font-family: inherit;
-  font-size: var(--hfw-size-label);
-  font-weight: var(--hfw-weight-semibold);
-  line-height: 1.35;
-  letter-spacing: var(--hfw-tracking-label);
-  text-transform: uppercase;
-}
-
-.st__lines {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.st__line {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 32px;
-  border-top: 1px solid rgba(255, 255, 255, 0.28);
-  padding: clamp(14px, 2.4vh, 26px) 0 clamp(18px, 3.4vh, 38px);
-}
-
-.st__big {
-  margin-left: -0.04em;
+  color: var(--hfw-white);
   font-family: var(--ch-display);
-  font-size: min(8.4vw, 17svh);
+  font-size: min(6.6vw, 12svh);
   font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.045em;
 }
 
-.st__sub {
-  flex: 0 0 auto;
-  color: var(--hfw-mist);
-  font-size: clamp(16px, 1.3vw, 20px);
-  line-height: 1.4;
-}
-
-/* Each line lights up as it is reached and stays lit. Armed by Sister.js, so
-   without the script the section is simply there. */
-.st--armed .st__line > * {
-  opacity: 0.14;
-  transform: translate3d(0, 0.18em, 0);
-  transition:
-    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.st--armed .st__line--in > * {
-  opacity: 1;
-  transform: none;
-}
-
-@media (max-width: 640px) {
-  .st__line {
-    flex-direction: column;
-  }
-
-  .st__big {
-    font-size: 10vw;
-  }
-}
-
-.st__before {
+.st__folder {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px clamp(20px, 3vw, 44px);
-  background: var(--hfw-white);
-  font-family: var(--hfw-font);
-  padding: clamp(40px, 8vh, 88px) clamp(20px, 3.2vw, 46px) clamp(24px, 4vh, 48px);
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
 }
 
-.st__label {
-  margin: 0;
-  color: var(--hfw-navy);
-  font-size: var(--hfw-size-label);
-  font-weight: var(--hfw-weight-semibold);
-  letter-spacing: var(--hfw-tracking-label);
-  text-transform: uppercase;
+/* --- The tabs ------------------------------------------------------------- */
+
+.st__tabs {
+  display: flex;
+  gap: 16px;
+  padding: 0 calc(var(--round) + 10px);
 }
 
-.st__caption {
+.st__tab {
+  --lift: 0px;
+  position: relative;
+  flex: 0 1 17em;
+  min-width: 0;
+  height: clamp(44px, 6.4svh, 60px);
+  padding: 0 1.1em;
+  border: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(15px, 1.2vw, 20px);
+  letter-spacing: -0.01em;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  /* Longer than it looks: the foot stays tucked in when the tab lifts. */
+  box-shadow: 0 8px 0 var(--sheet);
+  transform: translateY(var(--lift));
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+/* The little curve where a tab runs out into its sheet. */
+.st__tab::before,
+.st__tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+}
+
+.st__tab::before {
+  right: 100%;
+  background: radial-gradient(circle at 0 0, transparent 7.5px, var(--sheet) 8px);
+}
+
+.st__tab::after {
+  left: 100%;
+  background: radial-gradient(circle at 100% 0, transparent 7.5px, var(--sheet) 8px);
+}
+
+.st__tab:hover:not([aria-current]) {
+  --lift: -6px;
+}
+
+.st__tab:focus-visible {
+  outline: 2px solid var(--hfw-white);
+  outline-offset: 3px;
+}
+
+.st__short {
+  display: none;
+}
+
+.st__tab:nth-child(1),
+.st__sheet:nth-child(1) {
+  --sheet: #1f5288;
+  --ink: var(--hfw-white);
+}
+
+.st__tab:nth-child(2),
+.st__sheet:nth-child(2) {
+  --sheet: #9ab4d2;
+  --ink: var(--hfw-navy);
+}
+
+.st__tab:nth-child(3),
+.st__sheet:nth-child(3) {
+  --sheet: var(--hfw-mist);
+  --ink: var(--hfw-navy);
+}
+
+/* --- The sheets ----------------------------------------------------------- */
+
+.st__sheets {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--round);
+}
+
+.st__sheet {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: clamp(16px, 2.4vw, 40px);
+  padding: clamp(14px, 1.7vw, 28px);
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+/* Until the script has placed them, the sheets behind wait below. */
+.st__sheet + .st__sheet {
+  transform: translate3d(0, 101%, 0);
+}
+
+.st__words {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(12px, 2.4svh, 26px);
+  padding: 0 0 clamp(4px, 1svh, 12px) clamp(4px, 0.8vw, 14px);
+}
+
+.st__words h3 {
   margin: 0;
-  color: var(--hfw-slate);
-  font-size: var(--hfw-size-body);
-  line-height: 1.5;
+  max-width: 6.4em;
+  color: inherit;
+  font-family: var(--ch-display);
+  font-size: min(6vw, 12.5svh);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+
+.st__words p {
+  margin: 0;
+  max-width: 24em;
+  color: inherit;
+  font-size: clamp(17px, 1.5vw, 25px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.st__words h3,
+.st__words p,
+.st__film {
+  transition:
+    opacity 0.55s ease-out,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.st__words p {
+  transition-delay: 0.08s;
+}
+
+.st__sheet:not([data-arrived='true']) :is(h3, p) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.st__film {
+  min-height: 0;
+  overflow: hidden;
+  border-radius: calc(var(--round) * 0.6);
+}
+
+.st__film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.st__sheet:not([data-arrived='true']) .st__film {
+  transform: scale(0.95);
+}
+
+/* --- Narrow and tall: the film above, the words under it ------------------- */
+
+@media (max-width: 760px), (max-aspect-ratio: 1 / 1) {
+  .st__title {
+    font-size: min(10.4vw, 8svh);
+  }
+
+  .st__tabs {
+    gap: 14px;
+    padding: 0 calc(var(--round) + 6px);
+  }
+
+  .st__tab {
+    flex: 1 1 0;
+    padding: 0 0.8em;
+  }
+
+  .st__sheet {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .st__film {
+    order: -1;
+  }
+
+  .st__words h3 {
+    max-width: none;
+    font-size: min(12vw, 7.4svh);
+  }
+
+  .st__words p {
+    font-size: clamp(16px, min(4.5vw, 2.5svh), 28px);
+  }
+}
+
+@media (max-width: 560px) {
+  .st__long {
+    display: none;
+  }
+
+  .st__short {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st__tab,
+  .st__words h3,
+  .st__words p,
+  .st__film {
+    transition: none;
+  }
 }
