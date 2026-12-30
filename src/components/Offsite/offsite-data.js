@@ -187,31 +187,24 @@ export const SCATTER = {
 // It replaces "Bench to bedside.", which was the one caption in the stack that
 // stated nothing. Five prints, five facts.
 //
-// The five pictures were re-chosen on 2026-12-16. They had been five wide
-// shots of a panel, taken from the same seat at the same distance, so the
-// stack changed its words five times and its picture barely at all.
+// The pictures were re-cut on 2026-12-30 so that none of them shows the first
+// conference's name: this is the Austin site, and the old stage wall was
+// readable behind every one of them. All are still from that event.
 //
-// These five are different scenes at different distances, in that order:
-// frame 6659, Sara on her feet with the microphone as the days open; 6958, a
-// speaker at the lectern mid-sentence; 4851, a lecture in progress with the
-// slide still on the screen behind it; 7899, the ballroom with several hundred
-// people in it; and then Austin from the air, the only one of the five that is
-// not the last conference.
+// Frame 6659, Sara on her feet with the microphone; 9485, two speakers
+// mid-answer; 4851, a lecture in progress with its slide on the screen; then
+// the full ballroom seen from the stage side; then Austin from the air. The ground
+// behind them is 7899, rows of the audience from the back: it stays up for the
+// whole section, so it has no face in it.
 //
-// The stack could not say any of this a day ago. The thirty-five frames first
-// pulled off Blake Belcher's gallery contain nobody presenting and no shot of
-// the room full: every one of them is a seated panel, a reception or an empty
-// lounge. 4851 and 7899 came from DH Events' separate delivery on 2026-12-16;
-// 6659 and 6958 were pulled from Blake's gallery the next day, once it was
-// clear what the first selection was missing.
+// All but Austin are crops that leave the wall out. 4851 also had one small logo beside
+// the speaker's sleeve, filled in with the wall's own blue. Nothing else in
+// the photographs was altered beyond exposure and colour.
 //
-// Sources: 6659 and 6958 from project_files/dc-2026-photos; 4851 and 7899
-// from project_files/dc-2026-dh-events, retouched versions; the Austin move
+// Sources: 6659 and 9485 from project_files/dc-2026-photos; 4851 and 7899
+// (retouched) from project_files/dc-2026-dh-events; the ballroom is a frame of
+// the A Cam footage on Dropbox, clip A152C085, one second in; the Austin move
 // generated from the Four Seasons aerial, AUS_1696.
-//
-// 6567, the group in the hallway, held the last slot until 2026-12-17. It is
-// a good photograph and it was in the wrong place: the line over it reads
-// "Austin, April 2027" and it is a corridor in Washington.
 export const PRINTS = {
   bleed: '/offsite/bleed.jpg',
   steps: [
