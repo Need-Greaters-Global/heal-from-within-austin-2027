@@ -9,6 +9,7 @@ import PushManager from './PushManager'
 import { DinnerRsvps, HearingSignups } from './PepmedForms'
 import LoungeManager from './LoungeManager'
 import MerchManager from './MerchManager'
+import SpeakerManager from './SpeakerManager'
 import { downloadCsv } from '@/lib/csv'
 import RegistrationSwitch from './RegistrationSwitch'
 import { getTicket } from '@/lib/tickets'
@@ -94,7 +95,11 @@ export default function AdminDashboard() {
     })
 
     if (!res.ok) {
-      setError('Invalid credentials')
+      setError(
+        res.status === 429
+          ? 'Too many tries in a row. Wait a minute, then try again.'
+          : 'Invalid credentials',
+      )
       setLoading(false)
       return
     }
@@ -111,9 +116,17 @@ export default function AdminDashboard() {
     if (saved) {
       setSecret(saved)
       fetch('/api/admin', { headers: { Authorization: `Bearer ${saved}` } })
-        .then((r) => r.ok ? r.json() : Promise.reject())
-        .then((json) => { setData(json); setAuthed(true) })
-        .catch(() => localStorage.removeItem('aapm-admin-secret'))
+        .then(async (r) => {
+          if (r.ok) {
+            setData(await r.json())
+            setAuthed(true)
+          } else if (r.status === 401) {
+            localStorage.removeItem('aapm-admin-secret')
+          } else {
+            setError('The panel is busy. Wait a minute, then press the button again.')
+          }
+        })
+        .catch(() => setError('The panel could not be reached. Try again.'))
     }
   }, [])
 
@@ -235,12 +248,12 @@ export default function AdminDashboard() {
       </header>
 
       <nav className="admin__tabs">
-        {/* Austin's four. The rest of this dashboard -- verification, revenue, invites, links, campaigns, app push,
+        {/* Austin's five. The rest of this dashboard -- verification, revenue, invites, links, campaigns, app push,
             sponsors, lounge, shop, and the two that read pepmed.org's own
             database -- belongs to the first conference and has nothing behind
             it here. The code for each is left where it is, so a tab comes back
             by being named again once the thing it manages exists. */}
-        {['overview', 'waitlist', 'registrations', 'contacts'].map((tab) => (
+        {['overview', 'waitlist', 'registrations', 'contacts', 'speakers'].map((tab) => (
           <button
             key={tab}
             className={`admin__tab ${activeTab === tab ? 'admin__tab--active' : ''}`}
@@ -535,6 +548,8 @@ export default function AdminDashboard() {
         {activeTab === 'contacts' && (
           <ContactManager contacts={contacts} secret={secret} onUpdate={refreshData} />
         )}
+
+        {activeTab === 'speakers' && <SpeakerManager secret={secret} />}
 
         {activeTab === 'sponsors' && (
           <SponsorManager sponsors={sponsors} secret={secret} onUpdate={refreshData} />

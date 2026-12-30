@@ -6,6 +6,7 @@ import Sister from '@/components/Offsite/Sister'
 import Film from '@/components/Offsite/Film'
 import PrintStack from '@/components/Offsite/PrintStack'
 import Venue from '@/components/Offsite/Venue'
+import Speakers from '@/components/Offsite/Speakers'
 import Notify from '@/components/Offsite/Notify'
 import SmoothScroll from '@/components/Offsite/SmoothScroll'
 import './coming-soon.css'
@@ -45,8 +46,8 @@ const OG_IMAGE = {
   alt: 'Heal From Within. April 19 and 20, 2027, Four Seasons Hotel, Austin, Texas.',
 }
 
-// The registration switch is read from the database. Flipping it in /admin
-// refreshes the page at once; this is the net under that.
+// The registration switch and the speakers are read from the database. A change
+// in /admin refreshes the page at once; this is the net under that.
 export const revalidate = 300
 
 export const metadata = {
@@ -119,6 +120,7 @@ export default async function ComingSoonPage() {
       <Film />
       <PrintStack />
       <Venue />
+      <Speakers />
       <Notify registrationOpen={registrationOpen} />
     </main>
   )
