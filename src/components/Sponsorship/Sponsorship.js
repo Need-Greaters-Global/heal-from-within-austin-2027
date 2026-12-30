@@ -1,13 +1,14 @@
 import PageShell from '@/components/PageShell/PageShell'
 import './Sponsorship.css'
 import ContactForm from '@/components/Contact/ContactForm'
+import HallCollage from './HallCollage'
 import { SPONSORSHIP } from './sponsorship-data'
 
 // The sponsorship page. Built on the contact page's layout and styles (.cn),
 // because it is the same thing with a subject: a few words on the left, a form
 // to the organizers on the right. Only the expo hall details are its own.
 export default function Sponsorship() {
-  const { title, intro, details, photos, photosTitle, photosNote } = SPONSORSHIP
+  const { title, intro, details, collage, photosTitle, photosNote } = SPONSORSHIP
 
   return (
     <PageShell>
@@ -54,20 +55,7 @@ export default function Sponsorship() {
           </h2>
           <p className="cn__note">{photosNote}</p>
         </div>
-        <div className="sps__photos">
-          {photos.map((photo) => (
-            <img
-              className="sps__photo"
-              key={photo.src}
-              src={photo.src}
-              alt={photo.alt}
-              width={photo.w}
-              height={photo.h}
-              loading="lazy"
-              decoding="async"
-            />
-          ))}
-        </div>
+        <HallCollage tiles={collage} />
       </section>
     </PageShell>
   )

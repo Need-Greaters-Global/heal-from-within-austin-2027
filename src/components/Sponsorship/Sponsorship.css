@@ -19,8 +19,7 @@
   text-transform: uppercase;
 }
 
-/* The expo hall in pictures, under the form: the room first and across the
-   whole page, then the booths side by side. */
+/* The expo hall, under the form: one collage of films and photographs. */
 .sps__hall {
   border-top: 1px solid rgba(255, 255, 255, 0.28);
   padding: clamp(24px, 4vh, 44px) 0 clamp(16px, 4vh, 48px);
@@ -45,30 +44,87 @@
   letter-spacing: -0.03em;
 }
 
-.sps__photos {
+.sps__collage {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(10px, 1.2vw, 18px);
+  grid-template-areas:
+    'film film talk coffee'
+    'film film talk lounge'
+    'desks crowd crowd booth';
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 0.8vw, 12px);
+  aspect-ratio: 2.05;
 }
 
-.sps__photo {
+.sps__tile {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #061a2f;
+}
+
+.sps__tile[data-area='film'] { grid-area: film; }
+.sps__tile[data-area='talk'] { grid-area: talk; }
+.sps__tile[data-area='coffee'] { grid-area: coffee; }
+.sps__tile[data-area='lounge'] { grid-area: lounge; }
+.sps__tile[data-area='desks'] { grid-area: desks; }
+.sps__tile[data-area='crowd'] { grid-area: crowd; }
+.sps__tile[data-area='booth'] { grid-area: booth; }
+
+.sps__tile img,
+.sps__tile video {
   display: block;
   width: 100%;
-  height: auto;
-}
-
-.sps__photo:first-child {
-  grid-column: 1 / -1;
-  aspect-ratio: 2 / 1;
+  height: 100%;
   object-fit: cover;
 }
 
-@media (max-width: 640px) {
-  .sps__photos {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.sps__toggle {
+  position: relative;
+  grid-area: film;
+  align-self: end;
+  justify-self: end;
+  margin: clamp(10px, 1.2vw, 18px);
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(11, 42, 74, 0.82);
+  color: var(--hfw-white);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
 
-  .sps__photo:first-child {
-    aspect-ratio: 3 / 2;
+.sps__toggle:hover {
+  background: var(--hfw-navy);
+}
+
+.sps__toggle:focus-visible {
+  outline: 2px solid var(--hfw-white);
+  outline-offset: 3px;
+}
+
+.sps__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 640px) {
+  .sps__collage {
+    grid-template-areas:
+      'film film'
+      'film film'
+      'talk coffee'
+      'talk lounge'
+      'crowd crowd'
+      'desks booth';
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    aspect-ratio: 0.52;
   }
 }
