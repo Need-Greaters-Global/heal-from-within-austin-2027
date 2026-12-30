@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { loungeTeamLimiter } from '@/lib/rate-limit'
+import { clientIp } from '@/lib/client-ip'
+import { guessGuard, refusal } from '@/lib/guess-guard'
 import { isShopTeamAuthorized } from '@/lib/shop-team-auth'
 
 // The Pop-Up Shop booth's list (Sara, Sep 17 2026): every paid order with its
@@ -11,15 +12,13 @@ import { isShopTeamAuthorized } from '@/lib/shop-team-auth'
 
 export const dynamic = 'force-dynamic'
 
+// This list also opens with the panel's password, so it is a second place to
+// guess that password.
+const judge = guessGuard()
+
 function denied(request) {
-  if (isShopTeamAuthorized(request)) return null
-  // Same limiter as the lounge team page: wrong passwords count, refreshes
-  // of a valid session never trip it.
-  const ip = request.headers.get('x-forwarded-for') || 'unknown'
-  const { success } = loungeTeamLimiter(ip)
-  return NextResponse.json(
-    { error: success ? 'Unauthorized' : 'Too many attempts. Please wait a minute.' },
-    { status: success ? 401 : 429 },
+  return refusal(
+    judge(clientIp(request.headers), request.headers.get('authorization'), () => isShopTeamAuthorized(request)),
   )
 }
 

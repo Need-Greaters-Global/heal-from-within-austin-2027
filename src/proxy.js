@@ -7,6 +7,27 @@ import {
   codeFromParams,
   serializeAttribution,
 } from '@/lib/attribution'
+import { hasAdminSession, matchedPassword, offeredPassword } from '@/lib/admin-auth'
+import { clientIp } from '@/lib/client-ip'
+import { guessGuard, refusal } from '@/lib/guess-guard'
+
+const judgeAdmin = guessGuard()
+
+// The one door in front of every /api/admin address, so an endpoint added later
+// is behind it without anybody remembering. Each route still checks the
+// password itself; this is what stops the password being guessed.
+function adminDoor(request) {
+  // Already signed in: somebody else guessing from the same office must not lock
+  // this person out.
+  if (hasAdminSession(request)) return NextResponse.next()
+
+  const verdict = judgeAdmin(
+    clientIp(request.headers),
+    offeredPassword(request),
+    () => matchedPassword(request) !== null,
+  )
+  return refusal(verdict) || NextResponse.next()
+}
 
 // Captures marketing attribution at the door.
 //
@@ -25,6 +46,8 @@ import {
 // attribution by editing it from the console.
 
 export function proxy(request) {
+  if (/^\/api\/admin(\/|$)/.test(request.nextUrl.pathname)) return adminDoor(request)
+
   const { searchParams } = request.nextUrl
   const attribution = attributionFromParams(searchParams)
   const code = codeFromParams(searchParams)
@@ -73,9 +96,12 @@ export function proxy(request) {
   return response
 }
 
-// Page requests only. Running on /api would be pointless (nobody lands on an
-// endpoint with UTMs) and running on static assets would add a cookie check to
-// every image on the page.
+// Page requests, and the panel's own endpoints. Running on the rest of /api
+// would be pointless (nobody lands on an endpoint with UTMs) and running on
+// static assets would add a cookie check to every image on the page.
 export const config = {
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|images|.*\\.[\\w]+$).*)'],
+  matcher: [
+    '/api/admin/:path*',
+    '/((?!api|_next/static|_next/image|favicon.ico|images|.*\\.[\\w]+$).*)',
+  ],
 }

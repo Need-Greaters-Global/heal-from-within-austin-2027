@@ -1,3 +1,18 @@
+// Next writes small inline scripts into every page, hence 'unsafe-inline'. The
+// pictures may come from anywhere: an invitation's logo is somebody else's file.
+const ADMIN_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ')
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // The parent folder carries a stray, empty package-lock.json, and without
@@ -44,6 +59,30 @@ const nextConfig = {
       { source: '/app', destination: '/coming-soon', permanent: false },
       { source: '/pepcheck/:path*', destination: '/coming-soon', permanent: false },
       { source: '/offsite-demo', destination: '/coming-soon', permanent: false },
+    ]
+  },
+
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        ],
+      },
+      // The panel: no other site may frame it, and nothing but this site's own
+      // code runs in it or is spoken to from it, the analytics tags included.
+      {
+        source: '/admin/:path*',
+        headers: [
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Content-Security-Policy', value: ADMIN_POLICY },
+        ],
+      },
+      // Names and addresses: never kept by a browser or anything in between.
+      { source: '/api/admin/:path*', headers: [{ key: 'Cache-Control', value: 'private, no-store' }] },
     ]
   },
 }

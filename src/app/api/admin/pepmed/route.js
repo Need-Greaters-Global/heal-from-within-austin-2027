@@ -7,9 +7,8 @@ import { pepmedQuery, isPepmedConfigured } from '@/lib/pepmed-db'
 // Kept out of /api/admin because that response is the whole dashboard: a slow
 // or unreachable cross-region query must not hold up the registration numbers.
 
-// Deliberately not authLimiter. That bucket is five a minute and is spent on
-// the dashboard's own load; sharing it would let ordinary tab-switching lock
-// an admin out of their own panel. The bearer check below is the real gate.
+// The limit here is for the other site's database. Password guessing is stopped
+// in src/proxy.js.
 
 const DINNER_SQL = `
   SELECT id, event, "firstName", "lastName", email, phone, title, organization,

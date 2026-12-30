@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { authLimiter } from '@/lib/rate-limit'
 import { isAdminAuthorized } from '@/lib/admin-auth'
 import { invitedVia } from '@/lib/invite-format'
 
@@ -16,12 +15,6 @@ const TIER_AMOUNTS = {
 }
 
 export async function GET(request) {
-  const ip = request.headers.get('x-forwarded-for') || 'unknown'
-  const { success } = authLimiter(ip)
-  if (!success) {
-    return NextResponse.json({ error: 'Too many attempts' }, { status: 429 })
-  }
-
   if (!isAdminAuthorized(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
