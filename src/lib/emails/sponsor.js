@@ -2,6 +2,7 @@
 // and what the sponsor typed in the form are both escaped: neither is markup.
 import { CONFERENCE } from '../../components/ComingSoon/conference.js'
 import { escapeHtml } from '../escape-html.js'
+import { LOGO_HTML } from './logo.js'
 
 const PLACE = CONFERENCE.venue.join(', ')
 const SIGN_OFF = ['Best regards,', 'The Heal From Within team', CONFERENCE.contact.email]
@@ -24,7 +25,7 @@ function layout(body) {
   </head>
   <body style="margin: 0; padding: 0; background: #E6EBF1;">
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px; background: #FFFFFF; color: #0B2A4A; font-size: 16px; line-height: 1.6;">
-      <p style="font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 32px;">Heal From Within</p>
+      ${LOGO_HTML}
       ${body}
       <p style="margin: 28px 0 0;">${SIGN_OFF.join('<br />')}</p>
       <hr style="border: none; border-top: 1px solid #E6EBF1; margin: 40px 0 24px;" />

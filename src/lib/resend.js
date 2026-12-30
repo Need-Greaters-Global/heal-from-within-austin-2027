@@ -1,5 +1,6 @@
 import { Resend } from 'resend'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
+import { withLogo } from '@/lib/emails/logo'
 
 // Built on first use, not at import.
 //
@@ -64,7 +65,7 @@ export const ADMIN_TO = (process.env.ADMIN_EMAIL || '')
 export async function sendEmail(options) {
   if (!options.from) throw new Error('EMAIL_FROM is not set, so no email can be sent.')
 
-  const { data, error } = await resend.emails.send({ replyTo: REPLY_TO, ...options })
+  const { data, error } = await resend.emails.send({ replyTo: REPLY_TO, ...withLogo(options) })
 
   if (error) {
     const recipients = [].concat(options.to).join(', ')

@@ -5,6 +5,7 @@
 // email, a spammer could send to that stranger in our name.
 import { CONFERENCE } from '../../components/ComingSoon/conference.js'
 import { escapeHtml } from '../escape-html.js'
+import { LOGO_HTML } from './logo.js'
 
 const WHERE = `${CONFERENCE.dateline}, ${CONFERENCE.venue.join(', ')}`
 
@@ -26,7 +27,7 @@ export function waitlistEmail({ unsubscribeUrl, siteUrl, registrationOpen = fals
   </head>
   <body style="margin: 0; padding: 0; background: #E6EBF1;">
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px; background: #FFFFFF; color: #0B2A4A; font-size: 16px; line-height: 1.6;">
-      <p style="font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 32px;">Heal From Within</p>
+      ${LOGO_HTML}
       <h1 style="font-size: 26px; line-height: 1.25; margin: 0 0 20px;">You are on the list</h1>
       <p style="margin: 0 0 16px;">Thank you for joining. ${next}</p>
       <p style="margin: 0 0 28px;"><strong>${CONFERENCE.dateline}</strong><br />${CONFERENCE.venue.join('<br />')}</p>

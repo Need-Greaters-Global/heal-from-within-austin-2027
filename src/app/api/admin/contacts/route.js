@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma'
 import { sendEmail, EMAIL_FROM } from '@/lib/resend'
 import { isAdminAuthorized } from '@/lib/admin-auth'
 import { escapeHtml } from '@/lib/escape-html'
+import { LOGO_HTML } from '@/lib/emails/logo'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
 
 export async function PATCH(request) {
@@ -34,9 +35,7 @@ export async function PATCH(request) {
           subject: 'Re: your message to Heal From Within',
           html: `
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px;">
-              <h1 style="font-size: 20px; font-weight: 700; margin-bottom: 24px;">
-                Heal From Within
-              </h1>
+              ${LOGO_HTML}
               <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px;">
                 Dear ${escapeHtml(contact.name)},
               </p>

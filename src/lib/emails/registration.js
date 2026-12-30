@@ -5,6 +5,7 @@ import { sendEmail, EMAIL_FROM as FROM, ADMIN_TO } from '@/lib/resend'
 import { absoluteUrl } from '@/lib/site'
 import { getTicket, formatPrice } from '@/lib/tickets'
 import { escapeHtml } from '@/lib/escape-html'
+import { LOGO_HTML } from '@/lib/emails/logo'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
 
 const VENUE = CONFERENCE.venue.join(', ')
@@ -31,6 +32,7 @@ export async function sendRegistrationEmails(registration) {
     subject: 'Your registration for Heal From Within is confirmed',
     html: `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px;">
+        ${LOGO_HTML}
         <h1 style="font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 24px;">
           Registration Confirmed
         </h1>

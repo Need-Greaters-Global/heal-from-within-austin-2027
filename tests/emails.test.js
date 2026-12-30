@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { renderCampaignHtml, renderCampaignText } from '../src/lib/emails/campaign.js'
 import { waitlistEmail } from '../src/lib/emails/waitlist.js'
 import { contactReceivedEmail } from '../src/lib/emails/contact-received.js'
+import { withLogo } from '../src/lib/emails/logo.js'
 import { sponsorFollowUpEmail, sponsorPaymentEmail } from '../src/lib/emails/sponsor.js'
 
 const UNSUBSCRIBE = 'https://example.com/api/unsubscribe?e=a%40b.co&t=x'
@@ -80,4 +81,20 @@ test('the emails to a sponsor name this conference and escape what was typed', (
   }
   assert.match(mails[1].html, /First &lt;i&gt;line&lt;\/i&gt;<br \/>Second/)
   assert.match(mails[2].text, /\$15,000/)
+})
+
+test('an email that shows the logo carries it, and one that does not is left alone', () => {
+  const site = { siteUrl: 'https://example.com' }
+  for (const mail of [
+    contactReceivedEmail(site),
+    waitlistEmail({ ...site, unsubscribeUrl: UNSUBSCRIBE }),
+    sponsorFollowUpEmail({ contactName: 'Ann' }),
+  ]) {
+    const { attachments } = withLogo(mail)
+    assert.equal(attachments.length, 1)
+    assert.ok(mail.html.includes(`src="cid:${attachments[0].contentId}"`))
+    assert.equal(Buffer.from(attachments[0].content, 'base64').subarray(1, 4).toString(), 'PNG')
+  }
+  const plain = { html: '<p>Hello</p>' }
+  assert.equal(withLogo(plain), plain)
 })
