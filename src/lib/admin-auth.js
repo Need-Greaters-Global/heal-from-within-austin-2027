@@ -1,4 +1,5 @@
 import crypto from 'crypto'
+import { isFromThisSite, isSessionValid, sessionFrom } from './admin-session.js'
 
 export function safeEqual(a, b) {
   const ab = Buffer.from(String(a))
@@ -6,15 +7,29 @@ export function safeEqual(a, b) {
   return ab.length === bb.length && crypto.timingSafeEqual(ab, bb)
 }
 
-// Accepts either ADMIN_PASSWORD (short, human-friendly) or ADMIN_SECRET
-// (the original long token) as the Bearer credential. Either one works, so the
-// long secret keeps functioning while a friendlier password can be added.
-export function isAdminAuthorized(request) {
-  const header = request.headers.get('authorization') || ''
-  const provided = header.startsWith('Bearer ') ? header.slice(7) : header
-  if (!provided) return false
+// ADMIN_PASSWORD (short, human-friendly) or ADMIN_SECRET (the original long
+// token). Either one works.
+const passwords = () => [process.env.ADMIN_PASSWORD, process.env.ADMIN_SECRET].filter(Boolean)
 
-  return [process.env.ADMIN_PASSWORD, process.env.ADMIN_SECRET]
-    .filter(Boolean)
-    .some((expected) => safeEqual(provided, expected))
+// What was typed, or '' when the request carries none. The panel's own requests
+// send an empty "Bearer": they go by the pass in the cookie.
+export function offeredPassword(request) {
+  const header = request.headers.get('authorization') || ''
+  return header.replace(/^Bearer(\s+|$)/, '')
+}
+
+// The configured password that was offered, or null.
+export function matchedPassword(request) {
+  const offered = offeredPassword(request)
+  if (!offered) return null
+  return passwords().find((expected) => safeEqual(offered, expected)) ?? null
+}
+
+export function hasAdminSession(request) {
+  return isFromThisSite(request.headers) && isSessionValid(sessionFrom(request.headers), passwords())
+}
+
+// Signed in, or carrying the password itself.
+export function isAdminAuthorized(request) {
+  return hasAdminSession(request) || matchedPassword(request) !== null
 }

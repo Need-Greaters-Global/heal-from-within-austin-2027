@@ -38,8 +38,6 @@ export const apiLimiter = rateLimit({ interval: 60000, limit: 10 })
 export const checkoutLimiter = rateLimit({ interval: 60000, limit: 30 })
 export const npiLimiter = rateLimit({ interval: 60000, limit: 30 })
 
-export const authLimiter = rateLimit({ interval: 60000, limit: 5 })
-
 // Complimentary registration — typed invitation codes and invitation links.
 // An invitation link is forwarded around one building and claimed by dozens of
 // colleagues who all leave through the same congressional NAT address, so the
@@ -68,12 +66,6 @@ export const loungeLimiter = rateLimit({ interval: 60000, limit: 30 })
 // Pop-up shop checkout: one buyer pays once, but the conference app puts the
 // whole hall behind one NAT address — same reasoning as checkoutLimiter.
 export const merchLimiter = rateLimit({ interval: 60000, limit: 30 })
-
-// Wrong passwords on the Wellness Lounge team list. Its own bucket, separate
-// from authLimiter: that one is spent by every /api/admin load, and the whole
-// clinical team sits behind the venue's one address — one clinician's typo
-// must not lock the organisers out of the dashboard, or the reverse.
-export const loungeTeamLimiter = rateLimit({ interval: 60000, limit: 10 })
 
 // "Get notified" signups for the next congress. Its own bucket so it cannot
 // spend the contact form's allowance; generous because a signup is one row and

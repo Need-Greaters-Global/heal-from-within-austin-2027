@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { isAdminAuthorized } from '@/lib/admin-auth'
 import { invitedVia } from '@/lib/invite-format'
+import { toCsv } from '@/lib/csv'
 
 export async function GET(request) {
   if (!isAdminAuthorized(request)) {
@@ -54,9 +55,7 @@ export async function GET(request) {
     r.createdAt.toISOString().split('T')[0],
   ])
 
-  const csv = [headers, ...rows]
-    .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
-    .join('\n')
+  const csv = toCsv([headers, ...rows])
 
   return new Response(csv, {
     headers: {

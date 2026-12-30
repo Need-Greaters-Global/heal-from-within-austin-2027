@@ -76,7 +76,10 @@ const PEPMED_TABS = ['dinner', 'hearing']
 
 export default function AdminDashboard() {
   const [authed, setAuthed] = useState(false)
-  const [secret, setSecret] = useState('')
+  const [password, setPassword] = useState('')
+  // Empty on purpose. The password is typed once and exchanged for a pass in a
+  // cookie that no script can read; the browser adds it to every request below.
+  const secret = ''
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -89,12 +92,22 @@ export default function AdminDashboard() {
     setError('')
     setLoading(true)
 
-    const res = await fetch('/api/admin', {
-      headers: { Authorization: `Bearer ${secret}` },
-    })
+    let res = null
+    try {
+      res = await fetch('/api/admin/session', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${password}` },
+      })
+      if (res.ok) res = await fetch('/api/admin')
+    } catch {
+      setError('The panel could not be reached. Try again.')
+      setLoading(false)
+      return
+    }
 
     if (!res.ok) {
-      setError('Invalid credentials')
+      const { error: reason } = await res.json().catch(() => ({}))
+      setError(res.status === 401 ? 'Invalid credentials' : reason || 'The panel could not be reached. Try again.')
       setLoading(false)
       return
     }
@@ -103,18 +116,20 @@ export default function AdminDashboard() {
     setData(json)
     setAuthed(true)
     setLoading(false)
-    localStorage.setItem('aapm-admin-secret', secret)
+    setPassword('')
   }
 
   useEffect(() => {
-    const saved = localStorage.getItem('aapm-admin-secret')
-    if (saved) {
-      setSecret(saved)
-      fetch('/api/admin', { headers: { Authorization: `Bearer ${saved}` } })
-        .then((r) => r.ok ? r.json() : Promise.reject())
-        .then((json) => { setData(json); setAuthed(true) })
-        .catch(() => localStorage.removeItem('aapm-admin-secret'))
-    }
+    // The panel used to keep the password itself here.
+    localStorage.removeItem('aapm-admin-secret')
+    // Still signed in from before? If not, the sign-in form is simply there.
+    fetch('/api/admin')
+      .then(async (r) => {
+        if (!r.ok) return
+        setData(await r.json())
+        setAuthed(true)
+      })
+      .catch(() => {})
   }, [])
 
   // Loaded once, on first visit to either pepmed.org tab. The route answers
@@ -171,11 +186,16 @@ export default function AdminDashboard() {
     if (res.ok) await refreshData()
   }
 
-  function handleLogout() {
-    localStorage.removeItem('aapm-admin-secret')
+  async function handleLogout() {
+    const gone = await fetch('/api/admin/session', { method: 'DELETE' }).catch(() => null)
+    // 401 means the pass had already ended.
+    if (!gone || (!gone.ok && gone.status !== 401)) {
+      window.alert('Could not sign out. Check the connection and try again.')
+      return
+    }
     setAuthed(false)
     setData(null)
-    setSecret('')
+    setPassword('')
     setPepmed(null)
     setPepmedError('')
   }
@@ -195,8 +215,10 @@ export default function AdminDashboard() {
             type="password"
             className="admin-login__input"
             placeholder="Enter admin password"
-            value={secret}
-            onChange={(e) => setSecret(e.target.value)}
+            autoComplete="current-password"
+            aria-label="Admin password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
           />
           {error && <span className="admin-login__error">{error}</span>}
           <button type="submit" className="admin-login__btn" disabled={loading}>

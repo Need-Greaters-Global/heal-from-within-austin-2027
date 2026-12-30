@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { loungeTeamLimiter } from '@/lib/rate-limit'
+import { clientIp } from '@/lib/client-ip'
+import { guessGuard, refusal } from '@/lib/guess-guard'
 import { isLoungeTeamAuthorized } from '@/lib/lounge-team-auth'
 import { isWaiverSigned } from '@/lib/lounge-waiver'
 
@@ -16,17 +17,15 @@ import { isWaiverSigned } from '@/lib/lounge-waiver'
 // signed (version), so the page can show the signed form itself.
 export const dynamic = 'force-dynamic'
 
+// This list also opens with the panel's password, so it is a second place to
+// guess that password.
+const judge = guessGuard()
+
 export async function GET(request) {
-  if (!isLoungeTeamAuthorized(request)) {
-    // Wrong passwords are what the limiter counts, so a shared clinic address
-    // refreshing the list all day never trips it.
-    const ip = request.headers.get('x-forwarded-for') || 'unknown'
-    const { success } = loungeTeamLimiter(ip)
-    return NextResponse.json(
-      { error: success ? 'Unauthorized' : 'Too many attempts. Please wait a minute.' },
-      { status: success ? 401 : 429 },
-    )
-  }
+  const refused = refusal(
+    judge(clientIp(request.headers), request.headers.get('authorization'), () => isLoungeTeamAuthorized(request)),
+  )
+  if (refused) return refused
 
   try {
     const rows = await prisma.loungeBooking.findMany({
