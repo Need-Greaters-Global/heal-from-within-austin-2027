@@ -13,6 +13,7 @@ import { downloadCsv } from '@/lib/csv'
 import RegistrationSwitch from './RegistrationSwitch'
 import { getTicket } from '@/lib/tickets'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
+import { FOLLOW_UP_SUBJECT, FOLLOW_UP_SIGN_OFF } from '@/lib/emails/sponsor'
 import './admin.css'
 
 // What the waitlist's `audience` column means, read from the same list the
@@ -621,6 +622,7 @@ export default function AdminDashboard() {
   )
 }
 
+// The first conference's prices, kept for reading its inquiries.
 const TIER_PRICES = { Platinum: '$25,000', Gold: '$15,000', Silver: '$7,500' }
 const STATUS_FLOW = ['new', 'contacted', 'invoiced', 'paid']
 
@@ -628,21 +630,35 @@ function SponsorManager({ sponsors, secret, onUpdate }) {
   const [selected, setSelected] = useState(null)
   const [actionLoading, setActionLoading] = useState('')
   const [emailNote, setEmailNote] = useState('')
+  const [actionError, setActionError] = useState('')
 
+  // Answers whether it worked, so a message that did not go out stays in the box.
   async function handleAction(id, action, note) {
     setActionLoading(action)
-    await fetch('/api/admin/sponsors', {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${secret}`,
-      },
-      body: JSON.stringify({ id, action, note }),
-    })
-    setActionLoading('')
-    await onUpdate()
-    if (action !== 'send-email') {
-      setSelected((prev) => prev ? { ...prev, status: action === 'send-payment-link' ? 'invoiced' : note } : null)
+    setActionError('')
+    try {
+      const response = await fetch('/api/admin/sponsors', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${secret}`,
+        },
+        body: JSON.stringify({ id, action, note }),
+      })
+      if (!response.ok) {
+        const json = await response.json().catch(() => ({}))
+        setActionError(json.error || 'That did not work. Please try again.')
+        return false
+      }
+      await onUpdate()
+      const status = action === 'send-email' ? 'contacted' : note
+      setSelected((prev) => (prev ? { ...prev, status } : null))
+      return true
+    } catch {
+      setActionError('Could not reach the server. Please try again.')
+      return false
+    } finally {
+      setActionLoading('')
     }
   }
 
@@ -745,32 +761,27 @@ function SponsorManager({ sponsors, secret, onUpdate }) {
                   <span className="admin__sponsor-info-label">Preview</span>
                   <div className="admin__email-preview-box">
                     <p className="admin__email-preview-meta">To: {selected.email}</p>
-                    <p className="admin__email-preview-meta">Subject: PepMed 2026 — Sponsorship Follow-up</p>
+                    <p className="admin__email-preview-meta">Subject: {FOLLOW_UP_SUBJECT}</p>
                     <hr className="admin__email-preview-hr" />
                     <p className="admin__email-preview-greeting">Dear {selected.contactName},</p>
                     <p className="admin__email-preview-body">{emailNote}</p>
-                    <p className="admin__email-preview-sign">Best regards,<br />PepMed 2026 Team<br />sponsors@pepmed.org</p>
+                    <p className="admin__email-preview-sign">{FOLLOW_UP_SIGN_OFF.map((line) => <span key={line}>{line}<br /></span>)}</p>
                   </div>
                 </div>
               )}
               <button
                 className="admin__action-btn"
-                onClick={() => { handleAction(selected.id, 'send-email', emailNote); setEmailNote('') }}
+                onClick={async () => { if (await handleAction(selected.id, 'send-email', emailNote)) setEmailNote('') }}
                 disabled={actionLoading === 'send-email' || !emailNote.trim()}
               >
                 {actionLoading === 'send-email' ? 'Sending...' : 'Send Email'}
               </button>
             </div>
 
-            {(selected.status === 'contacted' || selected.status === 'new') && (
-              <button
-                className="admin__action-btn admin__action-btn--primary"
-                onClick={() => handleAction(selected.id, 'send-payment-link')}
-                disabled={actionLoading === 'send-payment-link'}
-              >
-                {actionLoading === 'send-payment-link' ? 'Sending...' : `Send Payment Link (${TIER_PRICES[selected.tier] || selected.tier})`}
-              </button>
-            )}
+            {actionError && <p className="admin__notice admin__notice--error" role="alert">{actionError}</p>}
+
+            {/* No payment link button: Austin's sponsorship prices are not set.
+                The route refuses it too, see /api/admin/sponsors. */}
 
             {selected.status !== 'paid' && (
               <div className="admin__status-update">

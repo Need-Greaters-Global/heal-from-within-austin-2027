@@ -3,7 +3,12 @@ import { prisma } from '@/lib/prisma'
 import { stripe } from '@/lib/stripe'
 import { sendEmail, EMAIL_FROM } from '@/lib/resend'
 import { isAdminAuthorized } from '@/lib/admin-auth'
+import { SALES_CLOSED } from '@/lib/sales'
+import { sponsorFollowUpEmail, sponsorPaymentEmail } from '@/lib/emails/sponsor'
 
+// The first conference's prices. Austin's are not set yet, so the payment link
+// is refused below while SALES_CLOSED holds: put the new prices in here, and in
+// TIER_PRICES in src/app/admin/page.js, before opening it.
 const TIER_AMOUNTS = {
   Platinum: 2500000,
   Gold: 1500000,
@@ -35,6 +40,13 @@ export async function PATCH(request) {
   }
 
   if (action === 'send-payment-link') {
+    if (SALES_CLOSED) {
+      return NextResponse.json(
+        { error: 'Sponsorship prices for Austin are not set yet, so no payment link can be sent.' },
+        { status: 410 },
+      )
+    }
+
     const amount = TIER_AMOUNTS[inquiry.tier]
     if (!amount) {
       return NextResponse.json({ error: 'Unknown tier' }, { status: 400 })
@@ -49,7 +61,7 @@ export async function PATCH(request) {
           price_data: {
             currency: 'usd',
             product_data: {
-              name: `PepMed 2026 — ${inquiry.tier} Sponsorship`,
+              name: `Heal From Within 2027: ${inquiry.tier} sponsorship`,
               description: `${inquiry.tier} sponsorship package for ${inquiry.companyName}`,
             },
             unit_amount: amount,
@@ -69,35 +81,13 @@ export async function PATCH(request) {
     await sendEmail({
       from: EMAIL_FROM,
       to: inquiry.email,
-      subject: `${inquiry.tier} Sponsorship Payment — PepMed 2026`,
-      html: `
-        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px;">
-          <h1 style="font-size: 24px; font-weight: 800; text-transform: uppercase; margin-bottom: 24px;">
-            Sponsorship Payment
-          </h1>
-          <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px;">
-            Dear ${inquiry.contactName},
-          </p>
-          <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px;">
-            Thank you for your interest in sponsoring PepMed 2026. Please use the link below to complete your <strong>${inquiry.tier}</strong> sponsorship payment.
-          </p>
-          <div style="background: #F6F8FA; padding: 24px; margin-bottom: 24px;">
-            <p style="font-size: 15px; color: #1A2B3C; margin: 0 0 4px;"><strong>Package:</strong> ${inquiry.tier} Sponsorship</p>
-            <p style="font-size: 15px; color: #1A2B3C; margin: 0 0 4px;"><strong>Company:</strong> ${inquiry.companyName}</p>
-            <p style="font-size: 15px; color: #1A2B3C; margin: 0;"><strong>Amount:</strong> $${(amount / 100).toLocaleString()}</p>
-          </div>
-          <a href="${session.url}" style="display: inline-block; background: #1A2B3C; color: #FFFFFF; padding: 16px 32px; text-decoration: none; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;">
-            Complete Payment
-          </a>
-          <p style="font-size: 13px; color: #7A8B9C; line-height: 1.6; margin-top: 24px;">
-            This link expires in 24 hours. If you have questions, contact us at <a href="mailto:sponsors@pepmed.org" style="color: #0b2a4a;">sponsors@pepmed.org</a>
-          </p>
-          <hr style="border: none; border-top: 1px solid #E2E8F0; margin: 32px 0;" />
-          <p style="font-size: 11px; color: #7A8B9C;">
-            American Academy of Peptide Medicine · PepMed 2026 · Washington, DC
-          </p>
-        </div>
-      `,
+      ...sponsorPaymentEmail({
+        contactName: inquiry.contactName,
+        companyName: inquiry.companyName,
+        tier: inquiry.tier,
+        amount,
+        url: session.url,
+      }),
     })
 
     await prisma.sponsorInquiry.update({
@@ -109,28 +99,16 @@ export async function PATCH(request) {
   }
 
   if (action === 'send-email') {
-    await sendEmail({
-      from: EMAIL_FROM,
-      to: inquiry.email,
-      subject: `PepMed 2026 — Sponsorship Follow-up`,
-      html: `
-        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px;">
-          <h1 style="font-size: 24px; font-weight: 800; text-transform: uppercase; margin-bottom: 24px;">
-            Sponsorship Inquiry
-          </h1>
-          <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px;">
-            Dear ${inquiry.contactName},
-          </p>
-          <p style="font-size: 15px; color: #4A5B6C; line-height: 1.7; margin-bottom: 24px;">
-            ${note || 'Thank you for your interest in sponsoring PepMed 2026. We would love to discuss how we can create a partnership that aligns with your brand and goals.'}
-          </p>
-          <p style="font-size: 13px; color: #7A8B9C; line-height: 1.6; margin-top: 24px;">
-            Best regards,<br />PepMed 2026 Team<br />
-            <a href="mailto:sponsors@pepmed.org" style="color: #0b2a4a;">sponsors@pepmed.org</a>
-          </p>
-        </div>
-      `,
-    })
+    try {
+      await sendEmail({
+        from: EMAIL_FROM,
+        to: inquiry.email,
+        ...sponsorFollowUpEmail({ contactName: inquiry.contactName, note }),
+      })
+    } catch (error) {
+      console.error('Sponsor email failed:', error.message)
+      return NextResponse.json({ error: 'The email could not be sent.' }, { status: 502 })
+    }
 
     await prisma.sponsorInquiry.update({
       where: { id },

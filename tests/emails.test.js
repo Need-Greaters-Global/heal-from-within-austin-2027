@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { renderCampaignHtml, renderCampaignText } from '../src/lib/emails/campaign.js'
 import { waitlistEmail } from '../src/lib/emails/waitlist.js'
 import { contactReceivedEmail } from '../src/lib/emails/contact-received.js'
+import { sponsorFollowUpEmail, sponsorPaymentEmail } from '../src/lib/emails/sponsor.js'
 
 const UNSUBSCRIBE = 'https://example.com/api/unsubscribe?e=a%40b.co&t=x'
 const OLD_NAME = /pepmed|academy of peptide|washington/i
@@ -59,4 +60,24 @@ test('only a sponsorship inquiry is answered about the expo hall', () => {
   assert.match(contactReceivedEmail({ ...site, topic: 'sponsorship' }).text, /expo hall/)
   assert.doesNotMatch(plain.text, /expo hall/)
   assert.deepEqual(contactReceivedEmail({ ...site, topic: '<b>x</b>' }), plain)
+})
+
+test('the emails to a sponsor name this conference and escape what was typed', () => {
+  const typed = { contactName: 'Ann <b>', companyName: 'A & B' }
+  const mails = [
+    sponsorFollowUpEmail(typed),
+    sponsorFollowUpEmail({ ...typed, note: 'First <i>line</i>\nSecond' }),
+    sponsorPaymentEmail({ ...typed, tier: 'Gold', amount: 1500000, url: 'https://example.com/pay' }),
+  ]
+  for (const mail of mails) {
+    for (const part of [mail.subject, mail.html, mail.text]) {
+      assert.match(part, /Heal From Within/)
+      assert.doesNotMatch(part, OLD_NAME)
+      assert.doesNotMatch(part, /—|–/)
+    }
+    assert.match(mail.html, /Ann &lt;b&gt;/)
+    assert.match(mail.text, /conference@healfromwithin\.org/)
+  }
+  assert.match(mails[1].html, /First &lt;i&gt;line&lt;\/i&gt;<br \/>Second/)
+  assert.match(mails[2].text, /\$15,000/)
 })
