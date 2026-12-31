@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react'
+import { useMoving } from './motion'
 
 // One sheet of the folder: what is said on the left, a silent film on the
 // right. Only the sheet in front plays its film.
 export default function FolderSheet({ item, front, arrived, near, onScreen, sheetRef }) {
   const videoRef = useRef(null)
-  const playing = front && near && onScreen
+  const moving = useMoving()
+  const playing = moving && front && near && onScreen
 
   useEffect(() => {
     const video = videoRef.current

@@ -80,12 +80,13 @@
 }
 
 .nt__field input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .nt__field input:focus {
-  outline: none;
+  outline: 2px solid transparent; /* seen in forced-colours mode */
   border-bottom-color: var(--hfw-white, #fff);
+  box-shadow: 0 1px 0 var(--hfw-white, #fff);
 }
 
 /* The audience menu takes the whole row under the two names: its labels run
@@ -119,13 +120,14 @@
 }
 
 .nt__select:focus {
-  outline: none;
+  outline: 2px solid transparent; /* seen in forced-colours mode */
   border-bottom-color: var(--hfw-white, #fff);
+  box-shadow: 0 1px 0 var(--hfw-white, #fff);
 }
 
 /* Until something is chosen it reads as placeholder text, like the inputs. */
 .nt__select:invalid {
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 /* The open menu is the platform's own, drawn on a light ground. */
@@ -164,7 +166,7 @@
 
 .nt__error {
   margin: 16px 0 0;
-  color: var(--hfw-red-on-navy, #e2535d);
+  color: #ff9ea4;
   font-family: var(--hfw-font, system-ui, sans-serif);
   font-size: var(--hfw-size-small, 13px);
 }
@@ -180,6 +182,7 @@
 .nt__text a,
 .nt__fine a {
   color: inherit;
+  text-decoration: underline;
   text-underline-offset: 3px;
 }
 
@@ -214,6 +217,10 @@
 .nt__legallink:hover,
 .nt__legallink:focus-visible {
   color: var(--hfw-white, #fff);
+}
+
+.nt__done:focus {
+  outline: none;
 }
 
 .nt__donelabel {

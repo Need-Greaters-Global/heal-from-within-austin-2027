@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import { LIMIT, PART, openingPlan } from './opening-time'
+import { isMoving } from '@/components/Offsite/motion'
 import './Opening.css'
 
 // The opening: the logo plays its whole turn in the middle of the screen, and
@@ -87,7 +88,7 @@ export default function Opening() {
     }
 
     const roll = () => {
-      if (!film || still()) return
+      if (!film || still() || !isMoving()) return
       const started = film.play()
       if (started && started.catch) started.catch(() => {})
     }

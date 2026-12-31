@@ -248,6 +248,36 @@
   clip-path: inset(50%);
 }
 
+/* Stops everything that moves by itself. In the free corner under the logo; on
+   a phone, across from the academy's mark. */
+.ch__row--turn {
+  position: relative;
+}
+
+.ch__motion {
+  position: absolute;
+  bottom: 10px;
+  left: var(--ch-edge);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(6, 24, 43, 0.5);
+  color: var(--hfw-white);
+  cursor: pointer;
+}
+
+.ch__motion:hover {
+  border-color: var(--hfw-white);
+}
+
+.ch__motion:focus-visible {
+  outline: 2px solid var(--hfw-white);
+  outline-offset: 3px;
+}
+
 /* In the top right corner, side by side. */
 .ch__nav {
   align-self: start;
@@ -385,6 +415,13 @@
   flex: 1 1 180px;
 }
 
+.ch__label {
+  display: block;
+  margin: 0 0 4px 20px;
+  color: var(--hfw-mist);
+  font-size: var(--hfw-size-small);
+}
+
 .ch__input {
   width: 100%;
   border: 1px solid rgba(255, 255, 255, 0.55);
@@ -397,13 +434,10 @@
   font-weight: var(--hfw-weight-regular);
 }
 
-.ch__input::placeholder {
-  color: rgba(255, 255, 255, 0.6);
-}
-
 .ch__input:focus {
-  outline: none;
+  outline: 2px solid transparent; /* seen in forced-colours mode */
   border-color: var(--hfw-white);
+  box-shadow: 0 0 0 1px var(--hfw-white);
 }
 
 /* The audience menu takes a row of its own: its labels are long enough that
@@ -448,7 +482,7 @@
 
 .ch__error {
   margin: 0;
-  color: var(--hfw-red-on-navy);
+  color: #ff9ea4;
   font-size: var(--hfw-size-small);
 }
 
@@ -457,7 +491,12 @@
   padding: 4px 8px;
   color: var(--hfw-mist);
   font-size: var(--hfw-size-small);
+  text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.ch__done:focus {
+  outline: none;
 }
 
 .ch__done {
@@ -484,6 +523,24 @@
 @media (max-width: 1100px) {
   .ch__facts {
     align-self: end;
+  }
+}
+
+/* A phone on its side: the rows are too low for the dates over the hotel, or for
+   the button under the logo, so each goes beside instead. */
+@media (min-width: 641px) and (max-height: 420px) {
+  .ch__facts {
+    display: flex;
+    gap: 28px;
+    align-self: end;
+  }
+
+  .ch__venue {
+    margin: 0;
+  }
+
+  .ch__motion {
+    left: 42%;
   }
 }
 
@@ -556,6 +613,12 @@
     margin: -10% -12% -8%;
   }
 
+  .ch__motion {
+    right: var(--ch-edge);
+    bottom: 18px;
+    left: auto;
+  }
+
   .ch__rule {
     display: block;
     width: 64px;
@@ -614,6 +677,11 @@
   .ch__facts,
   .ch__bottom {
     animation: none;
+  }
+
+  /* Nothing moves, so there is nothing to stop. */
+  .ch__motion {
+    display: none;
   }
 
   /* The still underneath carries the ground instead. */

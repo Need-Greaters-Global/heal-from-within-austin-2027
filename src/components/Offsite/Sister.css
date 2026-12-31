@@ -271,3 +271,55 @@
     transition: none;
   }
 }
+
+/* No pinning: the three sheets lie one under the other. For reduced motion, and
+   for a screen so short (a phone on its side, a page zoomed far in) that a
+   pinned section would be all there is of it. */
+@media (prefers-reduced-motion: reduce), (max-height: 420px) {
+  .st {
+    height: auto;
+  }
+
+  .st__stage {
+    position: static;
+    height: auto;
+  }
+
+  .st__title {
+    font-size: clamp(34px, 6.6vw, 96px);
+  }
+
+  .st__tabs {
+    display: none;
+  }
+
+  .st__sheets {
+    display: grid;
+    gap: 16px;
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  .st__sheet,
+  .st__sheet + .st__sheet {
+    position: static;
+    border-radius: var(--round);
+    transform: none !important;
+  }
+
+  .st__words h3 {
+    font-size: clamp(32px, 6vw, 84px);
+  }
+
+  .st__words h3,
+  .st__words p,
+  .st__sheet:not([data-arrived='true']) :is(h3, p),
+  .st__sheet:not([data-arrived='true']) .st__film {
+    opacity: 1;
+    transform: none;
+  }
+
+  .st__film {
+    aspect-ratio: 16 / 10;
+  }
+}

@@ -4,6 +4,8 @@ import { useState } from 'react'
 import './Notify.css'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
 import LegalLinks from '@/components/PageShell/LegalLinks'
+import { firstProblem } from '@/lib/form-errors'
+import { useFormFocus } from '@/components/PageShell/use-form-focus'
 
 // The sign-up at the foot of the page, built the way the first conference's
 // coming-soon built it: a heading holding one side, the form the other, two
@@ -24,10 +26,21 @@ const DONE = 'done'
 
 const EMPTY = { name: '', email: '', audience: '', website: '' }
 
+const RULES = [
+  { field: 'name', message: 'Please enter your name.' },
+  {
+    field: 'email',
+    message: 'Please enter your email.',
+    format: 'email',
+    invalid: 'Please enter a valid email address.',
+  },
+  { field: 'audience', message: `${CONFERENCE.audienceLabel} Please choose one.` },
+]
+
 export default function Notify({ registrationOpen = false }) {
   const [fields, setFields] = useState(EMPTY)
   const [status, setStatus] = useState(IDLE)
-  const [error, setError] = useState('')
+  const { formRef, doneRef, problem, setProblem, marks, errorId } = useFormFocus(status === DONE)
 
   const change = (key) => (event) => {
     const { value } = event.target
@@ -36,16 +49,13 @@ export default function Notify({ registrationOpen = false }) {
 
   async function submit(event) {
     event.preventDefault()
-    setError('')
+    setProblem(null)
 
     const name = fields.name.trim()
     const email = fields.email.trim()
-    if (!name || !email) {
-      setError('Please enter your name and email.')
-      return
-    }
-    if (!fields.audience) {
-      setError(`${CONFERENCE.audienceLabel} Please choose one.`)
+    const found = firstProblem(fields, RULES)
+    if (found) {
+      setProblem(found)
       return
     }
 
@@ -65,7 +75,7 @@ export default function Notify({ registrationOpen = false }) {
       const result = await response.json().catch(() => ({}))
 
       if (!response.ok) {
-        setError(result.error || 'Something went wrong. Please try again.')
+        setProblem({ message: result.error || 'Something went wrong. Please try again.' })
         setStatus(IDLE)
         return
       }
@@ -73,7 +83,7 @@ export default function Notify({ registrationOpen = false }) {
       setFields(EMPTY)
       setStatus(DONE)
     } catch {
-      setError('We could not reach the server. Please try again.')
+      setProblem({ message: 'We could not reach the server. Please try again.' })
       setStatus(IDLE)
     }
   }
@@ -89,7 +99,7 @@ export default function Notify({ registrationOpen = false }) {
 
         <div className="nt__right">
           {status === DONE ? (
-            <div className="nt__done" role="status">
+            <div className="nt__done" ref={doneRef} tabIndex={-1}>
               <p className="nt__donelabel">You are on the list</p>
               <p className="nt__text">
                 {registrationOpen
@@ -98,7 +108,7 @@ export default function Notify({ registrationOpen = false }) {
               </p>
             </div>
           ) : (
-            <form className="nt__form" onSubmit={submit} noValidate>
+            <form className="nt__form" ref={formRef} onSubmit={submit} noValidate>
               <p className="nt__text">
                 {registrationOpen ? (
                   <>
@@ -119,6 +129,7 @@ export default function Notify({ registrationOpen = false }) {
                   <input
                     type="text"
                     name="name"
+                    {...marks('name')}
                     value={fields.name}
                     onChange={change('name')}
                     placeholder="Your full name"
@@ -133,6 +144,7 @@ export default function Notify({ registrationOpen = false }) {
                   <input
                     type="email"
                     name="email"
+                    {...marks('email')}
                     value={fields.email}
                     onChange={change('email')}
                     placeholder="name@email.com"
@@ -149,6 +161,7 @@ export default function Notify({ registrationOpen = false }) {
                   <select
                     className="nt__select"
                     name="audience"
+                    {...marks('audience')}
                     value={fields.audience}
                     onChange={change('audience')}
                     required
@@ -190,9 +203,9 @@ export default function Notify({ registrationOpen = false }) {
                 </svg>
               </button>
 
-              {error ? (
-                <p className="nt__error" role="alert">
-                  {error}
+              {problem ? (
+                <p className="nt__error" id={errorId} role="alert">
+                  {problem.message}
                 </p>
               ) : null}
 

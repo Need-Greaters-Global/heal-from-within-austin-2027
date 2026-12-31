@@ -1,3 +1,7 @@
+'use client'
+
+import { useMoving } from '@/components/Offsite/motion'
+
 // The co-brand lockup the brand team delivered on 16 December 2026, in the one
 // place both the masthead and the opening screen read it from.
 //
@@ -23,13 +27,16 @@ const SQUARE =
   '/brand/animation/hfw-austin-2027-logo-loop-fast-transparent-white'
 
 export default function LogoLoop({ className, alt }) {
+  // An animated picture cannot be paused, so the button swaps in its first frame.
+  const moving = useMoving()
+
   return (
     <picture className={className}>
       <source
         media="(min-width: 641px) and (prefers-reduced-motion: reduce)"
         srcSet={`${BAND}-still.png`}
       />
-      <source media="(min-width: 641px)" srcSet={`${BAND}.webp`} />
+      <source media="(min-width: 641px)" srcSet={moving ? `${BAND}.webp` : `${BAND}-still.png`} />
       <source
         media="(prefers-reduced-motion: reduce)"
         srcSet={`${SQUARE}-still.png`}
@@ -37,7 +44,7 @@ export default function LogoLoop({ className, alt }) {
       {/* The first thing on the page worth having, and on the opening screen
           the only thing on it, so it is asked for ahead of the ground. */}
       <img
-        src={`${SQUARE}-phone.webp`}
+        src={moving ? `${SQUARE}-phone.webp` : `${SQUARE}-still.png`}
         alt={alt}
         width="1080"
         height="1080"

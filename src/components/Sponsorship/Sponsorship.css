@@ -104,6 +104,8 @@
 .sps__toggle:focus-visible {
   outline: 2px solid var(--hfw-white);
   outline-offset: 3px;
+  /* Navy on both sides of the ring, whatever frame the film is on. */
+  box-shadow: 0 0 0 8px var(--hfw-navy);
 }
 
 .sps__sr {

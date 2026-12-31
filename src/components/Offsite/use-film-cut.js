@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { FILM } from './film-data'
+import { useMoving } from './motion'
 import { useNearViewport } from './use-deferred-load'
 
 // Which of the film's two cuts this screen gets, and again if it is turned.
@@ -22,9 +23,11 @@ export function useFilmCut(trackRef) {
 
 // Runs the silent film while it is on screen and `active`, and only then.
 export function useFilmPlayback(videoRef, cut, active = true) {
+  const moving = useMoving()
+
   useEffect(() => {
     const video = videoRef.current
-    if (!cut || !video || !active) return undefined
+    if (!cut || !video || !active || !moving) return undefined
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
     const watch = new IntersectionObserver(([entry]) => {
@@ -36,5 +39,5 @@ export function useFilmPlayback(videoRef, cut, active = true) {
       watch.disconnect()
       video.pause()
     }
-  }, [videoRef, cut, active])
+  }, [videoRef, cut, active, moving])
 }

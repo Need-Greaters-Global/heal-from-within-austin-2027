@@ -1,7 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CONFERENCE } from './conference'
+import { firstProblem } from '@/lib/form-errors'
+import { useFormFocus } from '@/components/PageShell/use-form-focus'
 
 // The poster carries one button. Pressing it swaps the button for the two
 // fields in the same spot, so the composition never grows a form it has to
@@ -13,10 +15,27 @@ import { CONFERENCE } from './conference'
 
 const EMPTY = { name: '', email: '', audience: '', website: '' }
 
+const RULES = [
+  { field: 'name', message: 'Please enter your name.' },
+  {
+    field: 'email',
+    message: 'Please enter your email.',
+    format: 'email',
+    invalid: 'Please enter a valid email address.',
+  },
+  { field: 'audience', message: `${CONFERENCE.audienceLabel} Please choose one.` },
+]
+
 export default function WaitlistForm() {
   const [fields, setFields] = useState(EMPTY)
   const [status, setStatus] = useState('closed') // closed | open | sending | done
-  const [error, setError] = useState('')
+  const { formRef, doneRef, problem, setProblem, marks, errorId } = useFormFocus(status === 'done')
+  const closed = status === 'closed'
+
+  // The form takes the button's place, so the keyboard goes with it.
+  useEffect(() => {
+    if (!closed) formRef.current?.elements.namedItem('name')?.focus()
+  }, [closed, formRef])
 
   const change = (key) => (event) => {
     const { value } = event.target
@@ -25,17 +44,14 @@ export default function WaitlistForm() {
 
   async function submit(event) {
     event.preventDefault()
-    setError('')
+    setProblem(null)
 
     const name = fields.name.trim()
     const email = fields.email.trim()
 
-    if (!name || !email) {
-      setError('Please enter your name and email.')
-      return
-    }
-    if (!fields.audience) {
-      setError(`${CONFERENCE.audienceLabel} Please choose one.`)
+    const found = firstProblem(fields, RULES)
+    if (found) {
+      setProblem(found)
       return
     }
 
@@ -56,7 +72,7 @@ export default function WaitlistForm() {
       const result = await response.json().catch(() => ({}))
 
       if (!response.ok) {
-        setError(result.error || 'Something went wrong. Please try again.')
+        setProblem({ message: result.error || 'Something went wrong. Please try again.' })
         setStatus('open')
         return
       }
@@ -64,20 +80,20 @@ export default function WaitlistForm() {
       setFields(EMPTY)
       setStatus('done')
     } catch {
-      setError('We could not reach the server. Please try again.')
+      setProblem({ message: 'We could not reach the server. Please try again.' })
       setStatus('open')
     }
   }
 
   if (status === 'done') {
     return (
-      <p className="ch__done" role="status">
+      <p className="ch__done" ref={doneRef} tabIndex={-1}>
         {CONFERENCE.confirmation}
       </p>
     )
   }
 
-  if (status === 'closed') {
+  if (closed) {
     return (
       <button type="button" className="ch__cta" onClick={() => setStatus('open')}>
         {CONFERENCE.cta}
@@ -86,16 +102,16 @@ export default function WaitlistForm() {
   }
 
   return (
-    <form className="ch__form" onSubmit={submit} noValidate>
+    <form className="ch__form" ref={formRef} onSubmit={submit} noValidate>
       <div className="ch__fields">
         <label className="ch__field">
-          <span className="ch__sr">Your name</span>
+          <span className="ch__label">Your name</span>
           <input
             className="ch__input"
             type="text"
             name="name"
+            {...marks('name')}
             autoComplete="name"
-            placeholder="Name"
             maxLength={200}
             value={fields.name}
             onChange={change('name')}
@@ -104,13 +120,13 @@ export default function WaitlistForm() {
         </label>
 
         <label className="ch__field">
-          <span className="ch__sr">Your email</span>
+          <span className="ch__label">Your email</span>
           <input
             className="ch__input"
             type="email"
             name="email"
+            {...marks('email')}
             autoComplete="email"
-            placeholder="Email"
             maxLength={320}
             value={fields.email}
             onChange={change('email')}
@@ -121,16 +137,17 @@ export default function WaitlistForm() {
         {/* The menu is as wide as the row on its own line: the option labels
             run long and a third of a row truncates them to nothing useful. */}
         <label className="ch__field ch__field--wide">
-          <span className="ch__sr">{CONFERENCE.audienceLabel}</span>
+          <span className="ch__label">{CONFERENCE.audienceLabel}</span>
           <select
             className="ch__input ch__select"
             name="audience"
+            {...marks('audience')}
             value={fields.audience}
             onChange={change('audience')}
             required
           >
             <option value="" disabled>
-              {CONFERENCE.audienceLabel}
+              {CONFERENCE.audiencePlaceholder}
             </option>
             {CONFERENCE.audiences.map((a) => (
               <option key={a.id} value={a.id}>
@@ -161,9 +178,9 @@ export default function WaitlistForm() {
         </a>
       </div>
 
-      {error ? (
-        <p className="ch__error" role="alert">
-          {error}
+      {problem ? (
+        <p className="ch__error" id={errorId} role="alert">
+          {problem.message}
         </p>
       ) : null}
     </form>

@@ -225,7 +225,7 @@
    each with its line under it.
    -------------------------------------------------------------------------- */
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (max-height: 420px) {
   .ps {
     height: auto;
     margin-top: 0;
@@ -262,6 +262,8 @@
     font-size: clamp(28px, 5vw, 56px);
   }
 
+  /* The lines are all in view here, so they are not said a second time. */
+  .ps__sr,
   .ps__tally {
     display: none;
   }

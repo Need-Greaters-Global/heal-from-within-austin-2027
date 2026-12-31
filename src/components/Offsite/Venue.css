@@ -111,7 +111,7 @@
   font-family: var(--hfw-font, system-ui, sans-serif);
   font-size: var(--hfw-size-small, 13px);
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 /* --------------------------------------------------------------------------

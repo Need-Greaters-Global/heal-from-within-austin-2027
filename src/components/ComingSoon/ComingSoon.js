@@ -1,6 +1,7 @@
 import './ComingSoon.css'
 import { CONFERENCE } from './conference'
 import LogoLoop from './LogoLoop'
+import MotionToggle from './MotionToggle'
 import Opening from './Opening'
 import WaitlistForm from './WaitlistForm'
 import { SPONSORSHIP } from '@/components/Sponsorship/sponsorship-data'
@@ -123,6 +124,7 @@ export default function ComingSoon({ registrationOpen = false }) {
           <span className="ch__word" aria-hidden="true">
             From
           </span>
+          <MotionToggle />
         </div>
 
         <div className="ch__row">

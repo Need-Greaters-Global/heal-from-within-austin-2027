@@ -52,5 +52,6 @@
 
 .lg a {
   color: var(--hfw-white);
+  text-decoration: underline;
   text-underline-offset: 3px;
 }

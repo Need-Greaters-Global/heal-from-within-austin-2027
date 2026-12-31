@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef } from 'react'
 import './PrintStack.css'
 import { PRINTS } from './offsite-data'
+import { useMoving } from './motion'
 import { useTrackProgress, span, easeOut } from './use-track-progress'
 import { useNearViewport } from './use-deferred-load'
 
@@ -64,16 +65,19 @@ export default function PrintStack() {
 
   // A film does not start itself: `preload="none"` keeps it off the wire, and
   // this is what asks for it, once the print it sits on is nearly in view.
+  const moving = useMoving()
   useEffect(() => {
-    if (!near) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!near || !moving) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
-    for (const film of filmRefs.current.filter(Boolean)) {
+    const films = filmRefs.current.filter(Boolean)
+    for (const film of films) {
       film.preload = 'auto'
       const playing = film.play()
       if (playing && playing.catch) playing.catch(() => {})
     }
-  }, [near])
+    return () => films.forEach((film) => film.pause())
+  }, [near, moving])
 
   return (
     <section className="ps" ref={trackRef} aria-label="The 2026 conference in numbers">
@@ -106,13 +110,14 @@ export default function PrintStack() {
                     }}
                     src={step.video}
                     poster={near ? step.src : undefined}
+                    aria-label={step.alt}
                     preload="none"
                     muted
                     loop
                     playsInline
                   />
                 ) : (
-                  <img src={near ? step.src : undefined} alt="" decoding="async" />
+                  <img src={near ? step.src : undefined} alt={step.alt} decoding="async" />
                 )}
               </span>
               <span className="ps__film ps__film--print" data-variant={i % 3} aria-hidden="true" />

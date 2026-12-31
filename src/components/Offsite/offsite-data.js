@@ -208,15 +208,20 @@ export const SCATTER = {
 export const PRINTS = {
   bleed: '/offsite/bleed.jpg',
   steps: [
-    { src: '/offsite/p1.jpg', caption: 'Two days.' },
-    { src: '/offsite/p2.jpg', caption: '55 speakers.' },
-    { src: '/offsite/p3.jpg', caption: '23 sessions.' },
-    { src: '/offsite/p4.jpg', caption: 'Around 400 in the room.' },
+    { src: '/offsite/p1.jpg', alt: 'A speaker with a microphone beside a laughing panelist', caption: 'Two days.' },
+    { src: '/offsite/p2.jpg', alt: 'Two panelists in conversation on stage', caption: '55 speakers.' },
+    { src: '/offsite/p3.jpg', alt: 'A lecturer on stage beside a slide on GLP-1 therapy', caption: '23 sessions.' },
+    { src: '/offsite/p4.jpg', alt: 'Rows of attendees filling the ballroom', caption: 'Around 400 in the room.' },
     // The one step that is not Washington. A still here would have to be a
     // photograph of the hotel, which is the hotel's copyright; this is the
     // drone move generated from their aerial, cleared by Sara on 2026-12-17.
     // `video` is optional on a step: give a step one and the paper plays it,
     // with `src` as the frame that holds until it has loaded.
-    { src: '/offsite/p5.jpg', video: '/offsite/p5.mp4', caption: 'Austin, April 2027.' },
+    {
+      src: '/offsite/p5.jpg',
+      video: '/offsite/p5.mp4',
+      alt: 'The hotel on Lady Bird Lake from the air, with the Austin skyline behind it',
+      caption: 'Austin, April 2027.',
+    },
   ],
 }

@@ -243,8 +243,10 @@
 }
 
 .cn__input:focus {
-  outline: none;
+  /* Drawn by the browser in forced-colours mode, where the line below is not. */
+  outline: 2px solid transparent;
   border-bottom-color: var(--hfw-white);
+  box-shadow: 0 1px 0 var(--hfw-white);
 }
 
 .cn__textarea {
@@ -291,7 +293,7 @@
 
 .cn__error {
   margin: 0;
-  color: var(--hfw-red-on-navy);
+  color: #ff9ea4;
   font-size: var(--hfw-size-small);
 }
 
@@ -367,8 +369,13 @@
   line-height: 1.5;
 }
 
+.cn__done:focus {
+  outline: none;
+}
+
 .cn__fine a {
   color: var(--hfw-white);
+  text-decoration: underline;
   text-underline-offset: 3px;
 }
 

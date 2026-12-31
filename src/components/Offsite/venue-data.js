@@ -29,7 +29,7 @@ export const VENUE = {
   shots: [
     { src: '/venue/v-arrival.jpg', alt: 'The hotel entrance in the evening' },
     { src: '/venue/v-lobby.jpg', alt: 'The hotel lobby' },
-    { src: '/venue/v-room.jpg', alt: 'A meeting room overlooking the lake' },
+    { src: '/venue/v-room.jpg', alt: 'A hotel meeting room with a long table and tall windows onto trees' },
   ],
 
   // Four Seasons hold the copyright, so the credit line goes wherever the

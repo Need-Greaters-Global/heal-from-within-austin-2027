@@ -1,6 +1,8 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { firstProblem } from '@/lib/form-errors'
+import { useFormFocus } from '@/components/PageShell/use-form-focus'
 
 // Posts to /api/contact, which stores the message in contact_messages and
 // emails the organizers. That endpoint is the first conference's and is left
@@ -27,7 +29,21 @@ const DONE = 'done'
 
 const EMPTY = { name: '', email: '', organization: '', message: '' }
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const RULES = [
+  { field: 'name', message: 'Please enter your name.' },
+  {
+    field: 'email',
+    message: 'Please enter your email.',
+    format: 'email',
+    invalid: 'Please enter a valid email address.',
+  },
+  { field: 'message', message: 'Please write your message.' },
+]
+
+const ORGANIZATION_RULE = {
+  field: 'organization',
+  message: 'Please tell us which company or organization you are writing for.',
+}
 
 // The defaults are the contact page's. The sponsorship page passes a topic, which
 // the server turns into a label on the stored message (src/lib/contact-topics.js).
@@ -42,7 +58,7 @@ export default function ContactForm({
   const [fields, setFields] = useState(EMPTY)
   const [honeypot, setHoneypot] = useState('')
   const [status, setStatus] = useState(IDLE)
-  const [error, setError] = useState('')
+  const { formRef, doneRef, problem, setProblem, marks, errorId } = useFormFocus(status === DONE)
   const openedAt = useRef(Date.now())
 
   const change = (key) => (event) => {
@@ -52,23 +68,20 @@ export default function ContactForm({
 
   async function submit(event) {
     event.preventDefault()
-    setError('')
+    setProblem(null)
 
     const name = fields.name.trim()
     const email = fields.email.trim()
     const organization = fields.organization.trim()
     const message = fields.message.trim()
 
-    if (!name || !email || !message) {
-      setError('Please fill in your name, your email and your message.')
-      return
-    }
-    if (organizationRequired && !organization) {
-      setError('Please tell us which company or organization you are writing for.')
-      return
-    }
-    if (!EMAIL.test(email)) {
-      setError('Please enter a valid email address.')
+    // In the order the fields stand on the page.
+    const rules = organizationRequired
+      ? [...RULES.slice(0, 2), ORGANIZATION_RULE, ...RULES.slice(2)]
+      : RULES
+    const found = firstProblem(fields, rules)
+    if (found) {
+      setProblem(found)
       return
     }
 
@@ -92,7 +105,7 @@ export default function ContactForm({
       const result = await response.json().catch(() => ({}))
 
       if (!response.ok) {
-        setError(result.error || 'Something went wrong. Please try again.')
+        setProblem({ message: result.error || 'Something went wrong. Please try again.' })
         setStatus(IDLE)
         return
       }
@@ -100,14 +113,14 @@ export default function ContactForm({
       setFields(EMPTY)
       setStatus(DONE)
     } catch {
-      setError('We could not reach the server. Please try again.')
+      setProblem({ message: 'We could not reach the server. Please try again.' })
       setStatus(IDLE)
     }
   }
 
   if (status === DONE) {
     return (
-      <div className="cn__done" role="status">
+      <div className="cn__done" ref={doneRef} tabIndex={-1}>
         <p className="cn__donetitle">{doneTitle}</p>
         <p className="cn__note">{doneNote}</p>
       </div>
@@ -115,7 +128,7 @@ export default function ContactForm({
   }
 
   return (
-    <form className="cn__form" onSubmit={submit} noValidate>
+    <form className="cn__form" ref={formRef} onSubmit={submit} noValidate>
       <div className="cn__row">
         <label className="cn__field">
           <span className="cn__label">Your name</span>
@@ -123,6 +136,7 @@ export default function ContactForm({
             className="cn__input"
             type="text"
             name="name"
+            {...marks('name')}
             autoComplete="name"
             maxLength={200}
             value={fields.name}
@@ -137,6 +151,7 @@ export default function ContactForm({
             className="cn__input"
             type="email"
             name="email"
+            {...marks('email')}
             autoComplete="email"
             maxLength={320}
             value={fields.email}
@@ -152,6 +167,7 @@ export default function ContactForm({
           className="cn__input"
           type="text"
           name="organization"
+          {...marks('organization')}
           autoComplete="organization"
           maxLength={300}
           value={fields.organization}
@@ -165,6 +181,7 @@ export default function ContactForm({
         <textarea
           className="cn__input cn__textarea"
           name="message"
+          {...marks('message')}
           rows={5}
           maxLength={5000}
           value={fields.message}
@@ -189,9 +206,9 @@ export default function ContactForm({
         />
       </div>
 
-      {error ? (
-        <p className="cn__error" role="alert">
-          {error}
+      {problem ? (
+        <p className="cn__error" id={errorId} role="alert">
+          {problem.message}
         </p>
       ) : null}
 
