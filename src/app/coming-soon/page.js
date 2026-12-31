@@ -1,6 +1,7 @@
 import ComingSoon from '@/components/ComingSoon/ComingSoon'
 import { CONFERENCE } from '@/components/ComingSoon/conference'
 import { absoluteUrl } from '@/lib/site'
+import { DESCRIPTION, websiteLd } from '@/lib/seo'
 import { isRegistrationOpen } from '@/lib/registration-switch'
 import Sister from '@/components/Offsite/Sister'
 import Film from '@/components/Offsite/Film'
@@ -53,14 +54,14 @@ export const metadata = {
   // Absolute so the root layout's template does not make this
   // "Heal From Within 2027 | Heal From Within 2027".
   title: { absolute: 'Heal From Within 2027' },
-  description: `Heal From Within. ${CONFERENCE.statement}. ${CONFERENCE.dateline}, ${CONFERENCE.venue.join(', ')}.`,
+  description: DESCRIPTION,
   alternates: { canonical: '/coming-soon' },
   // A page's openGraph replaces the root layout's rather than merging into
   // it, so the card image has to be named again here or the share preview
   // comes out with no picture at all.
   openGraph: {
     title: 'Heal From Within 2027',
-    description: `${CONFERENCE.statement}. ${CONFERENCE.dateline}, ${CONFERENCE.venue.join(', ')}.`,
+    description: DESCRIPTION,
     url: '/coming-soon',
     siteName: 'Heal From Within 2027',
     type: 'website',
@@ -109,9 +110,9 @@ export default async function ComingSoonPage() {
     <main>
       <script
         type="application/ld+json"
-        // The object is ours, built above from CONFERENCE; nothing a visitor
-        // can reach gets into it.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(EVENT_LD) }}
+        // The objects are ours, built from CONFERENCE; nothing a visitor
+        // can reach gets into them.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([websiteLd(), EVENT_LD]) }}
       />
       <SmoothScroll />
       <ComingSoon registrationOpen={registrationOpen} />
