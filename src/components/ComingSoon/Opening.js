@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { LIMIT, PART, openingPlan } from './opening-time'
 import './Opening.css'
 
 // The opening: the logo plays its whole turn in the middle of the screen, and
@@ -17,20 +18,6 @@ import './Opening.css'
 // facts and the line underneath come up around it.
 const SEEN = 'hfw-opening-seen'
 const HOLD = 'hfw-opening-hold'
-
-// How long the logo is left in the middle of the screen. The whole turn is
-// 7.5 s, which is longer than anyone wants to be kept from a page, so the
-// opening takes the first change out of it and goes: the words, and then the
-// H. The rest of the turn, the lectern and the helix, happens in the masthead
-// a moment later, where it is a thing noticed rather than a thing waited for.
-//
-// 3.1 s is not picked, it is read off the file. The loop holds the words still
-// for its first 1.4 s, spends the next second changing them into the H, and
-// then holds the H from 2.4 s to 3.83 s. 3.1 s is the middle of that second
-// stillness: a 700 ms margin either side, so the logo leaves as a finished
-// thing and never half way between two, however far the loop and this timer
-// have drifted apart.
-const LOOP = 3100
 
 // The move, and the gap before the page is left alone again.
 const MOVE = 980
@@ -51,15 +38,6 @@ const CLEAR = MOVE + 1600
 // conference mark ends at 447 of 1600 and the academy begins at 674, so a cut
 // at 506 is in clear space, and the rule at 560 travels in with the academy.
 const SPLIT = 0.316
-
-// Kept the same as ch-part-in in Opening.css, which is what actually moves
-// them; this is only how long until the pieces are taken away again. It has
-// the whole of the loop's opening stillness to happen in, so it is long
-// enough to be a journey rather than an arrival.
-const PART = 950
-
-// If the logo never arrives, nobody is kept waiting on it.
-const BACKSTOP = LOOP + 3000
 
 // Run before the browser paints, so the poster is never seen before it is
 // held: the page is a navy rectangle from the first frame until the component
@@ -212,7 +190,9 @@ export default function Opening() {
       window.clearTimeout(timer)
       window.clearTimeout(backstop)
       unpart()
-      roll()
+      // Cut short by the limit, the logo may still be on its way. The film
+      // goes on waiting for it, so the two never share a slow connection.
+      if (mark.complete) roll()
       stop()
       delete window.__hfwOpening
       ch.classList.add('ch--settling')
@@ -245,12 +225,17 @@ export default function Opening() {
     // turn is timed from there. Otherwise a slow connection spends the first
     // seconds of the opening on a logo that has not started moving yet, and
     // the move up lands somewhere in the middle of the turn rather than at the
-    // end of it. The backstop is for the file that never comes at all.
+    // end of it. The backstop is for the file that is late or never comes.
     const run = () => {
       window.clearTimeout(timer)
       prime()
-      if (band) part()
-      timer = window.setTimeout(settle, LOOP)
+      if (settled) {
+        roll()
+        return
+      }
+      const plan = openingPlan(performance.now())
+      if (band && plan.part) part()
+      timer = window.setTimeout(settle, plan.wait)
     }
 
     if (mark.complete && mark.naturalWidth) run()
@@ -258,7 +243,7 @@ export default function Opening() {
       mark.addEventListener('load', run, { once: true })
       mark.addEventListener('error', settle, { once: true })
     }
-    backstop = window.setTimeout(settle, BACKSTOP)
+    backstop = window.setTimeout(settle, Math.max(0, LIMIT - performance.now()))
 
     return () => {
       window.clearTimeout(timer)

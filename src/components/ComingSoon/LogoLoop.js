@@ -12,6 +12,11 @@
 // below 641px it is swapped for the square cut, which is the same loop without
 // the academy. The media queries mean only one of the two is ever fetched, and
 // both places on the page ask for the same file, so it is fetched once.
+//
+// The square one is our own lighter copy, 246 KB against the brand team's 740:
+// the same 109 frames and timings at 720 px, stored as the flat two-colour
+// drawing it is. The opening waits for this file, on phones. If the artwork is
+// ever redrawn, make the copy again.
 const BAND =
   '/brand/animation/hfw-austin-2027-logo-loop-with-aapm-transparent-white'
 const SQUARE =
@@ -32,7 +37,7 @@ export default function LogoLoop({ className, alt }) {
       {/* The first thing on the page worth having, and on the opening screen
           the only thing on it, so it is asked for ahead of the ground. */}
       <img
-        src={`${SQUARE}.webp`}
+        src={`${SQUARE}-phone.webp`}
         alt={alt}
         width="1080"
         height="1080"

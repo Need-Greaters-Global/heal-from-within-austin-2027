@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import './Sister.css'
 import FolderSheet from './FolderSheet'
 import { SISTER } from './sister-data'
-import { useNearViewport } from './use-deferred-load'
+import { useNearViewport, useScrolledPast } from './use-deferred-load'
 import { useTrackProgress, span } from './use-track-progress'
 
 // Between the poster and the film: what this conference is about.
@@ -38,7 +38,11 @@ export default function Sister() {
   }, [])
 
   const trackRef = useTrackProgress(frame)
-  const near = useNearViewport(trackRef, '60% 0px')
+  // This section starts right under the poster, so "near" is true from the first
+  // moment and its three films would race the opening for the connection. They
+  // wait until the visitor has started down the page.
+  const close = useNearViewport(trackRef, '60% 0px')
+  const near = useScrolledPast(0.1) && close
 
   useEffect(() => {
     const track = trackRef.current
