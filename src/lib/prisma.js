@@ -1,10 +1,11 @@
 import { PrismaClient } from '../generated/prisma'
 import { PrismaPg } from '@prisma/adapter-pg'
+import { databaseUrl } from './database-url'
 
 const globalForPrisma = globalThis
 
 function createPrismaClient() {
-  const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+  const adapter = new PrismaPg({ connectionString: databaseUrl() })
   return new PrismaClient({ adapter })
 }
 

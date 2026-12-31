@@ -7,15 +7,11 @@ import crypto from 'crypto'
 // `?email=` so a scraper can't walk the list unsubscribing other people — the
 // only address a recipient can act on is the one in their own link.
 
+// Its own key and never the panel's password: a link stays in somebody's inbox
+// for years, and changing the password would have broken every one already sent.
 function signingKey() {
   const key = process.env.UNSUBSCRIBE_SECRET
-    || process.env.ADMIN_SECRET
-    || process.env.ADMIN_PASSWORD
-
-  if (!key) {
-    throw new Error('No signing key: set UNSUBSCRIBE_SECRET (or ADMIN_SECRET) before sending campaigns.')
-  }
-
+  if (!key) throw new Error('No signing key: set UNSUBSCRIBE_SECRET before sending mail.')
   return key
 }
 
